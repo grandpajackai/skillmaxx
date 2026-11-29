@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: "Week 2026-48 scorecard: 908 of 1,066 passed, and why Pi lags on plugins"
+permalink: /blog/week-2026-48/
+tags: blog
+issueDate: "2026-11-29"
+ogType: article
+desc: "7 nightly runs (Nov 23, 2026 to Nov 29, 2026): 908 of 1,066 judgeable installs passed (85.2%). Pi passed 64.0% of plugins."
+jsonld: {"@context":"https://schema.org","@type":"BlogPosting","headline":"Week 2026-48 scorecard: 908 of 1,066 passed, and why Pi lags on plugins","datePublished":"2026-11-29","description":"7 nightly runs (Nov 23, 2026 to Nov 29, 2026): 908 of 1,066 judgeable installs passed (85.2%). Pi passed 64.0% of plugins.","author":{"@type":"Organization","name":"SkillMaxx"},"publisher":{"@type":"Organization","name":"SkillMaxx"}}
+---
+<div class="wrap prose"><p class="muted">Nov 29, 2026 · Data from 7 nightly runs, Nov 23, 2026 to Nov 29, 2026 · generated from the weekly scorecard</p>
+<h1 class="ph">Agent add-on installs, week of Nov 23, 2026: 908 of 1,066 passed</h1>
+<p class="answer">From Nov 23, 2026 to Nov 29, 2026 we ran 7 nightly install tests of agent skills, plugins and MCP servers in Claude Code, Codex, Grok Build, Cursor and Pi. On the latest night (Nov 29, 2026), 908 of 1,066 judgeable installs passed (85.2%), with 53 add-ons starting to work, 32 breaking and 45 flipping between nights.</p>
+
+<h2>How reliable were agent add-on installs this week?</h2>
+<p class="answer">Weekly pass rates across all 7 runs show how consistently add-ons install and load inside each agent's clean sandbox.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Tested</th><th>Passed</th><th>Rate</th><th>Needs a key</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code</a></th><td>2587</td><td>2404</td><td>92.9%</td><td>37</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build</a></th><td>2688</td><td>2488</td><td>92.6%</td><td>35</td></tr><tr><th scope="row"><a href="/works-in/codex/">Codex</a></th><td>823</td><td>677</td><td>82.3%</td><td>37</td></tr><tr><th scope="row"><a href="/works-in/cursor/">Cursor</a></th><td>368</td><td>235</td><td>63.9%</td><td>37</td></tr><tr><th scope="row"><a href="/works-in/pi/">Pi</a></th><td>966</td><td>605</td><td>62.6%</td><td>35</td></tr></tbody></table></div>
+<p>Night-by-night totals for week 2026-48:</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Night</th><th>Passed</th><th>Tested</th><th>Rate</th><th>Needs a key</th></tr></thead><tbody><tr><th scope="row"><a href="/reports/2026-11-23/">Nov 23</a></th><td>905</td><td>1,060</td><td>85.4%</td><td>25</td></tr><tr><th scope="row"><a href="/reports/2026-11-24/">Nov 24</a></th><td>921</td><td>1,060</td><td>86.9%</td><td>25</td></tr><tr><th scope="row"><a href="/reports/2026-11-25/">Nov 25</a></th><td>921</td><td>1,060</td><td>86.9%</td><td>25</td></tr><tr><th scope="row"><a href="/reports/2026-11-26/">Nov 26</a></th><td>920</td><td>1,060</td><td>86.8%</td><td>25</td></tr><tr><th scope="row"><a href="/reports/2026-11-27/">Nov 27</a></th><td>925</td><td>1,060</td><td>87.3%</td><td>25</td></tr><tr><th scope="row"><a href="/reports/2026-11-28/">Nov 28</a></th><td>909</td><td>1,066</td><td>85.3%</td><td>28</td></tr><tr><th scope="row"><a href="/reports/2026-11-29/">Nov 29</a></th><td>908</td><td>1,066</td><td>85.2%</td><td>28</td></tr></tbody></table></div>
+
+
+<h2>Why does Pi lag behind Claude Code, Grok Build and Codex on plugins?</h2>
+<p class="answer">Pi has no native plugin marketplace installer, so our harness installs each plugin's GitHub repository as a Pi package and checks whether Pi detects skills where it looks for them.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Passed</th><th>Tested plugins</th><th>Rate</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code</a></th><td>314</td><td>317</td><td>99.1%</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build</a></th><td>328</td><td>332</td><td>98.8%</td></tr><tr><th scope="row"><a href="/works-in/codex/">Codex</a></th><td>65</td><td>65</td><td>100.0%</td></tr><tr><th scope="row"><a href="/works-in/pi/">Pi</a></th><td>55</td><td>86</td><td>64.0%</td></tr></tbody></table></div>
+<p>On Nov 29, 2026, Pi passed 55 of 86 tested plugins (64.0%). Compare that with our Nov 20, 2026 baseline (<code>testing/results/2026-11-20.json</code>), where Pi passed 55 of 86 plugins (64.0%) while Codex hit 65 of 65 (100%), Grok Build hit 326 of 332 (98.2%), and Claude Code hit 311 of 317 (98.1%). Most Pi failures are layout mismatches: the GitHub repository downloads cleanly, but its skills are packaged in another agent's directory convention rather than where Pi's <code>get_commands</code> RPC expects them.</p>
+
+<h2>What got fixed, broke or turned flaky this week?</h2>
+<p class="answer">Our scorecard separates real regressions from one-night network noise by requiring two consecutive failures to mark a tool broken.</p>
+<h3>Fixed this week</h3><ul><li><a href="/skills/bitbonsai-mcpvault/">@bitbonsai/mcpvault</a> (4 agent/night results)</li><li><a href="/skills/next-ai-drawio-mcp-server/">@next-ai-drawio/mcp-server</a> (4 agent/night results)</li><li><a href="/skills/aiterm-mcp/">aiterm-mcp</a> (4 agent/night results)</li><li><a href="/skills/korean-law-mcp/">korean-law-mcp</a> (4 agent/night results)</li><li><a href="/skills/mbox-mcp/">mbox-mcp</a> (4 agent/night results)</li></ul>
+<h3>Broke this week</h3><ul><li><a href="/skills/rigour-labs-mcp/">@rigour-labs/mcp</a> (5 agent/night results)</li><li><a href="/skills/cyanheads-pubmed-mcp-server/">@cyanheads/pubmed-mcp-server</a> (4 agent/night results)</li><li><a href="/skills/putervision-vision-memory-mcp/">@putervision/vision-memory-mcp</a> (4 agent/night results)</li><li><a href="/skills/browser-devtools-mcp/">browser-devtools-mcp</a> (4 agent/night results)</li><li><a href="/skills/chrome-devtools/">Chrome DevTools</a> (3 agent/night results)</li></ul>
+<h3>Flaky (passed some nights, failed others)</h3><ul><li><a href="/skills/mcp-local-rag/">mcp-local-rag</a> (13 agent/night results)</li><li><a href="/skills/browser-devtools-mcp/">browser-devtools-mcp</a> (10 agent/night results)</li><li><a href="/skills/hyperframes/">Hyperframes</a> (8 agent/night results)</li><li><a href="/skills/comfyui-mcp/">comfyui-mcp</a> (8 agent/night results)</li><li><a href="/skills/rigour-labs-mcp/">@rigour-labs/mcp</a> (6 agent/night results)</li></ul>
+
+<h2>Which add-on stood out across agents?</h2>
+<p><a href="/skills/mcp-time/">MCP time (reference)</a> installed cleanly in 5 agents this week. Time and timezone conversion</p>
+
+
+{% set faqs = [
+  {q:"Why do Claude Code plugins fail when installed in Pi?", a:"Pi does not ship a Claude plugin marketplace installer, so SkillMaxx installs the plugin's GitHub repo as a Pi package. In Nov 29, 2026 runs, 55 of 86 plugins (64.0%) exposed skills in the paths Pi scans."},
+  {q:"How many installs broke vs flipped in week 2026-48?", a:"Across 7 nightly runs from Nov 23, 2026 to Nov 29, 2026, 53 add-ons got fixed, 32 broke (two failing nights in a row), and 45 were flaky."},
+  {q:"Does a flaky label mean a plugin is broken?", a:"No. Flaky add-ons passed on some nights and failed on others, usually from transient download or startup timing. SkillMaxx excludes them from broken counts."}
+] %}{% set art = {headline: "Week " + "2026-48 scorecard: " + "908 of 1,066 passed", description: desc} %}
+{% include "faq.njk" %}
+<p class="related-links"><a href="/reports/week/2026-48/">Weekly scorecard 2026-48 →</a><a href="/reports/">Daily reports →</a><a href="/works-in/pi/">What works in Pi →</a><a href="/works-in/codex/">What works in Codex →</a><a href="/guides/flaky-vs-broken/">Flaky vs broken rules →</a><a href="/how-we-test/">How we test →</a></p>
+</div>
+{% include "nlembed.njk" %}
