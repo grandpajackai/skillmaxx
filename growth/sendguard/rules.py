@@ -110,8 +110,13 @@ def in_window(window: dict | None, t: datetime) -> bool:
     return t.weekday() in set(window.get("weekdays", [0, 1, 2, 3, 4])) and window["start"] <= hm < window["end"]
 
 
-def recipient_kind(address: str, extra_generic: Iterable[str] = ()) -> str:
-    """automated | generic | person | invalid. Never guesses a better address."""
+def recipient_kind(address: str, extra_generic: Iterable[str] = (), allowed_roles: Iterable[str] = ()) -> str:
+    """automated | generic | role | person | invalid. Never guesses a better address.
+
+    "role" = a shared inbox the project explicitly allows (rules.allowed_role_local_parts, e.g.
+    partnerships@ for sponsor pitches). SkillMaxx local patch 2026-11-30; upstream to launch-kit.
+    An address with a no-reply tag anywhere in the local part (partners+noreply@) is automated.
+    """
     a = addr_of(address)
     if not a:
         return "invalid"
@@ -119,6 +124,10 @@ def recipient_kind(address: str, extra_generic: Iterable[str] = ()) -> str:
     base = re.split(r"[+]", local)[0]
     if base in AUTOMATED_LOCAL_PARTS or base.startswith(("noreply", "no-reply", "donotreply", "bounce")):
         return "automated"
+    if re.search(r"no-?reply|donotreply|do-not-reply", local):
+        return "automated"
+    if base in {x.lower() for x in allowed_roles}:
+        return "role"
     if base in GENERIC_LOCAL_PARTS or base in {x.lower() for x in extra_generic}:
         return "generic"
     return "person"
@@ -226,7 +235,7 @@ def check_recipient(cfg, msg: dict, purpose: str, ctx: dict) -> list[str]:
     to = msg.get("to") or ""
     if cfg.kind == "post" and not to:
         return p
-    kind = recipient_kind(to, _list(r.get("extra_generic_local_parts")))
+    kind = recipient_kind(to, _list(r.get("extra_generic_local_parts")), _list(r.get("allowed_role_local_parts")))
     if kind == "invalid":
         p.append("bad_recipient")
     elif kind == "automated":

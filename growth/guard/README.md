@@ -33,8 +33,7 @@ exact postal address.
 The standard counts `info@ hello@ sales@ team@ support@ partnerships@ partners@ marketing@ press@ media@ ...`
 and every `noreply`-style address as "not a person". `run_day.py` drops them from the queue and records
 `needs named contact` in the day's results file; `lib.select_published_contact()` no longer returns them.
-This is stricter than the old SkillMaxx preference for `partnerships@`: a partnerships@ pitch now needs a
-named contact or Brandon's words as an `approved_oneoff`.
+**Allowed role inboxes (Brandon, 2026-11-30):** `rules.allowed_role_local_parts` in `sendguard.json` lets sponsor role inboxes through (partnerships, partners, collaborations, collab, sponsorships, sponsors and singulars). `run_day.py` sends them after named contacts (`rank_jobs`), and `lib.select_published_contact()` only picks one when no named person is published. A no-reply tag anywhere in the local part (`partners+noreply@`) counts as automated. This needed a small local patch to the vendored `sendguard/rules.py` (`recipient_kind(..., allowed_roles)` returns `role`; `check_recipient` reads the new key); without the key the behaviour is identical to launch-kit v1.0.0. Upstream it to launch-kit.
 
 ## Pacing fix (Nov 25-27 incident)
 

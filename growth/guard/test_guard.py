@@ -216,6 +216,17 @@ class CorpusTests(unittest.TestCase):
             probs = set(g.check(guardlib.post_msg("bluesky", it.get("text") or ""), MON_10, ctx={}))
             self.assertEqual(probs, set(), it.get("id"))
 
+    def test_role_inbox_rules(self):
+        self.assertEqual(guardlib.inbox_class("partnerships@example.com"), "role")
+        self.assertEqual(guardlib.inbox_class("collaborations@example.com"), "role")
+        self.assertEqual(guardlib.inbox_class("sponsorships@example.com"), "role")
+        self.assertEqual(guardlib.inbox_class("partners+noreply@example.com"), "automated")
+        for blocked in ("info", "hello", "sales", "support", "team"):
+            self.assertEqual(guardlib.inbox_class(f"{blocked}@example.com"), "generic", blocked)
+        self.assertEqual(guardlib.inbox_class("noreply@example.com"), "automated")
+        self.assertEqual([j[0] for j in run_day.rank_jobs([["A", "info@example.com"], ["B", "partnerships@example.com"],
+                                                             ["C", "jane.doe@example.com"]])], ["C", "B", "A"])
+
     def test_buffer_rules(self):
         fresh_state()
         self.assertIn("channel_not_allowed", guardlib.check_post("buffer:bluesky", "Install results are up."))
@@ -358,6 +369,7 @@ class OneSendPerRunTests(unittest.TestCase):
             ["Decagon", "sales@example.com", "A founding sponsor slot for Decagon on SkillMaxx", "Decagon team", "AI support agents."],
             ["Restate", "info@example.com", "A founding sponsor slot for Restate on SkillMaxx", "Restate team", "Durable execution."],
             ["AgentOps", "adam@example.com", "A founding sponsor slot for AgentOps on SkillMaxx", "Adam", "Agent observability."],
+            ["PartnerCo", "partnerships@example.org", "A founding sponsor slot for PartnerCo on SkillMaxx", "PartnerCo team", "Agent tooling."],
             ["Morphik", "adi@example.net", "A founding sponsor slot for Morphik on SkillMaxx", "Adi", "Multimodal RAG."],
         ]
         self.clock = [MON_10]
@@ -386,20 +398,18 @@ class OneSendPerRunTests(unittest.TestCase):
         self.assertEqual(len(self.fake.posts), 1, "first run sends exactly one")
         res = json.loads((self.sent_dir / "2026-11-30-email-results.json").read_text())
         self.assertEqual([r["company"] for r in res["sent"]], ["AgentOps"])
-        self.assertEqual({r["company"] for r in res["needs_named_contact"]}, {"Decagon", "Restate"})
         # The executor restarts 6 minutes later (the Nov 27 failure): nothing goes out.
         self.clock[0] = MON_10 + dt.timedelta(minutes=6)
         self.run_once()
         self.assertEqual(len(self.fake.posts), 1, "restart inside 20 minutes must not send")
-        # Next routine wake, 30 minutes after the first send: the second person goes out.
-        self.clock[0] = MON_10 + dt.timedelta(minutes=30)
-        self.run_once()
-        self.assertEqual(len(self.fake.posts), 2)
-        # Queue is now empty: further wakes send nothing.
-        self.clock[0] = MON_10 + dt.timedelta(minutes=60)
-        self.run_once()
-        self.assertEqual(len(self.fake.posts), 2)
+        # Later wakes: the other named contact first, then the partnerships@ inbox (Brandon, Nov 30).
+        for k, n in ((30, 2), (60, 3), (90, 3)):
+            self.clock[0] = MON_10 + dt.timedelta(minutes=k)
+            self.run_once()
+            self.assertEqual(len(self.fake.posts), n)
         res = json.loads((self.sent_dir / "2026-11-30-email-results.json").read_text())
+        self.assertEqual([r["company"] for r in res["sent"]], ["AgentOps", "Morphik", "PartnerCo"])
+        self.assertEqual({r["company"] for r in res["needs_named_contact"]}, {"Decagon", "Restate"})
         self.assertEqual(res["stopped"], "queue empty")
 
     def test_outside_window_sends_nothing(self):

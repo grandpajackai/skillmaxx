@@ -21,6 +21,8 @@
     "min_minutes_between_sends": 20,
     "block_generic_inboxes": true,
     "generic_inbox_allowed_purposes": ["approved_oneoff"],
+    "_allowed_role_local_parts": "Brandon 2026-11-30 (via COO, 10:04 AM ET): partnerships@ / collaborations@ style inboxes are OK for sponsor pitches, after named contacts. info@, hello@, sales@, support@, team@ and no-reply stay blocked.",
+    "allowed_role_local_parts": ["partnerships", "partnership", "partners", "partner", "collaborations", "collaboration", "collabs", "collab", "sponsorships", "sponsorship", "sponsors", "sponsor"],
     "never_twice": true,
     "honor_suppression": true,
     "block_placeholders": true,

@@ -71,9 +71,20 @@ def social_gate() -> Gate:
     return Gate(social_config())
 
 
+def inbox_class(address: str) -> str:
+    """person | role | generic | automated | invalid, using the email rules' allowed role inboxes."""
+    r = email_config(inject_postal=False).rules
+    return recipient_kind(address, r.get("extra_generic_local_parts") or (), r.get("allowed_role_local_parts") or ())
+
+
+def is_allowed_inbox(address: str) -> bool:
+    """A person's inbox, or an allowed sponsor role inbox (partnerships@, collaborations@, ...)."""
+    return inbox_class(address) in ("person", "role")
+
+
 def is_person_inbox(address: str) -> bool:
-    """True only for a person's inbox (not info@/hello@/sales@/partnerships@/noreply...)."""
-    return recipient_kind(address) == "person"
+    """True only for a person's inbox."""
+    return inbox_class(address) == "person"
 
 
 def post_msg(channel: str, text: str) -> dict:

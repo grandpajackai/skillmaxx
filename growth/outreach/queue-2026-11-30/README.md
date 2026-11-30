@@ -21,3 +21,5 @@ Before each send, run Zoho find <domain> across Inbox/Spam/Sent. Sender: `growth
 - **Do not follow up** at hello@ably.com (unmanaged inbox auto-reply Nov 27). Deepnote hello@ bounced (wrong address).
 
 Nov 24 first touches have FU1 due Dec 1; Nov 25–27 first touches are later (Dec 2–4).
+
+**Role inboxes (2026-11-30, ~10:30 AM ET):** Brandon OK'd partnerships@ / collaborations@ (and partners@, sponsorships@, sponsors@, collab@ ...) for sponsor pitches, ranked after named contacts. info@, hello@, sales@, support@, team@ and no-reply stay blocked. None of the 8 held rows uses an allowed role inbox, so `needs-named-contact.json` keeps all 8 (re-ranked, with a `row_status` per company); `jobs.json` is unchanged.
