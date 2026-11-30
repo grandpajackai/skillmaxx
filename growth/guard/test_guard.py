@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""SkillMaxx send guard + outreach pacing tests. Dry: no Zoho, Bluesky, Buffer, Beehiiv or Telegram.
+
+Run: python3 growth/guard/test_guard.py
+Every network call is patched to fail the test; the raw Zoho POST is replaced by a fake.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import fcntl
+import json
+import os
+import sys
+import tempfile
+import unittest
+import urllib.request
+from pathlib import Path
+from unittest import mock
+from zoneinfo import ZoneInfo
+
+TMP = tempfile.mkdtemp(prefix="smx-guard-test-")
+os.environ["SKILLMAXX_GUARD_STATE"] = os.path.join(TMP, "state")
+os.environ["SKILLMAXX_OUTREACH_PACING"] = os.path.join(TMP, "pacing.json")
+os.environ["SKILLMAXX_OUTREACH_LOCK"] = os.path.join(TMP, "outreach.lock")
+os.environ["SKILLMAXX_POSTAL_ADDRESS"] = "Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130"
+os.environ.pop("SENDGUARD_READONLY", None)
+
+GROWTH = Path(__file__).resolve().parent.parent
+for p in (GROWTH, GROWTH / "outreach", GROWTH / "scripts", GROWTH / "social", GROWTH / "bluesky"):
+    sys.path.insert(0, str(p))
+
+
+def _no_network(*a, **k):
+    raise AssertionError("a test tried to reach the network")
+
+
+urllib.request.urlopen = _no_network  # belt and braces: nothing below may leave the box
+
+import guardlib  # noqa: E402
+import lib  # noqa: E402
+import run_day  # noqa: E402
+import zoho_mail as z  # noqa: E402
+from sendguard import Blocked  # noqa: E402
+from sendguard.auditor import run_audit  # noqa: E402
+from sendguard.corpus import replay  # noqa: E402
+
+ET = ZoneInfo("America/New_York")
+MON_10 = dt.datetime(2026, 11, 30, 10, 0, tzinfo=ET)
+ADDR = os.environ["SKILLMAXX_POSTAL_ADDRESS"]
+
+
+def fresh_state():
+    import shutil
+    for p in ("state", "pacing.json", "outreach.lock"):
+        q = Path(TMP) / p
+        if q.is_dir():
+            shutil.rmtree(q)
+        elif q.exists():
+            q.unlink()
+
+
+def pitch(name="Adam"):
+    return lib.append_footer(run_day.new_body(name, "Agent observability, in front of people picking agent tools.",
+                                              "Last night 908 of 1094 installs passed."), ADDR)
+
+
+class FakeZoho:
+    """Stands in for zoho_mail.call (the HTTP layer). Records POSTs; never touches the network."""
+    def __init__(self, status=200):
+        self.posts = []
+        self.status = status
+
+    def __call__(self, method, path, body=None, params=None, _gate_pass=None):
+        if method.upper() != "GET" and path.startswith("/messages") and _gate_pass is not z._GATE_PASS:
+            raise PermissionError("refused")
+        self.posts.append((method, path, body))
+        return self.status, {"data": {"messageId": f"m{len(self.posts)}"}}
+
+
+class GateInZohoTests(unittest.TestCase):
+    def setUp(self):
+        fresh_state()
+
+    def test_send_without_purpose_is_refused(self):
+        with self.assertRaises(TypeError):
+            z.send("adam@example.com", "subj", pitch())  # purpose is a required keyword
+        with mock.patch.object(z, "call", FakeZoho()) as fake:
+            with self.assertRaises(Blocked) as ctx:
+                z.send("adam@example.com", "subj", pitch(), purpose="")
+            self.assertEqual(ctx.exception.problems, ["missing_purpose"])
+            self.assertEqual(fake.posts, [])
+
+    def test_raw_zoho_post_refused_outside_gate(self):
+        with self.assertRaises(PermissionError):
+            z.call("POST", "/messages", {"toAddress": "a@example.com"})
+        with self.assertRaises(PermissionError):
+            z._raw_send({"toAddress": "a@example.com"}, None, None)
+
+    def test_good_send_goes_through_and_is_recorded_hashes_only(self):
+        fake = FakeZoho()
+        with mock.patch.object(z, "call", fake):
+            st, j = z.send("adam@example.com", "A founding sponsor slot on SkillMaxx", pitch(),
+                           purpose="outreach_first", now=MON_10)
+        self.assertEqual(st, 200)
+        self.assertEqual(len(fake.posts), 1)
+        led = (Path(TMP) / "state" / "email" / "sent_ledger.jsonl").read_text()
+        self.assertNotIn("@", led)
+        self.assertNotIn("Adam", led)
+        pur = (Path(TMP) / "state" / "email" / "purposes.jsonl").read_text()
+        self.assertIn('"mid": "m1"', pur)
+        self.assertNotIn("@", pur)
+
+    def test_second_send_within_20_minutes_is_held(self):
+        fake = FakeZoho()
+        with mock.patch.object(z, "call", fake):
+            z.send("adam@example.com", "A founding sponsor slot on SkillMaxx", pitch(), purpose="outreach_first", now=MON_10)
+            with self.assertRaises(Blocked) as ctx:
+                z.send("adi@example.com", "A founding sponsor slot on SkillMaxx", pitch("Adi"), purpose="outreach_first",
+                       now=MON_10 + dt.timedelta(minutes=7))
+        self.assertIn("too_soon_after_last_send", ctx.exception.problems)
+        self.assertEqual(len(fake.posts), 1)
+
+    def test_generic_inbox_and_wrong_postal_address_held(self):
+        with mock.patch.object(z, "call", FakeZoho()) as fake:
+            with self.assertRaises(Blocked) as ctx:
+                z.send("info@example.com", "A founding sponsor slot on SkillMaxx", pitch(), purpose="outreach_first", now=MON_10)
+            self.assertIn("generic_inbox", ctx.exception.problems)
+            body = pitch().replace("66 W Flagler St #900", "500 Sample Ave")
+            with self.assertRaises(Blocked) as ctx:
+                z.send("adam@example.com", "A founding sponsor slot on SkillMaxx", body, purpose="outreach_first", now=MON_10)
+            self.assertIn("missing_postal_address", ctx.exception.problems)
+            self.assertEqual(fake.posts, [])
+
+    def test_non_200_is_not_recorded_as_sent(self):
+        with mock.patch.object(z, "call", FakeZoho(status=500)):
+            st, _ = z.send("adam@example.com", "A founding sponsor slot on SkillMaxx", pitch(), purpose="outreach_first", now=MON_10)
+        self.assertEqual(st, 500)
+        self.assertFalse((Path(TMP) / "state" / "email" / "sent_ledger.jsonl").exists())
+
+
+class PauseBlocksEveryPathTests(unittest.TestCase):
+    def setUp(self):
+        fresh_state()
+        guardlib.email_gate().pause.trip("test pause", source="auto")
+        guardlib.social_gate().pause.trip("test pause", source="auto")
+
+    def test_pause_blocks_all_email_purposes_and_posts(self):
+        fake = FakeZoho()
+        cases = [
+            ("outreach_first", {}), ("outreach_followup", {}), ("outreach_final", {}),
+            ("auto_reply", {"intent": "interested", "inbound_text": "How much is a slot?"}),
+            ("approved_oneoff", {"approval": "Brandon: send this one, 11/30 10 AM"}),
+        ]
+        with mock.patch.object(z, "call", fake):
+            for purpose, kw in cases:
+                with self.assertRaises(Blocked) as ctx:
+                    z.send("adam@example.com", "Re: A founding sponsor slot", pitch(), purpose=purpose, now=MON_10, **kw)
+                self.assertIn("paused", ctx.exception.problems, purpose)
+        self.assertEqual(fake.posts, [])
+        self.assertIn("paused", guardlib.check_post("bluesky", "Install results are up."))
+        self.assertIn("paused", guardlib.check_post("buffer:x", "Install results are up.", queued=1))
+
+    def test_pause_blocks_bluesky_posters(self):
+        import bluesky_post
+        import bsky_api
+        hit = []
+        with mock.patch.object(bluesky_post, "_raw_post_item", lambda *a, **k: hit.append(1)):
+            with self.assertRaises(Blocked):
+                bluesky_post.post_item({}, {"accessJwt": "x", "did": "d"}, {"text": "Install results are up."})
+        c = bsky_api.Client.__new__(bsky_api.Client)
+        with mock.patch.object(bsky_api.Client, "_raw_create_post", lambda *a, **k: hit.append(1)):
+            with self.assertRaises(Blocked):
+                c.create_post("Thanks, Sam! Glad the report helped.")
+        self.assertEqual(hit, [])
+
+    def test_raw_bluesky_posts_refused_outside_gate(self):
+        import bluesky_post
+        import bsky_api
+        with self.assertRaises(PermissionError):
+            bluesky_post._raw_post_item({}, {"accessJwt": "x", "did": "d"}, {"text": "hi there"})
+        c = bsky_api.Client.__new__(bsky_api.Client)
+        with self.assertRaises(PermissionError):
+            c._raw_create_post("hi there")
+
+
+class CorpusTests(unittest.TestCase):
+    def test_email_mistakes_blocked_and_good_pass(self):
+        rep = replay(guardlib.email_config(inject_postal=False))
+        self.assertGreaterEqual(rep["bad"], 30)
+        self.assertEqual(rep["got_through"], [])
+        self.assertEqual(rep["weakened"], [])
+        self.assertEqual(rep["good_rejected"], [])
+        ids = {c["id"] for c in json.loads((GROWTH / "guard" / "corpus.json").read_text())["bad"]}
+        for must in ("smx-nov23-info-inbox", "smx-nov27-mid-sleep-restart-5min", "smx-two-minutes-apart",
+                     "smx-no-unsubscribe-line", "smx-no-postal-address", "smx-batch-over-cap",
+                     "smx-auto-reply-already-replied", "smx-auto-reply-to-no-thanks"):
+            self.assertIn(must, ids)
+
+    def test_social_mistakes_blocked_and_good_pass(self):
+        rep = replay(guardlib.social_config())
+        self.assertEqual(rep["got_through"], [])
+        self.assertEqual(rep["good_rejected"], [])
+        self.assertGreaterEqual(rep["bad"], 10)
+
+    def test_committed_corpus_has_only_example_addresses(self):
+        import re
+        for f in ("corpus.json", "corpus.social.json"):
+            for a in re.findall(r"[\w.+-]+@([\w.-]+)", (GROWTH / "guard" / f).read_text()):
+                self.assertEqual(a, "example.com", f)
+
+    def test_real_queue_posts_pass_social_rules(self):
+        q = json.loads((GROWTH / "social" / "bluesky-queue.json").read_text())
+        items = q["items"] if isinstance(q, dict) else q
+        g = guardlib.social_gate()
+        for it in items[-20:]:
+            probs = set(g.check(guardlib.post_msg("bluesky", it.get("text") or ""), MON_10, ctx={}))
+            self.assertEqual(probs, set(), it.get("id"))
+
+    def test_buffer_rules(self):
+        fresh_state()
+        self.assertIn("channel_not_allowed", guardlib.check_post("buffer:bluesky", "Install results are up."))
+        self.assertIn("channel_not_allowed", guardlib.check_post("buffer:instagram", "Install results are up."))
+        self.assertIn("buffer_queue_full", guardlib.check_post("buffer:x", "Install results are up.", queued=10))
+        self.assertEqual(guardlib.check_post("buffer:linkedin", "Install results are up.", queued=3), [])
+
+
+class AuditorTests(unittest.TestCase):
+    def setUp(self):
+        fresh_state()
+        self.cfg = guardlib.email_config(inject_postal=False)
+
+    def _sent(self, to, body, minutes=0):
+        t = MON_10 + dt.timedelta(minutes=minutes)
+        return {"messageId": f"s{minutes}", "folderId": "f", "toAddress": to, "subject": "A founding sponsor slot",
+                "sentDateInGMT": str(int(t.timestamp() * 1000)), "_body": body}
+
+    def _audit(self, sent, inbox=()):
+        bodies = {m["messageId"]: m["_body"] for m in sent}
+
+        def lf(name, limit=200):
+            return list(sent) if name == "Sent" else list(inbox)
+        with mock.patch.object(z, "list_folder", lf), \
+                mock.patch.object(z, "content", lambda fid, mid: bodies.get(mid, "")):
+            rep = run_audit(self.cfg, run_day.make_fetch_sent(self.cfg), run_day.make_fetch_events(self.cfg),
+                            MON_10 + dt.timedelta(hours=1))
+        os.environ.pop("SENDGUARD_READONLY", None)
+        return rep
+
+    def test_one_sent_email_to_info_trips_pause(self):
+        rep = self._audit([self._sent("info@example.com", pitch("Example team").replace("\n", "<br>"))])
+        self.assertTrue(rep["tripped"])
+        self.assertTrue(guardlib.email_gate().pause.is_paused())
+
+    def test_clean_sent_email_does_not_trip(self):
+        rep = self._audit([self._sent("adam@example.com", pitch().replace("\n", "<br>"))])
+        self.assertFalse(rep["tripped"], rep)
+
+    def test_mails_before_cutoff_are_ignored(self):
+        old = self._sent("info@example.com", "no footer")
+        old["sentDateInGMT"] = str(int(dt.datetime(2026, 11, 27, 11, 27, tzinfo=ET).timestamp() * 1000))
+        rep = self._audit([old])
+        self.assertFalse(rep["tripped"])
+        self.assertEqual(rep["checked"], 0)
+
+    def test_three_bounces_trip_one_does_not(self):
+        def bounce(k):
+            t = MON_10 + dt.timedelta(minutes=k)
+            return {"fromAddress": "mailer-daemon@zoho.com", "subject": "Undelivered Mail Returned to Sender",
+                    "receivedTime": str(int(t.timestamp() * 1000))}
+        rep = self._audit([], [bounce(1)])
+        self.assertFalse(rep["tripped"])
+        fresh_state()
+        rep = self._audit([], [bounce(1), bounce(2), bounce(3)])
+        self.assertTrue(rep["tripped"])
+
+    def test_status_file_has_no_addresses(self):
+        self._audit([self._sent("info@example.com", "Hi, no footer here")])
+        out = Path(TMP) / "status.json"
+        doc = guardlib.write_combined_status(out)
+        self.assertNotIn("@", out.read_text())
+        self.assertIn(doc["state"], {"tripped", "paused", "warn", "not_run", "ok"})
+        self.assertIn("social", doc)
+
+
+class PacingAndLockTests(unittest.TestCase):
+    def setUp(self):
+        fresh_state()
+
+    def test_refuses_under_20_minutes(self):
+        ok, why = run_day.pacing_check(MON_10, {"last_sent_at": (MON_10 - dt.timedelta(minutes=5)).isoformat()}, None)
+        self.assertFalse(ok)
+        self.assertIn("too soon", why)
+        ok, _ = run_day.pacing_check(MON_10, {}, MON_10 - dt.timedelta(minutes=9))  # from results files
+        self.assertFalse(ok)
+        ok, _ = run_day.pacing_check(MON_10, {"last_attempt_at": (MON_10 - dt.timedelta(minutes=3)).isoformat()}, None)
+        self.assertFalse(ok)
+
+    def test_random_gap_respected_then_ok(self):
+        p = {"last_sent_at": (MON_10 - dt.timedelta(minutes=25)).isoformat(),
+             "next_not_before": (MON_10 + dt.timedelta(minutes=10)).isoformat()}
+        self.assertFalse(run_day.pacing_check(MON_10, p, None)[0])
+        self.assertTrue(run_day.pacing_check(MON_10 + dt.timedelta(minutes=11), p, None)[0])
+
+    def test_nov27_results_shape_is_read(self):
+        d = Path(TMP) / "sent"
+        d.mkdir(exist_ok=True)
+        (d / "2026-11-30-email-results.json").write_text(json.dumps(
+            {"sent": [{"sent_at": "2026-11-30 09:41:07 ET", "http": 200}, {"sent_at": "2026-11-30 09:52:47 ET", "http": 200}]}))
+        last = run_day.last_send_from_results(d, dt.date(2026, 11, 30))
+        self.assertEqual(last.strftime("%H:%M"), "09:52")
+
+    def test_lock_writes_pid_and_refuses_second(self):
+        fh, note = run_day.acquire_lock(None, MON_10)
+        self.assertIsNotNone(fh)
+        info = json.loads(Path(os.environ["SKILLMAXX_OUTREACH_LOCK"]).read_text())
+        self.assertEqual(info["pid"], os.getpid())
+        fh2, why = run_day.acquire_lock(None, MON_10 + dt.timedelta(minutes=2))
+        self.assertIsNone(fh2)
+        self.assertIn("locked by pid", why)
+        fh3, why = run_day.acquire_lock(None, MON_10 + dt.timedelta(minutes=45))
+        self.assertIsNone(fh3)
+        self.assertIn("STALE LOCK", why)
+        run_day.release_lock(fh)
+        self.assertEqual(Path(os.environ["SKILLMAXX_OUTREACH_LOCK"]).read_text(), "")
+
+    def test_dead_holder_lock_file_is_reported_and_taken(self):
+        Path(os.environ["SKILLMAXX_OUTREACH_LOCK"]).write_text(json.dumps({"pid": 999999, "started_et": "2026-11-27T11:30:00-05:00"}))
+        fh, note = run_day.acquire_lock(None, MON_10)
+        self.assertIsNotNone(fh)
+        self.assertIn("999999", note)
+        run_day.release_lock(fh)
+
+
+class OneSendPerRunTests(unittest.TestCase):
+    """End to end through run_day.main with a fake Zoho HTTP layer and a fake clock."""
+
+    def setUp(self):
+        fresh_state()
+        self.sent_dir = Path(tempfile.mkdtemp(dir=TMP))
+        self.jobs = [
+            ["Decagon", "sales@example.com", "A founding sponsor slot for Decagon on SkillMaxx", "Decagon team", "AI support agents."],
+            ["Restate", "info@example.com", "A founding sponsor slot for Restate on SkillMaxx", "Restate team", "Durable execution."],
+            ["AgentOps", "adam@example.com", "A founding sponsor slot for AgentOps on SkillMaxx", "Adam", "Agent observability."],
+            ["Morphik", "adi@example.net", "A founding sponsor slot for Morphik on SkillMaxx", "Adi", "Multimodal RAG."],
+        ]
+        self.clock = [MON_10]
+        self.fake = FakeZoho()
+        self.patches = [
+            mock.patch.object(run_day, "SENT_DIR", self.sent_dir),
+            mock.patch.object(run_day, "PIPELINE", Path(TMP) / "no-pipeline.csv"),
+            mock.patch.object(run_day, "load_queue", lambda day: (Path(TMP), self.jobs, [])),
+            mock.patch.object(lib, "now_et", lambda: self.clock[0]),
+            mock.patch.object(lib, "sleep_seconds", lambda: 20 * 60),
+            mock.patch.object(z, "call", self.fake),
+            mock.patch.object(z, "list_folder", lambda name, limit=200: []),
+        ]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+
+    def run_once(self):
+        return run_day.main(["--date", "2026-11-30", "--no-tick"])
+
+    def test_one_send_per_run_and_20_minute_floor(self):
+        self.run_once()
+        self.assertEqual(len(self.fake.posts), 1, "first run sends exactly one")
+        res = json.loads((self.sent_dir / "2026-11-30-email-results.json").read_text())
+        self.assertEqual([r["company"] for r in res["sent"]], ["AgentOps"])
+        self.assertEqual({r["company"] for r in res["needs_named_contact"]}, {"Decagon", "Restate"})
+        # The executor restarts 6 minutes later (the Nov 27 failure): nothing goes out.
+        self.clock[0] = MON_10 + dt.timedelta(minutes=6)
+        self.run_once()
+        self.assertEqual(len(self.fake.posts), 1, "restart inside 20 minutes must not send")
+        # Next routine wake, 30 minutes after the first send: the second person goes out.
+        self.clock[0] = MON_10 + dt.timedelta(minutes=30)
+        self.run_once()
+        self.assertEqual(len(self.fake.posts), 2)
+        # Queue is now empty: further wakes send nothing.
+        self.clock[0] = MON_10 + dt.timedelta(minutes=60)
+        self.run_once()
+        self.assertEqual(len(self.fake.posts), 2)
+        res = json.loads((self.sent_dir / "2026-11-30-email-results.json").read_text())
+        self.assertEqual(res["stopped"], "queue empty")
+
+    def test_outside_window_sends_nothing(self):
+        self.clock[0] = dt.datetime(2026, 11, 30, 17, 5, tzinfo=ET)
+        self.run_once()
+        self.clock[0] = dt.datetime(2026, 11, 28, 11, 0, tzinfo=ET)  # Saturday
+        self.run_once()
+        self.assertEqual(self.fake.posts, [])
+
+    def test_pause_stops_the_run(self):
+        guardlib.email_gate().pause.trip("test", source="auto")
+        self.run_once()
+        self.assertEqual(self.fake.posts, [])
+
+    def test_held_lock_sends_nothing(self):
+        fh = open(os.environ["SKILLMAXX_OUTREACH_LOCK"], "a+")
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            self.run_once()
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+            fh.close()
+        self.assertEqual(self.fake.posts, [])
+
+    def test_dry_run_never_posts(self):
+        run_day.main(["--date", "2026-11-30", "--dry-run"])
+        self.assertEqual(self.fake.posts, [])
+
+
+class MacStatusTests(unittest.TestCase):
+    def test_mac_selftest_and_merge_counts_only(self):
+        import send_guard_mac as mac
+        fresh_state()
+        st = Path(TMP) / "mac-state"
+        on = mac.mac_selftest(st, MON_10, launchctl_runner=lambda: "PID\tStatus\tLabel\n123\t0\tcom.gilventures.skillmaxx.nightly\n")
+        self.assertEqual(on["email"]["problems"], [])
+        box = guardlib.combined_status(MON_10)
+        doc = mac.merge(box, on, MON_10)
+        self.assertNotIn("@", json.dumps(doc))
+        self.assertEqual(doc["state"], "ok")
+        st2 = Path(TMP) / "mac-state2"
+        off = mac.mac_selftest(st2, MON_10, launchctl_runner=lambda: "PID\tStatus\tLabel\n")
+        doc = mac.merge(box, off, MON_10)
+        self.assertEqual(doc["state"], "warn")
+        self.assertIn("should be on but is off", doc["line"])
+        self.assertFalse(guardlib.email_gate().pause.is_paused())  # the Mac never touches the box pause
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

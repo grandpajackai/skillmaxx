@@ -1,0 +1,60 @@
+# SkillMaxx send guard
+
+Everything SkillMaxx sends by email or posts publicly goes through the shared send guard
+(standard: grandpajackai/launch-kit `docs/SEND-GUARD-STANDARD.md`; brief: `docs/SEND-GUARD-ROLLOUT.md`,
+"Brief for SkillMaxx CEO"). Free, local, stdlib only, no AI at runtime. The guard never sends or posts.
+
+| Part | Where |
+|---|---|
+| Shared code | `growth/sendguard/`, vendored unchanged from launch-kit `sendguard/` (main, v1.0.0). Re-vendor, don't edit. |
+| SkillMaxx wiring | `growth/guardlib.py` (email gate, social gate, combined status) |
+| Email rules | `growth/guard/sendguard.json` (kind email). Postal address injected at runtime from `growth/outreach/config.env` and matched exactly |
+| Social rules | `growth/guard/social.json` (kind post). Channels: `bluesky`, `buffer:x`, `buffer:linkedin` only |
+| Gate, email | `growth/scripts/zoho_mail.py` `send()` / `reply()`: `purpose` is required; the raw Zoho POST refuses unless the gate called it |
+| Gate, Bluesky | `growth/social/bluesky_post.py` `post_item()` and `growth/bluesky/bsky_api.py` `Client.create_post()` (posts and replies) |
+| Gate, Buffer X/LinkedIn | `growth/scripts/social_guard.py check` before every Buffer `create_post`, `record` after it |
+| Gate, weekly enqueue | `growth/scripts/buffer_weekly.py` `enqueue()` checks each Bluesky text at its due time |
+| Auditor (read-only) | end of every `growth/outreach/run_day.py` run: `sendguard.tick` reads the Zoho Sent folder and Inbox/Spam bounces (from `audit_from_et`, 2026-11-30) |
+| Pause switch | `~/.skillmaxx-guard/email/PAUSED` and `~/.skillmaxx-guard/social/PAUSED` (box: `/home/box/.skillmaxx-guard/`) |
+| Mistakes lists | `growth/guard/corpus.json` (email, 37 bad / 7 good), `growth/guard/corpus.social.json` (posts, 12 / 4). Real cases stay in `*.local.json` (gitignored) |
+| Self-test | daily inside the run_day tick (box), and daily on the Mac via `growth/scripts/send_guard_mac.py` (also checks `com.gilventures.skillmaxx.nightly` is loaded) |
+| HQ status | `growth/guard/status.json` (counts only, written every run_day run, committed by the outreach routine). The Mac nightly's hourly watchdog copies it from origin/master to `~/.local/share/skillmaxx/send-guard.json` |
+| Tests | `python3 growth/guard/test_guard.py` (no network; fake Zoho HTTP layer and clock) |
+
+## Purposes
+
+`outreach_first`, `outreach_followup`, `outreach_final` (quoted text allowed), `auto_reply` (needs
+`--intent interested|question` and `--inbound-file`), `approved_oneoff` (needs `--approval "Brandon's words"`;
+the only purpose allowed to a shared inbox or with `--cc`). Every purpose still needs the opt-out line and the
+exact postal address.
+
+## Shared inboxes
+
+The standard counts `info@ hello@ sales@ team@ support@ partnerships@ partners@ marketing@ press@ media@ ...`
+and every `noreply`-style address as "not a person". `run_day.py` drops them from the queue and records
+`needs named contact` in the day's results file; `lib.select_published_contact()` no longer returns them.
+This is stricter than the old SkillMaxx preference for `partnerships@`: a partnerships@ pitch now needs a
+named contact or Brandon's words as an `approved_oneoff`.
+
+## Pacing fix (Nov 25-27 incident)
+
+`run_day.py` used to sleep 20-60 minutes between sends inside one long process. The agent executor died
+mid-sleep on Nov 25, 26 and 27, and each restart sent at once, so Nov 27 sends went out 5-9 minutes apart.
+Now each run sends **at most one** email and exits; the last send time is persisted
+(`~/.skillmaxx-guard/outreach_pacing.json`, written *before* the API call, plus `sent_at` in the results files);
+a run refuses inside 20 minutes of the last send or before the random 20-60 minute gap picked at that send;
+`/tmp/skillmaxx_outreach.lock` holds a flock plus `{"pid", "started_et", "host"}` and a lock older than 20
+minutes is reported as STALE (exit 3). The guard's own `min_minutes_between_sends: 20` is a second floor.
+
+## Commands (from `growth/`)
+
+```bash
+python3 -m sendguard status --project .                     # email guard state (counts only)
+python3 -m sendguard corpus --project .                     # replay the email mistakes list
+python3 -m sendguard pause  --project . --reason "checking copy"
+python3 -m sendguard resume --project . --approval "Brandon: resume sponsor email, 11/30 9:10 AM"
+python3 -m sendguard suppress someone@example.com --declined --project .
+python3 scripts/social_guard.py check --channel buffer:x --text-file post.txt --queued 4
+```
+
+Only Brandon resumes a pause; his words are logged. Clearing an alert never resumes.

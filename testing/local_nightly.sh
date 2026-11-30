@@ -138,7 +138,27 @@ newsletter_check() {
   return 0
 }
 
+# Every hour (same job, Mac only): copy the box's counts-only send-guard status (growth/guard/status.json
+# on origin/master) into $STATE/send-guard.json for Brandon HQ, and once a day run the read-only send-guard
+# self-test here (mistakes lists + launchctl). Never sends or posts. See growth/guard/README.md.
+send_guard_sync() {
+  [ "$(uname -s)" = Darwin ] || [ "${SKILLMAXX_SEND_GUARD_ANY_OS:-}" = 1 ] || return 0
+  helper="$ROOT/growth/scripts/send_guard_mac.py"
+  [ -f "$helper" ] || return 0
+  py=python3; [ -x /opt/homebrew/bin/python3 ] && py=/opt/homebrew/bin/python3
+  box="$STATE/send-guard-box.json"
+  if GIT_TERMINAL_PROMPT=0 git -C "$PRIMARY" fetch -q origin master 2>/dev/null \
+     && git -C "$PRIMARY" show FETCH_HEAD:growth/guard/status.json > "$box.tmp" 2>/dev/null; then
+    mv "$box.tmp" "$box"
+  else
+    rm -f "$box.tmp"
+  fi
+  "$py" "$helper" --box-status "$box" --out "$STATE/send-guard.json" --state "$STATE/send-guard-state" || true
+  return 0
+}
+
 watchdog() {
+  send_guard_sync || true
   [ "$((10#$hour))" -ge 5 ] || return 0
   # The nightly only runs on the Mac. Elsewhere (the box, CI, tests) there is no 02 run to watch, so never alert.
   [ "$(uname -s)" = Darwin ] || [ "${SKILLMAXX_WATCHDOG_ANY_OS:-}" = 1 ] || return 0

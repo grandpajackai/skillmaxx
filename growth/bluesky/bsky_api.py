@@ -33,6 +33,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+_GROWTH = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _GROWTH not in sys.path:
+    sys.path.insert(0, _GROWTH)
+from sendguard import Blocked  # noqa: E402,F401  send guard: growth/guard/social.json
+_GATE_PASS = object()  # only the send guard's send function holds this
+
 DEFAULT_PDS = "https://bsky.social"
 DEFAULT_HANDLE = "skillmaxx.bsky.social"
 KEYFILE = os.path.expanduser(
@@ -349,7 +355,22 @@ class Client:
         prof = self.get_profile(actor)
         return ((prof.get("viewer") or {}).get("following") or "") or ""
 
-    def create_post(self, text: str, reply: dict | None = None) -> dict:
+    def create_post(self, text: str, reply: dict | None = None, gate=None) -> dict:
+        """Post or reply through the send guard (purpose post, channel bluesky).
+
+        Raises sendguard.Blocked when the guard holds it (pause, duplicate text, daily cap, copy rule)."""
+        text = (text or "").strip()
+        if not text:
+            raise ValueError("empty post text")
+        if gate is None:
+            import guardlib
+            gate = guardlib.social_gate()
+        msg = {"purpose": "post", "channel": "bluesky", "body": text, "kind": "post"}
+        return gate.send(msg, lambda m: self._raw_create_post(text, reply, _GATE_PASS))
+
+    def _raw_create_post(self, text: str, reply: dict | None = None, gate_pass=None) -> dict:
+        if gate_pass is not _GATE_PASS:
+            raise PermissionError("refused: Bluesky post called outside the send guard")
         text = (text or "").strip()
         if not text:
             raise ValueError("empty post text")

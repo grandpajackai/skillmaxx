@@ -1,0 +1,205 @@
+{
+ "_doc": "SkillMaxx public-post mistakes list (synthetic). Starter cases from launch-kit templates/project/guard/corpus.post.example.json (channels mapped to SkillMaxx's) plus SkillMaxx's own (ids smx-*).",
+ "bad": [
+  {
+   "id": "buffer-429-storm",
+   "why": "content-engine Nov 2026: Buffer 429 polling storm burned the shared free-plan cap",
+   "events": [
+    {
+     "type": "rate_limited",
+     "time_et": "2026-11-23T10:00:00-05:00"
+    },
+    {
+     "type": "rate_limited",
+     "time_et": "2026-11-23T10:01:00-05:00"
+    },
+    {
+     "type": "rate_limited",
+     "time_et": "2026-11-23T10:02:00-05:00"
+    }
+   ]
+  },
+  {
+   "id": "caption-placeholder",
+   "why": "a caption template left unfilled",
+   "expect": [
+    "unfilled_placeholder"
+   ],
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:x",
+    "subject": "",
+    "body": "New clip: {title} #shorts"
+   }
+  },
+  {
+   "id": "scraped-caption",
+   "why": "page text pasted into a caption",
+   "expect": [
+    "scraped_text"
+   ],
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:x",
+    "body": "Skip to content. Accept all cookies. Watch the new clip now"
+   }
+  },
+  {
+   "id": "same-post-twice",
+   "why": "never post the same text to the same channel twice",
+   "expect": [
+    "duplicate_send"
+   ],
+   "ctx": {
+    "already_sent": true
+   },
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:x",
+    "body": "The new clip is up. Link in bio."
+   }
+  },
+  {
+   "id": "over-channel-cap",
+   "why": "posting more than the channel's daily cap",
+   "expect": [
+    "over_channel_cap"
+   ],
+   "ctx": {
+    "channel_today": {
+     "buffer:x": 99
+    }
+   },
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:x",
+    "body": "Another clip is up today."
+   }
+  },
+  {
+   "id": "wrong-channel",
+   "why": "posting to a channel this brand does not use (e.g. a disabled Instagram, or another brand's account)",
+   "expect": [
+    "channel_not_allowed"
+   ],
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:instagram",
+    "body": "The new clip is up today."
+   }
+  },
+  {
+   "id": "smx-disabled-instagram",
+   "why": "SkillMaxx Nov 23: Instagram @skillmaxxai was permanently disabled; never schedule to it",
+   "expect": [
+    "channel_not_allowed"
+   ],
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:instagram",
+    "body": "Last night 908 of 1094 agent add-on installs passed. Report: https://skillmaxx.gilventures.ai/reports/latest/"
+   }
+  },
+  {
+   "id": "smx-bluesky-through-buffer",
+   "why": "SkillMaxx Nov 23: Bluesky moved to the direct AT Protocol poster; scheduling it through Buffer double-posts",
+   "expect": [
+    "channel_not_allowed"
+   ],
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:bluesky",
+    "body": "Last night 908 of 1094 agent add-on installs passed. Report: https://skillmaxx.gilventures.ai/reports/latest/"
+   }
+  },
+  {
+   "id": "smx-same-bluesky-post-twice",
+   "why": "SkillMaxx: the same Bluesky text posted twice (queue + overlay, or https vs bare host)",
+   "expect": [
+    "duplicate_send"
+   ],
+   "ctx": {
+    "already_sent": true
+   },
+   "message": {
+    "purpose": "post",
+    "channel": "bluesky",
+    "body": "Install pass rate by agent last week: Claude Code 92.9%, Grok Build 92.6%. https://skillmaxx.gilventures.ai/works-in/"
+   }
+  },
+  {
+   "id": "smx-bluesky-over-daily-cap",
+   "why": "SkillMaxx: more Bluesky posts and replies in one day than the channel cap",
+   "expect": [
+    "over_channel_cap"
+   ],
+   "ctx": {
+    "channel_today": {
+     "bluesky": 10
+    }
+   },
+   "message": {
+    "purpose": "post",
+    "channel": "bluesky",
+    "body": "One more post today about MCP install results."
+   }
+  },
+  {
+   "id": "smx-unfilled-weekly-template",
+   "why": "SkillMaxx weekly top-up: a template field left unfilled",
+   "expect": [
+    "unfilled_placeholder"
+   ],
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:linkedin",
+    "body": "Latest night: {passed} of {tested} passed. Scorecard: https://skillmaxx.gilventures.ai/reports/"
+   }
+  },
+  {
+   "id": "smx-post-no-purpose",
+   "why": "standard: a post with no purpose is refused",
+   "expect": [
+    "missing_purpose"
+   ],
+   "message": {
+    "channel": "bluesky",
+    "body": "Install results are up."
+   }
+  }
+ ],
+ "good": [
+  {
+   "id": "smx-clean-bluesky",
+   "message": {
+    "purpose": "post",
+    "channel": "bluesky",
+    "body": "Last week we ran real installs of agent skills, plugins and MCP servers in 5 coding agents. Latest night: 908 of 1,094 passed (83.0%). 5 fixed, 5 broke. Scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/"
+   }
+  },
+  {
+   "id": "smx-clean-x",
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:x",
+    "body": "12 agent add-ons passed some nights and failed others last week. One bad install isn't proof it's broken: https://skillmaxx.gilventures.ai/reports/"
+   }
+  },
+  {
+   "id": "smx-clean-linkedin",
+   "message": {
+    "purpose": "post",
+    "channel": "buffer:linkedin",
+    "body": "Install pass rate by agent last week: Claude Code 92.9%, Grok Build 92.6%, Codex 82.3%. Each agent gets the add-ons it supports, so it's add-on readiness, not an agent ranking."
+   }
+  },
+  {
+   "id": "smx-clean-bluesky-reply",
+   "message": {
+    "purpose": "post",
+    "channel": "bluesky",
+    "body": "Thanks, Sam! Glad the report helped."
+   }
+  }
+ ]
+}

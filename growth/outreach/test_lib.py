@@ -98,12 +98,21 @@ class PipelineGateTests(unittest.TestCase):
 
 
 class ContactSourcingTests(unittest.TestCase):
-    def test_prefers_partnerships_over_hello(self):
+    def test_shared_inboxes_only_means_needs_named_contact(self):
         picked = lib.select_published_contact([
             {"email": "hello@example.com", "source": "https://example.com"},
+            {"email": "info@example.com", "source": "https://example.com/contact"},
             {"email": "partnerships@example.com", "source": "https://example.com/partners"},
+            {"email": "noreply@example.com", "source": "https://example.com"},
         ])
-        self.assertEqual(picked["email"], "partnerships@example.com")
+        self.assertIsNone(picked)
+
+    def test_named_person_beats_shared_inbox(self):
+        picked = lib.select_published_contact([
+            {"email": "hello@example.com", "source": "https://example.com"},
+            {"email": "adam@example.com", "source": "https://example.com/about"},
+        ])
+        self.assertEqual(picked["email"], "adam@example.com")
 
     def test_prefers_named_person_over_sales(self):
         picked = lib.select_published_contact([
@@ -142,7 +151,7 @@ class ZohoGuardTests(unittest.TestCase):
         os.environ["SKILLMAXX_POSTAL_ADDRESS"] = ""
         import zoho_mail as z
         with self.assertRaises(SystemExit) as ctx:
-            z.send("nobody@example.com", "subj", "body")
+            z.send("nobody@example.com", "subj", "body", purpose="outreach_first")
         self.assertIn("SKILLMAXX_POSTAL_ADDRESS is unset", str(ctx.exception))
 
 

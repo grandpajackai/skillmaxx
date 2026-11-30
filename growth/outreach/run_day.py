@@ -1,42 +1,67 @@
 #!/usr/bin/env python3
-"""Weekday sponsor-outreach sender. Refuses to send if the postal address is unset.
+"""Weekday sponsor-outreach sender: ONE email per run, then exit. Refuses to send if the postal address is unset.
 
 Usage (from the repo root or this directory):
-  python3 growth/outreach/run_day.py --date 2026-11-25
-  python3 growth/outreach/run_day.py --date 2026-11-25 --dry-run
+  python3 growth/outreach/run_day.py --date 2026-11-30
+  python3 growth/outreach/run_day.py --date 2026-11-30 --dry-run     # no lock, no Zoho, no send
 
 Queue files (optional, all in growth/outreach/queue-YYYY-MM-DD/):
   jobs.json  — list of new pitches: [company, to, subject, name, why, source?]
   fu.json    — list of follow-ups: [company, to]
   plan.py    — may define NEW and FU in the same shapes if the JSON files are absent
 
-Every send goes through zoho_mail.send(), which also holds while the postal
-address is missing. Spacing is 20–60 minutes inside 9 AM–5 PM ET. The daily
-cap is 20 if any bounce landed in the previous 7 days, otherwise the ramp cap
-(max 30). Follow-ups are skipped when PIPELINE.csv is flagged bounced,
-opted-out / do-not-contact, declined, or replied, and when the mailbox already
-has a reply from that domain.
+Pacing (fix for the Nov 25-27 mid-sleep restarts, see growth/guard/README.md):
+  * Each run sends at most one email and exits. There is no sleep inside the process;
+    the routine wakes about every 30 minutes, 9 AM-5 PM ET on weekdays.
+  * The last send time is persisted (~/.skillmaxx-guard/outreach_pacing.json, plus the
+    sent_at values in growth/outreach/sent/*-email-results.json). A run refuses to send if
+    the last send (or send attempt) was under 20 minutes ago, or before the randomized
+    20-60 minute gap picked at the last send has passed.
+  * /tmp/skillmaxx_outreach.lock holds a flock plus the holder's PID and start time.
+    A second run exits; a lock held over 20 minutes is reported as stale.
+
+Every send goes through zoho_mail.send(purpose=...), i.e. the send guard
+(growth/sendguard + growth/guard/sendguard.json): window, caps, 20-minute floor,
+opt-out line, exact postal address, person inbox only, never twice, pause switch.
+Generic and automated inboxes (info@, hello@, sales@, partnerships@, noreply...) are
+dropped from the queue and recorded as "needs named contact". The daily cap is 20 if
+any bounce landed in the previous 7 days, otherwise the ramp cap (max 30). Follow-ups are
+skipped when PIPELINE.csv is flagged bounced, opted-out / do-not-contact, declined, or
+replied, and when the mailbox already has a reply from that domain. At the end of every
+run the read-only auditor re-checks the Sent folder and bounces (sendguard.tick) and
+writes the counts-only growth/guard/status.json.
 """
 from __future__ import annotations
 
-import argparse, datetime as dt, fcntl, html, json, os, sys, time
+import argparse, datetime as dt, fcntl, html, json, os, random, re, socket, sys, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+GROWTH = ROOT / "growth"
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "growth" / "scripts"))
+sys.path.insert(0, str(GROWTH / "scripts"))
+sys.path.insert(0, str(GROWTH))
 
 import lib
 import outreach_config
 import zoho_mail as z
+import guardlib
+from sendguard import Blocked
 
 ET = ZoneInfo("America/New_York")
-LOCK_PATH = "/tmp/skillmaxx_outreach.lock"
+LOCK_PATH = os.environ.get("SKILLMAXX_OUTREACH_LOCK", "/tmp/skillmaxx_outreach.lock")
+PACING_PATH = Path(os.environ.get("SKILLMAXX_OUTREACH_PACING", "~/.skillmaxx-guard/outreach_pacing.json")).expanduser()
+MIN_GAP_MIN = lib.MIN_GAP_SEC // 60
+STALE_LOCK_MIN = 20
 PIPELINE = ROOT / "growth" / "sponsors" / "PIPELINE.csv"
+SENT_DIR = HERE / "sent"
 PS = "P.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/"
 BLOCK = ("kinde.com", "workos.com", "liveblocks.io")
+# Guard codes that mean "nothing can go out this run" (vs. a problem with one recipient).
+SYSTEMIC = {"paused", "read_only_process", "outside_window", "too_soon_after_last_send", "over_daily_cap",
+            "over_first_touch_cap", "missing_postal_address", "missing_opt_out_line"}
 
 
 def new_body(name, why, facts_line):
@@ -112,53 +137,379 @@ def addrs(m):
     return (m.get("toAddress") or "").lower()
 
 
-def main():
+# ---------------------------------------------------------------- lock (flock + PID)
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except Exception:
+        return False
+
+
+def acquire_lock(path: str | None = None, now: dt.datetime | None = None):
+    """(file handle, note) when acquired; (None, reason) when another run holds it.
+
+    The lock file records {"pid", "started_et", "host"}. flock is released by the kernel when
+    the holder dies, so a leftover file from a dead holder is reported and overwritten.
+    """
+    now = now or lib.now_et()
+    path = path or LOCK_PATH
+    fh = open(path, "a+")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.seek(0)
+        info = _parse_lock(fh.read())
+        fh.close()
+        pid = info.get("pid")
+        started = info.get("started_et")
+        age = None
+        if started:
+            try:
+                age = (now - dt.datetime.fromisoformat(started)).total_seconds() / 60
+            except Exception:
+                age = None
+        if pid and not _pid_alive(int(pid)):
+            return None, f"locked: recorded pid {pid} is not running but the flock is held (stale holder, e.g. a forked child); not sending"
+        if age is not None and age > STALE_LOCK_MIN:
+            return None, (f"STALE LOCK: pid {pid} has held {path} for {age:.0f} min (one send takes a few minutes). "
+                          "It may be an old run_day.py sleeping between sends; check it before killing it. Not sending.")
+        return None, f"locked by pid {pid or '?'} since {started or '?'}; not sending"
+    fh.seek(0)
+    prev = _parse_lock(fh.read())
+    note = ""
+    if prev.get("pid") and int(prev["pid"]) != os.getpid():
+        note = f"previous holder pid {prev['pid']} (started {prev.get('started_et', '?')}) exited without clearing the lock"
+    fh.seek(0)
+    fh.truncate()
+    fh.write(json.dumps({"pid": os.getpid(), "started_et": now.isoformat(), "host": socket.gethostname()}) + "\n")
+    fh.flush()
+    return fh, note
+
+
+def _parse_lock(text: str) -> dict:
+    text = (text or "").strip()
+    if not text:
+        return {}
+    try:
+        d = json.loads(text)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        m = re.match(r"(\d+)", text)
+        return {"pid": int(m.group(1))} if m else {}
+
+
+def release_lock(fh) -> None:
+    if not fh:
+        return
+    try:
+        fh.seek(0)
+        fh.truncate()
+        fh.flush()
+        fcntl.flock(fh, fcntl.LOCK_UN)
+    finally:
+        fh.close()
+
+
+# ---------------------------------------------------------------- pacing (persisted last send)
+
+def _parse_sent_at(s: str) -> dt.datetime | None:
+    s = (s or "").replace(" ET", "").strip()
+    if not s:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(s)
+    except ValueError:
+        try:
+            t = dt.datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return None
+    return t.replace(tzinfo=ET) if t.tzinfo is None else t.astimezone(ET)
+
+
+def load_pacing(path: Path | None = None) -> dict:
+    try:
+        return json.loads(Path(path or PACING_PATH).read_text())
+    except Exception:
+        return {}
+
+
+def save_pacing(doc: dict, path: Path | None = None) -> None:
+    path = Path(path or PACING_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".tmp{os.getpid()}")
+    tmp.write_text(json.dumps(doc, indent=1) + "\n")
+    os.replace(tmp, path)
+
+
+def last_send_from_results(sent_dir: Path | None = None, today: dt.date | None = None) -> dt.datetime | None:
+    """Latest sent_at (any HTTP status: an attempt counts) in the last 3 days of results files."""
+    today = today or lib.now_et().date()
+    best = None
+    for k in range(3):
+        f = Path(sent_dir or SENT_DIR) / f"{(today - dt.timedelta(days=k)).isoformat()}-email-results.json"
+        if not f.is_file():
+            continue
+        try:
+            doc = json.loads(f.read_text())
+        except Exception:
+            continue
+        for r in doc.get("sent") or []:
+            t = _parse_sent_at(r.get("sent_at") or "")
+            if t and (best is None or t > best):
+                best = t
+    return best
+
+
+def pacing_check(now: dt.datetime, pacing: dict, results_last: dt.datetime | None) -> tuple[bool, str]:
+    """(ok, reason). Refuse if the last send/attempt was < 20 min ago or before the picked random gap."""
+    times = [results_last] + [_parse_sent_at(pacing.get(k) or "") for k in ("last_sent_at", "last_attempt_at")]
+    times = [t for t in times if t]
+    last = max(times) if times else None
+    if last:
+        mins = (now - last).total_seconds() / 60
+        if mins < MIN_GAP_MIN:
+            return False, f"too soon: last send {last.strftime('%H:%M')} ET was {mins:.0f} min ago (minimum {MIN_GAP_MIN})"
+    nnb = _parse_sent_at(pacing.get("next_not_before") or "")
+    if nnb and now < nnb:
+        return False, f"too soon: next send allowed at {nnb.strftime('%H:%M')} ET (random 20-60 min gap)"
+    return True, ""
+
+
+def mark_attempt(now: dt.datetime, path: Path | None = None) -> dict:
+    """Persist BEFORE the API call, so a run that dies mid-send still counts as a send."""
+    doc = load_pacing(path)
+    gap = lib.sleep_seconds()
+    doc.update({"last_attempt_at": now.isoformat(), "next_not_before": (now + dt.timedelta(seconds=gap)).isoformat(),
+                "pid": os.getpid()})
+    save_pacing(doc, path)
+    return doc
+
+
+def mark_sent(now: dt.datetime, http: int, path: Path | None = None) -> None:
+    doc = load_pacing(path)
+    doc["last_result_http"] = http
+    if http == 200:
+        doc["last_sent_at"] = now.isoformat()
+    save_pacing(doc, path)
+
+
+# ---------------------------------------------------------------- read-only auditor feeds
+
+def _html_text(s: str) -> str:
+    s = re.sub(r"(?i)<br\s*/?>|</(?:div|p|li|tr)>", "\n", s or "")
+    s = re.sub(r"<[^>]+>", "", s)
+    return html.unescape(s)
+
+
+def _msg_time(m: dict) -> dt.datetime | None:
+    for k in ("sentDateInGMT", "receivedTime"):
+        v = m.get(k)
+        if v:
+            try:
+                return dt.datetime.fromtimestamp(int(v) / 1000, tz=ET)
+            except Exception:
+                pass
+    return None
+
+
+def _purpose_index(state_dir: Path) -> tuple[dict, dict]:
+    by_mid, by_key = {}, {}
+    f = Path(state_dir) / "purposes.jsonl"
+    if f.is_file():
+        for line in f.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if r.get("mid"):
+                by_mid[str(r["mid"])] = r
+            by_key[(r.get("to"), r.get("subj"))] = r
+    return by_mid, by_key
+
+
+def make_fetch_sent(cfg):
+    from sendguard.rules import addr_of, norm_subject, sha
+    cutoff = _parse_sent_at(cfg.auditor.get("audit_from_et") or "")
+
+    def fetch_sent(since):
+        floor = max([t for t in (since, cutoff) if t] or [None]) if (since or cutoff) else None
+        by_mid, by_key = _purpose_index(cfg.state_dir)
+        out = []
+        for m in z.list_folder("Sent", 200):
+            t = _msg_time(m)
+            if t is None or (floor and t < floor):
+                continue
+            to = html.unescape(m.get("toAddress") or "")
+            subj = html.unescape(m.get("subject") or "")
+            rec = by_mid.get(str(m.get("messageId"))) or by_key.get((sha(addr_of(to)), sha(norm_subject(subj))))
+            purpose = (rec or {}).get("purpose") or "outreach_first"  # not sent through the gate: strictest
+            try:
+                body = _html_text(z.content(m["folderId"], m["messageId"]))
+            except BaseException:
+                body = ""
+            msg = {"id": str(m.get("messageId")), "sent_at": t.isoformat(), "purpose": purpose, "to": to,
+                   "subject": subj, "body": body}
+            if rec and rec.get("approved") and purpose == "approved_oneoff":
+                msg["approval"] = "recorded at send time"
+            out.append(msg)
+        return out
+    return fetch_sent
+
+
+def make_fetch_events(cfg):
+    cutoff = _parse_sent_at(cfg.auditor.get("audit_from_et") or "")
+
+    def fetch_events(since):
+        ev = []
+        for folder in ("Inbox", "Spam"):
+            try:
+                msgs = z.list_folder(folder, 200)
+            except BaseException:
+                continue
+            for m in msgs:
+                frm = (m.get("fromAddress") or "").lower()
+                subj = (m.get("subject") or "").lower()
+                t = _msg_time(m)
+                if t is None or (cutoff and t < cutoff):
+                    continue
+                if ("mailer-daemon" in frm or "postmaster" in frm
+                        or re.search(r"undeliver|delivery status notification|delivery has failed|returned mail|failure notice", subj)):
+                    ev.append({"type": "bounce", "time_et": t.isoformat()})
+        return ev
+    return fetch_events
+
+
+def run_guard_tick(now: dt.datetime | None = None) -> dict:
+    """Auditor (every 30 min) + daily self-test, then the counts-only status file. Never raises."""
+    from sendguard.tick import tick
+    try:
+        cfg = guardlib.email_config(inject_postal=False)
+        out = tick(cfg=cfg, fetch_sent=make_fetch_sent(cfg), fetch_events=make_fetch_events(cfg), now=now)
+    except BaseException as exc:  # zoho_mail uses sys.exit on API errors
+        out = {"error": f"{type(exc).__name__}: {exc}"[:300]}
+    finally:
+        os.environ.pop("SENDGUARD_READONLY", None)
+    try:
+        guardlib.write_combined_status()
+    except Exception as exc:
+        out["status_error"] = f"{type(exc).__name__}"
+    return out
+
+
+# ---------------------------------------------------------------- one run
+
+def needs_named_contact(to: str) -> str:
+    """'' for a person's inbox; otherwise why it was dropped from the queue."""
+    from sendguard.rules import recipient_kind
+    kind = recipient_kind(to)
+    if kind == "person":
+        return ""
+    local = (to or "").split("@", 1)[0].lower()
+    return f"needs named contact ({kind} inbox {local}@)"
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--date", default=dt.datetime.now(ET).strftime("%Y-%m-%d"))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--ramp-cap", type=int, default=lib.RAMP_CAP)
-    args = ap.parse_args()
+    ap.add_argument("--no-tick", action="store_true", help="skip the auditor/status step (tests)")
+    args = ap.parse_args(argv)
 
     # Hold the batch before touching the lock or the mailbox.
     outreach_config.require_postal_address()
 
     qdir, new_jobs, fu_jobs = load_queue(args.date)
-    res_path = HERE / "sent" / f"{args.date}-email-results.json"
+    res_path = Path(SENT_DIR) / f"{args.date}-email-results.json"
     res = load_json(res_path, {"date": args.date, "sent": [], "skipped": [], "bounces": [], "stopped": None})
+    res.setdefault("needs_named_contact", [])
+    res.setdefault("runs", [])
 
     def save():
         res_path.parent.mkdir(parents=True, exist_ok=True)
         res_path.write_text(json.dumps(res, indent=1) + "\n")
 
-    if args.dry_run:
-        rows = lib.load_pipeline(PIPELINE) if PIPELINE.is_file() else []
-        today = dt.date.fromisoformat(args.date)
-        cap = lib.daily_cap(today, lib.bounce_dates_from_pipeline(rows), args.ramp_cap)
-        addr = outreach_config.postal_address()
-        footer = lib.can_spam_footer(addr)
-        print(f"DRY RUN date={args.date}")
-        print(f"hold lifted: yes")
-        print(f"postal address: {addr}")
-        print("footer:")
-        print(footer)
-        print(f"daily cap: {cap}")
-        print(f"spacing: {lib.MIN_GAP_SEC // 60}–{lib.MAX_GAP_SEC // 60} minutes ({lib.MIN_GAP_SEC}–{lib.MAX_GAP_SEC} seconds)")
-        print(f"new jobs: {len(new_jobs)}")
-        print(f"follow-ups: {len(fu_jobs)}")
-        print("No email sent.")
-        return
-
-    lock = open(LOCK_PATH, "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        sys.exit("locked")
-
     rows = lib.load_pipeline(PIPELINE) if PIPELINE.is_file() else []
     today = dt.date.fromisoformat(args.date)
     cap = lib.daily_cap(today, lib.bounce_dates_from_pipeline(rows), args.ramp_cap)
+    now = lib.now_et()
+
+    if args.dry_run:
+        gate = guardlib.email_gate()
+        pacing = load_pacing()
+        ok, why = pacing_check(now, pacing, last_send_from_results(SENT_DIR, now.date()))
+        addr = outreach_config.postal_address()
+        print(f"DRY RUN date={args.date} (one send per run; no lock, no Zoho, no email)")
+        print("hold lifted: yes")
+        print(f"postal address: {addr}")
+        print("footer:")
+        print(lib.can_spam_footer(addr))
+        print(f"daily cap: {cap}; sent today: {sum(1 for r in res['sent'] if r.get('http') == 200)}")
+        print(f"pacing: {'ok to send now' if ok else why}")
+        print(f"guard paused: {'YES' if gate.pause.is_paused() else 'no'}; in window now: {lib.in_send_window(now)}")
+        facts = latest_facts_line()
+        for x in new_jobs:
+            drop = needs_named_contact(x[1])
+            if drop:
+                print(f"  new  {x[0]}: DROP {drop}")
+                continue
+            body = lib.append_footer(new_body(x[3], x[4], facts))
+            probs = z.check(x[1], x[2], body, purpose="outreach_first", gate=gate, now=now)
+            print(f"  new  {x[0]}: guard {'ok' if not probs else ','.join(probs)}")
+        for x in fu_jobs:
+            drop = needs_named_contact(x[1])
+            print(f"  fu1  {x[0]}: {'DROP ' + drop if drop else 'checked at send time (needs the Sent thread)'}")
+        print("No email sent.")
+        return 0
+
+    lock, note = acquire_lock(None, now)
+    if not lock:
+        print(note, flush=True)
+        return 3 if "STALE" in note else 0
+    run = {"pid": os.getpid(), "started_et": now.strftime("%Y-%m-%d %H:%M:%S"), "result": ""}
+    if note:
+        run["lock_note"] = note
+    try:
+        run["result"] = _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now)
+    finally:
+        res["runs"].append(run)
+        res["runs"] = res["runs"][-40:]
+        save()
+        if not args.no_tick:
+            t = run_guard_tick()
+            print(json.dumps({"guard": {k: t.get(k) for k in ("ran", "error")},
+                              "status": (t.get("status") or {}).get("state")}), flush=True)
+        release_lock(lock)
+    print(json.dumps({"run": run["result"]}), flush=True)
+    return 0
+
+
+def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
+    """At most ONE send. Returns a short result string; also sets res['stopped'] when the day is done."""
+    if not lib.in_send_window(now):
+        return "outside window (9 AM-5 PM ET weekdays)"
+    gate = guardlib.email_gate()
+    if gate.pause.is_paused():
+        return "send guard PAUSED (only Brandon resumes)"
+    ok, why = pacing_check(now, load_pacing(), last_send_from_results(SENT_DIR, now.date()))
+    if not ok:
+        return why
+    sent_ok = sum(1 for r in res["sent"] if r.get("http") == 200)
+    if sent_ok >= cap:
+        res["stopped"] = f"daily cap {cap}"
+        return res["stopped"]
+    if res.get("stopped", "") and str(res["stopped"]).startswith("HTTP"):
+        return f"stopped earlier today: {res['stopped']}"
+
     facts = latest_facts_line()
     done = {(r["company"], r["kind"]) for r in res["sent"]} | {(r["company"], r["kind"]) for r in res["skipped"]}
+    done |= {(r["company"], r["kind"]) for r in res["needs_named_contact"]}
 
     def skip(c, k, why):
         res["skipped"].append({"company": c, "reason": why, "kind": k})
@@ -169,10 +520,7 @@ def main():
     def nextjob():
         nn = sum(1 for r in res["sent"] if r.get("kind") == "new" and r.get("http") == 200)
         nf = sum(1 for r in res["sent"] if r.get("kind") == "fu1" and r.get("http") == 200)
-        # Interleave 2 new, then 1 follow-up, honoring the daily cap.
-        if nn + nf >= cap:
-            return None
-        want_fu = nn >= 2 * (nf + 1)
+        want_fu = nn >= 2 * (nf + 1)  # interleave 2 new, then 1 follow-up
         if want_fu:
             for x in fu_jobs:
                 if (x[0], "fu1") not in done:
@@ -185,122 +533,123 @@ def main():
                 return ("fu1", x)
         return None
 
+    S = inbox = None
     while True:
-        if not lib.in_send_window():
-            res["stopped"] = "outside window"
-            save()
-            print("outside window")
-            break
-        sent_ok = sum(1 for r in res["sent"] if r.get("http") == 200)
-        if sent_ok >= cap:
-            res["stopped"] = f"daily cap {cap}"
-            save()
-            break
         job = nextjob()
         if not job:
             res["stopped"] = "queue empty"
-            save()
-            break
+            return "queue empty"
         kind, x = job
         company, to = x[0], x[1]
-        dom = to.split("@", 1)[1]
+        dom = to.split("@", 1)[1].lower()
 
-        # Scan recent inbox for opt-outs from this domain and mark PIPELINE.
-        if PIPELINE.is_file():
-            row = lib.pipeline_row_for(rows, company, to)
-            if kind == "fu1":
-                reason = lib.should_skip_followup(row)
-                if reason:
-                    skip(company, kind, reason)
-                    continue
-
+        drop = needs_named_contact(to)
+        if drop:
+            res["needs_named_contact"].append({"company": company, "kind": kind, "reason": drop})
+            done.add((company, kind))
+            save()
+            print({"needs_named_contact": company, "kind": kind}, flush=True)
+            continue
+        if PIPELINE.is_file() and kind == "fu1":
+            reason = lib.should_skip_followup(lib.pipeline_row_for(rows, company, to))
+            if reason:
+                skip(company, kind, reason)
+                continue
         if any(dom.endswith(b) for b in BLOCK):
             skip(company, kind, "blocklisted inbound thread")
             continue
 
-        S = z.list_folder("Sent", 400)
+        if S is None:
+            S = z.list_folder("Sent", 400)
+            inbox = z.list_folder("Inbox", 300) + z.list_folder("Spam", 100)
         mine = [m for m in S if dom in addrs(m)]
-        inbox = z.list_folder("Inbox", 300) + z.list_folder("Spam", 100)
         others = [
             m for m in inbox
             if dom in (m.get("fromAddress") or "").lower()
             and "mailer-daemon" not in (m.get("fromAddress") or "").lower()
             and "postmaster" not in (m.get("fromAddress") or "").lower()
         ]
-        # Opt-out language in a reply from this domain.
+        opted = False
         for m in others:
-            body = ""
             try:
                 body = z.content(m["folderId"], m["messageId"])
-            except Exception:
+            except BaseException:
                 body = m.get("subject") or ""
             if lib.is_opt_out_text((m.get("subject") or "") + "\n" + body):
+                opted = True
                 if PIPELINE.is_file():
                     row = lib.pipeline_row_for(rows, company, to)
                     if row:
                         new_row = lib.mark_opted_out(row)
                         for i, r in enumerate(rows):
-                            if r is row or (
-                                r.get("company") == row.get("company")
-                                and r.get("contact_detail") == row.get("contact_detail")
-                            ):
+                            if r is row or (r.get("company") == row.get("company")
+                                            and r.get("contact_detail") == row.get("contact_detail")):
                                 rows[i] = new_row
                                 break
                         lib.write_pipeline(PIPELINE, rows, list(rows[0].keys()))
-                skip(company, kind, "opt-out / do-not-contact reply")
                 break
-        else:
-            others = [m for m in others if not lib.is_opt_out_text(m.get("subject") or "")]
-            if others and not (kind == "new" and all("mailer" in (m.get("fromAddress") or "") for m in others)):
-                skip(company, kind, "inbound from domain")
-                continue
-            if kind == "new":
-                if mine:
-                    skip(company, kind, "already in Sent")
-                    continue
-                subj = x[2]
-                body = lib.append_footer(new_body(x[3], x[4], facts))
-                st, jr = z.send(to, subj, body)
-            else:
-                if len(mine) < 1:
-                    skip(company, kind, f"{len(mine)} in Sent, expected >=1")
-                    continue
-                m = mine[0]
-                age = (time.time() * 1000 - int(m["receivedTime"])) / 86400000
-                if age < 7:
-                    skip(company, kind, "too recent")
-                    continue
-                subj = html.unescape(m["subject"])
-                subj = subj if subj.lower().startswith("re:") else "Re: " + subj
-                body = lib.append_footer(fu1_body())
-                st, jr = z.send(to, subj, body, reply_to_mid=m["messageId"])
-            rec = {
-                "company": company,
-                "to": to,
-                "subject": subj,
-                "kind": kind,
-                "http": st,
-                "zoho_messageId": jr.get("data", {}).get("messageId", ""),
-                "sent_at": lib.now_et().strftime("%Y-%m-%d %H:%M:%S ET"),
-                "via": "Zoho Mail API",
-            }
-            res["sent"].append(rec)
-            done.add((company, kind))
-            save()
-            print(rec, flush=True)
-            if st == 429 or st >= 500:
-                res["stopped"] = f"HTTP {st}"
-                save()
-                break
-            time.sleep(lib.sleep_seconds())
+        if opted:
+            skip(company, kind, "opt-out / do-not-contact reply")
             continue
-        # opted-out branch already skipped
-        continue
+        others = [m for m in others if not lib.is_opt_out_text(m.get("subject") or "")]
+        if others and not (kind == "new" and all("mailer" in (m.get("fromAddress") or "") for m in others)):
+            skip(company, kind, "inbound from domain")
+            continue
+        if kind == "new":
+            if mine:
+                skip(company, kind, "already in Sent")
+                continue
+            subj = x[2]
+            body = lib.append_footer(new_body(x[3], x[4], facts))
+            purpose, mid = "outreach_first", None
+        else:
+            if len(mine) < 1:
+                skip(company, kind, f"{len(mine)} in Sent, expected >=1")
+                continue
+            m = mine[0]
+            age = (time.time() * 1000 - int(m["receivedTime"])) / 86400000
+            if age < 7:
+                skip(company, kind, "too recent")
+                continue
+            subj = html.unescape(m["subject"])
+            subj = subj if subj.lower().startswith("re:") else "Re: " + subj
+            body = lib.append_footer(fu1_body())
+            purpose, mid = "outreach_followup", m["messageId"]
 
-    res["done"] = lib.now_et().isoformat()
-    save()
-    print("DONE")
+        problems = z.check(to, subj, body, purpose=purpose, gate=gate, now=lib.now_et())
+        if problems:
+            if SYSTEMIC & set(problems):
+                return "send guard held the run: " + ",".join(problems)
+            skip(company, kind, "send guard: " + ",".join(problems))
+            continue
+
+        t0 = lib.now_et()
+        mark_attempt(t0)
+        try:
+            st, jr = z.send(to, subj, body, reply_to_mid=mid, purpose=purpose, gate=gate, now=t0)
+        except Blocked as e:
+            skip(company, kind, "send guard: " + ",".join(e.problems))
+            return "send guard held the send: " + ",".join(e.problems)
+        rec = {
+            "company": company,
+            "to": to,
+            "subject": subj,
+            "kind": kind,
+            "purpose": purpose,
+            "http": st,
+            "zoho_messageId": (jr.get("data") or {}).get("messageId", ""),
+            "sent_at": t0.strftime("%Y-%m-%d %H:%M:%S ET"),
+            "via": "Zoho Mail API (send guard)",
+        }
+        mark_sent(t0, st)
+        res["sent"].append(rec)
+        save()
+        print(rec, flush=True)
+        if st == 429 or st >= 500:
+            res["stopped"] = f"HTTP {st}"
+            return f"stopped: HTTP {st}"
+        return f"sent 1 ({kind} {company}, HTTP {st}); exiting, next run in ~30 min"
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

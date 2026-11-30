@@ -33,7 +33,11 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if os.path.join(ROOT, "growth") not in sys.path:
+    sys.path.insert(0, os.path.join(ROOT, "growth"))
+from sendguard import Blocked  # noqa: E402  send guard: growth/guard/social.json
 ET = ZoneInfo("America/New_York")
+_GATE_PASS = object()  # only the send guard's send function holds this
 DEFAULT_QUEUE = os.path.join(ROOT, "growth", "social", "bluesky-queue.json")
 LOCAL_QUEUE = os.path.expanduser("~/.local/share/skillmaxx/bluesky-queue.local.json")
 DEFAULT_STATE = os.path.expanduser("~/.local/share/skillmaxx/bluesky-state.json")
@@ -326,7 +330,24 @@ def classify(item: dict, state: dict, now: datetime, feed_texts: set[str] | None
     return "due"
 
 
-def post_item(c: dict, session: dict, item: dict) -> dict:
+def social_gate():
+    import guardlib
+    return guardlib.social_gate()
+
+
+def post_item(c: dict, session: dict, item: dict, gate=None) -> dict:
+    """Post one queue item through the send guard (purpose post, channel bluesky).
+
+    Raises sendguard.Blocked when the guard holds it (pause, duplicate, cap, copy rule)."""
+    text = str(item.get("text") or "").strip()
+    g = gate or social_gate()
+    msg = {"purpose": "post", "channel": "bluesky", "body": text, "kind": "post"}
+    return g.send(msg, lambda m: _raw_post_item(c, session, item, _GATE_PASS))
+
+
+def _raw_post_item(c: dict, session: dict, item: dict, gate_pass=None) -> dict:
+    if gate_pass is not _GATE_PASS:
+        raise PermissionError("refused: Bluesky post called outside the send guard")
     token = session["accessJwt"]
     did = session["did"]
     text = str(item.get("text") or "").strip()
@@ -490,11 +511,19 @@ def main(argv: list[str] | None = None) -> int:
             log(f"skip {tag}: --limit {args.limit} reached")
             continue
         if args.dry_run:
-            log(f"would post {tag}: {preview(it)}")
+            try:
+                probs = social_gate().check({"purpose": "post", "channel": "bluesky",
+                                             "body": str(it.get("text") or "").strip(), "kind": "post"})
+            except Exception as e:  # never let a guard problem look like "ok" in a dry run
+                probs = [f"gate_error:{type(e).__name__}"]
+            log(f"would post {tag} (guard {'ok' if not probs else 'HOLD ' + ','.join(probs)}): {preview(it)}")
             posted += 1
             continue
         try:
             res = post_item(c, session, it)
+        except Blocked as e:
+            log(f"held by the send guard {tag}: {','.join(e.problems)}")
+            continue
         except Exception as e:
             log(f"FAIL {tag}: {e}")
             return 2
