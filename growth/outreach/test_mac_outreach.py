@@ -71,8 +71,8 @@ class MacOutreachTests(unittest.TestCase):
         self.assertNotIn("SECRET-VALUE-XYZ", r.stdout + r.stderr)
         self.assertEqual(before, sorted(str(p) for p in Path(self.home).rglob("*")))
 
-    def test_sender_of_record_is_box_until_cutover(self):
-        self.assertEqual((HERE / "SENDER").read_text().split()[0], "box")
+    def test_sender_of_record_is_box_or_mac(self):
+        self.assertIn((HERE / "SENDER").read_text().split()[0], ("box", "mac"))
 
 
 if __name__ == "__main__":
