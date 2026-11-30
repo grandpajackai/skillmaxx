@@ -153,7 +153,8 @@ send_guard_sync() {
   else
     rm -f "$box.tmp"
   fi
-  "$py" "$helper" --box-status "$box" --out "$STATE/send-guard.json" --state "$STATE/send-guard-state" || true
+  "$py" "$helper" --box-status "$box" --mac-outreach-status "$STATE/outreach-state/status.json" \
+    --out "$STATE/send-guard.json" --state "$STATE/send-guard-state" || true
   return 0
 }
 
@@ -205,6 +206,17 @@ if [ "${1:-}" = "--docker-check" ]; then
   docker_ready
   echo "local nightly: Docker is ready for $IMAGE"
   exit 0
+fi
+
+if [ "${1:-}" = "--send-guard-sync-only" ]; then
+  # One send-guard status copy, nothing else (no tests, no watchdog alerts). Used by the Mac cutover script.
+  send_guard_sync
+  if [ -f "$STATE/send-guard.json" ]; then
+    echo "local nightly: send-guard.json written $(date -r "$STATE/send-guard.json" '+%F %T %Z' 2>/dev/null) at $STATE/send-guard.json"
+    exit 0
+  fi
+  echo "local nightly: send-guard.json NOT written (helper missing, not a Mac, or the copy failed)"
+  exit 1
 fi
 
 if [ "${1:-}" = "--test-alert" ]; then

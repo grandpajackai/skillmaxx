@@ -29,6 +29,34 @@ from sendguard.tick import tick  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 MAC_JOBS = {"com.gilventures.skillmaxx.nightly": "loaded"}
+OUTREACH_LABEL = "com.gilventures.skillmaxx.outreach"
+
+
+def mac_jobs(launchagents: Path | None = None) -> dict:
+    """The nightly always; the outreach sender once its LaunchAgent plist is installed."""
+    jobs = dict(MAC_JOBS)
+    la = launchagents or Path.home() / "Library" / "LaunchAgents"
+    if (la / f"{OUTREACH_LABEL}.plist").is_file():
+        jobs[OUTREACH_LABEL] = "loaded"
+    return jobs
+
+
+def pick_status(box: dict, mac_outreach: dict) -> dict:
+    """After the Mac takes over sending, its own outreach status is the live one; use whichever is newer.
+    A pause on either side is kept visible."""
+    if not mac_outreach:
+        return box
+    if not box or (mac_outreach.get("updated_et") or "") >= (box.get("updated_et") or ""):
+        doc, other, where = dict(mac_outreach), box, "box"
+        doc["source"] = "mac outreach"
+    else:
+        doc, other, where = dict(box), mac_outreach, "mac outreach"
+        doc["source"] = "box"
+    if other and other.get("paused") and not doc.get("paused"):
+        doc["paused"] = True
+        doc["state"] = "paused"
+        doc["line"] = f"Safety check: {doc.get('name', 'SkillMaxx')} is PAUSED on the {where} side: {other.get('pause_reason') or ''}".strip()
+    return doc
 
 
 def _read(path) -> dict:
@@ -45,7 +73,7 @@ def mac_selftest(state: Path, now: datetime, launchctl_runner=None) -> dict:
         d = state / name
         cfg = load_config(GROWTH, path=GROWTH / "guard" / cfg_file,
                           overrides={"state_dir": str(d), "status_path": str(d / "mac-status.json"),
-                                     "jobs": MAC_JOBS if name == "email" else {}})
+                                     "jobs": mac_jobs() if name == "email" else {}})
         tick(cfg=cfg, launchctl_runner=launchctl_runner, now=now)
         out[name] = _read(d / "heartbeat_last.json")
     os.environ.pop("SENDGUARD_READONLY", None)
@@ -99,6 +127,7 @@ def merge(box: dict, mac: dict, now: datetime) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--box-status", required=True)
+    ap.add_argument("--mac-outreach-status", default="")
     ap.add_argument("--out", required=True)
     ap.add_argument("--state", required=True)
     a = ap.parse_args(argv)
@@ -108,7 +137,8 @@ def main(argv=None) -> int:
         mac = mac_selftest(state, now)
     except Exception as exc:
         mac = {"email": {"time_et": "", "problems": [f"self-test error: {type(exc).__name__}"]}}
-    doc = merge(_read(a.box_status), mac, now)
+    box = pick_status(_read(a.box_status), _read(a.mac_outreach_status) if a.mac_outreach_status else {})
+    doc = merge(box, mac, now)
     out = Path(a.out).expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + f".tmp{os.getpid()}")

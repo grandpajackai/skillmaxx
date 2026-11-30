@@ -492,6 +492,20 @@ class OneSendPerRunTests(unittest.TestCase):
 
 
 class MacStatusTests(unittest.TestCase):
+    def test_mac_outreach_status_wins_when_newer_and_pauses_stay_visible(self):
+        import send_guard_mac as mac
+        box = {"name": "SkillMaxx sponsor email", "state": "ok", "paused": False, "updated_et": "2026-11-30 09:00:00"}
+        macst = {"name": "SkillMaxx sponsor email", "state": "ok", "paused": False, "updated_et": "2026-11-30 11:00:00"}
+        self.assertEqual(mac.pick_status(box, {}), box)
+        self.assertEqual(mac.pick_status(box, macst)["source"], "mac outreach")
+        self.assertEqual(mac.pick_status(dict(box, updated_et="2026-11-30 12:00:00"), macst)["source"], "box")
+        d = mac.pick_status(dict(box, paused=True, pause_reason="x"), macst)
+        self.assertTrue(d["paused"]); self.assertEqual(d["state"], "paused")
+        la = Path(tempfile.mkdtemp(dir=TMP))
+        self.assertNotIn(mac.OUTREACH_LABEL, mac.mac_jobs(la))
+        (la / f"{mac.OUTREACH_LABEL}.plist").write_text("x")
+        self.assertIn(mac.OUTREACH_LABEL, mac.mac_jobs(la))
+
     def test_mac_selftest_and_merge_counts_only(self):
         import send_guard_mac as mac
         fresh_state()
