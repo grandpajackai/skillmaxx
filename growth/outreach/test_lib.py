@@ -98,14 +98,28 @@ class PipelineGateTests(unittest.TestCase):
 
 
 class ContactSourcingTests(unittest.TestCase):
-    def test_shared_inboxes_only_means_needs_named_contact(self):
+    def test_blocked_shared_inboxes_only_means_needs_named_contact(self):
         picked = lib.select_published_contact([
             {"email": "hello@example.com", "source": "https://example.com"},
             {"email": "info@example.com", "source": "https://example.com/contact"},
-            {"email": "partnerships@example.com", "source": "https://example.com/partners"},
+            {"email": "sales@example.com", "source": "https://example.com"},
+            {"email": "partners+noreply@example.com", "source": "https://example.com"},
             {"email": "noreply@example.com", "source": "https://example.com"},
         ])
         self.assertIsNone(picked)
+
+    def test_partnerships_allowed_after_named(self):
+        picked = lib.select_published_contact([
+            {"email": "hello@example.com", "source": "https://example.com"},
+            {"email": "partnerships@example.com", "source": "https://example.com/partners"},
+        ])
+        self.assertEqual(picked["email"], "partnerships@example.com")
+        picked = lib.select_published_contact([
+            {"email": "partnerships@example.com", "source": "https://example.com/partners"},
+            {"email": "collaborations@example.com", "source": "https://example.com/c"},
+            {"email": "adam@example.com", "source": "https://example.com/about"},
+        ])
+        self.assertEqual(picked["email"], "adam@example.com")
 
     def test_named_person_beats_shared_inbox(self):
         picked = lib.select_published_contact([

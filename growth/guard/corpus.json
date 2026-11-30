@@ -325,23 +325,10 @@
    }
   },
   {
-   "id": "smx-nov27-partnerships-inbox",
-   "why": "SkillMaxx Nov 27: partnerships@ is a shared role inbox under the shared standard; needs a named contact or Brandon's one-off approval",
-   "expect": [
-    "generic_inbox"
-   ],
-   "message": {
-    "purpose": "outreach_first",
-    "to": "partnerships@example.com",
-    "subject": "A founding sponsor slot for Example on SkillMaxx",
-    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
-   }
-  },
-  {
    "id": "smx-ably-unmanaged-inbox",
    "why": "SkillMaxx Nov 27: hello+noreply@ answered that hello@ is unmanaged; never follow up there",
    "expect": [
-    "generic_inbox"
+    "automated_inbox"
    ],
    "message": {
     "purpose": "outreach_followup",
@@ -549,6 +536,45 @@
    "ctx": {
     "now": "2026-11-30T17:08:35-05:00"
    }
+  },
+  {
+   "id": "smx-support-inbox",
+   "why": "Brandon Nov 30: support@ stays blocked",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "support@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-team-inbox",
+   "why": "Brandon Nov 30: team@ stays blocked",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "team@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-n8n-partners-noreply",
+   "why": "SkillMaxx Nov 13: n8n's partners+noreply@ auto-reply address is not a partnerships inbox; no-reply tags stay blocked",
+   "expect": [
+    "automated_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "partners+noreply@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
   }
  ],
  "good": [
@@ -629,6 +655,26 @@
    },
    "ctx": {
     "now": "2026-11-30T09:08:35-05:00"
+   }
+  },
+  {
+   "id": "smx-partnerships-inbox-ok-2026-11-30",
+   "why": "Brandon Nov 30: partnerships@ style inboxes are OK for sponsor pitches (after named contacts)",
+   "message": {
+    "purpose": "outreach_first",
+    "to": "partnerships@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-collaborations-inbox-ok-2026-11-30",
+   "why": "Brandon Nov 30: collaborations@ style inboxes are OK for sponsor pitches",
+   "message": {
+    "purpose": "outreach_first",
+    "to": "collaborations@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
    }
   }
  ]

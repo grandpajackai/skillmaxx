@@ -23,8 +23,9 @@ Pacing (fix for the Nov 25-27 mid-sleep restarts, see growth/guard/README.md):
 Every send goes through zoho_mail.send(purpose=...), i.e. the send guard
 (growth/sendguard + growth/guard/sendguard.json): window, caps, 20-minute floor,
 opt-out line, exact postal address, person inbox only, never twice, pause switch.
-Generic and automated inboxes (info@, hello@, sales@, partnerships@, noreply...) are
-dropped from the queue and recorded as "needs named contact". The daily cap is 20 if
+Generic and automated inboxes (info@, hello@, sales@, support@, team@, noreply...) are
+dropped from the queue and recorded as "needs named contact". Allowed sponsor role inboxes
+(partnerships@, collaborations@, partners@, sponsorships@...) go out after named contacts. The daily cap is 20 if
 any bounce landed in the previous 7 days, otherwise the ramp cap (max 30). Follow-ups are
 skipped when PIPELINE.csv is flagged bounced, opted-out / do-not-contact, declined, or
 replied, and when the mailbox already has a reply from that domain. At the end of every
@@ -420,13 +421,18 @@ def run_guard_tick(now: dt.datetime | None = None) -> dict:
 # ---------------------------------------------------------------- one run
 
 def needs_named_contact(to: str) -> str:
-    """'' for a person's inbox; otherwise why it was dropped from the queue."""
-    from sendguard.rules import recipient_kind
-    kind = recipient_kind(to)
-    if kind == "person":
+    """'' for a person's inbox or an allowed sponsor role inbox; otherwise why it was dropped."""
+    kind = guardlib.inbox_class(to)
+    if kind in ("person", "role"):
         return ""
     local = (to or "").split("@", 1)[0].lower()
     return f"needs named contact ({kind} inbox {local}@)"
+
+
+def rank_jobs(jobs: list) -> list:
+    """Named contacts first, then allowed role inboxes (partnerships@, collaborations@...); stable."""
+    order = {"person": 0, "role": 1}
+    return sorted(jobs, key=lambda x: order.get(guardlib.inbox_class(x[1]), 2))
 
 
 def main(argv=None):
@@ -441,6 +447,7 @@ def main(argv=None):
     outreach_config.require_postal_address()
 
     qdir, new_jobs, fu_jobs = load_queue(args.date)
+    new_jobs, fu_jobs = rank_jobs(new_jobs), rank_jobs(fu_jobs)
     res_path = Path(SENT_DIR) / f"{args.date}-email-results.json"
     res = load_json(res_path, {"date": args.date, "sent": [], "skipped": [], "bounces": [], "stopped": None})
     res.setdefault("needs_named_contact", [])

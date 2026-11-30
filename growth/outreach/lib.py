@@ -204,20 +204,25 @@ def classify_address(email: str) -> str:
     return "other"
 
 
-def is_person_inbox(email: str) -> bool:
-    """Same test the send guard uses (growth/sendguard/rules.py recipient_kind == "person")."""
+def inbox_class(email: str) -> str:
+    """Same test the send guard uses: person | role | generic | automated | invalid."""
     import sys as _sys
     growth = str(Path(__file__).resolve().parent.parent)
     if growth not in _sys.path:
         _sys.path.insert(0, growth)
-    from sendguard.rules import recipient_kind
-    return recipient_kind(email) == "person"
+    import guardlib
+    return guardlib.inbox_class(email)
+
+
+def is_person_inbox(email: str) -> bool:
+    return inbox_class(email) == "person"
 
 
 def select_published_contact(candidates: Iterable[dict]) -> dict | None:
-    """Pick the best already-published PERSON address. Never guess or invent one.
+    """Pick the best already-published address: a named person first, then an allowed sponsor
+    role inbox (partnerships@, collaborations@, sponsorships@...). Never guess or invent one.
 
-    Returns None when only shared/automated inboxes were found: record "needs named contact".
+    Returns None when only blocked shared/automated inboxes were found: record "needs named contact".
 
     Each candidate is a dict with at least `email` and `source` (the page URL
     where it was found). Optional `role` may be 'partnerships', 'marketing',
@@ -228,13 +233,15 @@ def select_published_contact(candidates: Iterable[dict]) -> dict | None:
         email = (c.get("email") or "").strip()
         if not email or "@" not in email:
             continue
-        if not is_person_inbox(email):
-            # Send guard standard: info@/hello@/sales@/partnerships@/noreply... are not a person.
+        cls = inbox_class(email)
+        if cls not in ("person", "role"):
+            # Send guard: info@/hello@/sales@/support@/team@/noreply... are held.
             # The caller records "needs named contact" instead of pitching a shared inbox.
             continue
         kind = classify_address(email)
         role = (c.get("role") or "").lower()
-        score = {"preferred": 300, "named": 200, "other": 100, "generic": 10}[kind]
+        # Named contacts first (Brandon 2026-11-30), then allowed role inboxes (partnerships@...).
+        score = 100 if cls == "role" else {"named": 300, "other": 250, "preferred": 200, "generic": 200}[kind]
         if role in {"partnerships", "sponsorships", "marketing", "devrel", "named-person"}:
             score += 50
         ranked.append((score, c))

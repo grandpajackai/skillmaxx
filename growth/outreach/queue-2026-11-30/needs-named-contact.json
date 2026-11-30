@@ -1,5 +1,5 @@
 {
- "_doc": "Dropped from Monday's queue by the send guard standard (shared inbox, not a person). Find a named, published contact (founder, partnerships or marketing lead) on the company's own site before pitching; never guess an address. Same rows as before, unchanged.",
+ "_doc": "Dropped from Monday's queue by the send guard (shared inbox, not a person). Re-ranked 2026-11-30 after Brandon's rule (named contacts first, then partnerships@/collaborations@-style role inboxes; info@, hello@, sales@, support@, team@ and no-reply stay blocked): none of these 8 rows uses an allowed role inbox, so all 8 stay held and nothing moved to jobs.json. Order = most promising first. To send one, find a named published contact or a published partnerships@/collaborations@/sponsorships@ address on the company's own site; never guess an address.",
  "rows": [
   [
    "Decagon",
@@ -50,20 +50,30 @@
    "https://restate.dev"
   ],
   [
-   "Nhost",
-   "hello@nhost.io",
-   "a backend platform in front of people building with agents",
-   "Nhost team",
-   "Backend-as-a-service is a common stack choice for apps that agents scaffold.",
-   "https://nhost.io"
-  ],
-  [
    "Payload CMS",
    "info@payloadcms.com",
    "a developer-first CMS in front of agent builders",
    "Payload team",
    "A code-first CMS is a natural pair for readers who ship quick sites with coding agents.",
    "https://payloadcms.com"
+  ],
+  [
+   "Nhost",
+   "hello@nhost.io",
+   "a backend platform in front of people building with agents",
+   "Nhost team",
+   "Backend-as-a-service is a common stack choice for apps that agents scaffold.",
+   "https://nhost.io"
   ]
- ]
+ ],
+ "row_status": {
+  "Decagon": "held: sales@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Synthflow": "held: sales@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Tavus": "held: sales@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Pulumi": "held: sales@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Runloop": "held: sales@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Restate": "held: info@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Payload CMS": "held: info@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox",
+  "Nhost": "held: hello@ is blocked; needs a named contact or a published partnerships@/collaborations@ inbox"
+ }
 }
