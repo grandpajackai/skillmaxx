@@ -14,7 +14,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node --test intake/contract.test.mjs intake/worker.test.mjs
       - name: Send guard and outreach tests (no network, no sends)
-        run: python3 growth/guard/test_guard.py && python3 growth/outreach/test_lib.py
+        run: python3 growth/guard/test_guard.py && python3 growth/outreach/test_lib.py && python3 growth/outreach/test_mac_outreach.py
       - run: npx @11ty/eleventy
         env:
           SITE_URL: https://skillmaxx.gilventures.ai

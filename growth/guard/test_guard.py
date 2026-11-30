@@ -374,8 +374,15 @@ class OneSendPerRunTests(unittest.TestCase):
         ]
         self.clock = [MON_10]
         self.fake = FakeZoho()
+        self.sender = Path(tempfile.mkdtemp(dir=TMP)) / "SENDER"
+        self.sender.write_text("box\n")
+        self.repo_status = self.sender.parent / "status.json"
         self.patches = [
             mock.patch.object(run_day, "SENT_DIR", self.sent_dir),
+            mock.patch.object(run_day, "REPO_SENT_DIR", self.sent_dir),
+            mock.patch.object(run_day, "SENDER_FILE", self.sender),
+            mock.patch.object(run_day, "REPO_STATUS", self.repo_status),
+            mock.patch.dict(os.environ, {"SKILLMAXX_OUTREACH_HOST": "box"}),
             mock.patch.object(run_day, "PIPELINE", Path(TMP) / "no-pipeline.csv"),
             mock.patch.object(run_day, "load_queue", lambda day: (Path(TMP), self.jobs, [])),
             mock.patch.object(lib, "now_et", lambda: self.clock[0]),
@@ -411,6 +418,51 @@ class OneSendPerRunTests(unittest.TestCase):
         self.assertEqual([r["company"] for r in res["sent"]], ["AgentOps", "Morphik", "PartnerCo"])
         self.assertEqual({r["company"] for r in res["needs_named_contact"]}, {"Decagon", "Restate"})
         self.assertEqual(res["stopped"], "queue empty")
+
+    # ---- box and Mac can't both send (2026-11-30) ----
+    def test_mac_holds_when_box_is_sender_of_record(self):
+        os.environ["SKILLMAXX_OUTREACH_HOST"] = "mac"
+        self.run_once()
+        self.assertEqual(self.fake.posts, [])
+        res = json.loads((self.sent_dir / "2026-11-30-email-results.json").read_text())
+        self.assertIn("not the sender of record", res["runs"][-1]["result"])
+
+    def test_missing_sender_file_holds_everyone(self):
+        self.sender.unlink()
+        self.run_once()
+        self.assertEqual(self.fake.posts, [])
+
+    def test_mac_counts_box_sends_and_box_pause(self):
+        # The box sent AgentOps at 10:00 (committed results); the Mac takes over at 10:10.
+        self.run_once()
+        self.assertEqual(len(self.fake.posts), 1)
+        repo_dir = self.sent_dir
+        mac_dir = Path(tempfile.mkdtemp(dir=TMP))
+        self.sender.write_text("mac\n")
+        os.environ["SKILLMAXX_OUTREACH_HOST"] = "mac"
+        with mock.patch.object(run_day, "SENT_DIR", mac_dir), \
+                mock.patch.object(run_day, "PACING_PATH", Path(tempfile.mkdtemp(dir=TMP)) / "mac_pacing.json"):
+            self.clock[0] = MON_10 + dt.timedelta(minutes=10)
+            self.run_once()
+            self.assertEqual(len(self.fake.posts), 1, "Mac must honor the box's send 10 minutes ago")
+            # The box's committed status says paused: the Mac holds too.
+            self.repo_status.write_text(json.dumps({"paused": True, "sender_host": "box"}))
+            self.clock[0] = MON_10 + dt.timedelta(minutes=70)
+            self.run_once()
+            self.assertEqual(len(self.fake.posts), 1, "box pause holds the Mac")
+            self.repo_status.write_text(json.dumps({"paused": False, "sender_host": "box"}))
+            self.run_once()
+            self.assertEqual(len(self.fake.posts), 2)
+            mac = json.loads((mac_dir / "2026-11-30-email-results.json").read_text())
+            self.assertEqual([r["company"] for r in mac["sent"]], ["AgentOps", "Morphik"], "never AgentOps twice")
+            self.assertTrue(mac["sent"][0].get("from_repo"))
+        self.assertTrue((repo_dir / "2026-11-30-email-results.json").is_file())
+
+    def test_own_committed_pause_does_not_block_own_host(self):
+        self.repo_status.write_text(json.dumps({"paused": True, "sender_host": "box"}))
+        self.assertEqual(run_day.sender_hold("box"), "")
+        self.sender.write_text("mac\n")
+        self.assertIn("PAUSED", run_day.sender_hold("mac"))
 
     def test_outside_window_sends_nothing(self):
         self.clock[0] = dt.datetime(2026, 11, 30, 17, 5, tzinfo=ET)

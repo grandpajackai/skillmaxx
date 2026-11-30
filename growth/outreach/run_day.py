@@ -57,7 +57,12 @@ PACING_PATH = Path(os.environ.get("SKILLMAXX_OUTREACH_PACING", "~/.skillmaxx-gua
 MIN_GAP_MIN = lib.MIN_GAP_SEC // 60
 STALE_LOCK_MIN = 20
 PIPELINE = ROOT / "growth" / "sponsors" / "PIPELINE.csv"
-SENT_DIR = HERE / "sent"
+REPO_SENT_DIR = HERE / "sent"
+# The Mac job keeps its results outside its checkout (the checkout is fast-forwarded every run).
+SENT_DIR = Path(os.environ.get("SKILLMAXX_OUTREACH_SENT_DIR") or REPO_SENT_DIR).expanduser()
+# ONE committed file says which machine sends sponsor email: "box" (Grok routine) or "mac" (LaunchAgent).
+SENDER_FILE = HERE / "SENDER"
+REPO_STATUS = HERE.parent / "guard" / "status.json"
 PS = "P.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/"
 BLOCK = ("kinde.com", "workos.com", "liveblocks.io")
 # Guard codes that mean "nothing can go out this run" (vs. a problem with one recipient).
@@ -267,6 +272,55 @@ def last_send_from_results(sent_dir: Path | None = None, today: dt.date | None =
     return best
 
 
+def sender_of_record() -> str:
+    try:
+        return SENDER_FILE.read_text().split()[0].strip().lower()
+    except (OSError, IndexError):
+        return ""
+
+
+def sender_hold(host: str | None = None) -> str:
+    """'' when this machine may send; otherwise why it must hold.
+
+    Box and Mac can't both send: only the host named in growth/outreach/SENDER sends, and a host also
+    holds while the OTHER machine's committed guard status (growth/guard/status.json) says paused.
+    """
+    host = host or guardlib.outreach_host()
+    rec = sender_of_record()
+    if rec not in ("box", "mac"):
+        return f"no sender of record (growth/outreach/SENDER is {rec or 'missing'}); holding"
+    if rec != host:
+        return f"not the sender of record (SENDER={rec}, this host={host}); holding"
+    st = load_json(REPO_STATUS, {})
+    if st.get("paused") and (st.get("sender_host") or "box") != host:
+        return f"the {st.get('sender_host') or 'box'} send guard is PAUSED (committed status.json); only Brandon resumes"
+    return ""
+
+
+def last_send_all(today: dt.date) -> dt.datetime | None:
+    """Latest sent_at across this machine's results and the committed repo results (the other sender)."""
+    ts = [last_send_from_results(d, today) for d in {Path(SENT_DIR), Path(REPO_SENT_DIR)}]
+    ts = [t for t in ts if t]
+    return max(ts) if ts else None
+
+
+def merge_repo_results(res: dict, day: str) -> int:
+    """When results live outside the repo (Mac), fold in today's committed sends (from the box) so the
+    daily cap, the never-twice check and the 20-minute floor count them. Returns rows added."""
+    if Path(SENT_DIR).resolve() == Path(REPO_SENT_DIR).resolve():
+        return 0
+    other = load_json(Path(REPO_SENT_DIR) / f"{day}-email-results.json", {})
+    have = {(r.get("company"), r.get("kind"), r.get("to")) for r in res["sent"]}
+    n = 0
+    for r in other.get("sent") or []:
+        k = (r.get("company"), r.get("kind"), r.get("to"))
+        if k not in have:
+            res["sent"].append(dict(r, from_repo=True))
+            have.add(k)
+            n += 1
+    return n
+
+
 def pacing_check(now: dt.datetime, pacing: dict, results_last: dt.datetime | None) -> tuple[bool, str]:
     """(ok, reason). Refuse if the last send/attempt was < 20 min ago or before the picked random gap."""
     times = [results_last] + [_parse_sent_at(pacing.get(k) or "") for k in ("last_sent_at", "last_attempt_at")]
@@ -452,6 +506,7 @@ def main(argv=None):
     res = load_json(res_path, {"date": args.date, "sent": [], "skipped": [], "bounces": [], "stopped": None})
     res.setdefault("needs_named_contact", [])
     res.setdefault("runs", [])
+    merge_repo_results(res, args.date)
 
     def save():
         res_path.parent.mkdir(parents=True, exist_ok=True)
@@ -465,7 +520,8 @@ def main(argv=None):
     if args.dry_run:
         gate = guardlib.email_gate()
         pacing = load_pacing()
-        ok, why = pacing_check(now, pacing, last_send_from_results(SENT_DIR, now.date()))
+        ok, why = pacing_check(now, pacing, last_send_all(now.date()))
+        hold = sender_hold()
         addr = outreach_config.postal_address()
         print(f"DRY RUN date={args.date} (one send per run; no lock, no Zoho, no email)")
         print("hold lifted: yes")
@@ -475,6 +531,8 @@ def main(argv=None):
         print(f"daily cap: {cap}; sent today: {sum(1 for r in res['sent'] if r.get('http') == 200)}")
         print(f"pacing: {'ok to send now' if ok else why}")
         print(f"guard paused: {'YES' if gate.pause.is_paused() else 'no'}; in window now: {lib.in_send_window(now)}")
+        print(f"host: {guardlib.outreach_host()}; sender of record: {sender_of_record() or 'missing'}; "
+              f"{'HOLD: ' + hold if hold else 'this host may send'}")
         facts = latest_facts_line()
         for x in new_jobs:
             drop = needs_named_contact(x[1])
@@ -519,7 +577,10 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
     gate = guardlib.email_gate()
     if gate.pause.is_paused():
         return "send guard PAUSED (only Brandon resumes)"
-    ok, why = pacing_check(now, load_pacing(), last_send_from_results(SENT_DIR, now.date()))
+    hold = sender_hold()
+    if hold:
+        return hold
+    ok, why = pacing_check(now, load_pacing(), last_send_all(now.date()))
     if not ok:
         return why
     sent_ok = sum(1 for r in res["sent"] if r.get("http") == 200)
