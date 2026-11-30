@@ -28,7 +28,7 @@ from sendguard.rules import EMAIL_RE, recipient_kind  # noqa: E402
 ET = ZoneInfo("America/New_York")
 EMAIL_CFG = GROWTH / "guard" / "sendguard.json"
 SOCIAL_CFG = GROWTH / "guard" / "social.json"
-COMBINED_STATUS = GROWTH / "guard" / "status.json"
+COMBINED_STATUS = Path(os.environ.get("SKILLMAXX_GUARD_STATUS_OUT") or (GROWTH / "guard" / "status.json")).expanduser()
 STATE_ENV = "SKILLMAXX_GUARD_STATE"
 
 # Channels the social gate knows. Buffer channel ids (SkillMaxx org) map to these names.
@@ -109,12 +109,21 @@ def _no_addresses(doc: dict) -> dict:
     return doc
 
 
+def outreach_host() -> str:
+    """'box' or 'mac': which machine this process is (SKILLMAXX_OUTREACH_HOST overrides)."""
+    h = (os.environ.get("SKILLMAXX_OUTREACH_HOST") or "").strip().lower()
+    if h:
+        return h
+    return "mac" if sys.platform == "darwin" else "box"
+
+
 def combined_status(now: datetime | None = None) -> dict:
     """Counts-only status for HQ: the email guard, with the social guard nested under "social"."""
     now = now or datetime.now(ET)
     email = status_mod.build(email_config(inject_postal=False), now)
     social = status_mod.build(social_config(), now)
     doc = dict(email)
+    doc["sender_host"] = outreach_host()
     doc["social"] = {k: social.get(k) for k in ("state", "line", "paused", "paused_by", "pause_reason",
                                                "last_audit_et", "last_heartbeat_et", "corpus",
                                                "blocked_today", "warnings")}
