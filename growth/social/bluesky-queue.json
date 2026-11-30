@@ -82,6 +82,62 @@
       "source": "buffer-migrate",
       "buffer_post_id": "6b03af22d864a01105185400",
       "buffer_channel_id": "6adfbe402f1f5ed648def519"
+    },
+    {
+      "id": "weekly-2026-48-mon",
+      "text": "Last week we ran real installs of agent skills, plugins and MCP servers in 5 coding agents. Latest night: 908 of 1,066 passed (85.2%). 53 fixed, 32 broke. Scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/",
+      "due_at": "2026-11-30T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-48-tue",
+      "text": "Pass counts by agent, Nov 29 run: Claude Code 341/377, Grok Build 353/389, Codex 96/125, Pi 85/143, Cursor 33/60. Each agent gets only the add-ons it supports, so read it as add-on readiness, not a ranking. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-01T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-48-wed",
+      "text": "Install pass rate by agent last week: Claude Code 92.9%, Grok Build 92.6%, Codex 82.3%, Cursor 63.9%, Pi 62.6%. Each agent gets the add-ons it supports, so it's add-on readiness, not an agent ranking. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-02T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-48-thu",
+      "text": "Retried 195 installs in the Nov 29 run; 10 were flagged flaky. One failed install is not proof an add-on is broken, so check its night-by-night history first. https://skillmaxx.gilventures.ai/reports/",
+      "due_at": "2026-12-03T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-48-fri",
+      "text": "45 agent add-ons passed some nights and failed others last week. One bad install isn't proof it's broken. Check the night-by-night history before you give up on one: https://skillmaxx.gilventures.ai/reports/",
+      "due_at": "2026-12-04T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-48-sat",
+      "text": "28 installs in the Nov 29 run failed only because they asked for an API key. We list those separately so a missing token never counts as broken. Why the sandbox has no keys: https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-05T17:00:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-48-sun",
+      "text": "Versions tested in the Nov 29 run: Claude Code 2.1.319, Codex 0.167.0, Grok Build 1.0.77, Cursor 2026.11.05, Pi 1.5.0. We reinstall everything nightly against current versions. https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-06T18:15:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-48"
     }
   ]
 }
