@@ -1,0 +1,32 @@
+{
+ "date": "2026-11-30",
+ "sent": [
+  {
+   "company": "AgentOps",
+   "to": "adam@agentops.ai",
+   "subject": "agent observability, in front of people picking agent tools",
+   "kind": "new",
+   "purpose": "outreach_first",
+   "http": 200,
+   "zoho_messageId": "1796047716558155100",
+   "sent_at": "2026-11-30 09:08:35 ET",
+   "via": "Zoho Mail API (send guard)"
+  }
+ ],
+ "skipped": [],
+ "bounces": [],
+ "stopped": null,
+ "needs_named_contact": [],
+ "runs": [
+  {
+   "pid": 3103335,
+   "started_et": "2026-11-30 09:08:30",
+   "result": "sent 1 (new AgentOps, HTTP 200); exiting, next run in ~30 min"
+  },
+  {
+   "pid": 3143475,
+   "started_et": "2026-11-30 09:33:22",
+   "result": "send guard PAUSED (only Brandon resumes)"
+  }
+ ]
+}

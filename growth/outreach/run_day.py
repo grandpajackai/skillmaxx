@@ -307,14 +307,29 @@ def _html_text(s: str) -> str:
     return html.unescape(s)
 
 
-def _msg_time(m: dict) -> dt.datetime | None:
-    for k in ("sentDateInGMT", "receivedTime"):
-        v = m.get(k)
-        if v:
-            try:
-                return dt.datetime.fromtimestamp(int(v) / 1000, tz=ET)
-            except Exception:
-                pass
+def _msg_time(m: dict, now: dt.datetime | None = None) -> dt.datetime | None:
+    """When a Zoho message was really sent/received, in ET.
+
+    Use receivedTime (true epoch ms). Zoho's sentDateInGMT is NOT a true epoch for this account:
+    on 2026-11-30 a send at 09:08:35 ET came back as sentDateInGMT = 17:08:35 ET (+8h), which made
+    the auditor flag it outside_window and pause sending. sentDateInGMT is only a fallback when
+    receivedTime is missing, and is ignored if it lies in the future.
+    """
+    now = now or lib.now_et()
+    v = m.get("receivedTime")
+    if v:
+        try:
+            return dt.datetime.fromtimestamp(int(v) / 1000, tz=ET)
+        except Exception:
+            pass
+    v = m.get("sentDateInGMT")
+    if v:
+        try:
+            t = dt.datetime.fromtimestamp(int(v) / 1000, tz=ET)
+            if t <= now + dt.timedelta(minutes=5):
+                return t
+        except Exception:
+            pass
     return None
 
 
