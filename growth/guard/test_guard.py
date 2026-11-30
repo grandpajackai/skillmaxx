@@ -255,6 +255,23 @@ class AuditorTests(unittest.TestCase):
         rep = self._audit([self._sent("adam@example.com", pitch().replace("\n", "<br>"))])
         self.assertFalse(rep["tripped"], rep)
 
+    def test_zoho_sent_date_in_gmt_shift_does_not_trip(self):
+        """Nov 30 9:08 AM ET false pause: Zoho's sentDateInGMT was +8h (17:08 ET); receivedTime is the truth."""
+        m = self._sent("adam@example.com", pitch().replace("\n", "<br>"), minutes=8)  # 10:08 ET
+        real = dt.datetime(2026, 11, 30, 9, 8, 35, tzinfo=ET)
+        m["receivedTime"] = str(int(real.timestamp() * 1000) + 552)
+        m["sentDateInGMT"] = str(int((real + dt.timedelta(hours=8)).timestamp() * 1000))
+        with mock.patch.object(lib, "now_et", lambda: real + dt.timedelta(seconds=2)):
+            self.assertEqual(run_day._msg_time(m).strftime("%H:%M"), "09:08")
+            rep = self._audit([m])
+        self.assertEqual(rep["checked"], 1)
+        self.assertFalse(rep["tripped"], rep)
+        self.assertFalse(guardlib.email_gate().pause.is_paused())
+
+    def test_future_sent_date_without_received_time_is_not_trusted(self):
+        m = {"sentDateInGMT": str(int((MON_10 + dt.timedelta(hours=8)).timestamp() * 1000))}
+        self.assertIsNone(run_day._msg_time(m, MON_10))
+
     def test_mails_before_cutoff_are_ignored(self):
         old = self._sent("info@example.com", "no footer")
         old["sentDateInGMT"] = str(int(dt.datetime(2026, 11, 27, 11, 27, tzinfo=ET).timestamp() * 1000))
