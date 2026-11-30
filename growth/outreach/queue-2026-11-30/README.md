@@ -1,5 +1,7 @@
 # Queue for Mon 2026-11-30
 
+**Send guard (2026-11-30, before 9 AM ET):** the shared send guard now holds every cold email to a shared inbox. The 8 `sales@` / `info@` / `hello@` rows (Decagon, Synthflow, Tavus, Pulumi, Runloop, Restate, Nhost, Payload CMS) moved to `needs-named-contact.json`. `jobs.json` keeps the 2 named contacts (AgentOps, Morphik). `run_day.py` now sends **one email per run** and refuses inside 20 minutes of the last send, so the routine has to wake about every 30 minutes. If a shared-inbox row should still go out, it needs Brandon's words as an `approved_oneoff`.
+
 Rolled here after the 2026-11-25, 2026-11-26 (Thanksgiving), and 2026-11-27 runs were interrupted mid-batch. **Do not send until Monday.** `fu.json` is empty on purpose — Monday's runner should get a curated follow-up list, not an automatic dump of every stale due date.
 
 ## First touches (`jobs.json`)

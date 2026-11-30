@@ -8,7 +8,7 @@ X and LinkedIn stay on the Grok Buffer connector — this script does not call t
 Buffer API for any channel (that path would create duplicates).
 
 Bluesky is posted by growth/social/bluesky_post.py on the box, not Buffer. This
-script enqueues the three Bluesky texts into growth/social/bluesky-queue.json
+script enqueues (after a send-guard copy check, growth/guard/social.json) the three Bluesky texts into growth/social/bluesky-queue.json
 (--repo-queue, required so the box clone of origin/master sees them) and/or
 ~/.local/share/skillmaxx/bluesky-queue.local.json (the default, a local overlay
 on the machine that runs this script). The box poster does not see a Mac-only
@@ -93,6 +93,19 @@ def all_known_items():
     return items
 
 
+def guard_problems(it):
+    """Send guard check for a queued Bluesky post at its due time (growth/guard/social.json).
+    Fails closed: any guard error holds the item."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "growth"))
+        import guardlib
+        from datetime import datetime
+        due = datetime.fromisoformat(it["due_at"])
+        return guardlib.check_post("bluesky", it["text"], now=due)
+    except Exception as e:
+        return [f"gate_error:{type(e).__name__}"]
+
+
 def enqueue(path, new_items, dry):
     doc = load_queue(path)
     known = all_known_items()
@@ -106,6 +119,10 @@ def enqueue(path, new_items, dry):
             continue
         if it["due_at"] in have_due:
             print(f"bluesky {it['due_at']}: slot already filled, skip")
+            continue
+        probs = guard_problems(it)
+        if probs:
+            print(f"bluesky {it['due_at']}: held by the send guard ({','.join(probs)}), skip")
             continue
         if dry:
             print(f"[plan] bluesky {it['due_at']} -> {path}: {it['text'][:120]}…")

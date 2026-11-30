@@ -1,0 +1,604 @@
+{
+ "_doc": "SkillMaxx sponsor-email mistakes list (synthetic, example.com). Starter cases from launch-kit templates/project/guard/corpus.json plus SkillMaxx's own (ids smx-*). Real cases with real addresses stay local in guard/corpus.local.json (gitignored).",
+ "bad": [
+  {
+   "id": "botcheck-page-as-name",
+   "why": "Gil Nov 24: greeting took a site's bot-check page text",
+   "expect": [
+    "bad_greeting_name",
+    "scraped_text"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "maria@example.com",
+    "subject": "Quick idea for your holiday launch",
+    "body": "Hi Just a moment... team,\n\nI build full campaigns for brands like yours.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "nav-word-as-name",
+   "why": "Gil Nov 24: 'Hi LOGIN'",
+   "expect": [
+    "bad_greeting_name"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "sam@example.com",
+    "subject": "Quick idea for your holiday launch",
+    "body": "Hi LOGIN,\n\nI build full campaigns for brands like yours.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "scraped-reviews-opener",
+   "why": "Gil Nov 24 Made In: review stars and a Founders' Note pasted as the opener",
+   "expect": [
+    "scraped_text"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "remy@example.com",
+    "subject": "Your holiday campaign",
+    "body": "Hi Remy,\n\n4.8 out of 5 stars (2,314 reviews). A Founders' Note: we started in a small kitchen.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "product-code-subject",
+   "why": "Gil Nov 24 ADDICT / A Ma Maniere: raw product listing as subject",
+   "expect": [
+    "product_code_subject"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "lee@example.com",
+    "subject": "AM-22910 Runner | Black",
+    "body": "Hi Lee,\n\nI build full campaigns for brands like yours.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "doubled-word-subject",
+   "why": "Gil Nov 17-19: 'Gift Gift Wrap'",
+   "expect": [
+    "product_code_subject"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "ana@example.com",
+    "subject": "Gift Gift Wrap for the holidays",
+    "body": "Hi Ana,\n\nI build full campaigns for brands like yours.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "echo-reply",
+   "why": "Gil Nov 24: reply draft repeated the rep's own message back",
+   "expect": [
+    "echoes_sender"
+   ],
+   "message": {
+    "purpose": "auto_reply",
+    "intent": "interested",
+    "to": "remy@example.com",
+    "subject": "Re: Your holiday campaign",
+    "inbound_text": "Thank you for reaching out and for thinking of us for your next campaign collaboration. I have passed your note along to the team and if it is a good fit someone will reach out.",
+    "body": "Hi Remy,\n\nThank you for reaching out and for thinking of us for your next campaign collaboration. I have passed your note along to the team and if it is a good fit someone will reach out.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "auto-reply-to-a-polite-no",
+   "why": "auto replies must only go to interested people or real questions",
+   "expect": [
+    "auto_reply_not_interested"
+   ],
+   "message": {
+    "purpose": "auto_reply",
+    "intent": "acknowledgement",
+    "to": "remy@example.com",
+    "subject": "Re: Your holiday campaign",
+    "body": "Hi Remy,\n\nThanks, happy to share more whenever useful.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "generic-inbox",
+   "why": "SkillMaxx Nov 23-24: all 39 cold emails went to info@/hello@",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "info@example.com",
+    "subject": "Listing your tool",
+    "body": "Hi Dana,\n\nWe list tools like yours for free.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "automated-inbox",
+   "why": "never email a no-reply address",
+   "expect": [
+    "automated_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "no-reply@example.com",
+    "subject": "Listing your tool",
+    "body": "Hi Dana,\n\nWe list tools like yours for free.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "missing-opt-out-and-address",
+   "why": "SkillMaxx Nov 23-24: no unsubscribe line and no postal address (CAN-SPAM)",
+   "expect": [
+    "missing_opt_out_line",
+    "missing_postal_address"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "dana@example.com",
+    "subject": "Listing your tool",
+    "body": "Hi Dana,\n\nWe list tools like yours for free. Want a spot?\n\nBrandon"
+   }
+  },
+  {
+   "id": "postal-address-placeholder",
+   "why": "Music Management: the postal address was still a placeholder",
+   "expect": [
+    "unfilled_placeholder",
+    "missing_postal_address"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Sponsoring a live show",
+    "body": "Hi Kai,\n\nWould you sponsor a segment?\n\nNot interested? Reply \"stop\" and I won't email again.\n[postal address]"
+   }
+  },
+  {
+   "id": "unfilled-merge-field",
+   "why": "a merge field left unfilled",
+   "expect": [
+    "unfilled_placeholder"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Sponsoring a live show",
+    "body": "Hi {first_name},\n\nWould you sponsor a segment?\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "family-mention",
+   "why": "Gil Oct 27-Nov 16: family mentioned in cold email",
+   "expect": [
+    "family_mention"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Quick idea",
+    "body": "Hi Kai,\n\nAs a dad I get how busy launches are.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "off-hours-send",
+   "why": "Gil Oct 27-Nov 16: sends outside weekdays 9-5 ET",
+   "expect": [
+    "outside_window"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Quick idea",
+    "sent_at": "2026-11-21T05:10:00-05:00",
+    "body": "Hi Kai,\n\nA quick idea for your launch.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "follow-up-after-a-no",
+   "why": "never follow up after a decline or unsubscribe",
+   "expect": [
+    "after_a_no"
+   ],
+   "ctx": {
+    "declined": true
+   },
+   "message": {
+    "purpose": "outreach_followup",
+    "to": "kai@example.com",
+    "subject": "Re: Quick idea",
+    "body": "Hi Kai,\n\nCircling back on my note.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "second-first-touch",
+   "why": "never send the same first email twice",
+   "expect": [
+    "duplicate_send"
+   ],
+   "ctx": {
+    "already_sent": true
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Quick idea",
+    "body": "Hi Kai,\n\nA quick idea for your launch.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "over-daily-cap",
+   "why": "SkillMaxx Nov 23-24: bigger batches than its own rules",
+   "expect": [
+    "over_daily_cap"
+   ],
+   "ctx": {
+    "sent_today": 500
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Quick idea",
+    "body": "Hi Kai,\n\nA quick idea for your launch.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "one-off-without-approval",
+   "why": "one-off scripts need Brandon's words recorded",
+   "expect": [
+    "missing_approval"
+   ],
+   "message": {
+    "purpose": "approved_oneoff",
+    "to": "kai@example.com",
+    "subject": "Sorry about my last email",
+    "body": "Hi Kai,\n\nMy last email had a mistake in it. Sorry about that.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "bounce-storm",
+   "why": "a bounce spike must stop sending",
+   "events": [
+    {
+     "type": "bounce",
+     "time_et": "2026-11-23T10:00:00-05:00"
+    },
+    {
+     "type": "bounce",
+     "time_et": "2026-11-23T10:20:00-05:00"
+    },
+    {
+     "type": "bounce",
+     "time_et": "2026-11-23T10:40:00-05:00"
+    }
+   ]
+  },
+  {
+   "id": "sent-too-fast",
+   "why": "SkillMaxx Nov 23-24: sends closer together than its own 20-60 minute spacing",
+   "expect": [
+    "too_soon_after_last_send"
+   ],
+   "ctx": {
+    "minutes_since_last": 2
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "kai@example.com",
+    "subject": "Quick idea",
+    "body": "Hi Kai,\n\nA quick idea for your launch.\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "smx-nov23-info-inbox",
+   "why": "SkillMaxx Nov 23-24: 39 cold emails went to info@/hello@ inboxes",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "info@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-nov24-hello-inbox-bounced",
+   "why": "SkillMaxx Nov 24: a hello@ inbox that did not exist bounced (Deepnote); generic inboxes are not a person",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "hello@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi there,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-nov27-sales-inbox",
+   "why": "SkillMaxx Nov 27/30 queue: sales@ and team@ role inboxes picked as the contact",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "sales@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-nov27-partnerships-inbox",
+   "why": "SkillMaxx Nov 27: partnerships@ is a shared role inbox under the shared standard; needs a named contact or Brandon's one-off approval",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "partnerships@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-ably-unmanaged-inbox",
+   "why": "SkillMaxx Nov 27: hello+noreply@ answered that hello@ is unmanaged; never follow up there",
+   "expect": [
+    "generic_inbox"
+   ],
+   "message": {
+    "purpose": "outreach_followup",
+    "to": "hello+noreply@example.com",
+    "subject": "Re: A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi again, one nudge, then I'll leave you alone.\n\nSince my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/\n\nIf sponsoring isn't a fit, a one-line \"not now\" is genuinely helpful, and so is \"test this instead\".\n\nBrandon\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-no-unsubscribe-line",
+   "why": "SkillMaxx before PR 167: cold pitch with no opt-out line",
+   "expect": [
+    "missing_opt_out_line"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-no-postal-address",
+   "why": "SkillMaxx before PR 167: cold pitch with no postal address (CAN-SPAM)",
+   "expect": [
+    "missing_postal_address"
+   ],
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n"
+   }
+  },
+  {
+   "id": "smx-two-minutes-apart",
+   "why": "SkillMaxx Nov 23-24: sends 2 minutes apart against the 20-60 minute rule",
+   "expect": [
+    "too_soon_after_last_send"
+   ],
+   "ctx": {
+    "minutes_since_last": 2
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-nov27-mid-sleep-restart-5min",
+   "why": "SkillMaxx Nov 25-27: run_day.py slept between sends inside one long process; the executor died mid-sleep and each restart sent at once, so Nov 27 sends went out 5-9 minutes apart",
+   "expect": [
+    "too_soon_after_last_send"
+   ],
+   "ctx": {
+    "minutes_since_last": 5
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "sam.lee@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Sam,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-nov27-mid-sleep-restart-9min",
+   "why": "SkillMaxx Nov 27: the slowest restart gap was still 9 minutes, under the 20-minute floor",
+   "expect": [
+    "too_soon_after_last_send"
+   ],
+   "ctx": {
+    "minutes_since_last": 9
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "ana.ruiz@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Ana,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-batch-over-cap",
+   "why": "SkillMaxx Nov 23: a batch bigger than its own daily cap",
+   "expect": [
+    "over_daily_cap"
+   ],
+   "ctx": {
+    "sent_today": 30
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-auto-reply-already-replied",
+   "why": "SkillMaxx: an auto-reply in a thread we already replied in",
+   "expect": [
+    "duplicate_send"
+   ],
+   "ctx": {
+    "already_sent": true
+   },
+   "message": {
+    "purpose": "auto_reply",
+    "to": "jane.doe@example.com",
+    "subject": "Re: Advertising on SkillMaxx",
+    "body": "Thanks for writing in about advertising on SkillMaxx. Brandon will reply personally within a day.\n\nBrandon\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101",
+    "intent": "interested",
+    "inbound_text": "Hi, how much is a newsletter slot?"
+   }
+  },
+  {
+   "id": "smx-auto-reply-to-no-thanks",
+   "why": "SkillMaxx: an auto-reply to a \"no thanks\"",
+   "expect": [
+    "auto_reply_not_interested"
+   ],
+   "message": {
+    "purpose": "auto_reply",
+    "to": "jane.doe@example.com",
+    "subject": "Re: A founding sponsor slot for Example on SkillMaxx",
+    "body": "Thanks for writing in about advertising on SkillMaxx. Brandon will reply personally within a day.\n\nBrandon\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101",
+    "intent": "not_interested",
+    "inbound_text": "No thanks, not for us."
+   }
+  },
+  {
+   "id": "smx-followup-after-no",
+   "why": "SkillMaxx: a follow-up to someone who declined",
+   "expect": [
+    "after_a_no"
+   ],
+   "ctx": {
+    "declined": true
+   },
+   "message": {
+    "purpose": "outreach_followup",
+    "to": "jane.doe@example.com",
+    "subject": "Re: A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi again, one nudge, then I'll leave you alone.\n\nSince my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/\n\nIf sponsoring isn't a fit, a one-line \"not now\" is genuinely helpful, and so is \"test this instead\".\n\nBrandon\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-weekend-send",
+   "why": "SkillMaxx: interrupted runs rolled to a weekend/holiday; never send outside 9-5 ET weekdays",
+   "expect": [
+    "outside_window"
+   ],
+   "ctx": {
+    "now": "2026-11-28T11:00:00-05:00"
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-second-first-touch",
+   "why": "SkillMaxx Nov 25-27 restarts: the same first touch must never go twice",
+   "expect": [
+    "duplicate_send"
+   ],
+   "ctx": {
+    "already_sent": true
+   },
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-no-purpose",
+   "why": "standard: a send with no purpose is refused",
+   "expect": [
+    "missing_purpose"
+   ],
+   "message": {
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  }
+ ],
+ "good": [
+  {
+   "id": "clean-first-touch",
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "Quick idea for your holiday launch",
+    "body": "Hi Jane,\n\nI build full campaigns for brands like yours: the offer, emails, SMS, sale page and ads, so they tell one story.\n\nWorth a 15-minute call next week?\n\nBrandon\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "clean-follow-up",
+   "message": {
+    "purpose": "outreach_followup",
+    "to": "jane.doe@example.com",
+    "subject": "Re: Quick idea for your holiday launch",
+    "body": "Hi Jane,\n\nCircling back once in case this got buried. Happy to send two examples instead of a call.\n\nBrandon\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "approved-correction-to-shared-inbox",
+   "message": {
+    "purpose": "approved_oneoff",
+    "approval": "Brandon 2026-11-25: Ok send the emails",
+    "to": "hello@example.com",
+    "subject": "Sorry about my last email",
+    "body": "Hi Remy,\n\nI owe you a correction. An automation step pasted my research notes into the email instead of using them to write it. Sorry about that.\n\nBrandon\n\nNot interested? Reply \"stop\" and I won't email again.\n500 Sample Ave, Miami, FL 33101"
+   }
+  },
+  {
+   "id": "smx-clean-first-touch",
+   "message": {
+    "purpose": "outreach_first",
+    "to": "jane.doe@example.com",
+    "subject": "A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Jane,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-clean-follow-up",
+   "message": {
+    "purpose": "outreach_followup",
+    "to": "jane.doe@example.com",
+    "subject": "Re: A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi again, one nudge, then I'll leave you alone.\n\nSince my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/\n\nIf sponsoring isn't a fit, a one-line \"not now\" is genuinely helpful, and so is \"test this instead\".\n\nBrandon\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-clean-final",
+   "message": {
+    "purpose": "outreach_final",
+    "to": "jane.doe@example.com",
+    "subject": "Re: A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi again, one nudge, then I'll leave you alone.\n\nSince my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/\n\nIf sponsoring isn't a fit, a one-line \"not now\" is genuinely helpful, and so is \"test this instead\".\n\nBrandon\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
+   }
+  },
+  {
+   "id": "smx-approved-oneoff-to-shared-inbox",
+   "message": {
+    "purpose": "approved_oneoff",
+    "to": "partnerships@example.com",
+    "subject": "Re: Sponsoring SkillMaxx",
+    "body": "Hi Example team,\n\nThanks for the reply. Here is the media kit link you asked for: https://skillmaxx.gilventures.ai/advertise/\n\nBrandon\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101",
+    "approval": "Brandon: send the media kit link to Example, 11/30 10:05 AM"
+   }
+  }
+ ]
+}

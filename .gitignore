@@ -17,3 +17,10 @@ testing/*.local.json
 .local-share-skillmaxx/
 growth/social/bluesky-state.json
 growth/social/bluesky-queue.local.json
+
+# Python bytecode
+__pycache__/
+# Send guard: real mistakes (real addresses) and any local state stay off git
+growth/guard/corpus.local.json
+growth/guard/corpus.social.local.json
+growth/guard/state/

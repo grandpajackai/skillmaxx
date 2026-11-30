@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "slug": "skillmaxx",
+  "name": "SkillMaxx sponsor email",
+  "owner": "SkillMaxx CEO",
+  "business_key": "skillmaxx",
+  "kind": "email",
+  "state": "not_run",
+  "line": "Safety check: SkillMaxx sponsor email is set up but the daily self-test has not run yet.",
+  "telegram_line": "",
+  "paused": false,
+  "paused_by": "",
+  "pause_reason": "",
+  "last_audit_et": "",
+  "last_heartbeat_et": "",
+  "heartbeat_ok": false,
+  "corpus": {
+    "bad": 0,
+    "still_blocked": 0,
+    "good": 0
+  },
+  "blocked_today": 0,
+  "warnings": [],
+  "updated_et": "2026-11-30 00:43:38",
+  "social": {
+    "state": "not_run",
+    "line": "Safety check: SkillMaxx social posts is set up but the daily self-test has not run yet.",
+    "paused": false,
+    "paused_by": "",
+    "pause_reason": "",
+    "last_audit_et": "",
+    "last_heartbeat_et": "",
+    "corpus": {
+      "bad": 0,
+      "still_blocked": 0,
+      "good": 0
+    },
+    "blocked_today": 0,
+    "warnings": []
+  },
+  "source": "box"
+}
