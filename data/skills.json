@@ -6613,6 +6613,510 @@
       "notes": "Remote Streamable HTTP MCP at https://govisit.ai/mcp. Official docs say to use that URL in a client's remote MCP settings; they do not publish per-client install commands, so compatibility stays unknown and the listed commands follow the same HTTP pattern used for other remote MCP listings. The public server requires no GoVisit API key. MCP tool calls share the HTTP API's request quota and execution limits, and a listed tool can still return unsupported for an individual hotel or itinerary. Use is under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). A browser GET to the endpoint returns HTTP 405. The nightly sandbox already has network access (bubblewrap network on; Docker --network bridge), so install tests can reach the hosted endpoint; no key is required."
     },
     {
+      "slug": "govisit-get-blog-post",
+      "name": "GoVisit Get Blog Post",
+      "description": "Read the current GoVisit blog article or a selected section. Use it to extract the article's published content and context, including available FAQs and related posts. Returns structured content with source and coverage information.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-blog-post",
+      "category": "utilities",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-blog-post",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-blog-post -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-blog-post -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-blog-post -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-blog-post -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-blog-post -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-blog-post",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-blog-post",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-blog-post`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 3:17 AM ET (smx_ac158fc17ecd5dda315be8ab). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-category-overview",
+      "name": "GoVisit Get Category Overview",
+      "description": "Identify a place category on a GoVisit destination page. Use it to confirm the category and its destination before browsing the places listed under it. Returns the published label and code, with a parent category and count where available.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-category-overview",
+      "category": "utilities",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-category-overview",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-overview -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-overview -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-overview -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-overview -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-overview -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-category-overview",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-category-overview",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-category-overview`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 3:18 AM ET (smx_c00a5f5363af9a8cdd36cb54). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-category-section",
+      "name": "GoVisit Get Category Section",
+      "description": "Read a section of a GoVisit destination category page. Use it to understand the category or inspect the place cards the page presents. Returns the selected overview or places section with its source page and freshness.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-category-section",
+      "category": "utilities",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-category-section",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-section -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-section -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-section -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-section -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-category-section -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-category-section",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-category-section",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-category-section`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 3:20 AM ET (smx_3018990a3320250b05525757). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-documentation-page",
+      "name": "GoVisit Get Documentation Page",
+      "description": "Read a specific GoVisit documentation article or one of its sections. Use it to retrieve instructions or reference material after identifying the right page. Returns structured published content, its canonical URL, and any truncation information.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-documentation-page",
+      "category": "utilities",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-documentation-page",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-documentation-page -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-documentation-page -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-documentation-page -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-documentation-page -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-documentation-page -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-documentation-page",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-documentation-page",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-documentation-page`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 3:22 AM ET (smx_a1e36aa437684bd96a521278). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-page-faq",
+      "name": "GoVisit Get Page FAQ",
+      "description": "Read the published questions and answers on the current GoVisit blog or documentation page. Use it to find an answer already provided by that page. An optional search narrows the returned entries, which include links back to their source.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-page-faq",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-page-faq",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-page-faq -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-page-faq -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-page-faq -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-page-faq -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-page-faq -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-page-faq",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-page-faq",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-page-faq`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:08 AM ET (smx_89f493015f12bd1fae48169a). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-place-overview",
+      "name": "GoVisit Get Place Overview",
+      "description": "Read the published profile for a GoVisit place. Use it to understand what the place is, where it is, and what the profile says about it. Returns the main description and identifying details, with the canonical page and freshness information.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-overview",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-place-overview",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-overview -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-overview -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-overview -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-overview -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-overview -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-overview",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-overview",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-place-overview`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:09 AM ET (smx_f13f2c02f63541ac8c456283). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-place-section",
+      "name": "GoVisit Get Place Section",
+      "description": "Read one section of a published GoVisit place profile. Use it when a traveler needs detail on a particular part of the profile, such as location, experiences, accessibility, or nearby places. Returns the selected section and its source page.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-section",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-place-section",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-section -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-section -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-section -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-section -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-section -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-section",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-section",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-place-section`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:10 AM ET (smx_785d7e7a170e1d2466be42d4). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-place-visit-facts",
+      "name": "GoVisit Get Place Visit Facts",
+      "description": "Read the practical facts GoVisit publishes for a visit to this place. Use it to plan a visit or answer logistics questions about getting there, making contact, and what to expect. Returns compact facts with the source page and its freshness.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-visit-facts",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-place-visit-facts",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-visit-facts -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-visit-facts -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-visit-facts -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-visit-facts -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-place-visit-facts -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-visit-facts",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-place-visit-facts",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-place-visit-facts`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:11 AM ET (smx_dd2285e7a53faab210a07b77). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-policies",
+      "name": "GoVisit Get Policies",
+      "description": "Read current published policies for a facility. Choose a language and filter by category or booking channel. Each matching document includes the full approved Markdown and a publisher link. Results also show effective dates and available languages.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-policies",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-policies",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-policies -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-policies -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-policies -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-policies -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-policies -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-policies",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-policies",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-policies`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:11 AM ET (smx_1b6ac9c1125a21a1ed937629). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-get-statistics",
+      "name": "GoVisit Get Statistics",
+      "description": "Read published GoVisit catalog coverage counts for the world or the destination in scope. Use it to answer how much of the catalog is covered and when it was measured. Results include observation metadata and distinguish missing counts from measured zeroes.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-statistics",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-get-statistics",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-statistics -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-statistics -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-statistics -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-statistics -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-get-statistics -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-statistics",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-get-statistics",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-get-statistics`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:11 AM ET (smx_110a01baa03e744f914ae004). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-list-category-places",
+      "name": "GoVisit List Category Places",
+      "description": "Browse or filter the place cards shown for one category within a GoVisit destination. Use it to shortlist places from that category page and follow their profiles. Results cover the page's published selection.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-list-category-places",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-list-category-places",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-category-places -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-category-places -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-category-places -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-category-places -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-category-places -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-list-category-places",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-list-category-places",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-list-category-places`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:12 AM ET (smx_2f3763fc417cbc54659446a5). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
+      "slug": "govisit-list-collection-places",
+      "name": "GoVisit List Collection Places",
+      "description": "Browse or filter the published place cards in a named GoVisit destination collection. Use it to pick entries that fit the traveler's needs and open their profiles. The results reflect the collection's published selection.",
+      "source_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-list-collection-places",
+      "category": "development",
+      "type": "skill",
+      "skill": {
+        "source": "inhotel-io/govisit-toolkit",
+        "name": "govisit-list-collection-places",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-collection-places -g -a claude-code",
+        "codex": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-collection-places -g -a codex",
+        "grok_build": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-collection-places -g -a grok",
+        "cursor": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-collection-places -g -a cursor",
+        "pi": "npx skills add inhotel-io/govisit-toolkit --skill govisit-list-collection-places -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "codex": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "grok_build": null,
+        "cursor": "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-list-collection-places",
+        "https://govisit.ai/en/docs/developers/agent-skills/installation",
+        "https://github.com/inhotel-io/govisit-toolkit",
+        "https://govisit.ai/"
+      ],
+      "listing_url": "https://github.com/inhotel-io/govisit-toolkit/tree/v0.2.4/skills/govisit-list-collection-places",
+      "notes": "Portable Agent Skill from the same vendor as the listed GoVisit Tools MCP server (GoVisit.ai, inhotel-io/govisit-toolkit v0.2.4, MIT). Description taken from the skill's SKILL.md at that tag. Official install docs at https://govisit.ai/en/docs/developers/agent-skills/installation cover Claude Code (plugin marketplace add inhotel-io/govisit-toolkit, then plugin install govisit@govisit-toolkit), Codex (plugin marketplace add, then plugin add), and Cursor (`npx skills add inhotel-io/govisit-toolkit --skill '*' --agent cursor`). A single portable skill uses the same skills CLI with `--skill govisit-list-collection-places`. Grok Build and Pi are not named on that page, so compatibility stays unknown and those install lines follow the same skills CLI pattern used for other Agent Skill listings. Public reads require no GoVisit API key. Hosted service access and returned data are under the GoVisit Data Use License (attributed travel-planning use; no bulk extraction, resale, or competing data products). Community submission via the SkillMaxx submit form, Dec 1 2026, 4:12 AM ET (smx_9e937f3228a863547ab59694). Nightly install-tests this skill with the pinned skills CLI."
+    },
+    {
       "slug": "govtribe",
       "name": "Govtribe",
       "description": "Government contracting research and capture workflows in Claude: opportunity and pipeline briefs, bid/no-bid and competitor analysis, price-to-win and proposal prep, powered by the GovTribe connector.",
