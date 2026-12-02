@@ -4730,6 +4730,82 @@
       "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
     },
     {
+      "slug": "copy-top",
+      "name": "copy.top MCP",
+      "description": "Free, read-only remote MCP server (streamable HTTP, no key) with live crypto trading signals from top fomo, pump.fun and hyperliquid traders: trader leaderboards and PnL, live trades, hot coins and alerts. Hosted by copy.top at https://copy.top/mcp.",
+      "source_url": "https://github.com/copydottop/mcp",
+      "category": "other",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http copytop https://copy.top/mcp",
+        "codex": "~/.codex/config.toml: [mcp_servers.copytop] url = \"https://copy.top/mcp\"",
+        "grok_build": "grok mcp add copytop --url https://copy.top/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"copytop\":{\"type\":\"http\",\"url\":\"https://copy.top/mcp\"}}}",
+        "pi": "pi mcp add copytop --url https://copy.top/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/copydottop/mcp#connect",
+        "codex": null,
+        "grok_build": null,
+        "cursor": "https://github.com/copydottop/mcp#connect",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/copydottop/mcp",
+        "https://copy.top/mcp",
+        "https://github.com/copydottop/skills"
+      ],
+      "listing_url": "https://github.com/copydottop/mcp",
+      "notes": "Hosted server: the copydottop/mcp repo holds only the README, examples and server.json (name top.copy/mcp, version 0.2.3, remote streamable-http at https://copy.top/mcp); there is nothing to install or run locally, and the repo has no license file. Its README gives the Claude Code command and a generic JSON config for Cursor, Claude Desktop and other MCP clients; it names no Codex, Grok Build or Pi install, so those stay unknown and follow the same HTTP pattern used for other remote MCP listings. No key is needed (16 tools, 20 calls a minute); an optional free API key raises limits and adds 3 tools. Read-only: it cannot see an account, place an order or touch a wallet. Figures are data, not advice. Checked Dec 2 2026: an MCP initialize POST to https://copy.top/mcp returned a normal response (server copy.top 0.2.3) with no credentials. Use the address without www. Community submission via the SkillMaxx submit form, Nov 18 2026 (smx_1b589b42153a814750dfa940). The companion Agent Skill is listed separately as copytop-signals."
+    },
+    {
+      "slug": "copytop-signals",
+      "name": "copy.top Signals",
+      "description": "Read live crypto trading signals, trader intel and alerts from copy.top (top traders on fomo, pump.fun and hyperliquid). Use when the user asks what smart traders are buying, wants to vet a trader or a coin, wants a leaderboard, or wants alerts when several top traders buy the same coin. Read-only, no wallet, no key needed.",
+      "source_url": "https://github.com/copydottop/skills/tree/main/skills/copytop-signals",
+      "category": "other",
+      "type": "skill",
+      "skill": {
+        "source": "copydottop/skills",
+        "name": "copytop-signals",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
+      "install": {
+        "claude_code": "npx skills add copydottop/skills --skill copytop-signals -g -a claude-code",
+        "codex": "npx skills add copydottop/skills --skill copytop-signals -g -a codex",
+        "grok_build": "npx skills add copydottop/skills --skill copytop-signals -g -a grok",
+        "cursor": "npx skills add copydottop/skills --skill copytop-signals -g -a cursor",
+        "pi": "npx skills add copydottop/skills --skill copytop-signals -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/copydottop/skills",
+        "https://github.com/copydottop/skills/tree/main/skills/copytop-signals"
+      ],
+      "listing_url": "https://github.com/copydottop/skills/tree/main/skills/copytop-signals",
+      "notes": "Single Agent Skill in copydottop/skills (branch main, no release tag; the repo has no license file). Description is taken from its SKILL.md. The README gives only the generic skills CLI line (`npx skills add copydottop/skills`) and names no agent, so per-agent compatibility stays unknown and the per-agent install lines follow the same skills CLI pattern used for other Agent Skill listings. The skill works by calling the public copy.top MCP server (https://copy.top/mcp, read-only, no key, 20 calls a minute without a key); it cannot see an account or place an order. Figures are data, not advice. Community submission via the SkillMaxx submit form, Nov 18 2026 (smx_53069a67aa1c95ac3eb16a46). The listed MCP server is the separate `copy-top` entry. Nightly install-tests this skill with the pinned skills CLI; that checks the skill installs and loads, not live trading data."
+    },
+    {
       "slug": "creative-production",
       "name": "Creative Production",
       "description": "Explore campaign ideas, concept images, mood boards, product placements, ad directions, listing images, social posts, and launch assets.",
@@ -11118,6 +11194,42 @@
       "notes": ""
     },
     {
+      "slug": "openany",
+      "name": "OpenAny",
+      "description": "Remote Streamable HTTP MCP server at https://mcp.openany.si for OpenAny, a B2A (business to agent) marketplace of data and tool APIs and AI models. Browsing the catalog and price checks are free and keyless; executing a paid call needs an OpenAny API key and prepaid balance.",
+      "source_url": "https://openany.si/mcp/",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http --scope user openany https://mcp.openany.si/",
+        "codex": "~/.codex/config.toml: [mcp_servers.openany] url = \"https://mcp.openany.si/\"",
+        "grok_build": "grok mcp add openany --url https://mcp.openany.si/",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"openany\":{\"url\":\"https://mcp.openany.si/\"}}}",
+        "pi": "pi mcp add openany --url https://mcp.openany.si/"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": "https://openany.si/mcp/",
+        "pi": null
+      },
+      "listings": [
+        "https://openany.si/mcp/",
+        "https://openany.si/llms.txt",
+        "https://openany.si/"
+      ],
+      "listing_url": "https://openany.si/mcp/",
+      "notes": "Hosted server operated by Alephant AI LLC (San Francisco). The submitted source URL, github.com/openanysi/openany-mcp, returned 404 on Dec 2 2026 (the github.com/openanysi account is not public), so this listing points at OpenAny's own MCP setup page. That page gives the server URL https://mcp.openany.si/ and the Cursor JSON shown above (default recipe needs no key); it also says it has Claude Code and Codex recipes, but those tabs did not render in a plain fetch, so Claude Code, Codex, Grok Build and Pi stay unknown and their lines follow the HTTP pattern used for other remote MCP listings. Public discovery works without a key (checked Dec 2 2026: an MCP initialize and tools/list POST to https://mcp.openany.si/ returned results with no credentials). Execution needs `Authorization: Bearer <OpenAny API key>` on the connection (no OAuth), a prepaid balance and per-call prices; the docs say to confirm the live price before running a paid call. Catalog counts change daily, so none are stated here. Community submission via the SkillMaxx submit form, Nov 19 2026 (smx_4e707a3050da3d46c2316c99). The nightly sandbox has no key, so install tests only reach the keyless discovery side."
+    },
+    {
       "slug": "oracle-ai-data-platform-workbench-databricks-migrator",
       "name": "Oracle AI Data Platform Workbench Databricks Migrator",
       "description": "Drive the Oracle AI Data Platform (AIDP) Databricks Migration Toolkit in natural language. Plans and executes automated Databricks → AIDP migrations of notebooks, jobs, schedules, and catalog DDL — Pass-1 dependency rewrite + Pass-2 cell-by-cell execute/verify/fix on a live AIDP cluster with Claude.",
@@ -14397,6 +14509,42 @@
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
       "notes": ""
+    },
+    {
+      "slug": "superagnt",
+      "name": "superagnt",
+      "description": "Marketing plugin for Claude and ChatGPT that helps businesses find customers through outbound, SEO and ads. Its remote MCP server at https://mcp.superagnt.com/mcp gives agents live LinkedIn, X, TikTok, YouTube and web data, people and company enrichment, a workspace Postgres and automations; the superagnt/plugins repo adds the skills on top. Requires a superagnt account (OAuth sign-in).",
+      "source_url": "https://www.superagnt.com",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --scope user --transport http superagnt https://mcp.superagnt.com/mcp",
+        "codex": "codex mcp add superagnt --url https://mcp.superagnt.com/mcp",
+        "grok_build": "grok mcp add superagnt --url https://mcp.superagnt.com/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"superagnt\":{\"url\":\"https://mcp.superagnt.com/mcp\"}}}",
+        "pi": "pi mcp add superagnt --url https://mcp.superagnt.com/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://www.superagnt.com/install",
+        "codex": "https://www.superagnt.com/install",
+        "grok_build": null,
+        "cursor": "https://www.superagnt.com/install",
+        "pi": null
+      },
+      "listings": [
+        "https://www.superagnt.com/install",
+        "https://github.com/superagnt/plugins",
+        "https://www.superagnt.com"
+      ],
+      "listing_url": "https://www.superagnt.com/install",
+      "notes": "Listed as its hosted MCP server because that is what the submission (category mcp servers) and the install guide centre on. superagnt's own setup guide (https://www.superagnt.com/install) gives the Claude Code command (`claude mcp add --scope user --transport http superagnt https://mcp.superagnt.com/mcp`, then `claude mcp login superagnt`), the Codex fallback (`codex mcp add superagnt --url ...`) and the Cursor JSON above; Grok Build and Pi are not in it, so those stay unknown. The server uses OAuth: an unauthenticated request returns HTTP 401 with OAuth metadata (checked Dec 2 2026), the consent screen doubles as sign-up, and paid plan limits apply, so SkillMaxx's keyless sandbox will most likely show needs-auth rather than a clean pass. The same vendor ships Claude Code and Codex plugins and Agent Skills from the MIT-licensed github.com/superagnt/plugins marketplace (Claude Code: `/plugin marketplace add superagnt/plugins` then `/plugin install superagnt@superagnt`; Codex: `codex plugin marketplace add superagnt/plugins` then `codex plugin add superagnt@superagnt`; any agent: `npx skills add superagnt/plugins --skill <skill>`). Those are not separately listed or tested here. Community submission via the SkillMaxx submit form, Nov 19 2026 (smx_ca33c10ddb628921f1b6c487)."
     },
     {
       "slug": "superdesign",
