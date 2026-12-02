@@ -1,0 +1,12 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "trend-2026-12-01-grok-build-rename",
+   "text": "Cursor is now Grok Build (since Nov 30). The old Grok Build terminal agent is now Grok Build TUI.\n\nOur nightly reports still list them as Cursor and Grok Build. Last night: Cursor passed 34/60 add-on installs, Grok Build TUI 353/389.\n\nhttps://skillmaxx.gilventures.ai/reports/2026-12-01/",
+   "due_at": "2026-12-01T10:00:00-05:00",
+   "images": [],
+   "source": "x_radar_trend"
+  }
+ ]
+}
