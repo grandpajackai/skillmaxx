@@ -18,7 +18,7 @@ Everything SkillMaxx sends by email or posts publicly goes through the shared se
 | Pause switch | `~/.skillmaxx-guard/email/PAUSED` and `~/.skillmaxx-guard/social/PAUSED` (box: `/home/box/.skillmaxx-guard/`) |
 | Mistakes lists | `growth/guard/corpus.json` (email, 37 bad / 7 good), `growth/guard/corpus.social.json` (posts, 12 / 4). Real cases stay in `*.local.json` (gitignored) |
 | Self-test | daily inside the run_day tick (box), and daily on the Mac via `growth/scripts/send_guard_mac.py` (also checks `com.gilventures.skillmaxx.nightly` is loaded) |
-| HQ status | `growth/guard/status.json` (counts only, written every run_day run, committed by the outreach routine). The Mac nightly's hourly watchdog copies it from origin/master to `~/.local/share/skillmaxx/send-guard.json` |
+| HQ status | `growth/guard/status.json` (counts only, written every run_day run, committed by the outreach routine). The Mac nightly's hourly watchdog writes `~/.local/share/skillmaxx/send-guard.json` and every `run_day.py` run on the Mac (queue-empty and outside-window runs too) rewrites it from the LIVE guard files (`send_guard_mac.py --live-guard-state`), so a cleared or new pause shows on HQ within one run, never from an old status.json |
 | Tests | `python3 growth/guard/test_guard.py` (no network; fake Zoho HTTP layer and clock) |
 
 ## Purposes

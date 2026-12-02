@@ -10,6 +10,9 @@ growth/guard/status.json. This helper, on the Mac:
 Never sends, posts, or changes the box's pause switch.
 
   python3 growth/scripts/send_guard_mac.py --box-status FILE --out FILE --state DIR
+      [--live-guard-state DIR]   rebuild the Mac status from the LIVE guard files (PAUSED, auditor, heartbeat)
+                                 instead of trusting an old outreach status.json (fixes a stale "tripped")
+      [--skip-selftest]          reuse the last self-test heartbeat instead of running it (every outreach run)
 """
 from __future__ import annotations
 
@@ -66,15 +69,28 @@ def _read(path) -> dict:
         return {}
 
 
-def mac_selftest(state: Path, now: datetime, launchctl_runner=None) -> dict:
-    """Daily self-test on the Mac for the email and social rules. Returns the latest reports."""
+def live_status(guard_state: Path, now: datetime) -> dict:
+    """Counts-only status rebuilt from the live guard files on this Mac (read-only: never writes PAUSED,
+    auditor_state.json or the purposes log). Same shape as the outreach job's status.json."""
+    os.environ["SKILLMAXX_GUARD_STATE"] = str(guard_state)
+    os.environ.setdefault("SKILLMAXX_OUTREACH_HOST", "mac")
+    import guardlib  # noqa: E402  (reads SKILLMAXX_GUARD_STATE at call time)
+    doc = guardlib.combined_status(now)
+    doc["source"] = "mac outreach"
+    return doc
+
+
+def mac_selftest(state: Path, now: datetime, launchctl_runner=None, run: bool = True) -> dict:
+    """Daily self-test on the Mac for the email and social rules. Returns the latest reports.
+    With run=False it only reads the last heartbeat each side wrote (no tick)."""
     out = {}
     for name, cfg_file in (("email", "sendguard.json"), ("social", "social.json")):
         d = state / name
-        cfg = load_config(GROWTH, path=GROWTH / "guard" / cfg_file,
-                          overrides={"state_dir": str(d), "status_path": str(d / "mac-status.json"),
-                                     "jobs": mac_jobs() if name == "email" else {}})
-        tick(cfg=cfg, launchctl_runner=launchctl_runner, now=now)
+        if run:
+            cfg = load_config(GROWTH, path=GROWTH / "guard" / cfg_file,
+                              overrides={"state_dir": str(d), "status_path": str(d / "mac-status.json"),
+                                         "jobs": mac_jobs() if name == "email" else {}})
+            tick(cfg=cfg, launchctl_runner=launchctl_runner, now=now)
         out[name] = _read(d / "heartbeat_last.json")
     os.environ.pop("SENDGUARD_READONLY", None)
     return out
@@ -130,14 +146,22 @@ def main(argv=None) -> int:
     ap.add_argument("--mac-outreach-status", default="")
     ap.add_argument("--out", required=True)
     ap.add_argument("--state", required=True)
+    ap.add_argument("--live-guard-state", default="", help="rebuild the Mac outreach status from this guard dir")
+    ap.add_argument("--skip-selftest", action="store_true")
     a = ap.parse_args(argv)
     now = datetime.now(ET)
     state = Path(a.state).expanduser()
     try:
-        mac = mac_selftest(state, now)
+        mac = mac_selftest(state, now, run=not a.skip_selftest)
     except Exception as exc:
         mac = {"email": {"time_et": "", "problems": [f"self-test error: {type(exc).__name__}"]}}
-    box = pick_status(_read(a.box_status), _read(a.mac_outreach_status) if a.mac_outreach_status else {})
+    mac_out = _read(a.mac_outreach_status) if a.mac_outreach_status else {}
+    if a.live_guard_state:
+        try:
+            mac_out = live_status(Path(a.live_guard_state).expanduser(), now)
+        except Exception:
+            pass  # fall back to the outreach job's own status.json
+    box = pick_status(_read(a.box_status), mac_out)
     doc = merge(box, mac, now)
     out = Path(a.out).expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)

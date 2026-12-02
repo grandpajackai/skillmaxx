@@ -542,6 +542,42 @@ class MacStatusTests(unittest.TestCase):
         self.assertIn("should be on but is off", doc["line"])
         self.assertFalse(guardlib.email_gate().pause.is_paused())  # the Mac never touches the box pause
 
+    def test_hq_file_follows_the_live_guard_not_a_stale_status(self):
+        """HQ must show ok once PAUSED is gone, and tripped again if it comes back, with no auditor/work changes."""
+        import send_guard_mac as mac
+        fresh_state()
+        hq = Path(tempfile.mkdtemp(dir=TMP))
+        stale = hq / "outreach-status.json"
+        stale.write_text(json.dumps({"name": "SkillMaxx sponsor email", "state": "tripped", "paused": True,
+                                     "paused_by": "auto", "pause_reason": "old", "updated_et": "2026-12-02 15:30:03"}))
+        args = ["--box-status", str(hq / "box.json"), "--mac-outreach-status", str(stale),
+                "--live-guard-state", os.environ["SKILLMAXX_GUARD_STATE"], "--skip-selftest",
+                "--out", str(hq / "send-guard.json"), "--state", str(hq / "state")]
+        auditor = Path(os.environ["SKILLMAXX_GUARD_STATE"]) / "email" / "auditor_state.json"
+        before = auditor.read_bytes() if auditor.exists() else None
+        self.assertEqual(mac.main(args), 0)
+        doc = json.loads((hq / "send-guard.json").read_text())
+        self.assertNotEqual(doc["state"], "tripped"); self.assertFalse(doc["paused"])
+        self.assertEqual(doc["source"], "mac outreach")
+        guardlib.email_gate().pause.trip("test trip")
+        mac.main(args)
+        again = json.loads((hq / "send-guard.json").read_text())
+        self.assertTrue(again["paused"]); self.assertEqual(again["state"], "tripped")
+        self.assertEqual(auditor.read_bytes() if auditor.exists() else None, before)
+
+    def test_run_day_mirrors_hq_status_on_a_queue_empty_run(self):
+        fresh_state()
+        hq = Path(tempfile.mkdtemp(dir=TMP))
+        sent = Path(tempfile.mkdtemp(dir=TMP))
+        with mock.patch.dict(os.environ, {"SKILLMAXX_HQ_MIRROR": "1", "SKILLMAXX_HQ_DIR": str(hq)}), \
+                mock.patch.object(run_day, "SENT_DIR", sent), mock.patch.object(run_day, "REPO_SENT_DIR", sent), \
+                mock.patch.object(run_day, "load_queue", lambda day: (Path(TMP), [], [])), \
+                mock.patch.object(run_day, "PIPELINE", Path(TMP) / "no-pipeline.csv"), \
+                mock.patch.object(lib, "now_et", lambda: MON_10):
+            run_day.main(["--date", "2026-11-30", "--no-tick"])
+        self.assertTrue((hq / "send-guard.json").is_file())
+        self.assertNotIn("@", (hq / "send-guard.json").read_text())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

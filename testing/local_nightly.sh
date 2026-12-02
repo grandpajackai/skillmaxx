@@ -154,6 +154,7 @@ send_guard_sync() {
     rm -f "$box.tmp"
   fi
   "$py" "$helper" --box-status "$box" --mac-outreach-status "$STATE/outreach-state/status.json" \
+    --live-guard-state "${SKILLMAXX_GUARD_STATE:-$HOME/.skillmaxx-guard}" \
     --out "$STATE/send-guard.json" --state "$STATE/send-guard-state" || true
   return 0
 }

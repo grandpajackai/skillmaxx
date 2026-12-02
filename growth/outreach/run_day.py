@@ -508,7 +508,34 @@ def rank_jobs(jobs: list) -> list:
     return sorted(jobs, key=lambda x: order.get(guardlib.inbox_class(x[1]), 2))
 
 
+def mirror_hq_status() -> str:
+    """Copy the LIVE guard state to the file Brandon HQ reads (~/.local/share/skillmaxx/send-guard.json) so a
+    cleared pause or a fresh trip shows within one run, even on queue-empty and outside-window runs.
+    Read-only on the guard (never touches PAUSED, auditor_state.json or work/); never sends; never raises."""
+    if sys.platform != "darwin" and os.environ.get("SKILLMAXX_HQ_MIRROR") != "1":
+        return "skipped (not a Mac)"
+    try:
+        base = Path(os.environ.get("SKILLMAXX_HQ_DIR") or "~/.local/share/skillmaxx").expanduser()
+        sys.path.insert(0, str(HERE.parent / "scripts"))
+        import send_guard_mac
+        guard = os.environ.get("SKILLMAXX_GUARD_STATE") or "~/.skillmaxx-guard"
+        rc = send_guard_mac.main(["--box-status", str(base / "send-guard-box.json"),
+                                  "--live-guard-state", guard, "--skip-selftest",
+                                  "--out", str(base / "send-guard.json"), "--state", str(base / "send-guard-state")])
+        return f"rc={rc}"
+    except BaseException as exc:  # never let the HQ copy break or mask a run
+        return f"error {type(exc).__name__}"
+
+
 def main(argv=None):
+    try:
+        return _main(argv)
+    finally:
+        if "--dry-run" not in (argv if argv is not None else sys.argv[1:]):
+            print(json.dumps({"hq_status_mirror": mirror_hq_status()}), flush=True)
+
+
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--date", default=dt.datetime.now(ET).strftime("%Y-%m-%d"))
     ap.add_argument("--dry-run", action="store_true")
