@@ -579,5 +579,62 @@ class MacStatusTests(unittest.TestCase):
         self.assertNotIn("@", (hq / "send-guard.json").read_text())
 
 
+class IntakeDigestTests(unittest.TestCase):
+    """The Mac daily intake digest: GET only, no deletes, no addresses, listing forms are digest-only."""
+
+    def fake_opener(self, seen):
+        recs = [
+            {"id": "smx_" + "a" * 20, "kind": "skill", "receivedAt": "2026-12-02T10:09:00.000Z", "page": "/submit/",
+             "fields": {"name": "govisit-search-places", "source_url": "https://github.com/govisit/skills/x", "email": "dev@example.com"}},
+            {"id": "smx_" + "b" * 20, "kind": "sponsor-inquiry", "receivedAt": "2026-12-02T11:00:00.000Z", "page": "/advertise/",
+             "fields": {"email": "ceo@example.com", "ad_type": "Featured slot ($29 for 1 month founding)", "company": "Acme"}},
+        ]
+
+        class R:
+            def __init__(self, body): self.body = body
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return self.body
+
+        def opener(req, timeout=0):
+            seen.append((req.get_method(), req.full_url))
+            return R(json.dumps({"ok": True, "received": False, "submissions": recs}).encode())
+        return opener
+
+    def test_summary_get_only_no_addresses_and_state(self):
+        import intake_digest as dg
+        d = Path(tempfile.mkdtemp(dir=TMP))
+        envf = d / "intake.env"; envf.write_text("INTAKE_READ_TOKEN=tok-not-real\n")
+        calls = []
+        out = d / "out"
+        args = ["--env", str(envf), "--out-dir", str(out)]
+        self.assertEqual(dg.main(args + ["--dry-run"], opener=self.fake_opener(calls), now=MON_10), 0)
+        self.assertFalse(out.exists())                      # dry run writes nothing
+        self.assertEqual(dg.main(args, opener=self.fake_opener(calls), now=MON_10), 0)
+        self.assertTrue(all(m == "GET" and u.endswith("/inbox") for m, u in calls))  # never DELETE
+        latest = json.loads((out / "latest.json").read_text())
+        self.assertEqual((latest["pending_total"], latest["pending_digest_only"], latest["new_since_last_digest"]), (2, 1, 2))
+        self.assertEqual(latest["by_kind"], {"skill": 1, "sponsor-inquiry": 1})
+        blob = (out / "latest.json").read_text() + (out / "2026-11-30.md").read_text()
+        self.assertNotIn("@", blob); self.assertNotIn("tok-not-real", blob)
+        self.assertEqual(dg.main(args, opener=self.fake_opener(calls), now=MON_10), 0)  # second run: nothing new
+        self.assertEqual(json.loads((out / "latest.json").read_text())["new_since_last_digest"], 0)
+
+    def test_unreadable_worker_is_reported_not_raised(self):
+        import intake_digest as dg
+        d = Path(tempfile.mkdtemp(dir=TMP))
+        self.assertEqual(dg.main(["--env", str(d / "none.env"), "--out-dir", str(d / "o")], now=MON_10), 2)
+        self.assertFalse(json.loads((d / "o" / "latest.json").read_text())["ok"])
+
+    def test_launchagent_template_is_daily_8am_and_readonly(self):
+        import plistlib
+        t = (Path(__file__).resolve().parent.parent / "scripts" / "com.gilventures.skillmaxx.intake-digest.plist.template").read_text()
+        pl = plistlib.loads(t.replace("__HOME__", "/Users/x").encode())
+        self.assertEqual(pl["Label"], "com.gilventures.skillmaxx.intake-digest")
+        self.assertEqual(pl["StartCalendarInterval"], {"Hour": 8, "Minute": 0})
+        for bad in ("SKILLMAXX_PRODUCTION", "SKILLMAXX_ALLOW_PUSH", "WEBHOOK", "DELETE"):
+            self.assertNotIn(bad, t)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -27,3 +27,15 @@ Do this only if signup stays on the free plan and does not ask for a card. Limit
 ## Not production
 
 `node --test intake/contract.test.mjs intake/worker.test.mjs` uses an in-memory KV. `node intake/browser.check.mjs` (after `npx @11ty/eleventy`; set `ARTIFACTS_DIR` to save screenshots elsewhere) mocks `fetch`. Neither contacts Cloudflare or sends mail.
+
+## Who gets alerted (2026-12-02)
+
+The worker itself sends nothing. New records are noticed by the box watcher (`/home/box/skillmaxx-watch/watch.py`, outside this repo, polls `GET /inbox` every 5 minutes):
+
+| Record | Goes to |
+|---|---|
+| `sponsor-inquiry`, `sponsor-assets`, any unknown form kind | Grok alert webhook (routine `skillmaxx-inbox-reply-alert`), one POST per record |
+| `skill` (listing submissions) | No webhook. Marked seen by the watcher; reported once a day by the Mac job `com.gilventures.skillmaxx.intake-digest` (8 AM ET, `growth/scripts/intake_digest.py`, GET only, never deletes) into `~/.local/share/skillmaxx/intake-digest/latest.json` and `YYYY-MM-DD.md`, plus a local notification |
+| Sponsor inbox replies, watcher errors, nightly failures, `intake-health`, `newsletter_missing` | Grok alert webhook (unchanged) |
+
+The Mac needs the read token in `~/.skillmaxx-secrets/intake.env` (mode 600). Install/uninstall: `growth/scripts/intake_digest.sh install|uninstall|dry-run`.
