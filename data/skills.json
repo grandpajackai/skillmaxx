@@ -13982,6 +13982,45 @@
       "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
     },
     {
+      "slug": "snyk",
+      "name": "Snyk Studio MCP",
+      "description": "Local MCP server included in the Snyk CLI. It gives MCP-enabled coding agents Snyk security tools so they can scan code, open-source dependencies, and configurations in the current project and retrieve the findings. Official setup uses the Snyk CLI (1.1307.4 or later) and `snyk auth`.",
+      "source_url": "https://github.com/snyk/studio-mcp",
+      "category": "security",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add Snyk -- snyk mcp -t stdio",
+        "codex": "codex mcp add Snyk -- snyk mcp -t stdio",
+        "grok_build": "grok mcp add Snyk -- snyk mcp -t stdio",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"Snyk\":{\"command\":\"snyk\",\"args\":[\"mcp\",\"-t\",\"stdio\"]}}}",
+        "pi": "pi mcp add Snyk -- snyk mcp -t stdio"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/quickstart-guides/claude-code-guide",
+        "codex": "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/quickstart-guides/codex-cli-guide",
+        "grok_build": null,
+        "cursor": "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/quickstart-guides/cursor-guide",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/snyk/studio-mcp",
+        "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio",
+        "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/quickstart-guides/claude-code-guide",
+        "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/quickstart-guides/cursor-guide",
+        "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/quickstart-guides/codex-cli-guide",
+        "https://snyk.io/"
+      ],
+      "listing_url": "https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio",
+      "notes": "The MCP server is part of the Snyk CLI, not a hosted remote endpoint (official docs: \"Snyk Studio does not provide a hosted remote scanning MCP server\"). Official local setup for Claude Code, Cursor, and Codex is: install Snyk CLI 1.1307.4 or later, run `snyk auth` (browser login to a Snyk account), then `snyk studio install --experimental --ade=claude` (or `cursor` / `codex`), which also installs Studio hooks and related components. The MCP-only command documented for manual client config is `snyk mcp -t stdio` (docs show an absolute path to the CLI binary; official server name is Snyk). Grok Build and Pi are not in the official Studio installer matrix, so compatibility stays unknown and those install lines follow the same local stdio pattern used for other MCP listings. A Snyk account is required (`snyk auth`); our keyless sandbox has no Snyk account, so nightly install tests will likely show needs-key (and will fail earlier if the Snyk CLI is not installed in the sandbox). Added after Liran Tal (Head of Developer Relations & Community, Snyk) pointed Brandon at snyk/studio-mcp on LinkedIn, Nov 17 2026."
+    },
+    {
       "slug": "sonarqube",
       "name": "SonarQube",
       "description": "Automatically enforce SonarQube code quality and security in the agent coding loop — 7,000+ rules, secrets scanning, agentic analysis, and quality gates across 40+ languages. PostToolUse hooks run analysis after every file edit. Pre-tool secrets scanning prevents 450+ patterns from reaching the LLM.",
