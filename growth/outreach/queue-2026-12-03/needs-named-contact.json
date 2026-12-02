@@ -1,0 +1,101 @@
+{
+ "_doc": "Follow-ups due through 2026-12-03 that the send guard will drop (shared inbox, not a person and not an allowed partnerships@/collaborations@-style role inbox). Listed here so they are not silently skipped. To send one, find a named published contact or a published role inbox on the company's own site; never guess an address. This file is documentation only; run_day.py loads fu.json and jobs.json, not this file.",
+ "rows": [
+  [
+   "Northflank",
+   "contact@northflank.com",
+   "2026-12-01",
+   "held: contact@ is blocked"
+  ],
+  [
+   "Dagger",
+   "contact@dagger.io",
+   "2026-12-01",
+   "held: contact@ is blocked"
+  ],
+  [
+   "QA Wolf",
+   "hello@qawolf.com",
+   "2026-12-01",
+   "held: hello@ is blocked"
+  ],
+  [
+   "Namespace",
+   "sales@namespace.so",
+   "2026-12-01",
+   "held: sales@ is blocked"
+  ],
+  [
+   "Apidog",
+   "sales@apidog.com",
+   "2026-12-01",
+   "held: sales@ is blocked"
+  ],
+  [
+   "Cursor",
+   "hi@cursor.com",
+   "2026-12-01",
+   "held: hi@ is blocked"
+  ],
+  [
+   "Windsurf",
+   "hello@windsurf.com",
+   "2026-12-01",
+   "held: hello@ is blocked"
+  ],
+  [
+   "PromptLayer",
+   "sales@promptlayer.com",
+   "2026-12-01",
+   "held: sales@ is blocked"
+  ],
+  [
+   "Steel",
+   "sales@steel.dev",
+   "2026-12-01",
+   "held: sales@ is blocked"
+  ],
+  [
+   "Zed",
+   "hi@zed.dev",
+   "2026-12-01",
+   "held: hi@ is blocked"
+  ],
+  [
+   "Glean",
+   "hello@glean.com",
+   "2026-12-01",
+   "held: hello@ is blocked"
+  ],
+  [
+   "SigNoz",
+   "hello@signoz.io",
+   "2026-12-01",
+   "held: hello@ is blocked"
+  ],
+  [
+   "Superblocks",
+   "contact@superblocks.com",
+   "2026-12-02",
+   "held: contact@ is blocked"
+  ],
+  [
+   "Appsmith",
+   "sales@appsmith.com",
+   "2026-12-03",
+   "held: sales@ is blocked"
+  ],
+  [
+   "Budibase",
+   "sales@budibase.com",
+   "2026-12-03",
+   "held: sales@ is blocked"
+  ],
+  [
+   "ToolJet",
+   "hello@tooljet.com",
+   "2026-12-03",
+   "held: hello@ is blocked"
+  ]
+ ]
+}
