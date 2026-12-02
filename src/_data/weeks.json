@@ -4,8 +4,8 @@
   "start": "2026-11-30",
   "end": "2026-12-06",
   "first": "2026-11-30",
-  "last": "2026-12-01",
-  "runs": 2,
+  "last": "2026-12-02",
+  "runs": 3,
   "trend": [
    {
     "date": "2026-11-30",
@@ -22,56 +22,69 @@
     "total": 1094,
     "needs_key": 28,
     "rate": 85.7
+   },
+   {
+    "date": "2026-12-02",
+    "pass": 1022,
+    "tested": 1166,
+    "total": 1194,
+    "needs_key": 28,
+    "rate": 87.7
    }
   ],
   "ranking": [
    {
     "agent": "claude_code",
     "name": "Claude Code",
-    "pass": 684,
-    "tested": 742,
-    "rate": 92.2,
-    "flaky": 9,
-    "needs_key": 12
+    "pass": 1051,
+    "tested": 1133,
+    "rate": 92.8,
+    "flaky": 12,
+    "needs_key": 18
    },
    {
     "agent": "grok_build",
     "name": "Grok Build",
-    "pass": 705,
-    "tested": 768,
-    "rate": 91.8,
-    "flaky": 13,
-    "needs_key": 10
+    "pass": 1081,
+    "tested": 1172,
+    "rate": 92.2,
+    "flaky": 18,
+    "needs_key": 15
    },
    {
     "agent": "codex",
     "name": "Codex",
-    "pass": 193,
-    "tested": 238,
-    "rate": 81.1,
-    "flaky": 2,
-    "needs_key": 12
+    "pass": 311,
+    "tested": 377,
+    "rate": 82.5,
+    "flaky": 4,
+    "needs_key": 18
    },
    {
     "agent": "cursor",
     "name": "Cursor",
-    "pass": 68,
-    "tested": 108,
-    "rate": 63.0,
-    "flaky": 1,
-    "needs_key": 12
+    "pass": 123,
+    "tested": 182,
+    "rate": 67.6,
+    "flaky": 2,
+    "needs_key": 18
    },
    {
     "agent": "pi",
     "name": "Pi",
-    "pass": 171,
-    "tested": 276,
-    "rate": 62.0,
+    "pass": 277,
+    "tested": 434,
+    "rate": 63.8,
     "flaky": 0,
-    "needs_key": 10
+    "needs_key": 15
    }
   ],
   "fixed": [
+   {
+    "slug": "putervision-vision-memory-mcp",
+    "name": "@putervision/vision-memory-mcp",
+    "n": 2
+   },
    {
     "slug": "benborla29-mcp-server-mysql",
     "name": "@benborla29/mcp-server-mysql",
@@ -86,9 +99,19 @@
     "slug": "rigour-labs-mcp",
     "name": "@rigour-labs/mcp",
     "n": 1
+   },
+   {
+    "slug": "next-ai-drawio-mcp-server",
+    "name": "@next-ai-drawio/mcp-server",
+    "n": 1
    }
   ],
   "broke": [
+   {
+    "slug": "convex",
+    "name": "Convex",
+    "n": 2
+   },
    {
     "slug": "benborla29-mcp-server-mysql",
     "name": "@benborla29/mcp-server-mysql",
@@ -99,7 +122,7 @@
    {
     "slug": "hyperframes",
     "name": "Hyperframes",
-    "n": 3
+    "n": 4
    },
    {
     "slug": "korean-law-mcp",
@@ -107,24 +130,24 @@
     "n": 3
    },
    {
-    "slug": "4sh-ui-kit",
-    "name": "@4sh/ui-kit",
-    "n": 2
-   },
-   {
-    "slug": "mozilla-firefox-devtools-mcp",
-    "name": "@mozilla/firefox-devtools-mcp",
-    "n": 1
+    "slug": "cyanheads-pubmed-mcp-server",
+    "name": "@cyanheads/pubmed-mcp-server",
+    "n": 3
    },
    {
     "slug": "rigour-labs-mcp",
     "name": "@rigour-labs/mcp",
-    "n": 1
+    "n": 2
+   },
+   {
+    "slug": "crowdsec",
+    "name": "Crowdsec",
+    "n": 2
    }
   ],
-  "fixed_n": 3,
-  "broke_n": 1,
-  "flaky_n": 20,
+  "fixed_n": 7,
+  "broke_n": 3,
+  "flaky_n": 25,
   "needs_key": 28,
   "standout": {
    "slug": "mcp-time",
@@ -141,7 +164,7 @@
    "stars": 91859
   },
   "version_changes": [],
-  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-11-30 85.1%, 2026-12-01 85.7%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">88%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">80%</text><path d=\"M34.0,72.3 L526.0,63.5\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"72.3\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"63.3\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">11-30</text><circle cx=\"526.0\" cy=\"63.5\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"54.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.7%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-01</text></svg>",
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-11-30 85.1%, 2026-12-01 85.7%, 2026-12-02 87.7%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">80%</text><path d=\"M34.0,87.7 L280.0,80.7 L526.0,57.3\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"87.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"78.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">11-30</text><circle cx=\"280.0\" cy=\"80.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"71.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.7%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-01</text><circle cx=\"526.0\" cy=\"57.3\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"48.3\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">87.7%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-02</text></svg>",
   "baseline_start": null,
   "no_valid_run": []
  },
