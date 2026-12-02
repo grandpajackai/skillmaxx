@@ -1,0 +1,5 @@
+Cursor is now Grok Build (@grok, Nov 30). The old Grok Build terminal agent is now Grok Build TUI.
+
+Our nightly reports still list them as Cursor and Grok Build. Last night: Cursor passed 34/60 add-on installs, Grok Build TUI 353/389.
+
+https://skillmaxx.gilventures.ai/reports/2026-12-01/

@@ -1,0 +1,12 @@
+Cursor is now Grok Build.
+
+On Nov 30, the Cursor desktop app was rebranded as Grok Build. The terminal coding agent that used to be called Grok Build carries on as Grok Build TUI.
+
+What it means if you install skills, plugins and MCP servers:
+• Our nightly reports still list the two separately, as "Cursor" and "Grok Build" (the terminal agent).
+• In last night's run, Cursor passed 34 of 60 add-on installs and Grok Build TUI passed 353 of 389.
+• Across all five agents we test (Claude Code, Codex, Grok Build, Cursor and Pi), 914 of 1,094 installs passed.
+
+Full per-add-on results: https://skillmaxx.gilventures.ai/reports/2026-12-01/
+
+Already using the new Grok Build desktop app? Tell us which add-ons you want us to test in it.
