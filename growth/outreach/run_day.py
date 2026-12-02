@@ -388,6 +388,25 @@ def _msg_time(m: dict, now: dt.datetime | None = None) -> dt.datetime | None:
     return None
 
 
+def purpose_for_sent(rec: dict | None, subject: str = "", body: str = "") -> str:
+    """Purpose the auditor should apply to a message already in Sent.
+
+    When this host recorded the send, use that purpose. When the record is missing
+    (the other host sent it), a Re:/Fwd: subject or a quoted reply-chain in the
+    Sent copy is a follow-up, which may include thread quotes. Defaulting those
+    to outreach_first false-trips quoted_text (Mac pause on 2026-12-01).
+    """
+    if rec and rec.get("purpose"):
+        return rec["purpose"]
+    subj = (subject or "").strip()
+    if subj.lower().startswith(("re:", "fw:", "fwd:")):
+        return "outreach_followup"
+    from sendguard.rules import QUOTE_RE
+    if body and QUOTE_RE.search(body):
+        return "outreach_followup"
+    return "outreach_first"
+
+
 def _purpose_index(state_dir: Path) -> tuple[dict, dict]:
     by_mid, by_key = {}, {}
     f = Path(state_dir) / "purposes.jsonl"
@@ -418,11 +437,11 @@ def make_fetch_sent(cfg):
             to = html.unescape(m.get("toAddress") or "")
             subj = html.unescape(m.get("subject") or "")
             rec = by_mid.get(str(m.get("messageId"))) or by_key.get((sha(addr_of(to)), sha(norm_subject(subj))))
-            purpose = (rec or {}).get("purpose") or "outreach_first"  # not sent through the gate: strictest
             try:
                 body = _html_text(z.content(m["folderId"], m["messageId"]))
             except BaseException:
                 body = ""
+            purpose = purpose_for_sent(rec, subj, body)
             msg = {"id": str(m.get("messageId")), "sent_at": t.isoformat(), "purpose": purpose, "to": to,
                    "subject": subj, "body": body}
             if rec and rec.get("approved") and purpose == "approved_oneoff":

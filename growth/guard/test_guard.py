@@ -240,9 +240,9 @@ class AuditorTests(unittest.TestCase):
         fresh_state()
         self.cfg = guardlib.email_config(inject_postal=False)
 
-    def _sent(self, to, body, minutes=0):
+    def _sent(self, to, body, minutes=0, subject="A founding sponsor slot"):
         t = MON_10 + dt.timedelta(minutes=minutes)
-        return {"messageId": f"s{minutes}", "folderId": "f", "toAddress": to, "subject": "A founding sponsor slot",
+        return {"messageId": f"s{minutes}", "folderId": "f", "toAddress": to, "subject": subject,
                 "sentDateInGMT": str(int(t.timestamp() * 1000)), "_body": body}
 
     def _audit(self, sent, inbox=()):
@@ -308,6 +308,25 @@ class AuditorTests(unittest.TestCase):
         self.assertNotIn("@", out.read_text())
         self.assertIn(doc["state"], {"tripped", "paused", "warn", "not_run", "ok"})
         self.assertIn("social", doc)
+
+
+    def test_purpose_for_sent_infers_followup_from_reply_markers(self):
+        self.assertEqual(run_day.purpose_for_sent({"purpose": "outreach_final"}, "Re: hi", ""), "outreach_final")
+        self.assertEqual(run_day.purpose_for_sent(None, "A founding sponsor slot", pitch()), "outreach_first")
+        self.assertEqual(run_day.purpose_for_sent(None, "Re: A founding sponsor slot", pitch()), "outreach_followup")
+        self.assertEqual(run_day.purpose_for_sent(None, "FWD: A founding sponsor slot", pitch()), "outreach_followup")
+        quoted = pitch() + "\nOn Fri, Nov 20, 2026 at 4:06 AM Brandon at SkillMaxx <skillmaxx@gilventures.ai> wrote:\n"
+        self.assertEqual(run_day.purpose_for_sent(None, "A founding sponsor slot", quoted), "outreach_followup")
+
+    def test_sent_reply_with_quoted_thread_does_not_trip_without_purpose_row(self):
+        """Dec 1 Mac false pause: box sent an in-thread follow-up; Mac purposes.jsonl was empty,
+        so the auditor defaulted to outreach_first and tripped on Zoho's quoted thread."""
+        body = pitch() + "\nOn Fri, Nov 20, 2026 at 4:06 AM Brandon at SkillMaxx <skillmaxx@gilventures.ai> wrote:\nHi Kinde team,"
+        m = self._sent("andre@example.com", body.replace("\n", "<br>"), subject="Re: auth setup is where our agent installs stall")
+        rep = self._audit([m])
+        self.assertEqual(rep["checked"], 1)
+        self.assertFalse(rep["tripped"], rep)
+        self.assertFalse(guardlib.email_gate().pause.is_paused())
 
 
 class PacingAndLockTests(unittest.TestCase):
