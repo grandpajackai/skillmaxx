@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SkillMaxx daily intake digest on Brandon's Mac. Read-only: one GET /inbox, writes a report under
+     ~/.local/share/skillmaxx/intake-digest and shows a local notification. Sends no email, never deletes,
+     never calls the Grok webhook. Daily 8:00 AM Mac local time (must be America/New_York).
+     Installed with `growth/scripts/intake_digest.sh install`. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.gilventures.skillmaxx.intake-digest</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>python3</string>
+    <string>__HOME__/.local/share/skillmaxx/intake-digest-bin/intake_digest.py</string>
+    <string>--notify</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key><string>__HOME__</string>
+    <key>PYTHONDONTWRITEBYTECODE</key><string>1</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+  <key>RunAtLoad</key><false/>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>__HOME__/.local/share/skillmaxx/logs/intake-digest-launchd.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/.local/share/skillmaxx/logs/intake-digest-launchd.log</string>
+</dict>
+</plist>
