@@ -4,8 +4,8 @@
   "start": "2026-11-30",
   "end": "2026-12-06",
   "first": "2026-11-30",
-  "last": "2026-12-02",
-  "runs": 3,
+  "last": "2026-12-03",
+  "runs": 4,
   "trend": [
    {
     "date": "2026-11-30",
@@ -30,56 +30,74 @@
     "total": 1194,
     "needs_key": 28,
     "rate": 87.7
+   },
+   {
+    "date": "2026-12-03",
+    "pass": 1068,
+    "tested": 1215,
+    "total": 1243,
+    "needs_key": 28,
+    "rate": 87.9
    }
   ],
   "ranking": [
    {
     "agent": "claude_code",
     "name": "Claude Code",
-    "pass": 1051,
-    "tested": 1133,
-    "rate": 92.8,
-    "flaky": 12,
-    "needs_key": 18
+    "pass": 1428,
+    "tested": 1535,
+    "rate": 93.0,
+    "flaky": 15,
+    "needs_key": 24
    },
    {
     "agent": "grok_build",
     "name": "Grok Build",
-    "pass": 1081,
-    "tested": 1172,
-    "rate": 92.2,
-    "flaky": 18,
-    "needs_key": 15
+    "pass": 1465,
+    "tested": 1584,
+    "rate": 92.5,
+    "flaky": 20,
+    "needs_key": 20
    },
    {
     "agent": "codex",
     "name": "Codex",
-    "pass": 311,
-    "tested": 377,
-    "rate": 82.5,
-    "flaky": 4,
-    "needs_key": 18
+    "pass": 439,
+    "tested": 527,
+    "rate": 83.3,
+    "flaky": 7,
+    "needs_key": 24
    },
    {
     "agent": "cursor",
     "name": "Cursor",
-    "pass": 123,
-    "tested": 182,
-    "rate": 67.6,
-    "flaky": 2,
-    "needs_key": 18
+    "pass": 188,
+    "tested": 267,
+    "rate": 70.4,
+    "flaky": 4,
+    "needs_key": 24
    },
    {
     "agent": "pi",
     "name": "Pi",
-    "pass": 277,
-    "tested": 434,
-    "rate": 63.8,
-    "flaky": 0,
-    "needs_key": 15
+    "pass": 391,
+    "tested": 600,
+    "rate": 65.2,
+    "flaky": 1,
+    "needs_key": 20
    }
   ],
   "fixed": [
+   {
+    "slug": "rigour-labs-mcp",
+    "name": "@rigour-labs/mcp",
+    "n": 2
+   },
+   {
+    "slug": "next-ai-drawio-mcp-server",
+    "name": "@next-ai-drawio/mcp-server",
+    "n": 2
+   },
    {
     "slug": "putervision-vision-memory-mcp",
     "name": "@putervision/vision-memory-mcp",
@@ -93,16 +111,6 @@
    {
     "slug": "cyanheads-pubmed-mcp-server",
     "name": "@cyanheads/pubmed-mcp-server",
-    "n": 1
-   },
-   {
-    "slug": "rigour-labs-mcp",
-    "name": "@rigour-labs/mcp",
-    "n": 1
-   },
-   {
-    "slug": "next-ai-drawio-mcp-server",
-    "name": "@next-ai-drawio/mcp-server",
     "n": 1
    }
   ],
@@ -122,7 +130,17 @@
    {
     "slug": "hyperframes",
     "name": "Hyperframes",
-    "n": 4
+    "n": 5
+   },
+   {
+    "slug": "mcp-local-rag",
+    "name": "mcp-local-rag",
+    "n": 5
+   },
+   {
+    "slug": "rigour-labs-mcp",
+    "name": "@rigour-labs/mcp",
+    "n": 3
    },
    {
     "slug": "korean-law-mcp",
@@ -133,21 +151,11 @@
     "slug": "cyanheads-pubmed-mcp-server",
     "name": "@cyanheads/pubmed-mcp-server",
     "n": 3
-   },
-   {
-    "slug": "rigour-labs-mcp",
-    "name": "@rigour-labs/mcp",
-    "n": 2
-   },
-   {
-    "slug": "crowdsec",
-    "name": "Crowdsec",
-    "n": 2
    }
   ],
-  "fixed_n": 7,
+  "fixed_n": 9,
   "broke_n": 3,
-  "flaky_n": 25,
+  "flaky_n": 27,
   "needs_key": 28,
   "standout": {
    "slug": "mcp-time",
@@ -164,7 +172,7 @@
    "stars": 91859
   },
   "version_changes": [],
-  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-11-30 85.1%, 2026-12-01 85.7%, 2026-12-02 87.7%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">80%</text><path d=\"M34.0,87.7 L280.0,80.7 L526.0,57.3\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"87.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"78.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">11-30</text><circle cx=\"280.0\" cy=\"80.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"71.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.7%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-01</text><circle cx=\"526.0\" cy=\"57.3\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"48.3\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">87.7%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-02</text></svg>",
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-11-30 85.1%, 2026-12-01 85.7%, 2026-12-02 87.7%, 2026-12-03 87.9%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">80%</text><path d=\"M34.0,88.9 L198.0,82.0 L362.0,59.1 L526.0,56.9\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"88.9\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"79.9\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">11-30</text><circle cx=\"198.0\" cy=\"82.0\" r=\"4\" fill=\"#22c55e\"/><text x=\"198.0\" y=\"73.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">85.7%</text><text x=\"198.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-01</text><circle cx=\"362.0\" cy=\"59.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"362.0\" y=\"50.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">87.7%</text><text x=\"362.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-02</text><circle cx=\"526.0\" cy=\"56.9\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"47.9\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">87.9%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-03</text></svg>",
   "baseline_start": null,
   "no_valid_run": []
  },
