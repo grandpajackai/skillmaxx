@@ -14,6 +14,17 @@ existing approval rules). No LLM, stdlib only, keyless reads, **never posts, fol
 | `bluesky` | skillmaxx-bluesky-community (Mon/Thu 1:00 PM) | box loop | 12:40 Mon/Thu | `/home/box/skillmaxx-prep/out/DATE/bluesky.md` |
 | `recap` | skillmaxx-sunday-recap (Sun 6:00 PM) | Mac (in the Sunday data PR) + box loop | Mac ~3 AM Sun · box 17:40 Sun | `growth/weekly/recap-prep-DATE.md` · `/home/box/skillmaxx-prep/out/DATE/recap.md` |
 
+## Mac LaunchAgents (no Grok wake)
+
+Two weekly jobs now also write a local copy plus a macOS notification, so the matching Grok routines can be paused:
+
+| Job | LaunchAgent | When (ET) | Output |
+|---|---|---|---|
+| `recap` | `com.gilventures.skillmaxx.sunday-recap` | Sunday 6:00 PM | `~/.local/share/skillmaxx/recap/YYYY-MM-DD.md` + `latest.md` |
+| pipeline count | `com.gilventures.skillmaxx.pipeline-weekly` | Monday 8:00 AM | `~/.local/share/skillmaxx/pipeline-weekly/YYYY-MM-DD.md` + `latest.md` (counts + week-over-week; Stripe skipped unless a free local source exists) |
+
+Both fast-forward `~/.local/share/skillmaxx/outreach` (never the nightly `work/` tree), write files and a notification only, and never email, post, or call a webhook. Install: `growth/scripts/sunday_recap.sh install` and `growth/scripts/pipeline_weekly.sh install`. The Sunday/Monday data PR still commits `growth/weekly/recap-prep-DATE.md` and `growth/sponsors/briefs/pipeline-DATE.md` as before. Details: [SUNDAY-RECAP.md](../routines/SUNDAY-RECAP.md), [SPONSOR-PIPELINE-WEEKLY.md](../routines/SPONSOR-PIPELINE-WEEKLY.md).
+
 `/home/box/skillmaxx-prep/out/latest/` always holds the newest copy of each brief. Each brief's second line is
 `<!-- prep {"date": ...} -->`; routines treat a brief whose date is not today as stale and fall back.
 
