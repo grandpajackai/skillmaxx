@@ -38,7 +38,7 @@ jsonld: {"@context":"https://schema.org","@type":"WebPage","name":"SkillMaxx Med
       <li><b>5</b> coding agents tested nightly: Claude Code, Codex, Grok Build, Cursor and Pi</li>
       {% if testing.total %}<li><b>{{ testing.total }}</b> sandboxed install tests in the latest run (<b>{{ testing.pass }}</b> passing on {{ testing.runDate }}) across <b>{{ reports.length }}</b> recorded daily runs</li>{% endif %}
       <li><b>Newsletter subscribers:</b> {% if sponsorLinks.subscribers %}<b>{{ sponsorLinks.subscribers }}</b> verified Beehiiv subscribers{% else %}just launched — we'll publish the verified Beehiiv subscriber count here once available; until then real counts are shared privately with booked sponsors{% endif %}</li>
-      <li><b>Site traffic:</b> analytics are being set up, so no pageview numbers are claimed yet. Booked sponsors receive real monthly numbers (even when small).</li>
+      <li><b>Site traffic:</b> site analytics are live; ask us for current numbers. Booked sponsors receive real monthly numbers (even when small).</li>
       <li><b>Open inventory this month:</b> Featured <b>{{ featOpen }}</b> of {{ inv.featured.capacity }} · Newsletter <b>{{ nlOpen }}</b> of {{ inv.newsletter.capacity }} issue slots · Category <b>{{ catOpen }}</b> of {{ inv.category.capacity }} · Founding seats left <b>{{ sponsors.founding.cap - sponsors.founding.booked }}</b> of {{ sponsors.founding.cap }}</li>
     </ul>
   </section>
@@ -47,10 +47,6 @@ jsonld: {"@context":"https://schema.org","@type":"WebPage","name":"SkillMaxx Med
     <h2 class="h3">2. Founding sponsorship rates</h2>
     <p class="fbadge">Founding price, locked for 6 months · first 10 sponsors</p>
     <p class="muted" style="max-width:52rem;margin:0 0 12px">Because SkillMaxx is early, founding sponsors lock in low rates now while the catalog, SEO pages and newsletter grow. Featured is month-to-month (no long lock). No struck-through "regular" prices — what you see is what you pay.</p>
-    <div id="bfcm-mk" class="card static" hidden style="margin:0 0 14px;border-color:rgba(198,244,50,.5)"><p style="margin:0"><b>Black Friday, our way (Nov 27–30 ET):</b> book a Category or Newsletter founding slot by Cyber Monday and lock your rate for 12 months (not 6). Featured: $19 for December — one slot.</p></div>
-    <script>(function(){var n=Date.now();if(n>=Date.parse("2026-11-27T05:00:00Z")&&n<Date.parse("2026-12-01T05:00:00Z")){document.getElementById("bfcm-mk").hidden=false}})()</script>
-    <p class="muted" style="font-size:13px;max-width:52rem">Black Friday / Cyber Monday (Nov 27–30 ET): Category and Newsletter founding bookings lock for <b>12 months</b>. Featured for December is <b>$19</b> (normally $29) — <b>one slot, first come first served</b>; use promo code <code>BFCM-FEATURED-DEC</code> on the Featured pay-once checkout. Free December newsletter shoutout is not part of this offer.</p>
-
     <div class="tiers">
       {% for t in sponsorLinks.slots %}
       <div class="card static tier{% if t.highlight %} hl2{% endif %}">
