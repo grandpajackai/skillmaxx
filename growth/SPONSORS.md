@@ -3,7 +3,7 @@
 > **Honest numbers first.** SkillMaxx launched in October 2026. Traffic today is roughly zero, and the newsletter has just started. That's why there's **founding-sponsor pricing**: you get in cheap, early, and stay at that rate while the audience grows.
 
 ## What SkillMaxx is (in one breath)
-A free directory that **install-tests** agent skills, plugins and MCP servers in sandboxes across **Claude Code, Codex, Grok Build, Cursor and Pi**, and shows the exact install command for each agent. 424 entries, 902 sandboxed install tests (803 pass), refreshed nightly. Failures are published, not hidden.
+A free directory that **install-tests** agent skills, plugins and MCP servers in sandboxes across **Claude Code, Codex, Grok Build, Cursor and Pi**, and shows the exact install command for each agent. 464 entries, 1,243 sandboxed install tests (1,066 pass) as of the Dec 4, 2026 nightly run, refreshed nightly. Failures are published, not hidden.
 
 ## Who's here
 Developers deciding which skill or MCP server to install in their coding agent. That's the moment right before someone adopts your tool.
