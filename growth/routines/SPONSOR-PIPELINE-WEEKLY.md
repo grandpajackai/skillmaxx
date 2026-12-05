@@ -1,7 +1,22 @@
 # Routine: weekly sponsor pipeline (Mondays)
 
-**Schedule intent:** Monday ~9:00 AM America/New_York (weekday only).  
-**Budget:** $0. **Never send** email/DM without a Brandon-approved batch.
+**Schedule (Mac, free):** Monday 8:00 AM America/New_York, LaunchAgent `com.gilventures.skillmaxx.pipeline-weekly`.  
+**Budget:** $0. Writes local files and a macOS notification only. Never emails, posts, or calls a webhook.
+
+The Grok routine `skillmaxx-sponsor-pipeline-weekly` (Mon ~9:00 AM) still holds the judgment half: Stripe/Beehiiv checks, drafting a new outreach batch, and dashboard edits. The Mac job does **not** do those. Once the Mac job is installed and a test run looks right, the Grok routine can be paused if all you need is the weekly count.
+
+## What the Mac job does
+
+1. Fast-forward the existing checkout `~/.local/share/skillmaxx/outreach` (`git fetch` + ff-only merge of `origin/master`). It never touches `~/.local/share/skillmaxx/work`.
+2. Count `growth/sponsors/PIPELINE.csv` by status, and show week-over-week change against the previous Monday snapshot in `~/.local/share/skillmaxx/pipeline-weekly/week-YYYY-MM-DD.json`.
+3. Skip Stripe unless a free local source already exists (none does today: no Stripe CLI, no local charge export). This job never calls the Stripe API.
+4. Write `~/.local/share/skillmaxx/pipeline-weekly/YYYY-MM-DD.md`, `latest.md`, `latest.json`, and (Monday runs only) the week snapshot. Show a local macOS notification.
+
+Install / uninstall / dry-run: `growth/scripts/pipeline_weekly.sh install|uninstall|dry-run`. A kickstart (`launchctl kickstart gui/$(id -u)/com.gilventures.skillmaxx.pipeline-weekly`) is a one-off run of the same job.
+
+The Mac's Monday data PR (`testing/publish_nightly.sh`, ~3 AM) still commits `growth/sponsors/briefs/pipeline-DATE.md` as the public record. This LaunchAgent is the 8 AM local count so the weekly tally does not need a Grok wake.
+
+## Grok prompt (kept until that routine is paused)
 
 ## Prompt (for UpdateRoutine)
 

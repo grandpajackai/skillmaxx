@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SkillMaxx Sunday recap on Brandon's Mac. Runs prep.py recap, writes ~/.local/share/skillmaxx/recap
+     and shows a local notification. Sends no email, never posts, never calls a webhook, never deletes.
+     Sundays 6:00 PM Mac local time (must be America/New_York).
+     Installed with `growth/scripts/sunday_recap.sh install`. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.gilventures.skillmaxx.sunday-recap</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/.local/share/skillmaxx/recap-bin/sunday_recap.sh</string>
+    <string>run</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key><string>__HOME__</string>
+    <key>PYTHONDONTWRITEBYTECODE</key><string>1</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>0</integer>
+    <key>Hour</key><integer>18</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key><false/>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>__HOME__/.local/share/skillmaxx/logs/sunday-recap-launchd.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/.local/share/skillmaxx/logs/sunday-recap-launchd.log</string>
+</dict>
+</plist>
