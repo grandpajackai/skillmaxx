@@ -1,0 +1,31 @@
+Hi Andre,
+
+You asked about CPM and CPC, and I want to give you a clearer answer than I did last time.
+
+We don't sell on CPM or CPC right now. Our audience is still early — the newsletter doesn't have a public subscriber count yet, and site traffic is too small and too mixed with crawlers for a rate I'd actually stand behind. A real CPM would be pennies, and I won't invent impression numbers. We also don't have a reliable geographic breakdown yet.
+
+What we do sell are flat founding rates (first 10 sponsors). Featured is $29 for one month, month-to-month. Category is $15/month and the founding bundle is $49/month, both with the founding rate locked for 6 months if you start now. We'll move to CPM once we have metered numbers we can share.
+
+- Featured slot: $29 for one month — a labeled Sponsored card in the homepage Featured row, plus a top-of-category placement
+- Category sponsor: $15 for one month
+- Newsletter: $19 for one issue, or $59/mo for 4
+- Founding bundle: $49 for one month (Featured + Category + 1 newsletter issue; $63 if bought separately)
+
+The one I'd point you to is Featured. People come to SkillMaxx to see whether an add-on actually installs in their coding agent, and auth setup is still where those installs most often stall — which is Kinde's neighborhood. You don't need a listing on the site to take that slot.
+
+If you also want a labeled newsletter mention and a category logo, the founding bundle is the better pack. I'll be honest: the newsletter is just getting started, so Featured is the stronger first buy.
+
+You can book Featured here: https://buy.stripe.com/eVq5kDdDuaXO8oZ0YV8g001
+The bundle is here: https://buy.stripe.com/8x2cN52YQaXO8oZ8rn8g003
+Everything else is on https://skillmaxx.gilventures.ai/advertise/
+
+If none of that is a fit, a one-line "not now" is genuinely helpful.
+
+Thanks,
+Brandon
+Founder, SkillMaxx
+https://skillmaxx.gilventures.ai
+
+On Thu, 19 Nov 2026 at 6:44 PM ET Andre Selton <andre@kinde.com> wrote:
+
+Could you please share a bit more detail on your current CPM and CPC metrics, as well as the geographic distribution of your traffic?

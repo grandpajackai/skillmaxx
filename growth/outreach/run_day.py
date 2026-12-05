@@ -6,9 +6,10 @@ Usage (from the repo root or this directory):
   python3 growth/outreach/run_day.py --date 2026-11-30 --dry-run     # no lock, no Zoho, no send
 
 Queue files (optional, all in growth/outreach/queue-YYYY-MM-DD/):
-  jobs.json  — list of new pitches: [company, to, subject, name, why, source?]
-  fu.json    — list of follow-ups: [company, to]
-  plan.py    — may define NEW and FU in the same shapes if the JSON files are absent
+  jobs.json     — list of new pitches: [company, to, subject, name, why, source?]
+  fu.json       — list of follow-ups: [company, to]
+  replies.json  — explicit in-thread replies: {company, to, subject, purpose, body|body_file}
+  plan.py       — may define NEW and FU in the same shapes if the JSON files are absent
 
 Pacing (fix for the Nov 25-27 mid-sleep restarts, see growth/guard/README.md):
   * Each run sends at most one email and exits. There is no sleep inside the process;
@@ -28,7 +29,9 @@ dropped from the queue and recorded as "needs named contact". Allowed sponsor ro
 (partnerships@, collaborations@, partners@, sponsorships@...) go out after named contacts. The daily cap is 20 if
 any bounce landed in the previous 7 days, otherwise the ramp cap (max 30). Follow-ups are
 skipped when PIPELINE.csv is flagged bounced, opted-out / do-not-contact, declined, or
-replied, and when the mailbox already has a reply from that domain. At the end of every
+replied, and when the mailbox already has a reply from that domain. Explicit replies.json
+jobs are the exception: they continue an existing Sent thread (including a narrow
+exemption from the BLOCK list) and still honor opt-outs. At the end of every
 run the read-only auditor re-checks the Sent folder and bounces (sendguard.tick) and
 writes the counts-only growth/guard/status.json.
 """
@@ -64,6 +67,8 @@ SENT_DIR = Path(os.environ.get("SKILLMAXX_OUTREACH_SENT_DIR") or REPO_SENT_DIR).
 SENDER_FILE = HERE / "SENDER"
 REPO_STATUS = HERE.parent / "guard" / "status.json"
 PS = "P.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/"
+# Domains that already replied (or otherwise must not get a generic first touch or fu1 nudge).
+# Explicit replies.json jobs may continue an existing Sent thread to that domain only.
 BLOCK = ("kinde.com", "workos.com", "liveblocks.io")
 # Guard codes that mean "nothing can go out this run" (vs. a problem with one recipient).
 SYSTEMIC = {"paused", "read_only_process", "outside_window", "too_soon_after_last_send", "over_daily_cap",
@@ -137,6 +142,44 @@ def load_queue(day: str):
         if fus is None:
             fus = list(getattr(plan, "FU", []) or [])
     return qdir, jobs or [], fus or []
+
+
+def load_replies(qdir: Path) -> list:
+    """Explicit in-thread replies: [{company, to, subject, purpose, body|body_file}]."""
+    return list(load_json(qdir / "replies.json", []) or [])
+
+
+def reply_letter(item: dict, qdir: Path) -> str:
+    """Body of a replies.json job, with the opt-out line and postal footer appended."""
+    if item.get("body"):
+        raw = item["body"]
+    elif item.get("body_file"):
+        name = str(item["body_file"])
+        if not name or Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("invalid body_file")
+        path = (qdir / name).resolve()
+        if path.parent != qdir.resolve():
+            raise ValueError("body_file outside queue dir")
+        raw = path.read_text(encoding="utf-8")
+    else:
+        raise ValueError("reply missing body or body_file")
+    return lib.append_footer(raw)
+
+
+def latest_sent_to(messages: list, to: str):
+    """Newest Sent message addressed to this recipient, or None."""
+    needle = (to or "").lower()
+    mine = [m for m in messages if needle in addrs(m)]
+    if not mine:
+        return None
+
+    def _ts(m):
+        try:
+            return int(m.get("receivedTime") or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    return max(mine, key=_ts)
 
 
 def addrs(m):
@@ -548,6 +591,7 @@ def _main(argv=None):
 
     qdir, new_jobs, fu_jobs = load_queue(args.date)
     new_jobs, fu_jobs = rank_jobs(new_jobs), rank_jobs(fu_jobs)
+    replies = load_replies(qdir)
     res_path = Path(SENT_DIR) / f"{args.date}-email-results.json"
     res = load_json(res_path, {"date": args.date, "sent": [], "skipped": [], "bounces": [], "stopped": None})
     res.setdefault("needs_named_contact", [])
@@ -591,6 +635,20 @@ def _main(argv=None):
         for x in fu_jobs:
             drop = needs_named_contact(x[1])
             print(f"  fu1  {x[0]}: {'DROP ' + drop if drop else 'checked at send time (needs the Sent thread)'}")
+        for item in replies:
+            drop = needs_named_contact(item.get("to") or "")
+            if drop:
+                print(f"  reply {item.get('company')}: DROP {drop}")
+                continue
+            try:
+                body = reply_letter(item, qdir)
+            except ValueError as exc:
+                print(f"  reply {item.get('company')}: DROP {exc}")
+                continue
+            subj = item.get("subject") or "Re: (looked up at send time)"
+            purpose = item.get("purpose") or "outreach_followup"
+            probs = z.check(item["to"], subj, body, purpose=purpose, gate=gate, now=now)
+            print(f"  reply {item.get('company')}: guard {'ok' if not probs else ','.join(probs)}")
         print("No email sent.")
         return 0
 
@@ -602,7 +660,7 @@ def _main(argv=None):
     if note:
         run["lock_note"] = note
     try:
-        run["result"] = _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now)
+        run["result"] = _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
     finally:
         res["runs"].append(run)
         res["runs"] = res["runs"][-40:]
@@ -616,7 +674,7 @@ def _main(argv=None):
     return 0
 
 
-def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
+def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now) -> str:
     """At most ONE send. Returns a short result string; also sets res['stopped'] when the day is done."""
     if not lib.in_send_window(now):
         return "outside window (9 AM-5 PM ET weekdays)"
@@ -647,6 +705,9 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
         print({"skipped": c, "kind": k, "reason": why}, flush=True)
 
     def nextjob():
+        for x in replies:
+            if (x.get("company"), "reply") not in done:
+                return ("reply", x)
         nn = sum(1 for r in res["sent"] if r.get("kind") == "new" and r.get("http") == 200)
         nf = sum(1 for r in res["sent"] if r.get("kind") == "fu1" and r.get("http") == 200)
         want_fu = nn >= 2 * (nf + 1)  # interleave 2 new, then 1 follow-up
@@ -669,8 +730,11 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
             res["stopped"] = "queue empty"
             return "queue empty"
         kind, x = job
-        company, to = x[0], x[1]
-        dom = to.split("@", 1)[1].lower()
+        if kind == "reply":
+            company, to = x.get("company") or "", x.get("to") or ""
+        else:
+            company, to = x[0], x[1]
+        dom = to.split("@", 1)[1].lower() if "@" in to else ""
 
         drop = needs_named_contact(to)
         if drop:
@@ -684,7 +748,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
             if reason:
                 skip(company, kind, reason)
                 continue
-        if any(dom.endswith(b) for b in BLOCK):
+        if any(dom.endswith(b) for b in BLOCK) and kind != "reply":
             skip(company, kind, "blocklisted inbound thread")
             continue
 
@@ -721,10 +785,26 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, now) -> str:
             skip(company, kind, "opt-out / do-not-contact reply")
             continue
         others = [m for m in others if not lib.is_opt_out_text(m.get("subject") or "")]
-        if others and not (kind == "new" and all("mailer" in (m.get("fromAddress") or "") for m in others)):
+        if others and kind != "reply" and not (kind == "new" and all("mailer" in (m.get("fromAddress") or "") for m in others)):
             skip(company, kind, "inbound from domain")
             continue
-        if kind == "new":
+        if kind == "reply":
+            # BLOCK still applies to new/fu1. An explicit reply may continue only this recipient's Sent thread.
+            m = latest_sent_to(S, to)
+            if not m:
+                skip(company, kind, "no existing Sent thread to reply in")
+                continue
+            subj = x.get("subject") or ""
+            if not subj:
+                prev = html.unescape(m.get("subject") or "")
+                subj = prev if prev.lower().startswith("re:") else ("Re: " + prev if prev else "Re:")
+            try:
+                body = reply_letter(x, qdir)
+            except ValueError as exc:
+                skip(company, kind, str(exc))
+                continue
+            purpose, mid = (x.get("purpose") or "outreach_followup"), m["messageId"]
+        elif kind == "new":
             if mine:
                 skip(company, kind, "already in Sent")
                 continue
