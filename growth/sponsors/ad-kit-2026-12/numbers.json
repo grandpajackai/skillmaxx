@@ -1,0 +1,95 @@
+{
+ "catalog": {
+  "value": 464,
+  "source": "data/skills.json items (repo master e28dd8e); /reports/2026-12-04/ says 464 add-ons",
+  "asof": "2026-12-04 (repo at 7:29 PM ET)"
+ },
+ "nightly": {
+  "run_at": "2026-12-04T02:00-05:00",
+  "file": "testing/results/2026-12-04.json",
+  "installs": 1243,
+  "passed": 1066,
+  "addons": 464,
+  "by_agent": {
+   "Claude Code": {
+    "passed": 376,
+    "attempts": 408
+   },
+   "Codex": {
+    "passed": 127,
+    "attempts": 156
+   },
+   "Grok Build": {
+    "passed": 383,
+    "attempts": 417
+   },
+   "Cursor": {
+    "passed": 64,
+    "attempts": 91
+   },
+   "Pi": {
+    "passed": 116,
+    "attempts": 171
+   }
+  },
+  "report": "https://skillmaxx.gilventures.ai/reports/2026-12-04/",
+  "recorded_runs": 36
+ },
+ "beehiiv": {
+  "total": 5,
+  "test": 5,
+  "real": 0,
+  "source": "Beehiiv list_subscriptions, publication pub_5c2d14be-2fac-4704-9dcd-b3d21a0e8a9c, all 5 match the hashed test list in testing/beehiiv_test_subscribers.json",
+  "asof": "2026-12-04 7:35 PM ET",
+  "emailed_issues": 0
+ },
+ "x": {
+  "handle": "@SkillMaxxAI",
+  "followers": 1,
+  "following": 20,
+  "posts": 119,
+  "source": "X API users/by/username (public_metrics)",
+  "asof": "2026-12-04 7:33 PM ET",
+  "url": "https://x.com/SkillMaxxAI"
+ },
+ "bluesky": {
+  "handle": "skillmaxx.bsky.social",
+  "followers": 19,
+  "following": 54,
+  "posts": 131,
+  "source": "public.api.bsky.app app.bsky.actor.getProfile",
+  "asof": "2026-12-04 7:32 PM ET",
+  "url": "https://bsky.app/profile/skillmaxx.bsky.social"
+ },
+ "linkedin": {
+  "value": null,
+  "note": "Not verified: no LinkedIn connector or browser on this run, and the SkillMaxx AI page URL is not recorded in the repo."
+ },
+ "traffic": {
+  "source": "Cloudflare Web Analytics (RUM beacon, live since 2026-11-16), GraphQL rumPageloadEventsAdaptiveGroups, account skillmaxx@gilventures.ai",
+  "window": "2026-11-17 to 2026-12-04 (UTC dates)",
+  "page_loads_range": [
+   980,
+   1110
+  ],
+  "visits_range": [
+   920,
+   1080
+  ],
+  "sample_interval": 10,
+  "top_countries_sampled": {
+   "CN": 470,
+   "US": 340,
+   "CH": 60,
+   "BR": 30
+  },
+  "top_pages_sampled": {
+   "/": 130,
+   "/submit/": 60,
+   "/reports/": 20
+  },
+  "peak_day": "2026-12-02 (300 page loads, sampled)",
+  "asof": "2026-12-04 7:31 PM ET",
+  "note": "Sampled 1-in-10 by Cloudflare, so repeated queries return different totals; treat as a range. Nearly half of sampled loads come from China with no referrer, which looks like crawler traffic."
+ }
+}
