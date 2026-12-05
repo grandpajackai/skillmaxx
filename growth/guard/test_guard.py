@@ -10,6 +10,7 @@ import datetime as dt
 import fcntl
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -634,6 +635,172 @@ class IntakeDigestTests(unittest.TestCase):
         self.assertEqual(pl["StartCalendarInterval"], {"Hour": 8, "Minute": 0})
         for bad in ("SKILLMAXX_PRODUCTION", "SKILLMAXX_ALLOW_PUSH", "WEBHOOK", "DELETE"):
             self.assertNotIn(bad, t)
+
+
+
+class ThreadReplyQueueTests(unittest.TestCase):
+    """Explicit replies.json may continue a blocklisted thread; generic fu1 may not."""
+
+    def setUp(self):
+        fresh_state()
+        self.sent_dir = Path(tempfile.mkdtemp(dir=TMP))
+        self.qdir = Path(tempfile.mkdtemp(dir=TMP))
+        self.clock = [dt.datetime(2026, 12, 7, 10, 0, tzinfo=ET)]
+        self.fake = FakeZoho()
+        self.sender = Path(tempfile.mkdtemp(dir=TMP)) / "SENDER"
+        self.sender.write_text("mac\n")
+        self.repo_status = self.sender.parent / "status.json"
+        self.sent_mid = "1796137025817155000"
+        sent_ts = int(dt.datetime(2026, 12, 1, 9, 57, tzinfo=ET).timestamp() * 1000)
+        inbox_ts = int(dt.datetime(2026, 11, 19, 18, 44, tzinfo=ET).timestamp() * 1000)
+        self.sent_msgs = [{
+            "messageId": self.sent_mid,
+            "folderId": "sent",
+            "toAddress": "<andre@kinde.com>",
+            "subject": "Re: auth setup is where our agent installs stall",
+            "receivedTime": str(sent_ts),
+        }]
+        self.inbox_msgs = [{
+            "messageId": "1795131856285158500",
+            "folderId": "inbox",
+            "fromAddress": "andre@kinde.com",
+            "toAddress": "skillmaxx@gilventures.ai",
+            "subject": "Re: auth setup is where our agent installs stall",
+            "receivedTime": str(inbox_ts),
+        }]
+        (self.qdir / "kinde-pricing-reply.txt").write_text(
+            "Hi Andre,\n\nYou asked about CPM and CPC, and I want to give you a clearer answer.\n"
+        )
+        self.reply_job = {
+            "company": "Kinde",
+            "to": "andre@kinde.com",
+            "subject": "Re: auth setup is where our agent installs stall",
+            "purpose": "outreach_final",
+            "body_file": "kinde-pricing-reply.txt",
+        }
+        self.patches = [
+            mock.patch.object(run_day, "SENT_DIR", self.sent_dir),
+            mock.patch.object(run_day, "REPO_SENT_DIR", self.sent_dir),
+            mock.patch.object(run_day, "SENDER_FILE", self.sender),
+            mock.patch.object(run_day, "REPO_STATUS", self.repo_status),
+            mock.patch.dict(os.environ, {"SKILLMAXX_OUTREACH_HOST": "mac"}),
+            mock.patch.object(run_day, "PIPELINE", Path(TMP) / "no-pipeline.csv"),
+            mock.patch.object(run_day, "load_queue", lambda day: (self.qdir, [], [])),
+            mock.patch.object(run_day, "load_replies", lambda qdir: [self.reply_job]),
+            mock.patch.object(lib, "now_et", lambda: self.clock[0]),
+            mock.patch.object(z, "call", self.fake),
+            mock.patch.object(z, "list_folder", self._list_folder),
+            mock.patch.object(z, "content", lambda fid, mid: "Thanks for reaching out. Could you share CPM and CPC?"),
+        ]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+
+    def _list_folder(self, name, limit=200):
+        if name == "Sent":
+            return list(self.sent_msgs)
+        if name == "Inbox":
+            return list(self.inbox_msgs)
+        return []
+
+    def run_once(self, day="2026-12-07"):
+        return run_day.main(["--date", day, "--no-tick"])
+
+    def test_blocklisted_thread_reply_sends_in_thread(self):
+        self.run_once()
+        self.assertEqual(len(self.fake.posts), 1)
+        method, path, body = self.fake.posts[0]
+        self.assertEqual(method, "POST")
+        self.assertEqual(path, f"/messages/{self.sent_mid}")
+        self.assertEqual(body["action"], "reply")
+        self.assertEqual(body["toAddress"], "andre@kinde.com")
+        self.assertEqual(body["subject"], "Re: auth setup is where our agent installs stall")
+        self.assertIn("CPM and CPC", body["content"])
+        self.assertIn('Reply "no thanks"', body["content"])
+        self.assertIn("Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130", body["content"])
+        res = json.loads((self.sent_dir / "2026-12-07-email-results.json").read_text())
+        self.assertEqual(res["sent"][0]["purpose"], "outreach_final")
+        self.assertEqual(res["sent"][0]["kind"], "reply")
+        self.assertEqual(res["sent"][0]["company"], "Kinde")
+
+    def test_generic_fu1_to_blocklisted_domain_is_still_skipped(self):
+        self.patches[7].stop()
+        load_rep = mock.patch.object(run_day, "load_replies", lambda qdir: [])
+        load_rep.start()
+        self.patches[7] = load_rep
+        load_q = mock.patch.object(run_day, "load_queue", lambda day: (self.qdir, [], [["Kinde", "andre@kinde.com"]]))
+        # replace load_queue patch (index 6)
+        self.patches[6].stop()
+        load_q.start()
+        self.patches[6] = load_q
+        self.run_once()
+        self.assertEqual(self.fake.posts, [])
+        res = json.loads((self.sent_dir / "2026-12-07-email-results.json").read_text())
+        self.assertEqual(res["skipped"][0]["reason"], "blocklisted inbound thread")
+        self.assertEqual(res["skipped"][0]["kind"], "fu1")
+
+    def test_thread_reply_without_sent_thread_is_skipped(self):
+        self.sent_msgs = []
+        self.run_once()
+        self.assertEqual(self.fake.posts, [])
+        res = json.loads((self.sent_dir / "2026-12-07-email-results.json").read_text())
+        self.assertEqual(res["skipped"][0]["reason"], "no existing Sent thread to reply in")
+
+    def test_opt_out_still_holds_a_thread_reply(self):
+        with mock.patch.object(z, "content", lambda fid, mid: 'Please reply "no thanks" and take me off the list.'):
+            self.run_once()
+        self.assertEqual(self.fake.posts, [])
+        res = json.loads((self.sent_dir / "2026-12-07-email-results.json").read_text())
+        self.assertEqual(res["skipped"][0]["reason"], "opt-out / do-not-contact reply")
+
+    def test_second_outreach_followup_same_subject_is_duplicate(self):
+        """Why the Kinde pricing reply uses outreach_final, not a second outreach_followup."""
+        body = lib.append_footer("Hi again, one nudge, then I'll leave you alone.\n")
+        subj = "Re: auth setup is where our agent installs stall"
+        gate = guardlib.email_gate()
+        z.send("andre@kinde.com", subj, body, purpose="outreach_followup", gate=gate, now=self.clock[0])
+        problems = z.check("andre@kinde.com", subj, body, purpose="outreach_followup",
+                           gate=gate, now=self.clock[0] + dt.timedelta(minutes=30))
+        self.assertIn("duplicate_send", problems)
+        final_body = lib.append_footer(
+            "Hi Andre,\n\nYou asked about CPM and CPC.\n\n"
+            "On Thu, 19 Nov 2026 at 6:44 PM ET Andre Selton <andre@kinde.com> wrote:\n\n"
+            "Could you please share CPM and CPC?\n"
+        )
+        self.assertEqual(
+            z.check("andre@kinde.com", subj, final_body, purpose="outreach_final",
+                    gate=gate, now=self.clock[0] + dt.timedelta(minutes=30)),
+            [],
+        )
+
+    def test_committed_kinde_queue_passes_the_guard(self):
+        qdir = Path(__file__).resolve().parent.parent / "outreach" / "queue-2026-12-07"
+        jobs = run_day.load_replies(qdir)
+        self.assertEqual(len(jobs), 1)
+        item = jobs[0]
+        self.assertEqual(item["to"], "andre@kinde.com")
+        self.assertEqual(item["purpose"], "outreach_final")
+        body = run_day.reply_letter(item, qdir)
+        self.assertIn('Reply "no thanks"', body)
+        self.assertIn("Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130", body)
+        self.assertIn("https://buy.stripe.com/eVq5kDdDuaXO8oZ0YV8g001", body)
+        self.assertIn("$29", body)
+        self.assertIn("$49", body)
+        self.assertIn("$19", body)
+        self.assertIn("$15", body)
+        self.assertIn("Andre Selton", body)
+        self.assertIsNotNone(re.search(r"wrote:\s*$", body, re.M))
+        # Published prices only — no ad-kit proposals.
+        self.assertNotIn("$69", body)
+        self.assertNotIn("$9 per", body)
+        problems = z.check(item["to"], item["subject"], body, purpose=item["purpose"],
+                           gate=guardlib.email_gate(), now=self.clock[0])
+        self.assertEqual(problems, [])
+
+
 
 
 if __name__ == "__main__":
