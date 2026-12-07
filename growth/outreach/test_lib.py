@@ -240,10 +240,14 @@ class NewThreadFollowupTests(unittest.TestCase):
         self.assertIsNotNone(PRODUCT_CODE_RE.search(priced))
         import json
         fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
-        new_threads = [x for x in fus if isinstance(x, dict) and x.get("new_thread")]
+        # Zenrows (last in Tuesday's interleaved order) rolled to Wednesday because the Dec 7
+        # bounces cut the daily cap to 20 (21 were queued for Tuesday).
+        wed_fus = json.loads((HERE / "queue-2026-12-09" / "fu.json").read_text())
+        new_threads = [x for x in fus + wed_fus if isinstance(x, dict) and x.get("new_thread")]
         self.assertEqual(len(new_threads), 5)
         companies = [x["company"] for x in new_threads]
-        self.assertEqual(companies, ["Arize AI", "Teleport", "Dify", "Zenrows", "Stack AI"])
+        self.assertEqual(companies, ["Arize AI", "Teleport", "Dify", "Stack AI", "Zenrows"])
+        self.assertEqual([x["company"] for x in wed_fus], ["Zenrows"])
         for x in new_threads:
             subj = x["subject"]
             self.assertLessEqual(len(subj), 90)
@@ -321,7 +325,7 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         self.assertEqual(len(mon), 5)
         self.assertEqual(len(tue), 14)
         self.assertEqual(len(wed), 4)
-        self.assertEqual(len(fus), 7)
+        self.assertEqual(len(fus), 6)
         names = [x["company"] for x in mon + tue + wed]
         emails = [x["to"].lower() for x in mon + tue + wed]
         self.assertEqual(len(set(names)), 23)

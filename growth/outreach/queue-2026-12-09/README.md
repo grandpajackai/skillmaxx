@@ -23,3 +23,7 @@ Linkup's kit subject originally contained `$19` and would have tripped `product_
 - **Morphik (`adi@morphik.ai`):** already first-touched 2026-11-30 11:05 ET (`purposes.jsonl` never_twice / later "already in Sent"). Not re-queued.
 - **Cerbos:** partner-programme form, submit by hand only. Ready text: `growth/sponsors/held-batch-2026-12-07/README.md` section 8. Not queued, not submitted from the box.
 - **Toolsmith** and any `guild.marketing` address: skipped by standing rule (none were in this held set).
+
+## Update Dec 7 ~5:15 PM ET: Zenrows follow-up rolled here from Tuesday
+
+The Dec 7 bounces (recorded with `date_contacted` 2026-12-07) cut the daily cap to 20 through Dec 14. Tuesday's 21st job, the Zenrows first follow-up (new thread, `partnerships@zenrows.com`, same subject and body), moved here into `fu.json` with `"carry_over": 1`. Wednesday: 4 first-touches + 1 follow-up = 5, under the cap of 20. With the usual interleave (a follow-up after every two new sends) Wednesday's order is Altimate AI, Metorial, Zenrows (follow-up), Linkup, Ref.
