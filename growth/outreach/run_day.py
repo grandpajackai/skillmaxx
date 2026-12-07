@@ -18,16 +18,17 @@ Queue files (optional, all in growth/outreach/queue-YYYY-MM-DD/):
 
 Pacing (fix for the Nov 25-27 mid-sleep restarts, see growth/guard/README.md):
   * Each run sends at most one email and exits. There is no sleep inside the process;
-    the routine wakes about every 30 minutes, 9 AM-5 PM ET on weekdays.
+    the routine wakes about every 15 minutes, 9 AM-5 PM ET on weekdays.
   * The last send time is persisted (~/.skillmaxx-guard/outreach_pacing.json, plus the
     sent_at values in growth/outreach/sent/*-email-results.json). A run refuses to send if
-    the last send (or send attempt) was under 20 minutes ago, or before the randomized
-    20-60 minute gap picked at the last send has passed.
+    the last send (or send attempt) was under 15 minutes ago, or before the randomized
+    15-25 minute gap picked at the last send has passed. A 90-second slack covers send
+    duration and launchd jitter so a 15-minute wake can still fire.
   * /tmp/skillmaxx_outreach.lock holds a flock plus the holder's PID and start time.
     A second run exits; a lock held over 20 minutes is reported as stale.
 
 Every send goes through zoho_mail.send(purpose=...), i.e. the send guard
-(growth/sendguard + growth/guard/sendguard.json): window, caps, 20-minute floor,
+(growth/sendguard + growth/guard/sendguard.json): window, caps, 15-minute floor,
 opt-out line, exact postal address, person inbox only, never twice, pause switch.
 Generic and automated inboxes (info@, hello@, sales@, support@, team@, noreply...) are
 dropped from the queue and recorded as "needs named contact". Allowed sponsor role inboxes
@@ -450,17 +451,19 @@ def merge_repo_results(res: dict, day: str) -> int:
 
 
 def pacing_check(now: dt.datetime, pacing: dict, results_last: dt.datetime | None) -> tuple[bool, str]:
-    """(ok, reason). Refuse if the last send/attempt was < 20 min ago or before the picked random gap."""
+    """(ok, reason). Refuse if the last send/attempt was < 15 min ago or before the picked random gap."""
     times = [results_last] + [_parse_sent_at(pacing.get(k) or "") for k in ("last_sent_at", "last_attempt_at")]
     times = [t for t in times if t]
     last = max(times) if times else None
+    slack = getattr(lib, "GAP_SLACK_SEC", 90)
     if last:
-        mins = (now - last).total_seconds() / 60
-        if mins < MIN_GAP_MIN:
+        elapsed = (now - last).total_seconds()
+        if elapsed < lib.MIN_GAP_SEC - slack:
+            mins = elapsed / 60
             return False, f"too soon: last send {last.strftime('%H:%M')} ET was {mins:.0f} min ago (minimum {MIN_GAP_MIN})"
     nnb = _parse_sent_at(pacing.get("next_not_before") or "")
-    if nnb and now < nnb:
-        return False, f"too soon: next send allowed at {nnb.strftime('%H:%M')} ET (random 20-60 min gap)"
+    if nnb and now + dt.timedelta(seconds=slack) < nnb:
+        return False, f"too soon: next send allowed at {nnb.strftime('%H:%M')} ET (random 15-25 min gap)"
     return True, ""
 
 
@@ -603,7 +606,7 @@ def make_fetch_events(cfg):
 
 
 def run_guard_tick(now: dt.datetime | None = None) -> dict:
-    """Auditor (every 30 min) + daily self-test, then the counts-only status file. Never raises."""
+    """Auditor (at the end of every run) + daily self-test, then the counts-only status file. Never raises."""
     from sendguard.tick import tick
     try:
         cfg = guardlib.email_config(inject_postal=False)
@@ -963,7 +966,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         if st == 429 or st >= 500:
             res["stopped"] = f"HTTP {st}"
             return f"stopped: HTTP {st}"
-        return f"sent 1 ({kind} {company}, HTTP {st}); exiting, next run in ~30 min"
+        return f"sent 1 ({kind} {company}, HTTP {st}); exiting, next run in ~15 min"
 
 
 if __name__ == "__main__":
