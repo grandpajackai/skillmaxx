@@ -1,5 +1,122 @@
 [
  {
+  "key": "2026-50",
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "first": "2026-12-07",
+  "last": "2026-12-07",
+  "runs": 1,
+  "trend": [
+   {
+    "date": "2026-12-07",
+    "pass": 1072,
+    "tested": 1215,
+    "total": 1243,
+    "needs_key": 28,
+    "rate": 88.2
+   }
+  ],
+  "ranking": [
+   {
+    "agent": "claude_code",
+    "name": "Claude Code",
+    "pass": 376,
+    "tested": 402,
+    "rate": 93.5,
+    "flaky": 2,
+    "needs_key": 6
+   },
+   {
+    "agent": "grok_build",
+    "name": "Grok Build",
+    "pass": 384,
+    "tested": 412,
+    "rate": 93.2,
+    "flaky": 2,
+    "needs_key": 5
+   },
+   {
+    "agent": "codex",
+    "name": "Codex",
+    "pass": 128,
+    "tested": 150,
+    "rate": 85.3,
+    "flaky": 1,
+    "needs_key": 6
+   },
+   {
+    "agent": "cursor",
+    "name": "Cursor",
+    "pass": 66,
+    "tested": 85,
+    "rate": 77.6,
+    "flaky": 2,
+    "needs_key": 6
+   },
+   {
+    "agent": "pi",
+    "name": "Pi",
+    "pass": 118,
+    "tested": 166,
+    "rate": 71.1,
+    "flaky": 2,
+    "needs_key": 5
+   }
+  ],
+  "fixed": [],
+  "broke": [
+   {
+    "slug": "sumup",
+    "name": "Sumup",
+    "n": 2
+   },
+   {
+    "slug": "deepeval",
+    "name": "Deepeval",
+    "n": 1
+   }
+  ],
+  "flaky": [
+   {
+    "slug": "dangahagan-weather-mcp",
+    "name": "@dangahagan/weather-mcp",
+    "n": 5
+   },
+   {
+    "slug": "comfyui-mcp",
+    "name": "comfyui-mcp",
+    "n": 2
+   },
+   {
+    "slug": "mcp-local-rag",
+    "name": "mcp-local-rag",
+    "n": 2
+   }
+  ],
+  "fixed_n": 0,
+  "broke_n": 3,
+  "flaky_n": 3,
+  "needs_key": 28,
+  "standout": {
+   "slug": "mcp-time",
+   "name": "MCP time (reference)",
+   "desc": "Time and timezone conversion",
+   "agents": [
+    "claude_code",
+    "codex",
+    "grok_build",
+    "cursor",
+    "pi"
+   ],
+   "why": null,
+   "stars": 91859
+  },
+  "version_changes": [],
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-07 88.2%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M280.0,66.0\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"280.0\" cy=\"66.0\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"57.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-07</text></svg>",
+  "baseline_start": null,
+  "no_valid_run": []
+ },
+ {
   "key": "2026-49",
   "start": "2026-11-30",
   "end": "2026-12-06",
