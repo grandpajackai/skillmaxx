@@ -4,7 +4,7 @@
 
 Numbers used (the only ones quoted): Dec 7 report, 1,072 of 1,243 installs passed across 464 add-ons (Claude Code 376/408, Codex 128/156, Grok Build 384/417, Cursor 66/91, Pi 118/171), https://skillmaxx.gilventures.ai/reports/2026-12-07/ . Founding sponsors booked: 0 of 10. Prices are the published founding rates on /advertise/.
 
-All 8 bodies and subjects pass `sendguard.rules.check_copy` for `outreach_first` (checked 2026-12-07, read-only). Subjects avoid `$` amounts and long digit runs, because the send guard's `product_code_subject` rule blocks them, and the follow-up reuses the subject as `Re:`. That rule is why Dify, Arize, Teleport and Zenrows follow-ups were skipped on Dec 3. Every body ends with the CAN-SPAM opt-out line and the Gil Ventures LLC postal address. The Mac runner also appends the footer, and it de-duplicates if the opt-out line is already present.
+All 8 bodies and subjects pass `sendguard.rules.check_copy` for `outreach_first` (re-checked 2026-12-07 after the founding-sponsor bonus line was added, read-only). Subjects avoid `$` amounts and long digit runs, because the send guard's `product_code_subject` rule blocks them, and the follow-up reuses the subject as `Re:`. That rule is why Dify, Arize, Teleport and Zenrows follow-ups were skipped on Dec 3. Every body ends with the CAN-SPAM opt-out line and the Gil Ventures LLC postal address. The Mac runner also appends the footer, and it de-duplicates if the opt-out line is already present.
 
 Excluded on purpose: everyone already in `PIPELINE.csv` as Contacted, Replied, declined, bounced or opted-out; the 17 HELD pitches in `growth/sponsors/ad-kit-2026-12/`; the Sales Nav LinkedIn names. Also excluded are the 8 shared-inbox Target rows Brandon asked us to leave alone (Decagon, Synthflow, Tavus, Pulumi, Runloop, Restate, Nhost, Payload CMS). Their sites were re-checked Dec 7 and still show no named contact and no partnerships@/collaborations@-style inbox, so the Nov 30 role-inbox allowance doesn't apply. Payload's homepage exposes `james@payloadcms.com` only inside CMS author JSON, not as a published contact, so it isn't used. New Targets **Algolia** (partners@ is published for commercetools services work) and **PackyAPI** (shared contact@ inbox, plus a brand-fit question because it resells model APIs) are logged in PIPELINE.csv but not drafted.
 
@@ -36,6 +36,8 @@ Your AI partners page talks about reaching the engineers who ship AI to producti
 
 Honest ask: would you take a founding newsletter slot at $19 an issue ($59/mo for 4)? It's one labeled block, about 50 words and a link. We launched in October, so the list is small (hence the price), and money never changes a test result. Zero of our 10 founding slots are booked, so you wouldn't be crowded.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 One question I'm curious about either way: are your AI partners shipping agent skills or MCP servers yet, or is it mostly SDK integrations so far?
 
 A one-line "not now" helps too.
@@ -59,6 +61,8 @@ Your community page says to email you if a channel or course could use Fireworks
 I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night in five coding agents (Claude Code, Codex, Grok Build, Cursor, Pi) and publishes the logs. Last night 1,072 of 1,243 installs passed across 464 add-ons. https://skillmaxx.gilventures.ai/reports/2026-12-07/
 
 The people reading us are exactly the ones swapping models under their agents to see what's faster and cheaper. Would a founding newsletter slot be worth trying: $19 an issue ($59/mo for 4), one labeled block, about 50 words and a link? We're two months old and small, which is why it's priced like a sandwich. Money never changes a test result.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 Curious too: when builders move a coding agent onto Fireworks, what breaks first for them, config or tool calling?
 
@@ -84,6 +88,8 @@ Retrieval comes up constantly with the people reading our results. Once an agent
 
 Honest ask: would you take a founding newsletter slot at $19 an issue ($59/mo for 4)? It's one labeled block, about 50 words and a link, locked for 6 months for the first 10 sponsors (none booked yet). We launched in October, so the audience is small, and money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 A quick "not now" is genuinely useful too.
 
 Brandon
@@ -105,6 +111,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 I'm writing to the Neo4j partners inbox, but this isn't a reseller inquiry, so feel free to forward it to whoever owns developer marketing. Our readers are developers deciding which MCP servers and memory tools to give their coding agents, and graph-backed agent memory is a topic they keep circling.
 
 The ask is small: a founding newsletter slot at $19 an issue ($59/mo for 4), one labeled block, about 50 words and a link. We launched in October, so the list is small and the price matches. Money never changes a test result.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 If it's useful, I'd also love to know which Neo4j MCP server you'd want developers to try first.
 
@@ -130,6 +138,8 @@ Your partners page says AgentsNet works as a plain stdio MCP server in any clien
 
 Separately, an honest ask: would a founding Category slot ($15/mo) or a newsletter slot ($19 an issue) be worth a try? Everything paid is labeled Sponsored, and money never changes a test result. We're two months old, so the audience is small, hence the prices.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Which client do your users install AgentsNet into most today?
 
 Brandon
@@ -151,6 +161,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 This is a small marketing-partnership note rather than a reseller application, so please forward it if someone else owns developer marketing. Our readers are developers choosing what their coding agents connect to, and "where does the agent keep its state" is a recurring question.
 
 The ask: a founding newsletter slot at $19 an issue ($59/mo for 4), one labeled block, about 50 words and a link. We launched in October, so the list is small and the price matches. Money never changes a test result.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 A one-line "not now" is genuinely helpful.
 
@@ -174,6 +186,8 @@ I run SkillMaxx, a free directory that install-tests agent skills, plugins and M
 
 Our readers are developers actively comparing coding agents and what to plug into them, which is the crowd Droids compete for. Would a founding newsletter slot be worth a try: $19 an issue ($59/mo for 4), one labeled block, about 50 words and a link? We're two months old, so the list is small, and money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Do Droids load agent skills or MCP servers the same way Claude Code does? If so, we'd happily add Droid as a sixth agent in the tests, sponsor or not.
 
 Brandon
@@ -190,5 +204,5 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 **Message field:**
 
 ```
-Hi Cerbos team. I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night in Claude Code, Codex, Grok Build, Cursor and Pi, with public logs (Dec 7: 1,072 of 1,243 installs passed across 464 add-ons, https://skillmaxx.gilventures.ai/reports/2026-12-07/). This is a small marketing-partnership idea, not a reseller application. Our readers are developers deciding what their agents are allowed to touch, and authorization for agents keeps coming up. Would a founding newsletter slot ($19 an issue, labeled, about 50 words and a link) be worth trying? We're early and small, and money never changes a test result. A "not now" helps too. Not interested? Reply "no thanks" and I won't email again. Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130.
+Hi Cerbos team. I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night in Claude Code, Codex, Grok Build, Cursor and Pi, with public logs (Dec 7: 1,072 of 1,243 installs passed across 464 add-ons, https://skillmaxx.gilventures.ai/reports/2026-12-07/). This is a small marketing-partnership idea, not a reseller application. Our readers are developers deciding what their agents are allowed to touch, and authorization for agents keeps coming up. Would a founding newsletter slot ($19 an issue, labeled, about 50 words and a link) be worth trying? We're early and small, and money never changes a test result. Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge. A "not now" helps too. Not interested? Reply "no thanks" and I won't email again. Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130.
 ```

@@ -2,7 +2,7 @@
 
 Greenlit by Brandon via the COO on Fri Dec 4, 2026, 7:29 PM ET. Built the same evening.
 
-**Nothing in this folder has been sent, posted, queued or drafted in Zoho.** All 17 pitches are HELD for Brandon's yes. They are deliberately not in any `growth/outreach/queue-*` folder, because the Mac sender auto-sends those.
+**Nothing in this folder has been sent, posted, queued or drafted in Zoho.** Dec 7: the founding sponsor bonus (written 5-agent deep-dive, one spotlight post, README badge) was added to the packages/media kit and to each of the 17 held pitches. Still HELD. All 17 pitches are HELD for Brandon's yes. They are deliberately not in any `growth/outreach/queue-*` folder, because the Mac sender auto-sends those.
 
 | File | What it is |
 |---|---|

@@ -47,3 +47,14 @@ No invented stats, testimonials, logos or "as seen in". No subscriber or followe
 - `growth/SPONSORS.md` still says 424 entries and 902 tests (now 464 and 1,243).
 - `/advertise/` and `/media-kit/` still show the BFCM "Featured $19 for December" line after the Nov 27–30 window. The live site numbers themselves are build-time and correct.
 - `/advertise/` and `/media-kit/` say "analytics are being set up"; the Cloudflare beacon has been live since Nov 16. Suggest changing to "traffic shared privately with booked sponsors".
+
+## Founding sponsor bonus (first 10)
+
+The first 10 founding sponsors get this on top of the slot they book, at no extra charge:
+
+1. A written install deep-dive of their tool across all five agents we test (Claude Code, Codex, Cursor, Grok Build, and Pi). If something breaks, the write-up includes any fixes or workarounds we find. We publish it on SkillMaxx. They can review it for factual accuracy first; the results stay honest. Money never changes a test result.
+2. One spotlight post on X, LinkedIn, and Bluesky.
+3. A "Tested by SkillMaxx" README badge that links to their listing. See `/badge/`.
+
+Prices are unchanged. Newsletter, Category, and the Founding bundle still lock the founding rate for 6 months; Featured stays month-to-month. Do not promise custom marketing, content-for-hire, or agency work.
+
