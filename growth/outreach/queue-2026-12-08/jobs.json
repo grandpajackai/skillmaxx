@@ -1,5 +1,53 @@
 [
   {
+    "company": "Hostinger",
+    "to": "partnerships@hostingermedia.com",
+    "subject": "founding sponsor of our Deployment page?",
+    "body": "Hi Hostinger partnerships team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.\n\nYour Hostinger plugin installed clean in Claude Code and Grok Build last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/hostinger/\n\nWould you be the founding sponsor of our Deployment page for $15 for a month? Logo and link at the top, one sponsor per category, labeled Sponsored. https://skillmaxx.gilventures.ai/best/deployment/\n\nFull honesty: we're two months old and the audience is small, which is why it's $15. Money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs this the right inbox, or should I write to someone else?",
+    "purpose": "outreach_first",
+    "source": "https://www.hostinger.com/legal/affiliate-program-agreement",
+    "carry_over": 1
+  },
+  {
+    "company": "Mapbox",
+    "to": "partnerships@mapbox.com",
+    "subject": "we install the Mapbox plugin every night",
+    "body": "Hi Mapbox partnerships team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.\n\nThe Mapbox plugin installed clean in Claude Code and Grok Build last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/mapbox/\n\nSmall, honest ask: would your developer marketing team try one founding newsletter sponsor line for $19? About 50 words and a link, labeled, in front of developers wiring tools into their coding agents. We're early and the list is small, so treat it as a cheap experiment.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIf this belongs with someone else, a pointer would be great.",
+    "purpose": "outreach_first",
+    "source": "https://aws.amazon.com/marketplace/pp/prodview-qlidkel5i74jo",
+    "carry_over": 2
+  },
+  {
+    "company": "AI Hero",
+    "to": "team@aihero.dev",
+    "subject": "Matt's skills pass every night (we checked 36 times)",
+    "body": "Hi AI Hero team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents and publishes what installed, with logs.\n\nMatt's skills plugin installed clean in Claude Code, Grok Build and Pi last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/mattpocock-skills/\n\nOur readers are developers deciding what to install in their coding agent, which sounds a lot like the people who buy AI Hero courses. Would you take a sponsor line in one of our newsletter's first emailed issues (one sponsor per issue) at the founding price of $19 (or $59/mo for 4 issues)? Labeled, about 50 words and one link. We're early and small, hence the price.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+    "purpose": "approved_oneoff",
+    "source": "https://www.aihero.dev/",
+    "approval": "Yes to sending the held emails, we should never hold, we need frequency and volume. (Brandon, Dec 7 2026; covers the held-batch first-touches and the 17 ad-kit held pitches, including generic inboxes.)",
+    "carry_over": 3
+  },
+  {
+    "company": "OpenAny",
+    "to": "team@openany.si",
+    "subject": "OpenAny's first two nights on SkillMaxx: clean",
+    "body": "Hi OpenAny team,\n\nI'm Brandon from SkillMaxx. You submitted OpenAny to our directory and it went live on Dec 3. Its first two nightly install tests came back clean: Claude Code, Codex and Cursor all connected. https://skillmaxx.gilventures.ai/skills/openany/\n\nSince you're early too: would you take the homepage Featured slot for $29 for a month? It's the one Sponsored card in the Featured row plus top of your category, month-to-month, always labeled. The audience is small and new, and we say so, which is why it's $29.\n\nMoney never changes a test result, so if a night goes red, the page will say so. Happy to help fix it if it does.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.",
+    "purpose": "approved_oneoff",
+    "source": "https://openany.si",
+    "approval": "Yes to sending the held emails, we should never hold, we need frequency and volume. (Brandon, Dec 7 2026; covers the held-batch first-touches and the 17 ad-kit held pitches, including generic inboxes.)",
+    "carry_over": 4
+  },
+  {
+    "company": "TinyFish",
+    "to": "info@tinyfish.ai",
+    "subject": "TinyFish passes in Grok Build every night",
+    "body": "Hi TinyFish team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.\n\nThe TinyFish plugin installed clean in Grok Build last night, and it has passed in all 36 nightly runs we've recorded since Oct 16. Grok Build is the only agent we can test it in today; if there's a Claude Code or Codex install path we're missing, send it and we'll add it. https://skillmaxx.gilventures.ai/skills/tinyfish/\n\nWould a founding newsletter sponsor line be worth $19 to you? Labeled, about 50 words and one link, in front of developers choosing agent tools. We're early and small, hence the price.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nUseful, or noise?",
+    "purpose": "approved_oneoff",
+    "source": "https://github.com/tinyfish-io",
+    "approval": "Yes to sending the held emails, we should never hold, we need frequency and volume. (Brandon, Dec 7 2026; covers the held-batch first-touches and the 17 ad-kit held pitches, including generic inboxes.)",
+    "carry_over": 5
+  },
+  {
     "company": "Superpowers",
     "to": "jesse@fsck.com",
     "subject": "Superpowers went 36 for 36 in our nightly install tests",
@@ -65,10 +113,10 @@
   },
   {
     "company": "MCPJam",
-    "to": "founders@mcpjam.com",
+    "to": "matthew@mcpjam.com",
     "subject": "two teams that test MCP servers for fun",
-    "body": "Hi MCPJam founders,\n\nI'm Brandon. I run SkillMaxx, which install-tests 464 agent skills, plugins and MCP servers every night in 5 coding agents and publishes the logs. Last night: 1,066 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/latest/\n\nYou test whether MCP servers behave; we test whether they install. Our readers are the people who'd use both.\n\nWould you take a sponsor line in one of our newsletter's first emailed issues (one sponsor per issue) at the founding price of $19? Labeled, about 50 words and a link. We're early and small, so it's cheap, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nAlso happy to just compare notes on which servers break where.",
+    "body": "Hi Matthew,\n\nI'm Brandon. I run SkillMaxx, which install-tests 464 agent skills, plugins and MCP servers every night in 5 coding agents and publishes the logs. Last night: 1,066 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/latest/\n\nYou test whether MCP servers behave; we test whether they install. Our readers are the people who'd use both.\n\nWould you take a sponsor line in one of our newsletter's first emailed issues (one sponsor per issue) at the founding price of $19? Labeled, about 50 words and a link. We're early and small, so it's cheap, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nAlso happy to just compare notes on which servers break where.",
     "purpose": "outreach_first",
-    "source": "https://www.mcpjam.com/"
+    "source": "https://opencoreventures.com/insights/postman-for-mcp-mcpjam-launches/ (co-founders Matthew Wang and Marcelo Jimenez, published)"
   }
 ]

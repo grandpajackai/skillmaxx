@@ -634,9 +634,19 @@ def needs_named_contact(to: str) -> str:
 
 
 def rank_jobs(jobs: list) -> list:
-    """Named contacts first, then allowed role inboxes (partnerships@, collaborations@...); stable."""
+    """Carried-over jobs (dict with "carry_over": n) first, in n order; then named contacts,
+    then allowed role inboxes (partnerships@, collaborations@...); stable."""
     order = {"person": 0, "role": 1}
-    return sorted(jobs, key=lambda x: order.get(guardlib.inbox_class(job_to(x)), 2))
+
+    def key(x):
+        carry = x.get("carry_over") if isinstance(x, dict) else None
+        try:
+            carry = int(carry) if carry is not None else None
+        except (TypeError, ValueError):
+            carry = None
+        return (0, carry) if carry is not None else (1, order.get(guardlib.inbox_class(job_to(x)), 2))
+
+    return sorted(jobs, key=key)
 
 
 def mirror_hq_status() -> str:
