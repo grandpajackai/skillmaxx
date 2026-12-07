@@ -66,3 +66,9 @@ The send guard auto-paused sponsor email at 1:30 PM ET Dec 7 after 3 bounces: Hy
 - **Free address check.** Syntax plus an MX lookup (dns.google) for all 21 queued addresses: all pass. No SMTP probing. Only Couchbase is a known Google Group (from its bounce notice); none of the queued domains shows a Google Groups MX.
 
 **Tuesday Dec 8 order:** 5 carry-overs (Hostinger, Mapbox, AI Hero, OpenAny, TinyFish), then the 9 Tuesday first-touches, with the 7 follow-ups interleaved after every two new sends. 21 emails, under the 30/day cap. The Mac only sends once Brandon resumes the guard.
+
+## Update Dec 7 ~5:15 PM ET: bounce dates recorded, Zenrows follow-up rolled to Wednesday
+
+Correction to the previous update: the 3 bounced rows (Hyperbrowser, AgentsNet, Couchbase) now carry their real send date, `date_contacted` 2026-12-07, in PIPELINE.csv. The bounce-based cap reduction protects the domain, so it is honored. Tuesday's effective daily cap is **20** (20/day if any bounce landed in the previous 7 days).
+
+Tuesday had 21 jobs in the interleaved order. The runner does not carry unsent jobs to the next day (each date loads only its own `queue-YYYY-MM-DD/`), so the 21st job, the **Zenrows follow-up** (`fu1`, new thread, `partnerships@zenrows.com`), was moved to `queue-2026-12-09/fu.json` with `"carry_over": 1`. Tuesday now has 20 jobs (14 first-touches + 6 follow-ups), exactly the cap. Order is unchanged.
