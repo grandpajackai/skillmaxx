@@ -278,7 +278,8 @@ def check_volume_timing(cfg, msg: dict, purpose: str, purpose_cfg: dict, ctx: di
         p.append("over_first_touch_cap")
     gap = r.get("min_minutes_between_sends")
     since = ctx.get("minutes_since_last")
-    if gap is not None and since is not None and float(since) < float(gap):
+    # 90s slack so a 15-minute LaunchAgent wake is not lost to send duration / launchd jitter.
+    if gap is not None and since is not None and float(since) + 1.5 < float(gap):
         p.append("too_soon_after_last_send")
     chans = _list(r.get("allowed_channels"))
     if chans and str(msg.get("channel") or "") not in set(chans):

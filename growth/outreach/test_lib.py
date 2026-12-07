@@ -75,7 +75,7 @@ class CapAndWindowTests(unittest.TestCase):
 
     def test_gap_range(self):
         gaps = {lib.sleep_seconds() for _ in range(80)}
-        self.assertTrue(all(20 * 60 <= g <= 60 * 60 for g in gaps))
+        self.assertTrue(all(15 * 60 <= g <= 25 * 60 for g in gaps))
         self.assertGreater(max(gaps) - min(gaps), 0)
 
 

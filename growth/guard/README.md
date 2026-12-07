@@ -41,9 +41,13 @@ and every `noreply`-style address as "not a person". `run_day.py` drops them fro
 mid-sleep on Nov 25, 26 and 27, and each restart sent at once, so Nov 27 sends went out 5-9 minutes apart.
 Now each run sends **at most one** email and exits; the last send time is persisted
 (`~/.skillmaxx-guard/outreach_pacing.json`, written *before* the API call, plus `sent_at` in the results files);
-a run refuses inside 20 minutes of the last send or before the random 20-60 minute gap picked at that send;
+a run refuses inside 15 minutes of the last send or before the random 15-25 minute gap picked at that send
+(a 90-second slack covers send duration and launchd jitter);
 `/tmp/skillmaxx_outreach.lock` holds a flock plus `{"pid", "started_et", "host"}` and a lock older than 20
-minutes is reported as STALE (exit 3). The guard's own `min_minutes_between_sends: 20` is a second floor.
+minutes is reported as STALE (exit 3). The guard's own `min_minutes_between_sends: 15` is a second floor.
+The bounce/complaint auto-pause is unchanged: the read-only auditor trips the pause switch on a rule
+violation, or on 3 bounces or 3 send/post errors in 24 hours (`auditor.bounce_spike` / `error_spike`).
+Only Brandon can resume.
 
 ## Commands (from `growth/`)
 

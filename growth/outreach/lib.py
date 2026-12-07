@@ -18,8 +18,10 @@ from outreach_config import postal_address
 ET = ZoneInfo("America/New_York")
 WINDOW_START_HOUR = 9
 WINDOW_END_HOUR = 17  # exclusive; 9 AM–5 PM ET
-MIN_GAP_SEC = 20 * 60
-MAX_GAP_SEC = 60 * 60
+MIN_GAP_SEC = 15 * 60
+MAX_GAP_SEC = 25 * 60
+# LaunchAgent / send-duration slack so a 15-minute wake is not lost to a ~15s send.
+GAP_SLACK_SEC = 90
 RAMP_CAP = 30
 BOUNCE_CAP = 20
 BOUNCE_LOOKBACK_DAYS = 7
@@ -80,7 +82,7 @@ def in_send_window(when: dt.datetime | None = None) -> bool:
 
 
 def sleep_seconds() -> int:
-    """Randomized 20–60 minute gap between sends."""
+    """Randomized 15–25 minute gap between sends."""
     return random.randint(MIN_GAP_SEC, MAX_GAP_SEC)
 
 
