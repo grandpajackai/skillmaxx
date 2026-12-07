@@ -19,7 +19,18 @@
 <div><h2 class="fh4">Blog &amp; guides</h2><a href="/blog/">Blog</a><a href="/guides/best-mcp-servers-cursor/">Best MCP servers for Cursor</a><a href="/guides/what-installs-in-grok-build/">What installs in Grok Build</a><a href="/guides/flaky-vs-broken/">Flaky vs broken installs</a><a href="/works-in/">What works in each agent</a><a href="/best/">Best by category (tested)</a><a href="/best/which-mcp-servers-install-cleanly/">Which MCP servers install cleanly</a><a href="/compare/agents/">Compare agents</a><a href="/newsletter/">Newsletter archive</a></div>
 <div><h2 class="fh4">Trust</h2><a href="/how-we-test/">How we test</a><a href="/reports/">Daily reports</a><a href="/how-it-works/">How it works</a><a href="/advertise/">Advertise</a><a href="/badge/">README badge</a></div>
 <div><h2 class="fh4">Statuses</h2><p class="muted"><span class="st documented">✓ Verified from docs</span> an official source publishes the install method.<br><span class="st tested">Tested ✓</span> installed and loaded in a sandbox by our harness.<br><span class="st failed">✕ Failed</span> the hands-on check didn't pass.<br><span class="st unknown">Not yet tested</span> no docs and no test result yet.</p></div></div>
-<p class="wrap fine">Data checked against official docs on {{ site.checked }}.</p></footer>
+<p class="wrap fine">Data checked against official docs on {{ site.checked }}.</p>
+{% if (page.url == "/" or page.url == "/index.html") and listedOn and listedOn.length %}
+<div class="wrap listed-on">
+  <p class="listed-on-label">Listed on</p>
+  <ul class="listed-on-row">
+  {%- for item in listedOn %}
+    <li><a href="{{ item.href }}">{% if item.img %}<img src="{{ item.img }}" alt="{{ item.alt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" />{% else %}{{ item.name }}{% endif %}</a></li>
+  {%- endfor %}
+  </ul>
+</div>
+{% endif %}
+</footer>
 <div class="toast" role="status" aria-live="polite" hidden>Copied ✓</div>
 <dialog class="palette" id="palette"><input id="pq" placeholder="Search skills, categories, agents…" aria-label="Search"><ul id="pr"></ul><p class="muted">↑↓ to move · Enter to open · Esc to close</p></dialog>
 <script>window.SMX_BASE="{{ site.base }}";window.SMX_INDEX_URL="{{ site.base }}/index.json";</script><script src="/assets/app.js" defer></script>
