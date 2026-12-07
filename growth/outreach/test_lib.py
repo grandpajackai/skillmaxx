@@ -312,14 +312,16 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         from sendguard.rules import PRODUCT_CODE_RE, check_copy, check_recipient, greeting_name, bad_greeting
         from guardlib import email_config, inbox_class
 
+        mon = json.loads((HERE / "queue-2026-12-07" / "jobs.json").read_text())
         tue = json.loads((HERE / "queue-2026-12-08" / "jobs.json").read_text())
         wed = json.loads((HERE / "queue-2026-12-09" / "jobs.json").read_text())
         fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
+        self.assertEqual(len(mon), 10)
         self.assertEqual(len(tue), 9)
-        self.assertEqual(len(wed), 14)
+        self.assertEqual(len(wed), 4)
         self.assertEqual(len(fus), 7)
-        names = [x["company"] for x in tue + wed]
-        emails = [x["to"].lower() for x in tue + wed]
+        names = [x["company"] for x in mon + tue + wed]
+        emails = [x["to"].lower() for x in mon + tue + wed]
         self.assertEqual(len(set(names)), 23)
         self.assertEqual(len(set(emails)), 23)
         self.assertNotIn("Morphik", names)
@@ -329,13 +331,23 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         for x in tue:
             self.assertEqual(inbox_class(x["to"]), "person")
             self.assertEqual(x["purpose"], "outreach_first")
-        # person inboxes first on Wednesday, then role, then generic
-        classes = [inbox_class(x["to"]) for x in wed]
-        self.assertEqual(classes, sorted(classes, key=lambda k: {"person": 0, "role": 1, "generic": 2}[k]))
+        self.assertEqual(
+            [x["company"] for x in mon],
+            ["Hyperbrowser", "Neo4j", "AgentsNet", "Couchbase", "Factory",
+             "Hostinger", "Mapbox", "AI Hero", "OpenAny", "TinyFish"],
+        )
+        # person, then role, then generic on Monday; Wednesday is the remaining generics
+        mon_classes = [inbox_class(x["to"]) for x in mon]
+        self.assertEqual(mon_classes, sorted(mon_classes, key=lambda k: {"person": 0, "role": 1, "generic": 2}[k]))
+        self.assertEqual([inbox_class(x["to"]) for x in wed], ["generic"] * 4)
+        self.assertEqual(
+            [x["company"] for x in wed],
+            ["Altimate AI", "Metorial", "Linkup", "Ref"],
+        )
 
         cfg = email_config(inject_postal=True)
         bonus = "Founding sponsors (the first 10) also get a written install deep-dive"
-        for x in tue + wed:
+        for x in mon + tue + wed:
             self.assertNotIn("$", x["subject"])
             self.assertIsNone(PRODUCT_CODE_RE.search(x["subject"]), x["subject"])
             subj, body, purpose, approval = run_day.compose_new(x, "")

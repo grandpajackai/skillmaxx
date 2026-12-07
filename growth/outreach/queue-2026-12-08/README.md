@@ -19,7 +19,7 @@ Queued 2026-12-07. Nothing sent from the box. Each letter is the approved held d
 | Base44 | affiliates@base44.com | ad-kit-2026-12 | Base44 passes our nightly install tests (36 for 36) |
 | MCPJam | founders@mcpjam.com | ad-kit-2026-12 | two teams that test MCP servers for fun |
 
-`rank_jobs` still puts person inboxes first (all nine already are). Follow-ups interleave after every two new sends, so Tuesday's mix is 9 first-touches + 7 fu1s = 16 emails, under the daily cap of 30 (no bounce in the last 7 days as of Dec 7) and inside a 9 AM–5 PM ET window at the usual 20–60 minute gap. Remaining released first-touches are in `queue-2026-12-09/`.
+`rank_jobs` still puts person inboxes first (all nine already are). Follow-ups interleave after every two new sends, so Tuesday's mix is 9 first-touches + 7 fu1s = 16 emails, under the daily cap of 30 (no bounce in the last 7 days as of Dec 7) and inside a 9 AM–5 PM ET window at the usual 20–60 minute gap. Ten of the remaining released first-touches were moved to `queue-2026-12-07/` so Monday's later Mac runs are not empty; four stay in `queue-2026-12-09/`.
 
 ## First follow-ups (`fu.json`) — 7
 
