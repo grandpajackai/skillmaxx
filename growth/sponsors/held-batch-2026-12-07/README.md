@@ -1,6 +1,6 @@
 # Held first-touch batch — 2026-12-07
 
-**Status: RELEASED 2026-12-07** for the seven first-touch emails, after Brandon approved sending the held emails ("Yes to sending the held emails, we should never hold, we need frequency and volume."). Six are queued for the Mac (`growth/outreach/queue-2026-12-08/jobs.json` and `queue-2026-12-09/jobs.json`; purpose `outreach_first`). **Morphik (`adi@morphik.ai`) was not re-queued:** Mac `purposes.jsonl` already has an `outreach_first` send on 2026-11-30 11:05 ET, and the Nov 30 email-results file later skipped a second attempt as "already in Sent". The never_twice rule would block another first touch. **Cerbos stays hand-submit only** (section 8 below); the partner-programme form is not submitted from the box and was not queued. Nothing has been sent from the box; no Zoho drafts. Under the Dec 5 rule, one yes also covers one scheduled first follow-up 7 days after a first touch actually goes out.
+**Status: RELEASED 2026-12-07** for the seven first-touch emails, after Brandon approved sending the held emails ("Yes to sending the held emails, we should never hold, we need frequency and volume."). Six are queued for the Mac (`growth/outreach/queue-2026-12-07/jobs.json` and `queue-2026-12-08/jobs.json`; purpose `outreach_first`). **Morphik (`adi@morphik.ai`) was not re-queued:** Mac `purposes.jsonl` already has an `outreach_first` send on 2026-11-30 11:05 ET, and the Nov 30 email-results file later skipped a second attempt as "already in Sent". The never_twice rule would block another first touch. **Cerbos stays hand-submit only** (section 8 below); the partner-programme form is not submitted from the box and was not queued. Nothing has been sent from the box; no Zoho drafts. Under the Dec 5 rule, one yes also covers one scheduled first follow-up 7 days after a first touch actually goes out.
 
 
 Numbers used (the only ones quoted): Dec 7 report, 1,072 of 1,243 installs passed across 464 add-ons (Claude Code 376/408, Codex 128/156, Grok Build 384/417, Cursor 66/91, Pi 118/171), https://skillmaxx.gilventures.ai/reports/2026-12-07/ . Founding sponsors booked: 0 of 10. Prices are the published founding rates on /advertise/.
@@ -16,10 +16,10 @@ Excluded on purpose: everyone already in `PIPELINE.csv` as Contacted, Replied, d
 | 1 | Temporal | aipartners@temporal.io | AI partner team inbox | https://temporal.io/partners/ai ("Questions? Reach us at aipartners@temporal.io") | RELEASED, queued Dec 8 |
 | 2 | Fireworks AI | devrel@fireworks.ai | DevRel inbox | https://fireworks.ai/community (FAQ: "Can Fireworks support my YouTube channel or course? ... Email devrel@fireworks.ai") | RELEASED, queued Dec 8 |
 | 3 | Morphik | adi@morphik.ai | named (Adi) | https://morphik.ai (already first-touched: purposes.jsonl outreach_first 2026-11-30 11:05 ET; a later Nov 30 run skipped as "already in Sent") | SKIPPED, already contacted |
-| 4 | Neo4j | partners@neo4j.com | partners@ role inbox | https://neo4j.com/partners/neo4j-partner-program/ ("For partner related inquiries, please email partners@neo4j.com") | RELEASED, queued Dec 9 |
-| 5 | AgentsNet | partners@agentsnet.ai | partners@ role inbox | https://agentsnet.ai/partners/ ("Email: partners@agentsnet.ai") | RELEASED, queued Dec 9 |
-| 6 | Couchbase | partners@couchbase.com | partners@ role inbox | https://www.couchbase.com/contact/ (FAQ: "email partners@couchbase.com directly") | RELEASED, queued Dec 9 |
-| 7 | Factory | partners@factory.com | partners@ role inbox | https://factory.ai/partners ("Email partners@factory.com"; page targets partner firms, so it's a stretch) | RELEASED, queued Dec 9 |
+| 4 | Neo4j | partners@neo4j.com | partners@ role inbox | https://neo4j.com/partners/neo4j-partner-program/ ("For partner related inquiries, please email partners@neo4j.com") | RELEASED, queued Dec 7 |
+| 5 | AgentsNet | partners@agentsnet.ai | partners@ role inbox | https://agentsnet.ai/partners/ ("Email: partners@agentsnet.ai") | RELEASED, queued Dec 7 |
+| 6 | Couchbase | partners@couchbase.com | partners@ role inbox | https://www.couchbase.com/contact/ (FAQ: "email partners@couchbase.com directly") | RELEASED, queued Dec 7 |
+| 7 | Factory | partners@factory.com | partners@ role inbox | https://factory.ai/partners ("Email partners@factory.com"; page targets partner firms, so it's a stretch) | RELEASED, queued Dec 7 |
 | 8 | Cerbos | form | partner-programme form | https://www.cerbos.dev/partner-programme (apply form; submitted by hand only) | not queued, hand-submit only |
 
 ---

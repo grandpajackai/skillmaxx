@@ -1,8 +1,10 @@
 # Queue for Mon 2026-12-07
 
-One in-thread pricing reply to Kinde, approved by Brandon (his words, via COO at 7:21 AM ET Dec 5): he approved SkillMaxx fully managing the Kinde conversation and sending this reply in the weekday 9 AM–5 PM ET window. Nothing else is queued. `jobs.json` and `fu.json` are empty so the Mac job does not send a generic first touch or `fu1` nudge.
+One in-thread pricing reply to Kinde, approved by Brandon (his words, via COO at 7:21 AM ET Dec 5): he approved SkillMaxx fully managing the Kinde conversation and sending this reply in the weekday 9 AM–5 PM ET window. That reply went out at 9:00 AM ET today. After that, later Monday runs logged `queue empty` because the held first-touch batch from PR #215 had been queued only for Dec 8 and Dec 9.
 
-`run_day.py` loads this folder when `--date` (default: today) is 2026-12-07. The LaunchAgent `com.gilventures.skillmaxx.outreach` fast-forwards `~/.local/share/skillmaxx/outreach` to `origin/master` at the start of each run, then sends at most one email. The runner appends the opt-out line and Gil Ventures LLC postal footer at send time (`lib.append_footer`).
+Ten of the fourteen Wednesday first-touches were therefore moved here so the remaining Monday Mac runs (11:30 AM–5:00 PM ET) have work. Subjects, bodies, purposes, and footers are unchanged. `fu.json` stays empty. Named and role-inbox jobs go first, then three approved_oneoff generics. The other four first-touches stay in `queue-2026-12-09/`.
+
+`run_day.py` loads this folder when `--date` (default: today) is 2026-12-07. The LaunchAgent `com.gilventures.skillmaxx.outreach` fast-forwards `~/.local/share/skillmaxx/outreach` to `origin/master` at the start of each run, then sends at most one email. The runner appends the opt-out line and Gil Ventures LLC postal footer at send time (`lib.append_footer`) and de-duplicates if they are already in the draft. Nothing is sent from the box. The send guard was not edited.
 
 ## Thread reply (`replies.json`) — 1
 
@@ -16,9 +18,28 @@ Kinde is on the `run_day.py` BLOCK list (`kinde.com`, with WorkOS and Liveblocks
 
 The previously scheduled Dec 8 generic final is deferred. If Andre does not reply to this message, any later touch should be queued separately.
 
+## First touches (`jobs.json`) — 10
+
+Moved from `queue-2026-12-09/` on Dec 7 after Monday's remaining runs were empty. Person and allowed role inboxes go as `outreach_first`. The three generics go last as `approved_oneoff` with Brandon's Dec 7 approval text. Each letter is the already-approved held draft (bonus line from PR #213 included).
+
+| Company | To | Inbox class | Purpose | Source batch |
+|---|---|---|---|---|
+| Hyperbrowser | founders@hyperbrowser.ai | person | outreach_first | ad-kit-2026-12 |
+| Neo4j | partners@neo4j.com | role | outreach_first | held-batch-2026-12-07 |
+| AgentsNet | partners@agentsnet.ai | role | outreach_first | held-batch-2026-12-07 |
+| Couchbase | partners@couchbase.com | role | outreach_first | held-batch-2026-12-07 |
+| Factory | partners@factory.com | role | outreach_first | held-batch-2026-12-07 |
+| Hostinger | partnerships@hostingermedia.com | role | outreach_first | ad-kit-2026-12 |
+| Mapbox | partnerships@mapbox.com | role | outreach_first | ad-kit-2026-12 |
+| AI Hero | team@aihero.dev | generic | approved_oneoff | ad-kit-2026-12 |
+| OpenAny | team@openany.si | generic | approved_oneoff | ad-kit-2026-12 |
+| TinyFish | info@tinyfish.ai | generic | approved_oneoff | ad-kit-2026-12 |
+
+The Mac sends at most one email per half-hour run, so about 12 of these can still go out today after 11:30 AM ET (Kinde already used the 9:00 slot). That pace cannot reach the daily cap of 30.
+
 ## Held out of this queue
 
-- No first touches.
-- No generic first follow-ups. Overdue `fu1` rows from earlier weeks stay in their original queue folders or in `needs-named-contact.json`; they are not re-listed here.
+- The other four Wednesday first-touches (Altimate AI, Metorial, Linkup, Ref) stay in `queue-2026-12-09/jobs.json`.
+- No generic first follow-ups. Overdue `fu1` rows from earlier weeks stay in their original queue folders or in `needs-named-contact.json`; they are not re-listed here. The seven Dec 8 follow-ups stay on Tuesday.
 - WorkOS and Liveblocks remain blocklisted with no `replies.json` entry.
 - n8n's last follow-up is still held for Brandon.
