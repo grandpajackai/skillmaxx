@@ -27,9 +27,9 @@ class MacOutreachTests(unittest.TestCase):
         self.assertEqual(pl["Label"], "com.gilventures.skillmaxx.outreach")
         self.assertEqual(pl["ProgramArguments"], ["/bin/bash", f"{self.home}/.local/share/skillmaxx/outreach-bin/mac_outreach.sh", "run"])
         slots = {(d["Weekday"], d["Hour"], d["Minute"]) for d in pl["StartCalendarInterval"]}
-        want = {(d, h, m) for d in range(1, 6) for h in range(9, 17) for m in (0, 30)}
-        self.assertEqual(slots, want)          # 9:00 ... 4:30 PM, Mon-Fri, every 30 minutes
-        self.assertEqual(len(pl["StartCalendarInterval"]), 80)
+        want = {(d, h, m) for d in range(1, 6) for h in range(9, 17) for m in (0, 15, 30, 45)}
+        self.assertEqual(slots, want)          # 9:00 ... 4:45 PM, Mon-Fri, every 15 minutes
+        self.assertEqual(len(pl["StartCalendarInterval"]), 160)
         self.assertFalse(pl["RunAtLoad"])
         self.assertNotIn("__HOME__", r.stdout)
         for bad in ("SKILLMAXX_PRODUCTION", "SKILLMAXX_ALLOW_PUSH", "ZOHO_CREDS", "refresh_token"):

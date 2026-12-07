@@ -153,7 +153,7 @@ cmd_install() {
   plutil -lint "$PLIST" || die "plist failed plutil -lint"
   launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$PLIST" || die "launchctl bootstrap failed"
-  log "installed $LABEL (every 30 min, 9:00 AM-4:30 PM ET weekdays). It sends only after SENDER is flipped to mac."
+  log "installed $LABEL (every 15 min, 9:00 AM-4:45 PM ET weekdays). It sends only after SENDER is flipped to mac."
   launchctl print "gui/$(id -u)/$LABEL" | grep -E '^\s*(state|path|runs) ='
 }
 

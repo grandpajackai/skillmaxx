@@ -111,7 +111,7 @@ class GateInZohoTests(unittest.TestCase):
         self.assertIn('"mid": "m1"', pur)
         self.assertNotIn("@", pur)
 
-    def test_second_send_within_20_minutes_is_held(self):
+    def test_second_send_within_minimum_gap_is_held(self):
         fake = FakeZoho()
         with mock.patch.object(z, "call", fake):
             z.send("adam@example.com", "A founding sponsor slot on SkillMaxx", pitch(), purpose="outreach_first", now=MON_10)
@@ -334,7 +334,7 @@ class PacingAndLockTests(unittest.TestCase):
     def setUp(self):
         fresh_state()
 
-    def test_refuses_under_20_minutes(self):
+    def test_refuses_under_minimum_gap(self):
         ok, why = run_day.pacing_check(MON_10, {"last_sent_at": (MON_10 - dt.timedelta(minutes=5)).isoformat()}, None)
         self.assertFalse(ok)
         self.assertIn("too soon", why)
@@ -342,6 +342,17 @@ class PacingAndLockTests(unittest.TestCase):
         self.assertFalse(ok)
         ok, _ = run_day.pacing_check(MON_10, {"last_attempt_at": (MON_10 - dt.timedelta(minutes=3)).isoformat()}, None)
         self.assertFalse(ok)
+        # 90s slack: a 15-minute LaunchAgent wake a few seconds after send completion is allowed
+        # when the picked gap was 15 minutes.
+        last = MON_10 - dt.timedelta(minutes=15, seconds=12)
+        nnb = last + dt.timedelta(minutes=15)
+        ok, why = run_day.pacing_check(MON_10, {"last_sent_at": last.isoformat(), "next_not_before": nnb.isoformat()}, None)
+        self.assertTrue(ok, why)
+        # A 20-minute picked gap still holds the +15 wake.
+        nnb20 = last + dt.timedelta(minutes=20)
+        ok, why = run_day.pacing_check(MON_10, {"last_sent_at": last.isoformat(), "next_not_before": nnb20.isoformat()}, None)
+        self.assertFalse(ok)
+        self.assertIn("15-25", why)
 
     def test_random_gap_respected_then_ok(self):
         p = {"last_sent_at": (MON_10 - dt.timedelta(minutes=25)).isoformat(),
@@ -420,7 +431,7 @@ class OneSendPerRunTests(unittest.TestCase):
     def run_once(self):
         return run_day.main(["--date", "2026-11-30", "--no-tick"])
 
-    def test_one_send_per_run_and_20_minute_floor(self):
+    def test_one_send_per_run_and_minimum_gap_floor(self):
         self.run_once()
         self.assertEqual(len(self.fake.posts), 1, "first run sends exactly one")
         res = json.loads((self.sent_dir / "2026-11-30-email-results.json").read_text())
@@ -428,7 +439,7 @@ class OneSendPerRunTests(unittest.TestCase):
         # The executor restarts 6 minutes later (the Nov 27 failure): nothing goes out.
         self.clock[0] = MON_10 + dt.timedelta(minutes=6)
         self.run_once()
-        self.assertEqual(len(self.fake.posts), 1, "restart inside 20 minutes must not send")
+        self.assertEqual(len(self.fake.posts), 1, "restart inside the minimum gap must not send")
         # Later wakes: the other named contact first, then the partnerships@ inbox (Brandon, Nov 30).
         for k, n in ((30, 2), (60, 3), (90, 3)):
             self.clock[0] = MON_10 + dt.timedelta(minutes=k)
