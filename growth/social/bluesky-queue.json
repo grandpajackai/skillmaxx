@@ -138,6 +138,62 @@
       "images": [],
       "source": "buffer_weekly",
       "week": "2026-48"
+    },
+    {
+      "id": "weekly-2026-49-mon",
+      "text": "Last week we ran real installs of agent skills, plugins and MCP servers in 5 coding agents. Latest night: 1,066 of 1,215 passed (87.7%). 14 fixed, 5 broke. Scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-49/",
+      "due_at": "2026-12-07T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-49-tue",
+      "text": "Cursor tip: after you add an MCP server, run `cursor-agent mcp list`. Anything but \"ready\" means it isn't. We grade Cursor on that line. Our Cursor suite is MCP-only and smaller, so 72.8% this week is add-on readiness, not a verdict. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-08T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-49-wed",
+      "text": "Install pass rate by agent last week: Claude Code 93.1%, Grok Build 92.6%, Codex 83.8%, Cursor 72.8%, Pi 67.4%. Each agent gets the add-ons it supports, so it's add-on readiness, not an agent ranking. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-09T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-49-thu",
+      "text": "Grok Build tip: `grok mcp doctor` does a real handshake with each MCP server, and `grok inspect` lists loaded skills. If a plugin name exists in two marketplaces, pin it as name@marketplace. Grok Build passed 92.6% of our installs this week. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-10T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-49-fri",
+      "text": "39 agent add-ons passed some nights and failed others last week. One bad install isn't proof it's broken. Check the night-by-night history before you give up on one: https://skillmaxx.gilventures.ai/reports/",
+      "due_at": "2026-12-11T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-49-sat",
+      "text": "Works in any agent: `npx skills add <repo> --skill <name> -g -a <agent>` installs a standalone SKILL file the same way in Claude Code, Codex, Grok Build, Pi and Cursor. Then ask the agent to list it. If it can't see it, it isn't installed. https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-12T17:00:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-49-sun",
+      "text": "Our Dec 6 run: 1,066 of 1,215 installs passed (87.7%) across skills, plugins and MCP servers in 5 coding agents, each in a clean keyless sandbox. What's one skill or MCP server you'd want checked before you install it? Reply and we'll run it. https://skillmaxx.gilventures.ai/reports/latest/",
+      "due_at": "2026-12-13T18:15:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-49"
     }
   ]
 }
