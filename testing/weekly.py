@@ -4,7 +4,8 @@ and the nightly publish, under the same lock). Stdlib only, Python 3.9+. No Laun
 
   Stages (in order): refresh (testing/weekly_refresh.py), meta (stars, updated, READMEs, logos via fetch_meta.py),
   smoke (testing/weekly_smoke.py: tools-respond check of the top 25 keyless MCP servers, 20 min time box),
-  and the stages later PRs add (registry ingest).
+  ingest (testing/weekly_ingest.py: registry auto-ingest, gap 5; adds up to 25 new keyless npm / PyPI MCP servers from
+  the official MCP Registry as untested candidates, ranked by GitHub stars).
   Each stage works in its OWN clone ($STATE/weekly/repo, reset to origin/master), never in the nightly worktree
   $STATE/work. After each stage the site is built and review/check_built_site.py must pass; a stage that fails,
   times out or touches files outside the data paths is rolled back and the others still publish.
@@ -177,7 +178,19 @@ def stage_smoke(ctx):
     return weekly_smoke.run(ctx.repo, ctx.today, deadline_s=int(max(60, min(mins * 60, ctx.left() - 180))), jobs=int(os.environ.get("SKILLMAXX_SMOKE_JOBS", "4")))
 
 
-STAGES = [("refresh", stage_refresh, 480), ("meta", stage_meta, 660), ("smoke", stage_smoke, 1500)]
+def stage_ingest(ctx):
+    """Registry auto-ingest (gap 5): new keyless npm / PyPI MCP servers from the official MCP Registry, deduped against the
+    catalog, top N by GitHub stars, added to data/skills.json as untested candidates."""
+    sys.path.insert(0, HERE)
+    import weekly_ingest
+    limit = int(os.environ.get("SKILLMAXX_INGEST_LIMIT", str(weekly_ingest.DEFAULT_LIMIT)))
+    S, chosen, _ = weekly_ingest.ingest(ctx.repo, ctx.today, limit=limit, dry_run=False, budget_s=int(max(120, ctx.left() - 120)))
+    return {"registry_servers": S["registry_servers"], "installable_packages": S["installable_packages"],
+            "new_candidates": S["new_candidates"], "added": S["added"], "limit": S["limit"],
+            "added_slugs": [c["slug"] for c in chosen]}
+
+
+STAGES = [("refresh", stage_refresh, 480), ("meta", stage_meta, 660), ("smoke", stage_smoke, 1500), ("ingest", stage_ingest, 900)]
 
 
 # ---- publish ------------------------------------------------------------------------------------------------
