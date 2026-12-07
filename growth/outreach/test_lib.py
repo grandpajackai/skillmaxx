@@ -316,8 +316,10 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         tue = json.loads((HERE / "queue-2026-12-08" / "jobs.json").read_text())
         wed = json.loads((HERE / "queue-2026-12-09" / "jobs.json").read_text())
         fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
-        self.assertEqual(len(mon), 10)
-        self.assertEqual(len(tue), 9)
+        # Dec 7: the 5 Monday leftovers (Hostinger, Mapbox, AI Hero, OpenAny, TinyFish) moved to the
+        # front of Tuesday's queue after the bounce pause (COO decision, Dec 7).
+        self.assertEqual(len(mon), 5)
+        self.assertEqual(len(tue), 14)
         self.assertEqual(len(wed), 4)
         self.assertEqual(len(fus), 7)
         names = [x["company"] for x in mon + tue + wed]
@@ -328,13 +330,20 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         self.assertNotIn("Cerbos", names)
         self.assertNotIn("Toolsmith", names)
         self.assertTrue(all("guild.marketing" not in e for e in emails))
+        carried = [x for x in tue if x.get("carry_over")]
+        self.assertEqual([x["company"] for x in carried], ["Hostinger", "Mapbox", "AI Hero", "OpenAny", "TinyFish"])
+        self.assertEqual([x["carry_over"] for x in carried], [1, 2, 3, 4, 5])
+        ranked = [run_day.job_company(x) for x in run_day.rank_jobs(list(reversed(tue)))]
+        self.assertEqual(ranked[:5], ["Hostinger", "Mapbox", "AI Hero", "OpenAny", "TinyFish"])
         for x in tue:
+            if x.get("carry_over"):
+                self.assertIn(x["purpose"], ("outreach_first", "approved_oneoff"))
+                continue
             self.assertEqual(inbox_class(x["to"]), "person")
             self.assertEqual(x["purpose"], "outreach_first")
         self.assertEqual(
             [x["company"] for x in mon],
-            ["Hyperbrowser", "Neo4j", "AgentsNet", "Couchbase", "Factory",
-             "Hostinger", "Mapbox", "AI Hero", "OpenAny", "TinyFish"],
+            ["Hyperbrowser", "Neo4j", "AgentsNet", "Couchbase", "Factory"],
         )
         # person, then role, then generic on Monday; Wednesday is the remaining generics
         mon_classes = [inbox_class(x["to"]) for x in mon]

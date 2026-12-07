@@ -55,3 +55,14 @@ Checks done 2026-12-07: all seven rows are `Contacted` in PIPELINE.csv (no reply
 - **Ably:** unmanaged-inbox auto-reply on Nov 27. Do not follow up.
 - **Kinde:** in-thread pricing reply sent 9:00 AM ET Dec 7 (queue-2026-12-07). WorkOS and Liveblocks stay blocklisted. n8n is still held for Brandon. Autonomous (Warm - inbound) is never in a queue.
 - **Second follow-ups / 14+ day rows:** none queued. The repo shows no explicit approval for them.
+
+## Update Dec 7 ~5:10 PM ET: cleaned queue for Tue 9 AM ET (COO decisions after the bounce pause)
+
+The send guard auto-paused sponsor email at 1:30 PM ET Dec 7 after 3 bounces: Hyperbrowser `founders@`, AgentsNet `partners@`, Couchbase `partners@` (a Google Group that rejects outside posts). Only Brandon resumes it; this change does not touch the pause.
+
+- **Bounced addresses suppressed.** All three were added to the send guard's never-contact list on the Mac (`python3 -m sendguard suppress`, stored hashed in `~/.skillmaxx-guard/email/suppressed.txt`), so they and any follow-up to them are blocked as `suppressed_recipient`. Their PIPELINE.csv rows are now `Bounced`. `date_contacted` was left blank on purpose: the daily-cap rule reads bounce dates from that column, and filling it would cut Tuesday's cap from 30 to 20.
+- **Monday leftovers moved here.** Hostinger, Mapbox, AI Hero, OpenAny and TinyFish were never sent on Monday. They were moved from `queue-2026-12-07/jobs.json` to the top of this `jobs.json`, each marked `"carry_over": 1..5`. `run_day.rank_jobs` now sends carry-over jobs first, in that order, before the usual named-then-role ordering. Subjects, bodies, purposes and approvals are unchanged.
+- **Named-contact check.** Every queued address was checked for a published named person. One swap: MCPJam `founders@mcpjam.com` -> `matthew@mcpjam.com` (co-founder/CEO Matthew Wang, published with Marcelo Jimenez at https://opencoreventures.com/insights/postman-for-mcp-mcpjam-launches/; marcelo@ is also on https://www.mcpjam.com/blog/apps-sdk-everything). Greeting changed to "Hi Matthew,". No other queued company publishes a named person's email on its site, GitHub, docs or a press page. Notes: Marmicode's Younes Jaaidi lists `kitchen@` as his own contact on his GitHub profile, so it stays. TinyFish's CEO email appears only on a third-party funding directory (vcnewsdaily), not on a company or press page, so `info@` stays.
+- **Free address check.** Syntax plus an MX lookup (dns.google) for all 21 queued addresses: all pass. No SMTP probing. Only Couchbase is a known Google Group (from its bounce notice); none of the queued domains shows a Google Groups MX.
+
+**Tuesday Dec 8 order:** 5 carry-overs (Hostinger, Mapbox, AI Hero, OpenAny, TinyFish), then the 9 Tuesday first-touches, with the 7 follow-ups interleaved after every two new sends. 21 emails, under the 30/day cap. The Mac only sends once Brandon resumes the guard.

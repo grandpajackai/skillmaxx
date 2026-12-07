@@ -43,3 +43,7 @@ The Mac sends at most one email per half-hour run, so about 12 of these can stil
 - No generic first follow-ups. Overdue `fu1` rows from earlier weeks stay in their original queue folders or in `needs-named-contact.json`; they are not re-listed here. The seven Dec 8 follow-ups stay on Tuesday.
 - WorkOS and Liveblocks remain blocklisted with no `replies.json` entry.
 - n8n's last follow-up is still held for Brandon.
+
+## Update Dec 7 ~5:10 PM ET
+
+Hyperbrowser, AgentsNet and Couchbase were sent and bounced (1:30 PM ET guard pause). All three are now on the send guard's never-contact list and marked `Bounced` in PIPELINE.csv. The 5 unsent leftovers (Hostinger, Mapbox, AI Hero, OpenAny, TinyFish) were moved to the top of `queue-2026-12-08/jobs.json` (`carry_over` 1–5). This folder now lists only the 5 Monday first-touches that went out.
