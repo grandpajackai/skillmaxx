@@ -362,4 +362,13 @@ if [ "${1:-}" = "--launchd" ] || [ "${SKILLMAXX_LAUNCHD:-}" = "1" ]; then
   # problems and never changes this run's result. SKILLMAXX_AUTO_PUBLISH=0 in local.env turns it off.
   STEP=publish
   bash "$ROOT/testing/publish_nightly.sh" "$today" || echo "local nightly: publish did not finish (the hourly watchdog retries until 12 ET)"
+  # Weekly catalog job (testing/weekly.py: catalog refresh, and the stages later PRs add). Same lock, after tonight's
+  # data is live, in its own clone (never $WORK). Due on the Sunday-night (Monday 02 ET) run or 8+ days after the last
+  # success, skipped when the nightly ran past 04:30 ET, time-boxed, and non-fatal: it never changes this run's result.
+  # SKILLMAXX_WEEKLY=0 in local.env turns it off.
+  STEP=weekly
+  if [ "${SKILLMAXX_WEEKLY:-1}" != "0" ] && [ -f "$ROOT/testing/weekly.py" ]; then
+    python3 "$ROOT/testing/weekly.py" --state "$STATE" --primary "$PRIMARY" --today "$today" --meta-from "$WORK/data/meta" \
+      || echo "local nightly: weekly catalog job did not finish (non-fatal)"
+  fi
 fi
