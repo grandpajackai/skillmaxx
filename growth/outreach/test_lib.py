@@ -255,5 +255,108 @@ class NewThreadFollowupTests(unittest.TestCase):
 
 
 
+
+
+class ReleasedHeldFirstTouchTests(unittest.TestCase):
+    """The Dec 7 held-email release: dict first-touches and the Tue/Wed queues."""
+
+    def setUp(self):
+        self._old = os.environ.get("SKILLMAXX_POSTAL_ADDRESS")
+        os.environ["SKILLMAXX_POSTAL_ADDRESS"] = "Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130"
+
+    def tearDown(self):
+        if self._old is None:
+            os.environ.pop("SKILLMAXX_POSTAL_ADDRESS", None)
+        else:
+            os.environ["SKILLMAXX_POSTAL_ADDRESS"] = self._old
+
+    def test_compose_new_list_uses_template(self):
+        import run_day
+        job = ["Acme", "ada@acme.test", "a note about agent tools", "Ada",
+               "Your MCP is already in the directory.", "https://acme.test"]
+        subj, body, purpose, approval = run_day.compose_new(job, "Last night 1 of 2 installs passed.")
+        self.assertEqual(subj, "a note about agent tools")
+        self.assertEqual(purpose, "outreach_first")
+        self.assertIsNone(approval)
+        self.assertIn("Hi Ada", body)
+        self.assertIn("Last night 1 of 2 installs passed.", body)
+        self.assertIn("66 W Flagler St #900", body)
+        self.assertIn("no thanks", body.lower())
+
+    def test_compose_new_dict_keeps_held_body_and_approved_oneoff(self):
+        import run_day
+        approval = "Yes to sending the held emails, we should never hold, we need frequency and volume."
+        body = (
+            "Hi friends,\n\nI'm Brandon. Founding sponsors (the first 10) also get a written "
+            "install deep-dive across all five agents — you can fact-check it; the results stay honest "
+            "— plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\n"
+            "Not interested? Reply \"no thanks\" and I won't email again.\n"
+            "Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130\n"
+        )
+        job = {"company": "TinyFish", "to": "info@tinyfish.ai",
+               "subject": "TinyFish passes in Grok Build every night",
+               "body": body, "purpose": "approved_oneoff", "approval": approval}
+        self.assertTrue(run_day.approved_generic(job))
+        subj, out, purpose, appr = run_day.compose_new(job, "unused")
+        self.assertEqual(subj, job["subject"])
+        self.assertEqual(purpose, "approved_oneoff")
+        self.assertEqual(appr, approval)
+        self.assertIn("Founding sponsors (the first 10)", out)
+        self.assertIn("66 W Flagler St #900", out)
+        self.assertEqual(out.lower().count("no thanks"), 1)
+
+    def test_released_queues_are_deduped_and_guard_clean(self):
+        import json, sys
+        import run_day
+        sys.path.insert(0, str(HERE.parent))
+        from sendguard.rules import PRODUCT_CODE_RE, check_copy, check_recipient, greeting_name, bad_greeting
+        from guardlib import email_config, inbox_class
+
+        tue = json.loads((HERE / "queue-2026-12-08" / "jobs.json").read_text())
+        wed = json.loads((HERE / "queue-2026-12-09" / "jobs.json").read_text())
+        fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
+        self.assertEqual(len(tue), 9)
+        self.assertEqual(len(wed), 14)
+        self.assertEqual(len(fus), 7)
+        names = [x["company"] for x in tue + wed]
+        emails = [x["to"].lower() for x in tue + wed]
+        self.assertEqual(len(set(names)), 23)
+        self.assertEqual(len(set(emails)), 23)
+        self.assertNotIn("Morphik", names)
+        self.assertNotIn("Cerbos", names)
+        self.assertNotIn("Toolsmith", names)
+        self.assertTrue(all("guild.marketing" not in e for e in emails))
+        for x in tue:
+            self.assertEqual(inbox_class(x["to"]), "person")
+            self.assertEqual(x["purpose"], "outreach_first")
+        # person inboxes first on Wednesday, then role, then generic
+        classes = [inbox_class(x["to"]) for x in wed]
+        self.assertEqual(classes, sorted(classes, key=lambda k: {"person": 0, "role": 1, "generic": 2}[k]))
+
+        cfg = email_config(inject_postal=True)
+        bonus = "Founding sponsors (the first 10) also get a written install deep-dive"
+        for x in tue + wed:
+            self.assertNotIn("$", x["subject"])
+            self.assertIsNone(PRODUCT_CODE_RE.search(x["subject"]), x["subject"])
+            subj, body, purpose, approval = run_day.compose_new(x, "")
+            self.assertIn(bonus, body)
+            self.assertIn("Gil Ventures LLC", body)
+            self.assertIn("66 W Flagler St #900", body)
+            self.assertIn("Miami, FL 33130", body)
+            self.assertIn("no thanks", body.lower())
+            self.assertFalse(bad_greeting(greeting_name(body)), greeting_name(body))
+            pcfg = cfg.purposes.get(purpose) or (
+                {"needs_approval": True, "skip_checks": ["scraped_text", "bad_greeting_name", "outside_window"]}
+                if purpose == "approved_oneoff" else None
+            )
+            msg = {"to": x["to"], "subject": subj, "body": body, "purpose": purpose, "approval": approval or ""}
+            self.assertEqual(check_copy(cfg, msg, pcfg if isinstance(pcfg, dict) else None), [])
+            self.assertEqual(check_recipient(cfg, msg, purpose, {}), [])
+        linkup = next(x for x in wed if x["company"] == "Linkup")
+        self.assertEqual(linkup["subject"], "search for agents, in front of people picking agent tools")
+        self.assertEqual(linkup["purpose"], "approved_oneoff")
+        self.assertGreaterEqual(len(linkup["approval"]), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

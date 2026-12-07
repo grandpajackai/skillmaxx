@@ -1,5 +1,5 @@
 # Held sponsor pitches (Dec 2026 ad-sales kit)
-**Status: HELD. Nothing sent.** From: skillmaxx@gilventures.ai only, after Brandon says yes. Not queued in any `growth/outreach/queue-*` folder and no Zoho drafts. Shared inboxes (info@, hello@) are also held by the send guard unless Brandon approves a one-off.
+**Status: RELEASED 2026-12-07.** Brandon approved sending these held emails (Dec 7: "Yes to sending the held emails, we should never hold, we need frequency and volume."). Queued for the Mac as first-touch jobs starting Tue 2026-12-08, then Wed 2026-12-09 (`growth/outreach/queue-2026-12-08/jobs.json` and `queue-2026-12-09/jobs.json`). Person and allowed role inboxes go as `outreach_first`. Generic inboxes (team@, info@, hello@, hey@, contact@) go as `approved_oneoff` with Brandon's approval text — the existing send-guard rule already allows generic inboxes for that purpose; the send guard was not edited. Nothing has been sent from the box; no Zoho drafts.
 Excluded on purpose: everyone in `PIPELINE.csv` marked Contacted or Replied (Exa, Firecrawl, Composio, Notion, Kilo Code and the rest), plus Kinde, WorkOS, Liveblocks (live threads), n8n (pending Brandon), Toolsmith, and today's pending LinkedIn names (Box, Stripe, Clay, Shippo, Synthflow, Scandit, Snyk, NestJS/Trilon, Ory). No new-angle exceptions were used.
 
 ## 1. Superpowers (Jesse Vincent)
@@ -7,7 +7,7 @@ Excluded on purpose: everyone in `PIPELINE.csv` marked Contacted or Replied (Exa
 - **Contact source:** https://fsck.com · https://github.com/obra/superpowers (repo owner obra; pushed 2026-11-28)
 - **Nightly result:** pass in all 4 agents tested on Dec 4 (Claude Code, Codex, Grok Build, Pi); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 
 **Subject:** Superpowers went 36 for 36 in our nightly install tests
 
@@ -36,7 +36,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://www.aihero.dev/
 - **Nightly result:** pass in all 3 agents tested on Dec 4 (Claude Code, Grok Build, Pi); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue (or $59/mo for 4)
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 
 **Subject:** Matt's skills pass every night (we checked 36 times)
 
@@ -65,7 +65,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://github.com/marmicode
 - **Nightly result:** pass in all 5 agents on Dec 4; passed in all 5 in each of its 18 nightly runs since Nov 17
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Warm: we promised Younes nightly results in a Bluesky reply on Nov 16 (growth/bluesky/PENDING-REPLIES.md). Pitch delivers that promise first.
 
 **Subject:** angular-testing: 18 nights, 5 agents, zero failures
@@ -93,7 +93,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://github.com/gitroomhq · https://github.com/gitroomhq/postiz-app (homepage postiz.com; pushed 2026-12-04)
 - **Nightly result:** pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Category sponsor, $15 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Prior touch: LinkedIn connection note to Nevo drafted 2026-11-09 (SALES-NAV-LEADS.csv). Email is a new channel and a sponsor angle.
 
 **Subject:** Postiz has passed 36 nights in a row
@@ -123,7 +123,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://chromewebstore.google.com/detail/superdesign/obpjaonipoaomjnokbimppohbpjibflm
 - **Nightly result:** pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Category sponsor (Design), $15 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Prior touch: LinkedIn note to Jason Zhou drafted 2026-11-13 (SALES-NAV-LEADS.csv). Address is the Chrome Web Store developer email, not a sales inbox.
 
 **Subject:** founding sponsor of our Design page?
@@ -155,7 +155,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://lovable.dev/partners
 - **Nightly result:** pass in all 3 agents tested on Dec 4 (Claude Code, Codex, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Founding bundle, $49 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Big brand; creators@ is for creators making content about Lovable, which fits newsletter + social placements.
 
 **Subject:** we install Lovable every night (it behaves)
@@ -185,12 +185,12 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://base44.com/hire-a-partner
 - **Nightly result:** pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 
 **Subject:** Base44 passes our nightly install tests (36 for 36)
 
 ```
-Hi Base44 affiliate team,
+Hi Base team,
 
 I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.
 
@@ -214,7 +214,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://www.hostinger.com/legal/affiliate-program-agreement
 - **Nightly result:** pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Category sponsor (Deployment), $15 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Hostinger's affiliate FAQ asks for 1,000+ traffic for affiliates; we are below that, so this is a flat-fee ask, not an affiliate application.
 
 **Subject:** founding sponsor of our Deployment page?
@@ -246,7 +246,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://openany.si
 - **Nightly result:** pass in all 3 agents tested on Dec 4 (Claude Code, Codex, Cursor); passed in both nightly runs since it was listed on Dec 3
 - **Proposed slot:** Featured slot, $29 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Listed on Dec 3 from their own submission, so only 2 nights of data (meets the 2-night rule in VOICE.md).
 
 **Subject:** OpenAny's first two nights on SkillMaxx: clean
@@ -274,7 +274,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://github.com/tinyfish-io
 - **Nightly result:** pass in Grok Build on Dec 4 (the only agent we can test it in); passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Shared info@ inbox: the send guard holds shared-inbox cold email unless Brandon approves a one-off. Prior LinkedIn note to Simantak Dabhade drafted 2026-11-20 (SALES-NAV-LEADS.csv).
 
 **Subject:** TinyFish passes in Grok Build every night
@@ -304,7 +304,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://altimate.ai
 - **Nightly result:** pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Category sponsor (Database), $15 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Shared hello@ inbox: send guard holds it unless Brandon approves a one-off. Today's LinkedIn pick for Altimate's CEO failed the 90-day recency check, so no named contact.
 
 **Subject:** founding sponsor of our Database page?
@@ -336,7 +336,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://aws.amazon.com/marketplace/pp/prodview-qlidkel5i74jo
 - **Nightly result:** pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Address is published by Mapbox on its AWS Marketplace listing (for pricing/private offers), not on mapbox.com. Lower confidence route.
 
 **Subject:** we install the Mapbox plugin every night
@@ -366,7 +366,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://www.mcpjam.com/
 - **Nightly result:** not in our catalog (MCP testing tool)
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Not in catalog, so no nightly result to cite. We noted MCPJam Conformance in newsletter issue 3 notes.
 
 **Subject:** two teams that test MCP servers for fun
@@ -396,7 +396,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://metorial.com
 - **Nightly result:** not in our catalog (MCP platform)
 - **Proposed slot:** Category sponsor (MCP Servers), $15 for 1 month
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Not in catalog. hey@ is listed as the customer-support contact in metorial.com structured data.
 
 **Subject:** founding sponsor of our MCP Servers page?
@@ -426,10 +426,10 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://www.linkup.so/contact
 - **Nightly result:** not in our catalog (web search API for agents)
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Not in catalog. contact@ is a general inbox.
 
-**Subject:** a $19 test in front of people picking agent tools
+**Subject:** search for agents, in front of people picking agent tools
 
 ```
 Hi Linkup team,
@@ -454,7 +454,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://www.ycombinator.com/companies/hyperbrowser
 - **Nightly result:** not in our catalog (hyperbrowser-mcp not yet tested)
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Not in catalog. YC launch posts also publish named founder emails; I used the founders@ inbox to avoid an unverified person lead.
 
 **Subject:** want hyperbrowser-mcp in our nightly install tests?
@@ -482,7 +482,7 @@ Gil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130
 - **Contact source:** https://docs.ref.tools/usage/enterprise · https://github.com/ref-tools
 - **Nightly result:** not in our catalog (docs MCP server)
 - **Proposed slot:** Newsletter sponsor, $19 for 1 issue
-- **Status:** HELD, awaiting Brandon's yes
+- **Status:** RELEASED 2026-12-07, queued for Mac send 2026-12-08 or 2026-12-09
 - **Note:** Shared hello@ inbox: send guard holds it unless Brandon approves a one-off. Not in catalog.
 
 **Subject:** want the Ref MCP server in our nightly install tests?

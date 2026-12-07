@@ -7,6 +7,8 @@ Usage (from the repo root or this directory):
 
 Queue files (optional, all in growth/outreach/queue-YYYY-MM-DD/):
   jobs.json     — list of new pitches: [company, to, subject, name, why, source?]
+                  or a dict with company, to, subject, body, purpose (outreach_first
+                  or approved_oneoff with approval text)
   fu.json       — list of follow-ups: [company, to] (in-thread Re: of the original subject)
                   or {company, to, subject, new_thread: true, purpose?, body|body_file?}
                   for a first follow-up sent as a new thread (needed when the original
@@ -167,6 +169,37 @@ def job_to(x) -> str:
     if isinstance(x, dict):
         return str(x.get("to") or "")
     return str(x[1])
+
+
+def approved_generic(x) -> bool:
+    """True when a job is a Brandon-approved one-off (generic inboxes allowed by the existing guard rule)."""
+    return (
+        isinstance(x, dict)
+        and (x.get("purpose") or "") == "approved_oneoff"
+        and len((x.get("approval") or "").strip()) >= 8
+    )
+
+
+def compose_new(x, facts_line: str = ""):
+    """Build a first-touch: (subject, body with footer, purpose, approval).
+
+    List rows stay on the standard new_body() template (purpose outreach_first).
+    A dict with a body sends that letter as written (held pitches, bonus line included).
+    Purpose defaults to outreach_first. approved_oneoff is allowed only when the job
+    carries Brandon's approval text — the send guard already permits generic inboxes
+    for that purpose; this file does not change the send guard.
+    """
+    if isinstance(x, dict):
+        subj = (x.get("subject") or "").strip()
+        raw = (x.get("body") or "").strip()
+        if not subj or not raw:
+            raise ValueError("new job dict needs subject and body")
+        purpose = (x.get("purpose") or "outreach_first").strip()
+        approval = (x.get("approval") or "").strip() or None
+        if purpose == "approved_oneoff" and not approval:
+            raise ValueError("approved_oneoff needs Brandon's approval text")
+        return subj, lib.append_footer(raw), purpose, approval
+    return x[2], lib.append_footer(new_body(x[3], x[4], facts_line)), "outreach_first", None
 
 
 def compose_fu1(x, thread_msg, qdir: Path):
@@ -677,13 +710,17 @@ def _main(argv=None):
               f"{'HOLD: ' + hold if hold else 'this host may send'}")
         facts = latest_facts_line()
         for x in new_jobs:
-            drop = needs_named_contact(x[1])
+            drop = "" if approved_generic(x) else needs_named_contact(job_to(x))
             if drop:
-                print(f"  new  {x[0]}: DROP {drop}")
+                print(f"  new  {job_company(x)}: DROP {drop}")
                 continue
-            body = lib.append_footer(new_body(x[3], x[4], facts))
-            probs = z.check(x[1], x[2], body, purpose="outreach_first", gate=gate, now=now)
-            print(f"  new  {x[0]}: guard {'ok' if not probs else ','.join(probs)}")
+            try:
+                subj, body, purpose, approval = compose_new(x, facts)
+            except ValueError as exc:
+                print(f"  new  {job_company(x)}: DROP {exc}")
+                continue
+            probs = z.check(job_to(x), subj, body, purpose=purpose, approval=approval, gate=gate, now=now)
+            print(f"  new  {job_company(x)}: purpose={purpose}, guard {'ok' if not probs else ','.join(probs)}")
         for x in fu_jobs:
             drop = needs_named_contact(job_to(x))
             if drop:
@@ -800,7 +837,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
             company, to = job_company(x), job_to(x)
         dom = to.split("@", 1)[1].lower() if "@" in to else ""
 
-        drop = needs_named_contact(to)
+        drop = "" if (kind == "new" and approved_generic(x)) else needs_named_contact(to)
         if drop:
             res["needs_named_contact"].append({"company": company, "kind": kind, "reason": drop})
             done.add((company, kind))
@@ -852,6 +889,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         if others and kind != "reply" and not (kind == "new" and all("mailer" in (m.get("fromAddress") or "") for m in others)):
             skip(company, kind, "inbound from domain")
             continue
+        approval = None
         if kind == "reply":
             # BLOCK still applies to new/fu1. An explicit reply may continue only this recipient's Sent thread.
             m = latest_sent_to(S, to)
@@ -872,9 +910,12 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
             if mine:
                 skip(company, kind, "already in Sent")
                 continue
-            subj = x[2]
-            body = lib.append_footer(new_body(x[3], x[4], facts))
-            purpose, mid = "outreach_first", None
+            try:
+                subj, body, purpose, approval = compose_new(x, facts)
+            except ValueError as exc:
+                skip(company, kind, str(exc))
+                continue
+            mid = None
         else:
             if len(mine) < 1:
                 skip(company, kind, f"{len(mine)} in Sent, expected >=1")
@@ -890,7 +931,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
                 skip(company, kind, str(exc))
                 continue
 
-        problems = z.check(to, subj, body, purpose=purpose, gate=gate, now=lib.now_et())
+        problems = z.check(to, subj, body, purpose=purpose, approval=approval, gate=gate, now=lib.now_et())
         if problems:
             if SYSTEMIC & set(problems):
                 return "send guard held the run: " + ",".join(problems)
@@ -900,7 +941,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         t0 = lib.now_et()
         mark_attempt(t0)
         try:
-            st, jr = z.send(to, subj, body, reply_to_mid=mid, purpose=purpose, gate=gate, now=t0)
+            st, jr = z.send(to, subj, body, reply_to_mid=mid, purpose=purpose, approval=approval, gate=gate, now=t0)
         except Blocked as e:
             skip(company, kind, "send guard: " + ",".join(e.problems))
             return "send guard held the send: " + ",".join(e.problems)
