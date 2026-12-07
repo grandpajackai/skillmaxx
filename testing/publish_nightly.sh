@@ -148,6 +148,9 @@ for i in $(seq 1 30); do
   page=$(curl -sf --max-time 20 "$SITE/reports/$D/" 2>/dev/null)
   if [ -n "$page" ] && ! printf '%s' "$page" | grep -q 'No report this night'; then
     status published; echo "publish: live $SITE/reports/$D/"
+    # IndexNow: tell Bing/Yandex/others about new or changed pages (free, no secret, never fails the nightly).
+    # Sends only sitemap URLs whose lastmod changed since the last successful ping ($STATE/indexnow-sent.json).
+    [ -f testing/indexnow_ping.py ] && { python3 testing/indexnow_ping.py --site "$SITE" --state "$STATE" || echo "publish: indexnow ping failed (non-fatal)"; }
     # Sundays: enqueue next week's Bluesky posts to the Mac local overlay (no Buffer API).
     # Backup only: the live box poster reads origin/master, so the 10 PM ET Buffer
     # top-up must still run buffer_weekly.py --repo-queue and open a PR.

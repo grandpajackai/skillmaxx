@@ -1,6 +1,7 @@
 # SkillMaxx Directory, Awesome-List & Newsletter Listings
 
 **Last updated:** 2026-11-23 (AM)  
+**Live tracker:** [`TRACKER.csv`](TRACKER.csv) (one row per place, updated weekly); recurring-job spec in [`WEEKLY-JOB.md`](WEEKLY-JOB.md). This file is the Nov 23 narrative log.  
 **Policy:** Free listings only. Honest, non-spammy descriptions. Use SkillMaxx brand accounts (`skillmaxx@gilventures.ai`, SkillMaxx GitHub), never Brandon's personal `grandpajackai` GitHub account for new external PRs/issues. Skip lists that forbid directories/self-promotion (see `growth/seo/DIRECTORY-SUBMISSIONS.md` for skipped lists like `punkpeye/awesome-mcp-servers`, `VoltAgent/awesome-agent-skills`, `heilcheng/awesome-agent-skills`, `travisvn/awesome-claude-skills`, `subinium/awesome-claude-code` which requires 1,000+ stars).
 
 ## 1. Existing GitHub PRs (historical, opened earlier by `grandpajackai`)

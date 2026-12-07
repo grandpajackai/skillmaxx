@@ -1,0 +1,5 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>SkillMaxx blog</title><subtitle>Data from nightly real-install tests of agent skills, plugins and MCP servers in Claude Code, Codex, Grok Build, Cursor and Pi.</subtitle><id>{{ site.url }}/blog/</id><link rel="alternate" type="text/html" href="{{ site.url }}/blog/"/><link rel="self" type="application/atom+xml" href="{{ site.url }}/feed.xml"/><updated>{{ (seo.date or site.checked) | day }}T00:00:00Z</updated><author><name>SkillMaxx</name><uri>{{ site.url }}/</uri></author>{% for p in collections.blog | reverse %}{% if loop.index <= 20 %}<entry><title>{{ p.data.title }}</title><id>{{ site.url }}{{ p.url }}</id><link rel="alternate" type="text/html" href="{{ site.url }}{{ p.url }}"/><updated>{{ p.data.issueDate }}T00:00:00Z</updated><summary>{{ p.data.desc }}</summary></entry>{% endif %}{% endfor %}</feed>
