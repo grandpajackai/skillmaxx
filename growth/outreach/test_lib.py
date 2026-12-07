@@ -169,5 +169,91 @@ class ZohoGuardTests(unittest.TestCase):
         self.assertIn("SKILLMAXX_POSTAL_ADDRESS is unset", str(ctx.exception))
 
 
+
+class NewThreadFollowupTests(unittest.TestCase):
+    """First follow-ups whose original subject has a $ price go out as a new thread."""
+
+    def setUp(self):
+        self._old = os.environ.pop("SKILLMAXX_POSTAL_ADDRESS", None)
+        self._old_cfg = os.environ.pop("SKILLMAXX_OUTREACH_CONFIG", None)
+
+    def tearDown(self):
+        if self._old is None:
+            os.environ.pop("SKILLMAXX_POSTAL_ADDRESS", None)
+        else:
+            os.environ["SKILLMAXX_POSTAL_ADDRESS"] = self._old
+        if self._old_cfg is None:
+            os.environ.pop("SKILLMAXX_OUTREACH_CONFIG", None)
+        else:
+            os.environ["SKILLMAXX_OUTREACH_CONFIG"] = self._old_cfg
+
+    def test_job_helpers_and_rank_accept_dicts(self):
+        import run_day
+        listed = ["Sendbird", "partnerships@sendbird.com"]
+        rec = {"company": "Dify", "to": "business@dify.ai", "subject": "following up", "new_thread": True,
+               "purpose": "outreach_followup"}
+        self.assertEqual(run_day.job_company(listed), "Sendbird")
+        self.assertEqual(run_day.job_to(listed), "partnerships@sendbird.com")
+        self.assertEqual(run_day.job_company(rec), "Dify")
+        self.assertEqual(run_day.job_to(rec), "business@dify.ai")
+        ranked = run_day.rank_jobs([listed, rec])
+        self.assertEqual({run_day.job_company(x) for x in ranked}, {"Sendbird", "Dify"})
+
+    def test_compose_new_thread_uses_fresh_subject_and_no_reply_mid(self):
+        import run_day
+        qdir = HERE / "queue-2026-12-08"
+        job = {
+            "company": "Dify",
+            "to": "business@dify.ai",
+            "subject": "following up, in front of people building agent workflows",
+            "new_thread": True,
+            "purpose": "outreach_followup",
+        }
+        subj, body, purpose, mid = run_day.compose_fu1(job, {"subject": "a $19 test", "messageId": "SHOULD-NOT-USE"}, qdir)
+        self.assertEqual(subj, job["subject"])
+        self.assertIsNone(mid)
+        self.assertEqual(purpose, "outreach_followup")
+        self.assertNotIn("$", subj)
+        self.assertNotIn("Re:", subj)
+        self.assertIn("skillmaxx.gilventures.ai/reports/week/", body)
+        self.assertIn("66 W Flagler St #900", body)
+        self.assertIn("Miami, FL 33130", body)
+        self.assertIn("Gil Ventures LLC", body)
+        self.assertIn("no thanks", body.lower())
+        self.assertIn("Hi again, one nudge", body)
+
+    def test_compose_legacy_fu_still_replies_in_thread(self):
+        import run_day
+        thread = {"subject": "coding agents in governed workspaces", "messageId": "mid-123"}
+        subj, body, purpose, mid = run_day.compose_fu1(
+            ["Coder", "ask@coder.com"], thread, HERE / "queue-2026-12-08")
+        self.assertEqual(subj, "Re: coding agents in governed workspaces")
+        self.assertEqual(mid, "mid-123")
+        self.assertEqual(purpose, "outreach_followup")
+        self.assertIn("66 W Flagler St #900", body)
+
+    def test_priced_re_subject_still_trips_the_guard_new_subjects_do_not(self):
+        import sys
+        sys.path.insert(0, str(HERE.parent))
+        from sendguard.rules import PRODUCT_CODE_RE
+        priced = "Re: a $19 test in front of people building agent workflows"
+        self.assertIsNotNone(PRODUCT_CODE_RE.search(priced))
+        import json
+        fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
+        new_threads = [x for x in fus if isinstance(x, dict) and x.get("new_thread")]
+        self.assertEqual(len(new_threads), 5)
+        companies = [x["company"] for x in new_threads]
+        self.assertEqual(companies, ["Arize AI", "Teleport", "Dify", "Zenrows", "Stack AI"])
+        for x in new_threads:
+            subj = x["subject"]
+            self.assertLessEqual(len(subj), 90)
+            self.assertIsNone(PRODUCT_CODE_RE.search(subj), subj)
+            self.assertNotIn("$", subj)
+            self.assertFalse(subj.lower().startswith("re:"))
+            self.assertEqual(x.get("purpose"), "outreach_followup")
+            self.assertIn("@", x["to"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

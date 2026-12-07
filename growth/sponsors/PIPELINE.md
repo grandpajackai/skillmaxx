@@ -46,7 +46,7 @@ Routing: verified public email first (never guess) → contact form → if a sit
 | opted-out | 1 |
 | Booked / Live / Lost | 0 / 0 / 0 |
 
-Founding sponsors booked: **0 / 10**. Sends since Nov 30: fu1 to Brave Search API, Coder, RevenueCat, BrowserStack (Dec 3). The guard skipped Dify, Arize AI, Teleport and Zenrows (`product_code_subject`: the original subject has a `$19`). Kinde in-thread pricing reply went out 9:00 AM ET Dec 7. Queued for Tue Dec 8: fu1 to Sendbird and AgentOps (`growth/outreach/queue-2026-12-08/`). HELD for Brandon: first-touch batch of 8 (`growth/sponsors/held-batch-2026-12-07/`) and the 17 ad-kit pitches (`ad-kit-2026-12/`). No new sponsor replies since Nov 30.
+Founding sponsors booked: **0 / 10**. Sends since Nov 30: fu1 to Brave Search API, Coder, RevenueCat, BrowserStack (Dec 3). The guard skipped Dify, Arize AI, Teleport and Zenrows on Dec 3 (`product_code_subject`: the original subject has a `$19`). Those four, plus Stack AI (due Dec 4, never queued because a Re: would trip the same rule), are re-queued for Tue Dec 8 as new-thread fu1s with price-free subjects. Kinde in-thread pricing reply went out 9:00 AM ET Dec 7. Also queued for Tue Dec 8: fu1 to Sendbird and AgentOps (`growth/outreach/queue-2026-12-08/`). HELD for Brandon: first-touch batch of 8 (`growth/sponsors/held-batch-2026-12-07/`) and the 17 ad-kit pitches (`ad-kit-2026-12/`). No new sponsor replies since Nov 30.
 
 ### Previous snapshot (from PIPELINE.csv, 2026-11-22 ~11:57 PM ET, dashboard refresh)
 

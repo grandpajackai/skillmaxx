@@ -7,7 +7,10 @@ Usage (from the repo root or this directory):
 
 Queue files (optional, all in growth/outreach/queue-YYYY-MM-DD/):
   jobs.json     — list of new pitches: [company, to, subject, name, why, source?]
-  fu.json       — list of follow-ups: [company, to]
+  fu.json       — list of follow-ups: [company, to] (in-thread Re: of the original subject)
+                  or {company, to, subject, new_thread: true, purpose?, body|body_file?}
+                  for a first follow-up sent as a new thread (needed when the original
+                  subject contains a $ price and would trip product_code_subject)
   replies.json  — explicit in-thread replies: {company, to, subject, purpose, body|body_file}
   plan.py       — may define NEW and FU in the same shapes if the JSON files are absent
 
@@ -150,6 +153,47 @@ def load_queue(day: str):
         if fus is None:
             fus = list(getattr(plan, "FU", []) or [])
     return qdir, jobs or [], fus or []
+
+
+def job_company(x) -> str:
+    """Company name from a jobs.json / fu.json row (list) or a dict follow-up."""
+    if isinstance(x, dict):
+        return str(x.get("company") or "")
+    return str(x[0])
+
+
+def job_to(x) -> str:
+    """Recipient from a jobs.json / fu.json row (list) or a dict follow-up."""
+    if isinstance(x, dict):
+        return str(x.get("to") or "")
+    return str(x[1])
+
+
+def compose_fu1(x, thread_msg, qdir: Path):
+    """Build a first follow-up: (subject, body with footer, purpose, reply_to_mid).
+
+    The default [company, to] row stays in the original thread with a Re: subject.
+    A dict with new_thread=true and a price-free subject starts a new thread
+    (reply_to_mid is None) so the guard's product_code_subject rule is not tripped
+    by a Re: of a first-touch subject that contained a $ amount. The send guard
+    is still applied unchanged.
+    """
+    if isinstance(x, dict) and x.get("new_thread"):
+        subj = (x.get("subject") or "").strip()
+        if not subj:
+            raise ValueError("new_thread follow-up missing subject")
+        if x.get("body") or x.get("body_file"):
+            body = reply_letter(x, qdir)
+        else:
+            body = lib.append_footer(fu1_body())
+        purpose = x.get("purpose") or "outreach_followup"
+        return subj, body, purpose, None
+    if not thread_msg:
+        raise ValueError("in-thread follow-up needs the Sent message")
+    subj = html.unescape(thread_msg.get("subject") or "")
+    subj = subj if subj.lower().startswith("re:") else ("Re: " + subj if subj else "Re:")
+    body = lib.append_footer(fu1_body())
+    return subj, body, "outreach_followup", thread_msg["messageId"]
 
 
 def load_replies(qdir: Path) -> list:
@@ -556,7 +600,7 @@ def needs_named_contact(to: str) -> str:
 def rank_jobs(jobs: list) -> list:
     """Named contacts first, then allowed role inboxes (partnerships@, collaborations@...); stable."""
     order = {"person": 0, "role": 1}
-    return sorted(jobs, key=lambda x: order.get(guardlib.inbox_class(x[1]), 2))
+    return sorted(jobs, key=lambda x: order.get(guardlib.inbox_class(job_to(x)), 2))
 
 
 def mirror_hq_status() -> str:
@@ -641,8 +685,20 @@ def _main(argv=None):
             probs = z.check(x[1], x[2], body, purpose="outreach_first", gate=gate, now=now)
             print(f"  new  {x[0]}: guard {'ok' if not probs else ','.join(probs)}")
         for x in fu_jobs:
-            drop = needs_named_contact(x[1])
-            print(f"  fu1  {x[0]}: {'DROP ' + drop if drop else 'checked at send time (needs the Sent thread)'}")
+            drop = needs_named_contact(job_to(x))
+            if drop:
+                print(f"  fu1  {job_company(x)}: DROP {drop}")
+                continue
+            if isinstance(x, dict) and x.get("new_thread"):
+                try:
+                    subj, body, purpose, mid = compose_fu1(x, None, qdir)
+                except ValueError as exc:
+                    print(f"  fu1  {job_company(x)}: DROP {exc}")
+                    continue
+                probs = z.check(job_to(x), subj, body, purpose=purpose, gate=gate, now=now)
+                print(f"  fu1  {job_company(x)}: new thread, mid={mid}, guard {'ok' if not probs else ','.join(probs)}")
+                continue
+            print(f"  fu1  {job_company(x)}: checked at send time (needs the Sent thread)")
         for item in replies:
             drop = needs_named_contact(item.get("to") or "")
             if drop:
@@ -721,13 +777,13 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         want_fu = nn >= 2 * (nf + 1)  # interleave 2 new, then 1 follow-up
         if want_fu:
             for x in fu_jobs:
-                if (x[0], "fu1") not in done:
+                if (job_company(x), "fu1") not in done:
                     return ("fu1", x)
         for x in new_jobs:
-            if (x[0], "new") not in done:
+            if (job_company(x), "new") not in done:
                 return ("new", x)
         for x in fu_jobs:
-            if (x[0], "fu1") not in done:
+            if (job_company(x), "fu1") not in done:
                 return ("fu1", x)
         return None
 
@@ -741,7 +797,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         if kind == "reply":
             company, to = x.get("company") or "", x.get("to") or ""
         else:
-            company, to = x[0], x[1]
+            company, to = job_company(x), job_to(x)
         dom = to.split("@", 1)[1].lower() if "@" in to else ""
 
         drop = needs_named_contact(to)
@@ -828,10 +884,11 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
             if age < 7:
                 skip(company, kind, "too recent")
                 continue
-            subj = html.unescape(m["subject"])
-            subj = subj if subj.lower().startswith("re:") else "Re: " + subj
-            body = lib.append_footer(fu1_body())
-            purpose, mid = "outreach_followup", m["messageId"]
+            try:
+                subj, body, purpose, mid = compose_fu1(x, m, qdir)
+            except ValueError as exc:
+                skip(company, kind, str(exc))
+                continue
 
         problems = z.check(to, subj, body, purpose=purpose, gate=gate, now=lib.now_et())
         if problems:
