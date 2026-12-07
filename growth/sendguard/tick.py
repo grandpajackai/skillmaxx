@@ -45,7 +45,8 @@ def tick(project_dir: str | Path | None = None, *, cfg: GuardConfig | None = Non
          fetch_sent: Callable | None = None, fetch_events: Callable | None = None,
          extra_checks: Callable[[], Iterable[str]] | None = None,
          launchctl_runner: Callable[[], str] | None = None,
-         now: datetime | None = None, force: bool = False) -> dict:
+         now: datetime | None = None, force: bool = False,
+         recovery_context: Callable[[], dict] | None = None) -> dict:
     out: dict = {"ran": []}
     try:
         cfg = cfg or load_config(project_dir)
@@ -61,6 +62,14 @@ def tick(project_dir: str | Path | None = None, *, cfg: GuardConfig | None = Non
             st["heartbeat_day"] = now.strftime("%Y-%m-%d")
             out["ran"].append("heartbeat")
         _atomic_write(cfg.state_dir / "tick.json", json.dumps(st) + "\n")
+        try:
+            from .recovery import Recovery
+            ctx = recovery_context() if recovery_context else {}
+            out["recovery"] = Recovery(cfg.state_dir).after_audit(
+                out.get("audit") or {}, list(ctx.get("events") or []), list(ctx.get("sent_times") or []),
+                now=now, sent_index=ctx.get("sent_index"))
+        except Exception as exc:
+            out["recovery_error"] = f"{type(exc).__name__}: {exc}"[:300]
         out["status"] = status_mod.write(cfg, now)
     except Exception as exc:
         out["error"] = f"{type(exc).__name__}: {exc}"

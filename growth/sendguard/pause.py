@@ -1,7 +1,7 @@
 """One pause switch per project: guard/state/PAUSED.
 
 Any sender checks it (through the gate). The auditor and heartbeat trip it on their own.
-Clearing it needs Brandon's words, recorded in the alerts log. Clearing an alert never resumes.
+Clearing it needs an approval text, recorded in the alerts log (bounce pauses: CEO agent under section B). Clearing an alert never resumes.
 """
 from __future__ import annotations
 
@@ -59,7 +59,9 @@ class PauseSwitch:
         self.trip(reason, source=by)
 
     def resume(self, approval: str) -> None:
-        """Only Brandon resumes. The approval text (his words) is required and logged."""
+        """Resume. The approval text is required and logged. After a bounce pause the SkillMaxx CEO agent
+        resumes under outreach-list-hygiene-and-bounce-recovery section B once the queue is re-verified and the
+        COO has signed off; Brandon is needed only when the recovery flags escalate_to_brandon."""
         if len((approval or "").strip()) < 8:
             raise ValueError("resume needs Brandon's words, e.g. --approval 'Brandon: resume, 11/25 9:10 AM'")
         if self.path.exists():

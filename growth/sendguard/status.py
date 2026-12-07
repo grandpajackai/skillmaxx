@@ -45,7 +45,15 @@ def build(cfg: GuardConfig, now: datetime | None = None) -> dict:
     else:
         state = "ok"
     who = cfg.name
-    if state == "tripped":
+    rec = info.get("recovery") or {}
+    if state == "tripped" and rec:
+        line = f"Safety check: {who} sending is STOPPED automatically. {info.get('reason', '')}".strip()
+        if rec.get("escalate_to_brandon"):
+            tg = f"{who}: sending stopped. Needs Brandon: {'; '.join(rec.get('escalation_reasons') or [])}."
+        else:
+            tg = (f"{who}: sending stopped by the safety check. The {rec.get('recovered_by', 'CEO agent')} recovers it "
+                  "under section B: re-verify the queue, COO sign-off, then resume.")
+    elif state == "tripped":
         line = f"Safety check: {who} sending is STOPPED automatically. {info.get('reason', '')}".strip()
         tg = f"{who}: sending stopped by the safety check. Look at HQ before resuming."
     elif state == "paused":
@@ -75,6 +83,8 @@ def build(cfg: GuardConfig, now: datetime | None = None) -> dict:
         "paused": pause.is_paused(),
         "paused_by": info.get("by", ""),
         "pause_reason": redact(info.get("reason", ""))[:300],
+        "recovery": {k: rec.get(k) for k in ("recovered_by", "needs_reverify", "needs_coo_signoff",
+                                             "escalate_to_brandon", "escalation_reasons")} if rec else {},
         "last_audit_et": audit.get("time_et", ""),
         "last_heartbeat_et": hb.get("time_et", ""),
         "heartbeat_ok": bool(hb) and not hb.get("problems"),

@@ -4,7 +4,7 @@ Six parts, one shape for every project (rules stay per project):
   1. rules      - one rules file (guard/sendguard.json) that defines a good message
   2. gate       - Gate.enforce() inside the real send/post function; fails closed
   3. auditor    - read-only re-check of what actually went out; trips the pause
-  4. pause      - one switch (guard/state/PAUSED); auto-trips; only Brandon clears
+  4. pause      - one switch (guard/state/PAUSED); auto-trips; bounce pauses are recovered by the CEO agent under section B
   5. corpus     - past real mistakes (guard/corpus.json) replayed and kept blocked
   6. heartbeat  - daily self-test + "are the right jobs on/off and running"
 

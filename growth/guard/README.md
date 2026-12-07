@@ -47,7 +47,7 @@ a run refuses inside 15 minutes of the last send or before the random 15-25 minu
 minutes is reported as STALE (exit 3). The guard's own `min_minutes_between_sends: 15` is a second floor.
 The bounce/complaint auto-pause is unchanged: the read-only auditor trips the pause switch on a rule
 violation, or on 3 bounces or 3 send/post errors in 24 hours (`auditor.bounce_spike` / `error_spike`).
-Only Brandon can resume.
+Bounce pauses: the SkillMaxx CEO agent recovers under outreach-list-hygiene-and-bounce-recovery section B (see sendguard/recovery.py); Brandon only when recovery flags "needs Brandon".
 
 ## Commands (from `growth/`)
 
@@ -60,4 +60,4 @@ python3 -m sendguard suppress someone@example.com --declined --project .
 python3 scripts/social_guard.py check --channel buffer:x --text-file post.txt --queued 4
 ```
 
-Only Brandon resumes a pause; his words are logged. Clearing an alert never resumes.
+Bounce pauses are recovered by the SkillMaxx CEO agent under outreach-list-hygiene-and-bounce-recovery section B (re-verify + COO sign-off); Brandon only when recovery flags "needs Brandon". The approval text is logged. Clearing an alert never resumes.
