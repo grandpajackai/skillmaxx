@@ -6,6 +6,7 @@ ogType: article
 lastmodRun: true
 eleventyExcludeFromCollections: true
 eleventyComputed:
+  ogImage: "/assets/og/best-for-{{ t.agentSlug }}.png"
   title: "{{ t.title }}"
   desc: "{{ t.pass }} of {{ t.tested }} {{ t.noun }} installed and loaded in {{ t.agentName }} on {{ seo.dateLabel }} ({{ t.rate }}%). Ranked by GitHub stars. Re-tested nightly."
 ---
@@ -13,6 +14,7 @@ eleventyComputed:
 <h1 class="ph">{{ t.h1 }}</h1>
 <p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ seo.date }}</a></p>
 <p class="answer">{{ t.faqs[0].a }}</p>
+{% if testing.versions[t.agent] %}<p class="muted">Agent version tested: <code>{{ testing.versions[t.agent] }}</code>, last run {{ seo.date }}.</p>{% endif %}
 <h2>Which {{ t.noun }} installed in {{ t.agentName }}? ({{ t.passing.length }})</h2>
 <div class="tw"><table class="matrix"><thead><tr><th>#</th><th>Add-on</th><th>What it does</th><th>Stars</th></tr></thead><tbody>{% for i in t.passing %}<tr><td>{{ loop.index }}</td><th scope="row"><a href="/skills/{{ i.s.slug }}/">{{ i.s.name }}</a></th><td style="white-space:normal">{{ i.s.description | truncate(100) }}</td><td>{% if i.stars %}★ {{ i.stars | kfmt }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
 {% if t.needsKey.length %}<h2>Which {{ t.noun }} need an API key in {{ t.agentName }}? ({{ t.needsKey.length }})</h2>

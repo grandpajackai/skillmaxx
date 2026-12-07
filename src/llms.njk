@@ -19,6 +19,8 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 - [Daily report archive]({{ site.url }}/reports/): dated nightly pages (web only, not emailed, not indexed; use /reports/latest/ for the current answer)
 - [How it works]({{ site.url }}/how-it-works/): methodology and status definitions
 - [Machine-readable index]({{ site.url }}/index.json): all skills as JSON
+- [Full add-on index for LLMs]({{ site.url }}/llms-full.txt): one line per add-on with its install-test status in each agent
+- [Blog feed]({{ site.url }}/feed.xml): Atom feed of the data posts
 
 ## What works in each agent (updated nightly, last run {{ seo.date }})
 {% for g in seo.agents %}- [Which skills, plugins and MCP servers work in {{ g.name }}?]({{ site.url }}/works-in/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} need an API key, {{ g.broken.length }} failed
@@ -29,6 +31,7 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 ## Best by type and by agent (install-tested, last run {{ seo.date }})
 {% for k in seo.kinds %}- [{{ k.h1 }}]({{ site.url }}/best/{{ k.slug }}/): {{ k.passing.length }} of {{ k.items.length }} passed in at least one agent; {{ k.clean.length }} passed in every agent they were tested in; top: {% for i in k.passing.slice(0,3) %}{{ i.s.name }}{% if not loop.last %}, {% endif %}{% endfor %}
 {% endfor %}{% for t in seo.agentTypes %}- [{{ t.h1 }}]({{ site.url }}/best/{{ t.slug }}/): {{ t.pass }} of {{ t.tested }} passed in {{ t.agentName }} ({{ t.rate }}%)
+{% endfor %}{% for t in seo.catAgents %}- [{{ t.h1 }}]({{ site.url }}/best/{{ t.slug }}/): {{ t.pass }} of {{ t.tested }} passed in {{ t.agentName }} ({{ t.rate }}%)
 {% endfor %}- [Which coding agent installs the most add-ons?]({{ site.url }}/compare/agents/)
 
 Every add-on page (/skills/<slug>/) opens with a dated answer to "Does <name> work in <agent>?".

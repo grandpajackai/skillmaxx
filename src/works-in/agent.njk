@@ -6,6 +6,7 @@ ogType: article
 lastmodRun: true
 eleventyExcludeFromCollections: true
 eleventyComputed:
+  ogImage: "/assets/og/works-in-{{ g.slug }}.png"
   title: "{{ g.title }} Tested nightly ({{ seo.dateLabel }})"
   desc: "{{ g.pass }} of {{ g.tested }} agent add-ons installed and loaded in {{ g.name }} in our clean-sandbox test on {{ seo.dateLabel }}. Full list, failures, and why. Re-tested every night."
 ---
@@ -13,6 +14,7 @@ eleventyComputed:
 <h1 class="ph">{{ g.title }}</h1>
 <p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ seo.date }}</a></p>
 <p class="answer">As of {{ seo.dateLabel }}, <b>{{ g.pass }} of {{ g.tested }}</b> skills, plugins and MCP servers we tested in {{ g.name }} ({{ g.rate }}%) installed and loaded in a clean sandbox with no accounts or API keys. {{ g.needsKey.length }} more failed only because they need your API key, {{ g.broken.length }} failed two nights running, and {{ g.pending.length }} are being re-checked. The list below updates after every nightly run.</p>
+{% if testing.versions[g.key] %}<p class="muted">Agent version tested: <code>{{ testing.versions[g.key] }}</code>, last run {{ seo.date }}.</p>{% endif %}
 {% for grp in g.groups %}<h2>Which {{ grp.label }} work in {{ g.name }}? ({{ grp.items.length }})</h2>
 <div class="tw"><table class="matrix"><thead><tr><th>Add-on</th><th>What it does</th></tr></thead><tbody>{% for s in grp.items %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td style="white-space:normal">{{ s.description | truncate(100) }}</td></tr>{% endfor %}</tbody></table></div>{% endfor %}
 {% if g.needsKey.length %}<h2>Which add-ons need an API key in {{ g.name }}? ({{ g.needsKey.length }})</h2>

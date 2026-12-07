@@ -6,6 +6,7 @@ ogType: article
 lastmodRun: true
 eleventyExcludeFromCollections: true
 eleventyComputed:
+  ogImage: "{{ k.og }}"
   title: "{{ k.title }}"
   desc: "{{ k.passing.length }} of {{ k.items.length }} {{ k.noun }} installed in at least one of Claude Code, Codex, Grok Build, Cursor or Pi on {{ seo.dateLabel }}. Ranked by agents passed. Re-tested nightly."
 ---

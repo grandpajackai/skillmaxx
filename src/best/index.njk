@@ -15,4 +15,6 @@ eleventyComputed:
 <ul>{% for k in seo.kinds %}<li><a href="/best/{{ k.slug }}/">{{ k.h1 }}</a>: {{ k.passing.length }} of {{ k.items.length }} passed in at least one agent</li>{% endfor %}</ul>{% endif %}
 {% if seo.agentTypes.length %}<h2>By agent and type</h2>
 <ul>{% for t in seo.agentTypes %}<li><a href="/best/{{ t.slug }}/">{{ t.h1 }}</a>: {{ t.pass }} of {{ t.tested }} passed in {{ t.agentName }} ({{ t.rate }}%)</li>{% endfor %}</ul>{% endif %}
+{% if seo.catAgents.length %}<h2>By category and agent</h2>
+<ul>{% for t in seo.catAgents %}<li><a href="/best/{{ t.slug }}/">{{ t.h1 }}</a>: {{ t.pass }} of {{ t.tested }} passed in {{ t.agentName }} ({{ t.rate }}%)</li>{% endfor %}</ul>{% endif %}
 <p class="related-links"><a href="/compare/agents/">Compare agents →</a><a href="/works-in/">What works in each agent →</a><a href="/matrix/">Compatibility matrix →</a></p></div>

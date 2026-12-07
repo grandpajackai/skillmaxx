@@ -123,5 +123,33 @@ const compare={
 };
 compare.ld=[faqLd(compare.faqs),crumbs([["SkillMaxx","/"],["Compare agents","/compare/agents/"]]),dataset("Coding-agent install comparison (SkillMaxx nightly tests)",`How many of the skills, plugins and MCP servers SkillMaxx tests installed in Claude Code, Codex, Grok Build, Cursor and Pi on ${dateLabel}.`,"/compare/agents/")];
 
-export default {date,dateLabel,answers,agents,categories,kinds,agentTypes,compare,agentSlug:SLUG};
+
+// Category x agent pages ("Best database add-ons for Cursor"): same nightly rows, only when 8+ add-ons passed in that agent.
+const MIN_CA=8;
+const taken=new Set([...agentTypes.map(t=>t.slug),...categories.map(c=>c.slug),...kinds.map(k=>k.slug)]);
+const catAgents=[];
+for(const c of categories){for(const a of A){
+  const slug=`${c.slug}-for-${SLUG[a]}`;if(taken.has(slug))continue;
+  const pool=c.items.map(i=>i.s).filter(x=>st[`${x.slug}|${a}`]);if(!pool.length)continue;
+  const by={pass:[],needs_key:[],broken:[],pending:[],flaky:[]};for(const x of pool){const v=st[`${x.slug}|${a}`];if(by[v])by[v].push(x)}
+  const pass=by.pass.length,tested=pool.length;if(pass<MIN_CA)continue;
+  const pending=[...by.pending,...by.flaky],rate=Math.round(pass*1000/tested)/10;
+  const passing=by.pass.slice().sort((x,y)=>(y.meta.stars||0)-(x.meta.stars||0)||x.name.localeCompare(y.name)).map(x=>({s:x,stars:x.meta.stars||0}));
+  const h1=`Best ${c.noun} for ${NAME[a]}`,title=`${h1} that actually install (tested)`,u=`/best/${slug}/`;
+  const row={agent:a,agentName:NAME[a],agentSlug:SLUG[a],catSlug:c.slug,catLabel:c.label,noun:c.noun,slug,title,h1,passing,needsKey:by.needs_key,broken:by.broken,pending,tested,pass,rate};
+  row.faqs=[
+   {q:`What are the best ${c.noun} for ${NAME[a]}?`,a:`In SkillMaxx's nightly install test on ${dateLabel}, ${pass} of ${tested} ${c.noun} we tested in ${NAME[a]} (${rate}%) installed and loaded in a clean sandbox with no credentials. The list below is those that passed, ranked by GitHub stars. This is an install-and-load check, not a feature benchmark.`},
+   {q:`Why do some ${c.noun} fail in ${NAME[a]}?`,a:`Of the ${tested-pass} that didn't pass in ${NAME[a]} on ${dateLabel}, ${by.needs_key.length} failed only because our keyless sandbox has no API key or account, ${by.broken.length} failed two nights running, and ${pending.length} were a one-night failure or flip-flopping and get re-checked on the next run.`},
+   {q:`How does SkillMaxx test ${c.noun} in ${NAME[a]}?`,a:`Every night we run the real install command in ${NAME[a]}'s CLI in a throwaway sandbox, then check that the add-on loads (plugins enabled, MCP servers connected with tools listed). A failure is retried once, and something is called broken only after two failing nights.`}];
+  row.ld=[itemList(title,passing.map(i=>i.s)),faqLd(row.faqs),crumbs([["SkillMaxx","/"],["Best by category","/best/"],[c.label,`/best/${c.slug}/`],[NAME[a],u]]),dataset(`${c.noun} that installed in ${NAME[a]} (SkillMaxx nightly tests)`,`Nightly pass/fail install results for ${tested} ${c.noun} in ${NAME[a]}.`,u)];
+  catAgents.push(row);
+}}
+// HowTo markup for every add-on page, only for agents where the install command passed in our sandbox.
+for(const s of skills){const x=answers[s.slug];if(!x)continue;
+ x.howto=x.rows.map(r=>({...r,k:r.slug.replace(/-/g,"_")})).filter(r=>r.st==="pass"&&s.install&&s.install[r.k]).map(r=>({"@context":"https://schema.org","@type":"HowTo","name":`How to install ${s.name} in ${r.name}`,"description":`The install command for ${s.name} in ${r.name}, confirmed by SkillMaxx's nightly clean-sandbox test on ${dateLabel}.`,"step":[{"@type":"HowToStep","position":1,"name":`Run the install command in ${r.name}`,"text":s.install[r.k]},{"@type":"HowToStep","position":2,"name":"Check the result","text":`SkillMaxx ran this command in a throwaway sandbox on ${dateLabel} and ${s.name} installed and loaded in ${r.name}. The log excerpt is on this page.`}]}));}
+
+// Per-page OG images exist only for the known categories/kinds (growth/seo/make_og_images.py); anything else falls back to the stock image.
+const ogFor=n=>fs.existsSync(new URL(`../assets/og/${n}.png`,import.meta.url))?`/assets/og/${n}.png`:"";
+for(const c of categories)c.og=ogFor(`best-${c.slug}`);for(const k of kinds)k.og=ogFor(`best-${k.slug}`);compare.og=ogFor("compare-agents");
+export default {date,dateLabel,answers,agents,categories,kinds,agentTypes,catAgents,compare,agentSlug:SLUG};
 
