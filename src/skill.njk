@@ -5,7 +5,7 @@ permalink: "/skills/{{ s.slug }}/"
 eleventyComputed:
   title: "{{ s.name | safe }}{% if skills | dupName(s) %} ({{ s.slug }}){% endif %}: install in Claude Code, Codex, Grok Build, Cursor & Pi"
   desc: "{{ s.description | truncate(118) | safe }} Real install-test results.{% if skills | dupName(s) %} ({{ s.typeLabel }}){% elif skills | dupDesc(s) %} ({{ s.name | safe }}){% endif %}"
-  jsonld: {"@context":"https://schema.org","@type":"SoftwareApplication","name":"{{ s.name | safe }}","description":"{{ s.description | truncate(150) | safe }}","applicationCategory":"DeveloperApplication","applicationSubCategory":"{{ s.typeLabel }}","url":"{{ site.url }}/skills/{{ s.slug }}/","sameAs":"{{ s.source_url }}","operatingSystem":"Cross-platform"}
+  jsonld: {"@context":"https://schema.org","@type":"SoftwareApplication","name":"{{ s.name | safe }}","description":"{{ s.description | truncate(150) | safe }}","applicationCategory":"DeveloperApplication","applicationSubCategory":"{{ s.typeLabel }}","url":"{{ site.url }}/skills/{{ s.slug }}/","sameAs":"{{ s.source_url }}","operatingSystem":"Cross-platform","dateModified":"{{ (s.lastTested | day) or seo.date }}"}
   jsonld2: {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"{{ s.name | safe }}","item":"{{ site.url }}/skills/{{ s.slug }}/"}]}
 ---
 {% from "macros.njk" import card, pill, status %}
@@ -19,7 +19,7 @@ eleventyComputed:
 <p class="answer">{{ ans.lead }}</p>
 <ul class="qal">{% for r in ans.rows %}<li><a href="/works-in/{{ r.slug }}/">{{ r.name }}</a>: <b>{{ r.label }}</b></li>{% endfor %}</ul>
 <p class="muted">From our nightly clean-sandbox install test on {{ seo.date }}. {% set bc = seo.categories | where("key", s.category) %}{% if bc.length %}See also <a href="/best/{{ bc[0].slug }}/">the best {{ bc[0].noun }}</a>.{% endif %}</p></section>
-<script type="application/ld+json">{{ ans.ld | json | safe }}</script>{% endif %}
+<script type="application/ld+json">{{ ans.ld | json | safe }}</script>{% for h in ans.howto %}<script type="application/ld+json">{{ h | json | safe }}</script>{% endfor %}{% endif %}
 <div class="dgrid">
 <section class="installbox" data-install='{{ s.install|json }}'>
  <h2>Install</h2>

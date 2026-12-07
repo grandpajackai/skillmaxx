@@ -1,0 +1,10 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# SkillMaxx: full add-on index
+
+> One line per add-on ({{ skills.length }}) with the result of SkillMaxx's nightly install test. Last test run {{ seo.date }}. "pass" = installed and loaded in a clean sandbox with no credentials; "needs-key" = failed only because the sandbox has no API key or account; "broken" = failed two nights running; "pending" = failed once, re-checked next night; "flaky" = flip-flops between nights. Agents not listed were not tested for that add-on. Method: {{ site.url }}/how-we-test/
+
+{% for s in skills %}{% set x = seo.answers[s.slug] %}- [{{ s.name }}]({{ site.url }}/skills/{{ s.slug }}/): {{ s.typeLabel }}, {{ s.catLabel }}.{% if x %}{% for r in x.rows %} {{ r.name }}: {{ r.st | replace("_", "-") }}{% if not loop.last %};{% endif %}{% endfor %}.{% else %} Not tested yet.{% endif %}
+{% endfor %}
