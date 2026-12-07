@@ -1,0 +1,12 @@
+# SkillMaxx outreach decisions log
+
+One entry per pause, cleanup or restart of sponsor email. Newest at the bottom.
+
+## 2026-12-07 — bounce pause, cleanup, restart approval
+
+- **1:30 PM ET — pause.** The Mac send guard auto-paused sponsor email after 3 bounces in 24h: Hyperbrowser `founders@` (5.1.1 no such user), AgentsNet `partners@` (5.1.3 no such user), Couchbase `partners@` (Google Group rejecting outside posts). Six emails had gone out that day (Kinde reply + 5 first-touches).
+- **Afternoon — COO decisions.** Suppress the 3 bounced addresses (done on the Mac with `sendguard suppress`, hashed list; PIPELINE.csv `Bounced`). Prefer named contacts. PR #223 cleaned the queue and moved Monday's 5 unsent first-touches to the front of Tuesday. PR #224 recorded the bounce date 2026-12-07 so the bounce cap applies: **20/day through Dec 14**. The Zenrows follow-up (21st job) rolled to Wednesday.
+- **6:00 PM ET — Brandon's go-ahead (his words, relayed and verified by the parent):** "Yes, start up the emails as soon as possible. but also make sure that the lists that we're using and the names that we're using reach founders. and really no guessing unless you're 99% sure or 100% sure... we should be able to also catch this, fix this, and restart it on our own."
+- **Evening — founder-only re-check (skill `outreach-list-hygiene-and-bounce-recovery`, section A).** Tuesday: 7 kept (6 first-touches to named founders + AgentOps follow-up to co-founder Adam). Wednesday: 3 kept (Metorial, Linkup, Ref, all swapped to published founder addresses). 15 dropped to `growth/outreach/BRANDON-REACHOUT.md` with their published form/LinkedIn routes. Swaps: AI Hero -> matt@totaltypescript (Matt's FAQ), Marmicode -> younes@ (GitHub commits), Superdesign -> jason.zhou.design@gmail (GitHub commits), Metorial -> karim@ (his own site), Linkup -> denis@ (GitHub commits), Ref -> matt@ (his blog post).
+- **Restart.** Brandon's 6:00 PM words approve restarting. The guard is resumed with its own `sendguard resume` command after the re-checked queues are merged. Nothing sends before 9 AM ET Tuesday.
+- **Recovery without Brandon (section B).** The guard now classifies bounces, auto-suppresses hard-bounced addresses, writes a pause file saying the SkillMaxx CEO agent recovers it under section B, flags re-verify + COO sign-off, and says "needs Brandon" only for blocks/spam, a 24h bounce rate >= 5%, a second pause within 7 days, or money/new account.

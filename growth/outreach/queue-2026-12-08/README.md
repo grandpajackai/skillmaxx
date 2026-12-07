@@ -72,3 +72,23 @@ The send guard auto-paused sponsor email at 1:30 PM ET Dec 7 after 3 bounces: Hy
 Correction to the previous update: the 3 bounced rows (Hyperbrowser, AgentsNet, Couchbase) now carry their real send date, `date_contacted` 2026-12-07, in PIPELINE.csv. The bounce-based cap reduction protects the domain, so it is honored. Tuesday's effective daily cap is **20** (20/day if any bounce landed in the previous 7 days).
 
 Tuesday had 21 jobs in the interleaved order. The runner does not carry unsent jobs to the next day (each date loads only its own `queue-YYYY-MM-DD/`), so the 21st job, the **Zenrows follow-up** (`fu1`, new thread, `partnerships@zenrows.com`), was moved to `queue-2026-12-09/fu.json` with `"carry_over": 1`. Tuesday now has 20 jobs (14 first-touches + 6 follow-ups), exactly the cap. Order is unchanged.
+
+## Update Dec 7 ~6:30 PM ET: founder-only hygiene (skill outreach-list-hygiene-and-bounce-recovery, section A)
+
+Brandon (6:00 PM ET Dec 7): "make sure that the lists that we're using and the names that we're using reach founders ... really no guessing unless you're 99% sure or 100% sure".
+
+Re-checked every Tuesday address. Kept or swapped only when the address belongs to a named founder/co-founder/CEO/owner and is published on the company's site, docs, GitHub (profile or commit), press kit/podcast notes or the person's own post. No verifier was used (no SMTP checks). Each kept row has a `hygiene` block with its source.
+
+| Company | Before | After | Outcome | Source |
+|---|---|---|---|---|
+| AI Hero | team@aihero.dev | matt@totaltypescript.com | Swapped to founder Matt Pocock; greeting "Hi Matt,"; purpose outreach_first | https://www.mattpocock.com/faqs (business enquiries) |
+| Superpowers | jesse@fsck.com | same | Kept: creator/owner Jesse Vincent | https://fsck.com |
+| Postiz | nevo@gitroom.com | same | Kept: founder/CEO Nevo David | https://github.com/gitroomhq |
+| Marmicode | kitchen@marmicode.io | younes@marmicode.io | Swapped to owner Younes Jaaidi | GitHub commit author email, https://github.com/marmicode/marmicode |
+| Superdesign | dev@superdesign.dev | jason.zhou.design@gmail.com | Swapped to founder Jason Zhou; greeting "Hi Jason," | GitHub commit author email, https://github.com/superdesigndev/superdesign |
+| MCPJam | matthew@mcpjam.com | same | Kept: co-founder/CEO Matthew Wang | OCV launch post |
+| AgentOps (fu1) | adam@agentops.ai | same | Kept: co-founder | https://www.agentops.ai footer; his LinkedIn |
+| Hostinger, Mapbox, OpenAny, TinyFish, Fireworks AI, Temporal, Lovable, Base44 | role/generic inboxes | dropped | No published founder email; role inbox not designated for sponsor requests | See `BRANDON-REACHOUT.md` |
+| Sendbird, Arize AI, Teleport, Dify, Stack AI (fu1) | role inboxes | dropped | Follow-ups to role inboxes already emailed | See `BRANDON-REACHOUT.md` |
+
+Tuesday now has 7 emails: 6 first-touches (AI Hero, Superpowers, Postiz, Marmicode, Superdesign, MCPJam) + 1 follow-up (AgentOps). Daily cap 20 through Dec 14.

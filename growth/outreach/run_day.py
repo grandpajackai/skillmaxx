@@ -422,7 +422,7 @@ def sender_hold(host: str | None = None) -> str:
         return f"not the sender of record (SENDER={rec}, this host={host}); holding"
     st = load_json(REPO_STATUS, {})
     if st.get("paused") and (st.get("sender_host") or "box") != host:
-        return f"the {st.get('sender_host') or 'box'} send guard is PAUSED (committed status.json); only Brandon resumes"
+        return f"the {st.get('sender_host') or 'box'} send guard is PAUSED (committed status.json); CEO agent recovers under section B"
     return ""
 
 
@@ -600,9 +600,42 @@ def make_fetch_events(cfg):
                     continue
                 if ("mailer-daemon" in frm or "postmaster" in frm
                         or re.search(r"undeliver|delivery status notification|delivery has failed|returned mail|failure notice", subj)):
-                    ev.append({"type": "bounce", "time_et": t.isoformat()})
+                    try:
+                        body = _html_text(z.content(m["folderId"], m["messageId"]))
+                    except BaseException:
+                        body = ""
+                    ev.append({"type": "bounce", "time_et": t.isoformat(), "subject": subj, "body": body,
+                               "id": str(m.get("messageId") or "")})
         return ev
     return fetch_events
+
+
+_RECOVERY_CACHE: dict = {}
+
+
+def make_recovery_context(cfg):
+    """Bounce notices (with bodies) + our send times for the bounce-recovery step. Read-only; cached per run."""
+    def ctx():
+        if "v" in _RECOVERY_CACHE:
+            return _RECOVERY_CACHE["v"]
+        events = make_fetch_events(cfg)(None)
+        sent_times: list = []
+        sent_index: dict = {}
+        try:
+            for m in z.list_folder("Sent", 400):
+                t = _msg_time(m)
+                if t is not None:
+                    sent_times.append(t)
+                for a in re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html.unescape(m.get("toAddress") or "")):
+                    a = a.lower()
+                    sent_index.setdefault(a.split("@", 1)[1], [])
+                    if a not in sent_index[a.split("@", 1)[1]]:
+                        sent_index[a.split("@", 1)[1]].append(a)
+        except BaseException:
+            pass
+        _RECOVERY_CACHE["v"] = {"events": events, "sent_times": sent_times, "sent_index": sent_index}
+        return _RECOVERY_CACHE["v"]
+    return ctx
 
 
 def run_guard_tick(now: dt.datetime | None = None) -> dict:
@@ -610,7 +643,8 @@ def run_guard_tick(now: dt.datetime | None = None) -> dict:
     from sendguard.tick import tick
     try:
         cfg = guardlib.email_config(inject_postal=False)
-        out = tick(cfg=cfg, fetch_sent=make_fetch_sent(cfg), fetch_events=make_fetch_events(cfg), now=now)
+        out = tick(cfg=cfg, fetch_sent=make_fetch_sent(cfg), fetch_events=make_fetch_events(cfg), now=now,
+                   recovery_context=make_recovery_context(cfg))
     except BaseException as exc:  # zoho_mail uses sys.exit on API errors
         out = {"error": f"{type(exc).__name__}: {exc}"[:300]}
     finally:
@@ -794,7 +828,7 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         return "outside window (9 AM-5 PM ET weekdays)"
     gate = guardlib.email_gate()
     if gate.pause.is_paused():
-        return "send guard PAUSED (only Brandon resumes)"
+        return "send guard PAUSED (CEO agent recovers under section B; needs Brandon only if flagged)"
     hold = sender_hold()
     if hold:
         return hold

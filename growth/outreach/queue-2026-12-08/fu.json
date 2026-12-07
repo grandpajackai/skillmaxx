@@ -1,38 +1,12 @@
 [
- [
-  "Sendbird",
-  "partnerships@sendbird.com"
- ],
- [
-  "AgentOps",
-  "adam@agentops.ai"
- ],
  {
-  "company": "Arize AI",
-  "to": "partnerships@arize.com",
-  "subject": "following up, in front of people picking agent tools",
-  "new_thread": true,
-  "purpose": "outreach_followup"
- },
- {
-  "company": "Teleport",
-  "to": "partnerships@goteleport.com",
-  "subject": "following up, in front of people wiring agent identity",
-  "new_thread": true,
-  "purpose": "outreach_followup"
- },
- {
-  "company": "Dify",
-  "to": "business@dify.ai",
-  "subject": "following up, in front of people building agent workflows",
-  "new_thread": true,
-  "purpose": "outreach_followup"
- },
- {
-  "company": "Stack AI",
-  "to": "founders@stack-ai.com",
-  "subject": "following up, in front of people building agent workflows",
-  "new_thread": true,
-  "purpose": "outreach_followup"
+  "company": "AgentOps",
+  "to": "adam@agentops.ai",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Adam Silverman (co-founder): https://www.agentops.ai footer mailto; his LinkedIn says 'Reach out at adam@agentops.ai'"
+  }
  }
 ]

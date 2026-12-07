@@ -146,3 +146,6 @@ No new owner decisions came in on Oct 31. Operating rules adopted after that day
 86. **Advertise/submit autoresponses (reworded):** The Oct 26 FormSubmit text that said "No bots on this side of the inbox" is retired. Honest copy lives in `growth/inbound/autoresponse-advertise.txt` and `autoresponse-submit.txt`: Brandon reads every inquiry or submission; an AI assistant helps triage. Live `/advertise/` and `/submit/` forms post to the intake worker and do not send an email auto-response (FormSubmit was dropped in PR #88). Any future email auto-ack must use this copy and must skip a thread where Brandon or skillmaxx@ has already replied.
 87. **CAN-SPAM hold:** Commercial outreach is held until Brandon approves a physical postal address and it is set as `SKILLMAXX_POSTAL_ADDRESS` in `growth/outreach/config.env`. The sender will not send any email while it is unset.
 
+
+## 2026-12-07 (evening) — sponsor email bounce pause and restart
+- See `growth/outreach/DECISIONS.md`: 1:30 PM ET bounce pause (3 hard bounces, suppressed); Brandon 6:00 PM ET go-ahead to restart with founder-only lists; founder-only re-check leaves 7 emails for Tue Dec 8 and 3 for Wed Dec 9 (cap 20/day through Dec 14); guard recovery now runs under skill section B.

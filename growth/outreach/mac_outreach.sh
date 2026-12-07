@@ -91,7 +91,7 @@ except Exception as e:
 PY
   else echo "checkout: missing ($CHECKOUT)"; fi
   echo "creds: $(creds_ok)"
-  if [ -f "$GUARD_STATE/email/PAUSED" ]; then echo "mac guard: PAUSED (only Brandon resumes)"; else echo "mac guard: not paused"; fi
+  if [ -f "$GUARD_STATE/email/PAUSED" ]; then echo "mac guard: PAUSED (CEO agent recovers under section B; see recovery.json)"; else echo "mac guard: not paused"; fi
   python3 - "$GUARD_STATE/outreach_pacing.json" "$STATE/sent/$(today)-email-results.json" <<'PY'
 import json, sys
 try:

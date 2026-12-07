@@ -239,15 +239,12 @@ class NewThreadFollowupTests(unittest.TestCase):
         priced = "Re: a $19 test in front of people building agent workflows"
         self.assertIsNotNone(PRODUCT_CODE_RE.search(priced))
         import json
+        # Dec 7 evening: founder-only hygiene (skill outreach-list-hygiene-and-bounce-recovery,
+        # Brandon 6:00 PM ET). All five new-thread follow-ups went to role inboxes and were dropped.
         fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
-        # Zenrows (last in Tuesday's interleaved order) rolled to Wednesday because the Dec 7
-        # bounces cut the daily cap to 20 (21 were queued for Tuesday).
         wed_fus = json.loads((HERE / "queue-2026-12-09" / "fu.json").read_text())
         new_threads = [x for x in fus + wed_fus if isinstance(x, dict) and x.get("new_thread")]
-        self.assertEqual(len(new_threads), 5)
-        companies = [x["company"] for x in new_threads]
-        self.assertEqual(companies, ["Arize AI", "Teleport", "Dify", "Stack AI", "Zenrows"])
-        self.assertEqual([x["company"] for x in wed_fus], ["Zenrows"])
+        self.assertEqual(len(new_threads), 0)
         for x in new_threads:
             subj = x["subject"]
             self.assertLessEqual(len(subj), 90)
@@ -320,25 +317,26 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         tue = json.loads((HERE / "queue-2026-12-08" / "jobs.json").read_text())
         wed = json.loads((HERE / "queue-2026-12-09" / "jobs.json").read_text())
         fus = json.loads((HERE / "queue-2026-12-08" / "fu.json").read_text())
+        wed_fus = json.loads((HERE / "queue-2026-12-09" / "fu.json").read_text())
         # Dec 7: the 5 Monday leftovers (Hostinger, Mapbox, AI Hero, OpenAny, TinyFish) moved to the
         # front of Tuesday's queue after the bounce pause (COO decision, Dec 7).
         self.assertEqual(len(mon), 5)
-        self.assertEqual(len(tue), 14)
-        self.assertEqual(len(wed), 4)
-        self.assertEqual(len(fus), 6)
+        self.assertEqual(len(tue), 6)
+        self.assertEqual(len(wed), 3)
+        self.assertEqual(len(fus), 1)
         names = [x["company"] for x in mon + tue + wed]
         emails = [x["to"].lower() for x in mon + tue + wed]
-        self.assertEqual(len(set(names)), 23)
-        self.assertEqual(len(set(emails)), 23)
+        self.assertEqual(len(set(names)), 14)
+        self.assertEqual(len(set(emails)), 14)
         self.assertNotIn("Morphik", names)
         self.assertNotIn("Cerbos", names)
         self.assertNotIn("Toolsmith", names)
         self.assertTrue(all("guild.marketing" not in e for e in emails))
         carried = [x for x in tue if x.get("carry_over")]
-        self.assertEqual([x["company"] for x in carried], ["Hostinger", "Mapbox", "AI Hero", "OpenAny", "TinyFish"])
-        self.assertEqual([x["carry_over"] for x in carried], [1, 2, 3, 4, 5])
+        self.assertEqual([x["company"] for x in carried], ["AI Hero"])
+        self.assertEqual([x["carry_over"] for x in carried], [1])
         ranked = [run_day.job_company(x) for x in run_day.rank_jobs(list(reversed(tue)))]
-        self.assertEqual(ranked[:5], ["Hostinger", "Mapbox", "AI Hero", "OpenAny", "TinyFish"])
+        self.assertEqual(ranked[:1], ["AI Hero"])
         for x in tue:
             if x.get("carry_over"):
                 self.assertIn(x["purpose"], ("outreach_first", "approved_oneoff"))
@@ -352,11 +350,17 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         # person, then role, then generic on Monday; Wednesday is the remaining generics
         mon_classes = [inbox_class(x["to"]) for x in mon]
         self.assertEqual(mon_classes, sorted(mon_classes, key=lambda k: {"person": 0, "role": 1, "generic": 2}[k]))
-        self.assertEqual([inbox_class(x["to"]) for x in wed], ["generic"] * 4)
+        self.assertEqual([inbox_class(x["to"]) for x in wed], ["person"] * 3)
         self.assertEqual(
             [x["company"] for x in wed],
-            ["Altimate AI", "Metorial", "Linkup", "Ref"],
+            ["Metorial", "Linkup", "Ref"],
         )
+        # Every queued Tue/Wed address is a named founder with its published source recorded.
+        for x in tue + wed + fus + wed_fus:
+            self.assertIsInstance(x, dict)
+            self.assertEqual(inbox_class(x["to"]), "person", x["company"])
+            self.assertIn("pass: named founder", (x.get("hygiene") or {}).get("result", ""), x["company"])
+            self.assertIn("http", (x.get("hygiene") or {}).get("source", ""), x["company"])
 
         cfg = email_config(inject_postal=True)
         bonus = "Founding sponsors (the first 10) also get a written install deep-dive"
@@ -379,8 +383,7 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
             self.assertEqual(check_recipient(cfg, msg, purpose, {}), [])
         linkup = next(x for x in wed if x["company"] == "Linkup")
         self.assertEqual(linkup["subject"], "search for agents, in front of people picking agent tools")
-        self.assertEqual(linkup["purpose"], "approved_oneoff")
-        self.assertGreaterEqual(len(linkup["approval"]), 8)
+        self.assertEqual(linkup["purpose"], "outreach_first")  # swapped to co-founder Denis (person inbox)
 
 
 if __name__ == "__main__":

@@ -27,3 +27,15 @@ Linkup's kit subject originally contained `$19` and would have tripped `product_
 ## Update Dec 7 ~5:15 PM ET: Zenrows follow-up rolled here from Tuesday
 
 The Dec 7 bounces (recorded with `date_contacted` 2026-12-07) cut the daily cap to 20 through Dec 14. Tuesday's 21st job, the Zenrows first follow-up (new thread, `partnerships@zenrows.com`, same subject and body), moved here into `fu.json` with `"carry_over": 1`. Wednesday: 4 first-touches + 1 follow-up = 5, under the cap of 20. With the usual interleave (a follow-up after every two new sends) Wednesday's order is Altimate AI, Metorial, Zenrows (follow-up), Linkup, Ref.
+
+## Update Dec 7 ~6:30 PM ET: founder-only hygiene (skill section A)
+
+| Company | Before | After | Outcome | Source |
+|---|---|---|---|---|
+| Metorial | hey@metorial.com | karim@metorial.com | Swapped to co-founder/CEO Karim Rahme; greeting "Hi Karim,"; purpose outreach_first | https://karimrahme.com/ (Person JSON-LD) |
+| Linkup | contact@linkup.so | denis@linkup.so | Swapped to co-founder/CTO Denis Charrier; greeting "Hi Denis,"; purpose outreach_first | GitHub commit author email, https://github.com/LinkupPlatform/linkup-python-sdk |
+| Ref | hello@ref.tools | matt@ref.tools | Swapped to founder/CEO Matt Dailey; greeting "Hi Matt,"; purpose outreach_first | https://ref.tools/blog/ai-broke-alignment ("reach out to me at") |
+| Altimate AI | hello@altimate.ai | dropped | Generic inbox; no published founder email | `BRANDON-REACHOUT.md` |
+| Zenrows (fu1) | partnerships@zenrows.com | dropped | Follow-up to a role inbox | `BRANDON-REACHOUT.md` |
+
+Wednesday now has 3 first-touches.
