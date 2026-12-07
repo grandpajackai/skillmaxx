@@ -82,7 +82,7 @@ if __name__=="__main__":
   mp=os.path.join(ROOT,"data/meta/meta.json");prev=json.load(open(mp)) if only and os.path.exists(mp) else {}
   if only: items=[i for i in items if i["slug"] in only]
   with cf.ThreadPoolExecutor(10) as ex: res=list(ex.map(meta,items))
-  if only: res=[prev[s] for s in prev if s not in only]+res
-  json.dump({r["slug"]:r for r in res},open(mp,"w"),indent=0)
+  out={**prev,**{r["slug"]:r for r in res}} if only else {r["slug"]:r for r in res}  # --only keeps the other entries in their old order
+  json.dump(out,open(mp,"w"),indent=0)
   print({"items":len(res),"logos":sum(1 for r in res if r["logo"]),"repos":sum(1 for r in res if r["repo"]),"stars":sum(1 for r in res if r["stars"] is not None),"updated":sum(1 for r in res if r["updated"]),"readme":sum(r["readme"] for r in res)})
   from collections import Counter;print(Counter(r["logo_src"] for r in res))

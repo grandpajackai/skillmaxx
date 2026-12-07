@@ -212,6 +212,7 @@ def main(argv):
     ap.add_argument("--now", default="", help="ISO datetime with offset, for tests (default: now in America/New_York)")
     a = ap.parse_args(argv)
     if os.environ.get("SKILLMAXX_WEEKLY", "1") == "0": print("weekly: SKILLMAXX_WEEKLY=0, off"); return 0
+    if os.environ.get("SKILLMAXX_AUTO_PUBLISH", "1") == "0": print("weekly: SKILLMAXX_AUTO_PUBLISH=0 (the same switch that turns off the nightly publish), off"); return 0
     try:
         from zoneinfo import ZoneInfo
         now = datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now(ZoneInfo("America/New_York"))
