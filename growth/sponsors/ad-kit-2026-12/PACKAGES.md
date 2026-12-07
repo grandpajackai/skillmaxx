@@ -4,6 +4,17 @@ Status: internal draft for Brandon. Published prices are unchanged. Rows marked 
 
 Reference point: the existing $19 Stripe checkout (newsletter, 1 issue). Founding prices are locked 6 months for the first 10 sponsors; Featured is month-to-month.
 
+## Founding sponsor bonus (published, no extra charge)
+
+Approved Dec 7, 2026 (Brandon). The first 10 founding sponsors get this on top of the slot they book:
+
+1. A written install deep-dive of their tool across all five agents (Claude Code, Codex, Cursor, Grok Build, and Pi). If something breaks, the write-up includes any fixes or workarounds we find. Published on SkillMaxx. They can review it for factual accuracy first; the results stay honest.
+2. One spotlight post on X, LinkedIn, and Bluesky.
+3. A "Tested by SkillMaxx" README badge linking to their listing (`/badge/`, SVG at `/assets/badges/tested-by-skillmaxx.svg`).
+
+Prices in the table below are unchanged. This bonus is not a new Stripe product. It is not custom marketing, content-for-hire, or agency work.
+
+
 | Package | What you get | Pay once | Subscribe | Status |
 |---|---|---|---|---|
 | Newsletter sponsor | One labeled block (about 50 words + 1 link) in SkillMaxx Weekly, plus the permanent archive page | $19 for 1 issue | $59/mo for 4 issues | Published (Stripe live) |

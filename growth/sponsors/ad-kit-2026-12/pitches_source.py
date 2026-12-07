@@ -19,6 +19,8 @@ Superpowers is a bit of a show-off: last night it installed clean in all 4 agent
 
 Honest ask: would you take a sponsor line in one of our newsletter's first emailed issues (one sponsor per issue), at the founding price of $19? It's one labeled block, about 50 words and a link. We're small and early, so it's cheap, and money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Even a "not now" helps."""),
 dict(n=2, company="AI Hero (Matt Pocock)", contact_name="AI Hero team", email="team@aihero.dev",
  src="https://www.aihero.dev/", src2="", kind="published team inbox",
@@ -33,6 +35,8 @@ Matt's skills plugin installed clean in Claude Code, Grok Build and Pi last nigh
 
 Our readers are developers deciding what to install in their coding agent, which sounds a lot like the people who buy AI Hero courses. Would you take a sponsor line in one of our newsletter's first emailed issues (one sponsor per issue) at the founding price of $19 (or $59/mo for 4 issues)? Labeled, about 50 words and one link. We're early and small, hence the price.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Is that useful, or noise?"""),
 dict(n=3, company="Marmicode (Younes Jaaidi)", contact_name="Marmicode", email="kitchen@marmicode.io",
  src="https://github.com/marmicode", src2="", kind="published org inbox (GitHub org profile)",
@@ -44,6 +48,8 @@ dict(n=3, company="Marmicode (Younes Jaaidi)", contact_name="Marmicode", email="
 Brandon from SkillMaxx here. Back in November we promised you nightly results for your angular-testing skill, so here they are: it installed clean in all 5 agents we test (Claude Code, Codex, Grok Build, Cursor, Pi) in every one of its 18 nightly runs since Nov 17. Not many skills manage that. https://skillmaxx.gilventures.ai/skills/angular-testing/
 
 One small ask while I'm here: if you run Angular testing workshops or courses, would a founding sponsor line in one of our newsletter's first emailed issues be worth $19 to you? It's labeled, about 50 words and a link, and it reaches developers choosing tools for their coding agents. We're early, so the list is small and the price is too.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 Either way, the nightly results stay free and public."""),
 dict(n=4, company="Postiz (Nevo David)", contact_name="Nevo David", email="nevo@gitroom.com",
@@ -58,6 +64,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 The Postiz plugin installed clean in Claude Code and Grok Build last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/postiz/
 
 Would you take a founding Category sponsor slot for $15 for a month? It's your logo and link on one category page, one sponsor per category, always labeled Sponsored. We're small and new, hence the price, and money never changes a test result.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 What would make a slot like this worth it to you?"""),
 dict(n=5, company="Superdesign", contact_name="Superdesign team", email="dev@superdesign.dev",
@@ -75,6 +83,8 @@ Would you be the founding sponsor of our Design page for $15 for a month? Your l
 
 We're new and the audience is small, which is exactly why it's $15. Money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 If design isn't the right page, tell me which one is."""),
 dict(n=6, company="Lovable", contact_name="Lovable creators team", email="creators@lovable.dev",
  src="https://lovable.dev/partners", src2="", kind="published creator-partnerships inbox",
@@ -89,6 +99,8 @@ The Lovable plugin installed clean in Claude Code, Codex and Grok Build last nig
 
 Honest ask: would you try our founding bundle for $49? One newsletter sponsor line, the homepage Featured card and a category page for a month, all labeled Sponsored. We're small and early, which is why it's priced like a lunch, and every sponsor gets a monthly report with real numbers.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Too small for you right now? A one-line "come back later" is fine."""),
 dict(n=7, company="Base44", contact_name="Base44 affiliate team", email="affiliates@base44.com",
  src="https://base44.com/hire-a-partner", src2="", kind="published affiliate-team inbox",
@@ -102,6 +114,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 The Base44 plugin installed clean in Claude Code and Grok Build last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/base44/
 
 Would a founding newsletter sponsor slot be worth $19 to you? One labeled line, about 50 words and your link, in front of developers picking tools for their coding agents. We're new and small, so it's cheap, and sponsors get a monthly report with real numbers, even tiny ones.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 Is that useful, or noise?"""),
 dict(n=8, company="Hostinger", contact_name="Hostinger partnerships team", email="partnerships@hostingermedia.com",
@@ -119,6 +133,8 @@ Would you be the founding sponsor of our Deployment page for $15 for a month? Lo
 
 Full honesty: we're two months old and the audience is small, which is why it's $15. Money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Is this the right inbox, or should I write to someone else?"""),
 dict(n=9, company="OpenAny", contact_name="OpenAny team", email="team@openany.si",
  src="https://openany.si", src2="", kind="published team inbox",
@@ -131,7 +147,9 @@ I'm Brandon from SkillMaxx. You submitted OpenAny to our directory and it went l
 
 Since you're early too: would you take the homepage Featured slot for $29 for a month? It's the one Sponsored card in the Featured row plus top of your category, month-to-month, always labeled. The audience is small and new, and we say so, which is why it's $29.
 
-Money never changes a test result, so if a night goes red, the page will say so. Happy to help fix it if it does."""),
+Money never changes a test result, so if a night goes red, the page will say so. Happy to help fix it if it does.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge."""),
 dict(n=10, company="TinyFish", contact_name="TinyFish team", email="info@tinyfish.ai",
  src="https://github.com/tinyfish-io", src2="", kind="shared inbox (info@, GitHub org profile)",
  catalog="tinyfish", result="pass in Grok Build on Dec 4 (the only agent we can test it in); passed in each of the 36 recorded nightly runs since Oct 16",
@@ -144,6 +162,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 The TinyFish plugin installed clean in Grok Build last night, and it has passed in all 36 nightly runs we've recorded since Oct 16. Grok Build is the only agent we can test it in today; if there's a Claude Code or Codex install path we're missing, send it and we'll add it. https://skillmaxx.gilventures.ai/skills/tinyfish/
 
 Would a founding newsletter sponsor line be worth $19 to you? Labeled, about 50 words and one link, in front of developers choosing agent tools. We're early and small, hence the price.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 Useful, or noise?"""),
 dict(n=11, company="Altimate AI", contact_name="Altimate team", email="hello@altimate.ai",
@@ -161,6 +181,8 @@ Would you be the founding sponsor of our Database page for $15 for a month? Logo
 
 We're new and small, hence $15, and money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 If there's a better person for this, a forward would be much appreciated."""),
 dict(n=12, company="Mapbox", contact_name="Mapbox partnerships team", email="partnerships@mapbox.com",
  src="https://aws.amazon.com/marketplace/pp/prodview-qlidkel5i74jo", src2="", kind="published partnerships inbox (Mapbox's own AWS Marketplace listing)",
@@ -174,6 +196,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 The Mapbox plugin installed clean in Claude Code and Grok Build last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/mapbox/
 
 Small, honest ask: would your developer marketing team try one founding newsletter sponsor line for $19? About 50 words and a link, labeled, in front of developers wiring tools into their coding agents. We're early and the list is small, so treat it as a cheap experiment.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 If this belongs with someone else, a pointer would be great."""),
 dict(n=13, company="MCPJam", contact_name="MCPJam founders", email="founders@mcpjam.com",
@@ -189,6 +213,8 @@ You test whether MCP servers behave; we test whether they install. Our readers a
 
 Would you take a sponsor line in one of our newsletter's first emailed issues (one sponsor per issue) at the founding price of $19? Labeled, about 50 words and a link. We're early and small, so it's cheap, and money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 Also happy to just compare notes on which servers break where."""),
 dict(n=14, company="Metorial", contact_name="Metorial team", email="hey@metorial.com",
  src="https://metorial.com", src2="", kind="published contact inbox (listed as customer support)",
@@ -203,6 +229,8 @@ Our MCP Servers page is where developers compare servers that actually install. 
 
 We're early and the audience is small, hence the price.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 If this should go to someone else, a forward would be lovely."""),
 dict(n=15, company="Linkup", contact_name="Linkup team", email="contact@linkup.so",
  src="https://www.linkup.so/contact", src2="", kind="published contact inbox",
@@ -214,6 +242,8 @@ dict(n=15, company="Linkup", contact_name="Linkup team", email="contact@linkup.s
 I'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across 5 coding agents. You sell a web search API for AI, and our readers are the people wiring tools into AI agents. https://skillmaxx.gilventures.ai/reports/latest/
 
 Would you take a founding sponsor line in our newsletter for $19? About 50 words and a link, labeled Sponsor. We're early and small, which is why it's $19, and every sponsor gets a monthly report with real numbers.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 And if you have an MCP server you'd like us to test nightly, send the install command."""),
 dict(n=16, company="Hyperbrowser", contact_name="Hyperbrowser founders", email="founders@hyperbrowser.ai",
@@ -227,7 +257,9 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skil
 
 hyperbrowser-mcp isn't in our tests yet. Happy to add it for free; just confirm the install command you'd want people to use.
 
-Separately, an honest ask: would you take a founding sponsor line in our newsletter for $19? Labeled, about 50 words and a link, in front of developers picking agent tools. We're early and small, hence the price. Money never changes a test result."""),
+Separately, an honest ask: would you take a founding sponsor line in our newsletter for $19? Labeled, about 50 words and a link, in front of developers picking agent tools. We're early and small, hence the price. Money never changes a test result.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge."""),
 dict(n=17, company="Ref", contact_name="Ref team", email="hello@ref.tools",
  src="https://docs.ref.tools/usage/enterprise", src2="https://github.com/ref-tools", kind="shared inbox (hello@)",
  catalog="", result="not in our catalog (docs MCP server)",
@@ -239,5 +271,7 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skil
 
 Ref isn't in our nightly tests yet. Happy to add it for free if you confirm the install command.
 
-And one honest ask: would a founding newsletter sponsor line be worth $19 to you? Labeled, about 50 words and a link. We're early and small, hence the price, and money never changes a test result."""),
+And one honest ask: would a founding newsletter sponsor line be worth $19 to you? Labeled, about 50 words and a link. We're early and small, hence the price, and money never changes a test result.
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge."""),
 ]

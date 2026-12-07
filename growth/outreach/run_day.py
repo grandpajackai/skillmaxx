@@ -87,6 +87,8 @@ I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, 
 
 Honest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 We launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.
 
 A one-line "not now" helps too.
@@ -106,6 +108,8 @@ def fu1_body():
     return f"""Hi again, one nudge, then I'll leave you alone.
 
 Since my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/{_wk}/
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 If sponsoring isn't a fit, a one-line "not now" is genuinely helpful, and so is "test this instead".
 

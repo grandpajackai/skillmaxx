@@ -51,6 +51,8 @@ I'm Brandon. I run SkillMaxx — a free directory that install-tests agent skill
 
 Honest ask: would you take a founding {slot} at ${price}/{unit}? Rate locked 6 months for the first 10 sponsors{; Featured is month-to-month}. Placements are always labeled Sponsored. Money never changes a test result.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 We're brand new and the audience is still small — that's why it's cheap, and you'd get a monthly report with real numbers even when they're tiny.
 
 Even a one-line "not now" or "test this config instead" helps.
@@ -100,6 +102,8 @@ Hi again — one nudge, then I'll leave you alone.
 
 Since my last note we published this week's install scorecard: {link to /reports/week/YYYY-WW/}.
 
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
+
 If sponsoring isn't a fit, a one-line "not now" is genuinely helpful, and so is "test this instead".
 
 Brandon
@@ -116,6 +120,8 @@ Not interested? Reply "no thanks" and I won't email again.
 Last note from me on this.
 
 Founding slots (first 10, 6-month rate lock) are still open; Featured stays month-to-month. Menu: https://skillmaxx.gilventures.ai/advertise/
+
+Founding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.
 
 If timing is wrong, I'll check back after we cross a real audience milestone rather than pinging again.
 

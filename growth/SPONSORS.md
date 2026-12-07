@@ -26,6 +26,16 @@ Developers deciding which skill or MCP server to install in their coding agent. 
 
 Comparable directories elsewhere charge a wide range; we stay low because the audience is early. We'll share real numbers every month.
 
+## Founding sponsor bonus (first 10)
+
+The first 10 founding sponsors get this on top of the slot they book, at no extra charge:
+
+1. **A written install deep-dive** of their tool across all five agents we test (Claude Code, Codex, Cursor, Grok Build, and Pi). If something breaks, the write-up includes any fixes or workarounds we find. We publish it on SkillMaxx. They can review it for factual accuracy first; the results stay honest. Money never changes a test result.
+2. **One spotlight post** on X, LinkedIn, and Bluesky.
+3. A **"Tested by SkillMaxx" README badge** that links to their listing. Badge and embed snippet: `/badge/` (static SVG at `/assets/badges/tested-by-skillmaxx.svg`).
+
+Prices are unchanged. Newsletter, Category, and the Founding bundle still lock the founding rate for 6 months; Featured stays month-to-month. This is work SkillMaxx already does (nightly install tests, public write-ups, social posts Brandon or the Bluesky script can ship). It is not custom marketing, content-for-hire, or agency work.
+
 ## Black Friday / Cyber Monday (APPROVED 2026-10-27)
 Nov 27–30 ET: Category and Newsletter founding bookings lock **12 months**. Featured is **$19 for December** (normally $29), one slot, first come first served. Free December newsletter line is **not** offered (undecided). Details: [sponsors/BFCM.md](sponsors/BFCM.md).
 

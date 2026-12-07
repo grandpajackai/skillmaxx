@@ -24,7 +24,7 @@ Subjects for the five new-thread rows:
 - Zenrows: "following up, in front of people wiring up scraping"
 - Stack AI: "following up, in front of people building agent workflows"
 
-The purpose of each send is a single first follow-up (`outreach_followup`, kind `fu1`). None of these has a second follow-up planned. Under the Dec 5 rule, any later touch needs Brandon's OK. The founding-sponsor bonus line was skipped: that PR had not merged when this queue was written.
+The purpose of each send is a single first follow-up (`outreach_followup`, kind `fu1`). None of these has a second follow-up planned. Under the Dec 5 rule, any later touch needs Brandon's OK. The standard fu1 body now also includes the founding-sponsor bonus line from PR #213.
 
 Checks done 2026-12-07: all seven rows are `Contacted` in PIPELINE.csv (no reply, decline, bounce or opt-out logged). Mac sent logs and `outreach-state/sent` show the Dec 3 skips for Dify, Arize AI, Teleport and Zenrows, and no successful follow-up for any of the five. A Zoho Sent/Inbox/Spam scan on 2026-12-04 (box outreach prep) showed 1 Sent message and 0 follow-ups for each, with no inbound from those domains. At send time `run_day.py` re-checks Zoho Inbox/Spam for the domain and skips on any inbound mail or opt-out. At send time `rank_jobs` still puts person inboxes ahead of role inboxes, so the Tuesday order is AgentOps, Dify, Stack AI, Sendbird, Arize AI, Teleport, then Zenrows, with the usual 20–60 minute gap.
 
