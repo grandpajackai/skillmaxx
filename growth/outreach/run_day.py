@@ -96,9 +96,13 @@ SkillMaxx · https://skillmaxx.gilventures.ai/advertise/
 
 
 def fu1_body():
+    import datetime as _dt
+    _d = _dt.date.today()
+    _sun = _d - _dt.timedelta(days=(_d.weekday() + 1) % 7)
+    _wk = "%d-%02d" % _sun.isocalendar()[:2]
     return f"""Hi again, one nudge, then I'll leave you alone.
 
-Since my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-48/
+Since my last note we published this week's install scorecard: https://skillmaxx.gilventures.ai/reports/week/{_wk}/
 
 If sponsoring isn't a fit, a one-line "not now" is genuinely helpful, and so is "test this instead".
 
