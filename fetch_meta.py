@@ -77,8 +77,12 @@ def meta(it):
       except Exception: continue
   return out
 if __name__=="__main__":
-  items=json.load(open(os.path.join(ROOT,"data/skills.json")))["items"]
+  import sys;items=json.load(open(os.path.join(ROOT,"data/skills.json")))["items"]
+  only=sys.argv[sys.argv.index("--only")+1].split(",") if "--only" in sys.argv else None  # weekly job: refresh just these slugs, keep the rest of meta.json
+  mp=os.path.join(ROOT,"data/meta/meta.json");prev=json.load(open(mp)) if only and os.path.exists(mp) else {}
+  if only: items=[i for i in items if i["slug"] in only]
   with cf.ThreadPoolExecutor(10) as ex: res=list(ex.map(meta,items))
-  json.dump({r["slug"]:r for r in res},open(os.path.join(ROOT,"data/meta/meta.json"),"w"),indent=0)
+  if only: res=[prev[s] for s in prev if s not in only]+res
+  json.dump({r["slug"]:r for r in res},open(mp,"w"),indent=0)
   print({"items":len(res),"logos":sum(1 for r in res if r["logo"]),"repos":sum(1 for r in res if r["repo"]),"stars":sum(1 for r in res if r["stars"] is not None),"updated":sum(1 for r in res if r["updated"]),"readme":sum(r["readme"] for r in res)})
   from collections import Counter;print(Counter(r["logo_src"] for r in res))
