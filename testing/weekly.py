@@ -3,7 +3,8 @@
 and the nightly publish, under the same lock). Stdlib only, Python 3.9+. No LaunchAgent, no new schedule.
 
   Stages (in order): refresh (testing/weekly_refresh.py), meta (stars, updated, READMEs, logos via fetch_meta.py),
-  and the stages later PRs add (tools-respond smoke test, registry ingest).
+  smoke (testing/weekly_smoke.py: tools-respond check of the top 25 keyless MCP servers, 20 min time box),
+  and the stages later PRs add (registry ingest).
   Each stage works in its OWN clone ($STATE/weekly/repo, reset to origin/master), never in the nightly worktree
   $STATE/work. After each stage the site is built and review/check_built_site.py must pass; a stage that fails,
   times out or touches files outside the data paths is rolled back and the others still publish.
@@ -169,7 +170,14 @@ def stage_meta(ctx, only=None):
     return {"source": "fetch_meta.py", "only": len(only) if only else "all"}
 
 
-STAGES = [("refresh", stage_refresh, 480), ("meta", stage_meta, 660)]
+def stage_smoke(ctx):
+    sys.path.insert(0, HERE)
+    import weekly_smoke
+    mins = float(os.environ.get("SKILLMAXX_SMOKE_MINUTES", "20"))
+    return weekly_smoke.run(ctx.repo, ctx.today, deadline_s=int(max(60, min(mins * 60, ctx.left() - 180))), jobs=int(os.environ.get("SKILLMAXX_SMOKE_JOBS", "4")))
+
+
+STAGES = [("refresh", stage_refresh, 480), ("meta", stage_meta, 660), ("smoke", stage_smoke, 1500)]
 
 
 # ---- publish ------------------------------------------------------------------------------------------------
