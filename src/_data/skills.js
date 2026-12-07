@@ -1,6 +1,8 @@
 import fs from "fs";import MarkdownIt from "markdown-it";
 const rd=p=>{try{return JSON.parse(fs.readFileSync(new URL(p,import.meta.url)))}catch{return {}}};
 const META=rd("../../data/meta/meta.json"),HIST=rd("../../testing/history.json");
+// Weekly "tools respond" smoke test (testing/weekly_smoke.py): newest testing/smoke/DATE.json. A separate signal from "Tested ✓" (install + load).
+const SMK=(()=>{try{const d=new URL("../../testing/smoke/",import.meta.url);const f=fs.readdirSync(d).filter(x=>/^\d{4}-\d\d-\d\d\.json$/.test(x)).sort();if(!f.length)return {by:{},date:null};const j=JSON.parse(fs.readFileSync(new URL(f[f.length-1],d)));return {by:j.results||{},date:j.date||f[f.length-1].slice(0,10)}}catch{return {by:{},date:null}}})();
 const md=new MarkdownIt({html:false,linkify:true});
 const readme=(slug,repo)=>{try{let t=fs.readFileSync(new URL(`../../data/meta/readme/${slug}.md`,import.meta.url),"utf8");
  t=t.replace(/<!--[\s\S]*?-->/g,"");const lines=t.split("\n");let out=[],n=0;for(const l of lines){out.push(l);n+=l.length;if(n>2200&&l.trim()==="")break}
@@ -18,5 +20,5 @@ export default raw.items.map(x=>{const c=(x.category||"other").toLowerCase();con
  const m={...(META[x.slug]||{})};if(m.repo&&/github\.com\/(anthropics\/claude-plugins-(official|public)|openai\/plugins|xai-org\/plugin-marketplace)\b/.test(m.repo))m.stars=null;const test={},eff={};for(const a of A){const h=HIST[`${x.slug}|${a}`];if(h&&h.length){const l=h[h.length-1];test[a]={status:l.status,at:l.at,log:l.log,history:h.slice(-10)}}eff[a]=test[a]?(test[a].status==='pass'?'tested':'failed'):x.compatibility[a]}
  const tested=A.filter(a=>eff[a]==='tested');const install={...x.install};if(test.pi&&test.pi.status==='pass'&&!install.pi){const g=(x.source_url||'').match(/github\.com\/([^/]+)\/([^/#?]+)/);if(g)install.pi=`pi install git:github.com/${g[1]}/${g[2].replace(/\.git$/,'')}`}
  const lastTested=Object.values(test).map(t=>t.at).sort().pop()||null;
- return {...x,install,lastTested,meta:m,logo:m.logo?('/assets/logos/'+m.logo):null,test,eff,tested,testedCount:tested.length,readme:m.readme?readme(x.slug,m.repo):null,category:merge[c]||c,catLabel:(merge[c]||c).replace(/\b\w/g,m=>m.toUpperCase()).replace(/\bMcp\b/,"MCP").replace(/\bAi\b/,"AI").replace(/\bApi\b/,"API"),typeLabel:T[x.type]||x.type,docs,docCount:docs.length,mono:(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase(),
+ return {...x,install,lastTested,smoke:SMK.by[x.slug]||null,smokeDate:SMK.date,meta:m,logo:m.logo?('/assets/logos/'+m.logo):null,test,eff,tested,testedCount:tested.length,readme:m.readme?readme(x.slug,m.repo):null,category:merge[c]||c,catLabel:(merge[c]||c).replace(/\b\w/g,m=>m.toUpperCase()).replace(/\bMcp\b/,"MCP").replace(/\bAi\b/,"AI").replace(/\bApi\b/,"API"),typeLabel:T[x.type]||x.type,docs,docCount:docs.length,mono:(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase(),
   featured:x.listings.length>=3};}).sort((a,b)=>a.name.replace(/^@/,"").localeCompare(b.name.replace(/^@/,""),"en",{sensitivity:"base"}));
