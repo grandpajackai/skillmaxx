@@ -138,8 +138,13 @@ class PipelineWeeklyTests(unittest.TestCase):
     def test_real_repo_csv_smoke(self):
         r = py("--checkout", str(ROOT), "--out-dir", tempfile.mkdtemp(), "--date", "2026-12-05", "--dry-run")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("Total rows: 185", r.stdout)
-        self.assertIn("Contacted: 146", r.stdout)
+        # Counts come from the live CSV, so derive them instead of hard-coding a week's numbers.
+        from collections import Counter
+        with open(ROOT / "growth" / "sponsors" / "PIPELINE.csv", newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        counts = Counter((row.get("status") or "").strip() for row in rows)
+        self.assertIn(f"Total rows: {len(rows)}", r.stdout)
+        self.assertIn(f"Contacted: {counts['Contacted']}", r.stdout)
         self.assertIn("skipped: no free local Stripe source", r.stdout)
 
     def test_midweek_run_does_not_write_week_snapshot(self):

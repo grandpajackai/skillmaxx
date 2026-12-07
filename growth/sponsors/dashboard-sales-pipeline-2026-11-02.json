@@ -1,7 +1,7 @@
 {
-  "generated_et": "2026-11-27 11:52 PM ET",
+  "generated_et": "2026-12-07 ~10:30 AM ET",
   "source": "growth/sponsors/PIPELINE.csv",
-  "why": "Bookkeeping sync 2026-11-27 after Nov 25\u201327 outreach (interrupted runs). Owner dashboard Sales pipeline section should match these counts. LEADS is a full replacement for the canvas lead table (same column order).",
+  "why": "Weekly pipeline sync 2026-12-07 (sponsor-weekly-2026-12-07 PR): 8 new Targets, AgentOps reconciled to Contacted (sent Nov 30), Dec 3 Mac follow-ups logged, Kinde reply logged, fu1 for Sendbird + AgentOps queued for Tue Dec 8, held first-touch batch of 8 in growth/sponsors/held-batch-2026-12-07/. Owner dashboard Sales pipeline section should match these counts. LEADS is a full replacement for the canvas lead table (same column order). Founding sponsors booked: 0/10.",
   "columns": [
     "company",
     "who_they_are",
@@ -16,20 +16,20 @@
     "next_follow_up"
   ],
   "status_counts": {
-    "Contacted": 146,
+    "Contacted": 147,
     "declined-warm": 4,
-    "dm-closed": 7,
+    "dm-closed": 6,
+    "Replied": 5,
     "call-only": 2,
-    "Replied": 4,
     "blocked-form": 2,
     "x-only": 1,
     "Bounced": 5,
     "opted-out": 1,
     "Contacted (unconfirmed)": 1,
-    "Target": 11,
+    "Target": 18,
     "Warm - inbound": 1
   },
-  "total": 185,
+  "total": 193,
   "LEADS": [
     [
       "Exa",
@@ -516,14 +516,14 @@
       "Snyk",
       "Developer security platform for code, dependencies and containers.",
       "https://snyk.io",
-      "form",
-      "https://snyk.io/contact-us/",
-      "dm-closed",
-      "",
-      "",
-      "In directory: no \u2014 not listed; invite /submit/; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: DevSecOps; public partners program; security category neighbor",
-      "BLOCKED Oct 28: Snyk contact form requires a phone number and we don't give one; not submitted. Needs another route (no public partnerships email found). Marketo contact form (page 200). tapp@snyk.io (tech-alliance program) appears only in a Snyk PDF on Cloudinary \u2014 not used. partners.snyk.io is a partner-portal application. Enterprise; low odds.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to Liran Tal (LINKEDIN-NOTES-2026-11-01.md)",
-      "Blocked: form requires phone"
+      "linkedin",
+      "https://www.linkedin.com/in/talliran",
+      "Replied",
+      "2026-11-16",
+      "LinkedIn after-accept from Brandon to Liran Tal (Head of Developer Relations & Community), Nov 16: asked if Snyk has an agent plugin or MCP server to test, happy to add it free. Liran replied Nov 17 on LinkedIn Sales Navigator pointing at https://github.com/snyk/studio-mcp (quote: We have an MCP server we provide to users yeah). Brandon forwarded the screenshot Dec 2 4:32 PM ET.",
+      "In directory: yes: snyk (mcp-server, security), listed Dec 2 2026 after Liran's Nov 17 reply; first nightly install-test 2026-12-03 ~2 AM ET; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: DevSecOps; public partners program; security category neighbor. Warm contact and a possible future sponsor; no sponsor pitch sent yet.",
+      "BLOCKED Oct 28: Snyk contact form requires a phone number and we don't give one; not submitted. Needs another route (no public partnerships email found). Marketo contact form (page 200). tapp@snyk.io (tech-alliance program) appears only in a Snyk PDF on Cloudinary \u2014 not used. partners.snyk.io is a partner-portal application. Enterprise; low odds.; DM open: NO (2026-11-01: X DMs need verified/X Number). LinkedIn note to Liran Tal drafted in LINKEDIN-NOTES-2026-11-01.md. | Dec 2: Liran (1st-degree connection) replied Nov 17 with snyk/studio-mcp; listing added in this PR. Warm contact, possible future sponsor; no pitch yet. Draft LinkedIn reply for Brandon to paste (do not send from here).",
+      "2026-12-03 after first nightly, send Liran the result if he wants it"
     ],
     [
       "42Crunch",
@@ -1107,8 +1107,8 @@
       "2026-11-16",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@revenuecat.com; sent 11:31 AM ET Nov 16 via Zoho Mail API (reconciled from Zoho Sent 2026-11-20)",
       "In directory: yes (Revenuecat plugin, development); best slot: Category: Development $15/mo or Bundle $49; why fit: plugin installs clean in Claude Code + Grok Build nightly (10/10); active DevRel",
-      "Source: https://www.revenuecat.com/partners ('Contact us' mailto). Brandon also has LinkedIn pick Charlie Chapman (Nov 2 queue); coordinate so they don't get two cold touches the same day. Added 2026-11-02 weekly pipeline run. | Status reconciled 2026-11-20 from Zoho Sent.",
-      "2026-11-23 then 2026-11-30 (final)"
+      "Source: https://www.revenuecat.com/partners ('Contact us' mailto). Brandon also has LinkedIn pick Charlie Chapman (Nov 2 queue); coordinate so they don't get two cold touches the same day. Added 2026-11-02 weekly pipeline run. | Status reconciled 2026-11-20 from Zoho Sent. | 2026-12-07 weekly: first follow-up (fu1) sent 11:00 AM ET Dec 3 from the Mac sender (queue-2026-12-03, Zoho messageId 1796313615565138400). No reply logged as of Dec 7. Any further touch needs Brandon's OK (Dec 5 rule: one approval = batch + one follow-up).",
+      "none scheduled (fu1 sent 2026-12-03; final needs Brandon)"
     ],
     [
       "Mintlify",
@@ -1198,8 +1198,8 @@
       "2026-11-13",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@arize.com (subject \"a $19 test in front of people picking agent tools\"); sent 11:03 AM ET Nov 13 via Zoho Mail API (growth/scripts/zoho_mail.py), Zoho messageId 1794585802761138400. Body: growth/outreach/queue-2026-11-13/",
       "In directory: no; best slot: Newsletter $19 or Featured $29; why fit: agent eval/observability buyers = our readers; partner program open",
-      "Source: https://arize.com/partners/ ('Contact partnerships' mailto). Added 2026-11-02 weekly pipeline run.",
-      "2026-11-19, then 2026-11-26 (final)"
+      "Source: https://arize.com/partners/ ('Contact partnerships' mailto). Added 2026-11-02 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
+      "held by send guard (product_code_subject)"
     ],
     [
       "Braintrust",
@@ -1380,8 +1380,8 @@
       "2026-11-19",
       "Cold email #1 from skillmaxx@gilventures.ai to sales@kinde.com (subject \"auth setup is where our agent installs stall\"); sent 12:06 PM ET Nov 19 via Zoho Mail API (growth/scripts/zoho_mail.py). Body: growth/outreach/queue-2026-11-19/kinde.txt. Andre Selton (Partnerships, andre@kinde.com) replied 6:44 PM ET Nov 19 asking for CPM/CPC numbers and where traffic comes from.",
       "In directory: no; best slot: Newsletter $19; why fit: dev-auth buyers, frequent dev-newsletter sponsor",
-      "Source: https://www.kinde.com/enterprise/ ('Prefer to email us? You can reach us at sales@kinde.com'). Added 2026-11-02 weekly pipeline run. | Nov 19: pitch sent 12:06 PM ET to sales@kinde.com. Andre Selton (Partnerships, andre@kinde.com) replied 6:44 PM ET asking for CPM/CPC and traffic geography (Replied Nov 19 asking for CPM/CPC/geo). Honest reply drafted; not sent pending Brandon.",
-      "awaiting Brandon's OK on the CPM/CPC reply"
+      "Source: https://www.kinde.com/enterprise/ ('Prefer to email us? You can reach us at sales@kinde.com'). Added 2026-11-02 weekly pipeline run. | Nov 19: pitch sent 12:06 PM ET to sales@kinde.com. Andre Selton (Partnerships, andre@kinde.com) replied 6:44 PM ET asking for CPM/CPC and traffic geography (Replied Nov 19 asking for CPM/CPC/geo). Honest reply drafted; not sent pending Brandon. | Dec 1: no reply since Nov 20. First follow-up sent 9:57 AM ET in-thread from skillmaxx@gilventures.ai (messageId 1796137025817155000), invites 15-min call, founding price only, opt-out + postal footer. | Dec 5: pricing reply queued for Mac send Mon Dec 7 9 AM\u20135 PM ET (growth/outreach/queue-2026-12-07, replies.json, purpose outreach_final, to andre@kinde.com). Dec 8 generic final deferred; this is the next touch. | 2026-12-07 weekly: in-thread pricing reply (queue-2026-12-07/replies.json, outreach_final) sent 9:00 AM ET Dec 7 from the Mac sender, Zoho messageId 1796652012150155300. Awaiting Andre's answer.",
+      "Pricing reply queued for Dec 7, 2026"
     ],
     [
       "FusionAuth",
@@ -1536,8 +1536,8 @@
       "2026-11-13",
       "Cold email #1 from skillmaxx@gilventures.ai to ask@coder.com (subject \"coding agents in governed workspaces\"); sent 11:07 AM ET Nov 13 via Zoho Mail API (growth/scripts/zoho_mail.py), Zoho messageId 1794586040826138300. Body: growth/outreach/queue-2026-11-13/",
       "In directory: no; best slot: Newsletter $19; why fit: runs coding agents in governed workspaces",
-      "Source: https://coder.com/contact/sales (schema.org ContactPoint 'General Inquiry' ask@coder.com). Added 2026-11-02 weekly pipeline run.",
-      "2026-11-19, then 2026-11-26 (final)"
+      "Source: https://coder.com/contact/sales (schema.org ContactPoint 'General Inquiry' ask@coder.com). Added 2026-11-02 weekly pipeline run. | 2026-12-07 weekly: first follow-up (fu1) sent 10:00 AM ET Dec 3 from the Mac sender (queue-2026-12-03, Zoho messageId 1796310015588155300). No reply logged as of Dec 7. Any further touch needs Brandon's OK (Dec 5 rule: one approval = batch + one follow-up).",
+      "none scheduled (fu1 sent 2026-12-03; final needs Brandon)"
     ],
     [
       "Deepgram",
@@ -1575,8 +1575,8 @@
       "2026-11-11",
       "Cold email #1 from skillmaxx@gilventures.ai to api-sales@brave.com (subject \"search tools for agents, and Brave\"); sent 11:48 AM ET Nov 11 via Zoho webmail",
       "In directory: no; best slot: Category: Search $15/mo; why fit: Brave Search MCP is a common agent install",
-      "Source: https://brave.com/search/api/ (footer 'API sales api-sales@brave.com'; adsales@ is for Brave Ads, not used). Added 2026-11-02 weekly pipeline run.",
-      "2026-11-18, then 2026-11-25 (final)"
+      "Source: https://brave.com/search/api/ (footer 'API sales api-sales@brave.com'; adsales@ is for Brave Ads, not used). Added 2026-11-02 weekly pipeline run. | 2026-12-07 weekly: first follow-up (fu1) sent 9:00 AM ET Dec 3 from the Mac sender (queue-2026-12-03, Zoho messageId 1796306420295138300). No reply logged as of Dec 7. Any further touch needs Brandon's OK (Dec 5 rule: one approval = batch + one follow-up).",
+      "none scheduled (fu1 sent 2026-12-03; final needs Brandon)"
     ],
     [
       "n8n",
@@ -1731,8 +1731,8 @@
       "2026-11-23",
       "Cold email #1 from skillmaxx@gilventures.ai to business@dify.ai (subject \"a $19 test in front of people building agent workflows\"); sent 12:20 PM ET Nov 23 via Zoho Mail API",
       "In directory: no; best slot: Newsletter $19 or Featured $29; why fit: open-source LLM app/agent workflow platform",
-      "Source: https://dify.ai/partners (business@dify.ai in the partner FAQ and a mailto, verified live 2026-11-16; hello@dify.ai also listed). Added 2026-11-16 weekly pipeline run.",
-      "2026-11-30"
+      "Source: https://dify.ai/partners (business@dify.ai in the partner FAQ and a mailto, verified live 2026-11-16; hello@dify.ai also listed). Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
+      "held by send guard (product_code_subject)"
     ],
     [
       "Flowise",
@@ -1822,8 +1822,8 @@
       "2026-11-23",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@zenrows.com (subject \"a $19 test in front of people wiring up scraping\"); sent 2:01 PM ET Nov 23 via Zoho Mail API",
       "In directory: no; best slot: Newsletter $19; why fit: scraping API with a public partners page; site has no Scraping category so don't offer one",
-      "Source: https://www.zenrows.com/partners (mailto:partnerships@zenrows.com, verified live 2026-11-16). Added 2026-11-16 weekly pipeline run.",
-      "2026-11-30"
+      "Source: https://www.zenrows.com/partners (mailto:partnerships@zenrows.com, verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
+      "held by send guard (product_code_subject)"
     ],
     [
       "Patronus AI",
@@ -1939,7 +1939,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: open-source authorization for apps and agents",
-      "Partnerships route is the apply form on https://www.cerbos.dev/partner-programme ('Fill in the short form by clicking the button below', verified live 2026-11-16). info@cerbos.dev on /contact is labeled Press and analysts \u2014 not used. help@cerbos.dev is support \u2014 not used. Added 2026-11-16 weekly pipeline run.",
+      "Partnerships route is the apply form on https://www.cerbos.dev/partner-programme ('Fill in the short form by clicking the button below', verified live 2026-11-16). info@cerbos.dev on /contact is labeled Press and analysts \u2014 not used. help@cerbos.dev is support \u2014 not used. Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: form text drafted in growth/sponsors/held-batch-2026-12-07/ (HELD; form is submitted by hand, never from the box).",
       ""
     ],
     [
@@ -1952,8 +1952,8 @@
       "2026-11-16",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@goteleport.com; sent 12:03 PM ET Nov 16 via Zoho Mail API (reconciled from Zoho Sent 2026-11-20)",
       "In directory: no; best slot: Newsletter $19; why fit: infrastructure access with agent/MCP identity features",
-      "Source: https://goteleport.com/partners/ (mailto:partnerships@goteleport.com, 'Have questions or interested in becoming a Teleport partner?', verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | Status reconciled 2026-11-20 from Zoho Sent.",
-      "2026-11-23 then 2026-11-30 (final)"
+      "Source: https://goteleport.com/partners/ (mailto:partnerships@goteleport.com, 'Have questions or interested in becoming a Teleport partner?', verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | Status reconciled 2026-11-20 from Zoho Sent. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
+      "held by send guard (product_code_subject)"
     ],
     [
       "Namespace",
@@ -2004,8 +2004,8 @@
       "2026-11-24",
       "Cold email #1 from skillmaxx@gilventures.ai to partners@browserstack.com (subject \"testing across real devices, in front of agent builders\"); sent 11:39 AM ET Nov 24 via Zoho Mail API, Zoho messageId 1795538355951040100.",
       "In directory: no; best slot: Newsletter $19; why fit: testing cloud with a partners program and AI testing agents",
-      "Source: https://www.browserstack.com/partners (partners@browserstack.com in the partners FAQ, verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | Nov 24: first touch sent (logged 2026-11-25 after the run timed out).",
-      "2026-12-01"
+      "Source: https://www.browserstack.com/partners (partners@browserstack.com in the partners FAQ, verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | Nov 24: first touch sent (logged 2026-11-25 after the run timed out). | 2026-12-07 weekly: first follow-up (fu1) sent 12:00 PM ET Dec 3 from the Mac sender (queue-2026-12-03, Zoho messageId 1796317210960155100). No reply logged as of Dec 7. Any further touch needs Brandon's OK (Dec 5 rule: one approval = batch + one follow-up).",
+      "none scheduled (fu1 sent 2026-12-03; final needs Brandon)"
     ],
     [
       "QA Wolf",
@@ -2199,7 +2199,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://www.pulumi.com (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Agents that write and deploy infrastructure are a common thing our readers test, and Pulumi is a natural fit for that crowd.",
+      "Source: public address on https://www.pulumi.com (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Agents that write and deploy infrastructure are a common thing our readers test, and Pulumi is a natural fit for that crowd. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2212,7 +2212,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://runloop.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Sandboxes for coding agents sit right next to what we install-test every night.",
+      "Source: public address on https://runloop.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Sandboxes for coding agents sit right next to what we install-test every night. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2225,7 +2225,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://restate.dev (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Durable workflows come up whenever people build long-running agents.",
+      "Source: public address on https://restate.dev (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Durable workflows come up whenever people build long-running agents. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2238,7 +2238,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://nhost.io (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Backend-as-a-service is a common stack choice for apps that agents scaffold.",
+      "Source: public address on https://nhost.io (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Backend-as-a-service is a common stack choice for apps that agents scaffold. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2251,7 +2251,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://payloadcms.com (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. A code-first CMS is a natural pair for readers who ship quick sites with coding agents.",
+      "Source: public address on https://payloadcms.com (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. A code-first CMS is a natural pair for readers who ship quick sites with coding agents. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2260,12 +2260,12 @@
       "https://www.agentops.ai",
       "email",
       "adam@agentops.ai",
-      "Target",
-      "",
-      "",
+      "Contacted",
+      "2026-11-30",
+      "Cold email #1 from skillmaxx@gilventures.ai to adam@agentops.ai (subject \"agent observability, in front of people picking agent tools\"); sent 9:08 AM ET Nov 30 via Zoho Mail API (send guard), Zoho messageId 1796047716558155100. Reconciled 2026-12-07 from growth/outreach/sent/2026-11-30-email-results.json (row had stayed Target).",
       "In directory: no; best slot: Newsletter $19",
       "Source: public address on https://www.agentops.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Agent observability is a topic our readers care about, and our nightly runs show how agents behave on real installs.",
-      ""
+      "2026-12-08 (fu1 queued in growth/outreach/queue-2026-12-08)"
     ],
     [
       "Morphik",
@@ -2277,7 +2277,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://morphik.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Retrieval for agents is a frequent theme among people reading our install results.",
+      "Source: public address on https://morphik.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Retrieval for agents is a frequent theme among people reading our install results. | 2026-12-07 weekly: never sent. The Nov 30 queue sent AgentOps at 9:08 AM ET, then the send guard paused before Morphik. adi@morphik.ai re-checked live on https://morphik.ai Dec 7. Redrafted in growth/sponsors/held-batch-2026-12-07/ (HELD).",
       ""
     ],
     [
@@ -2317,7 +2317,7 @@
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@sendbird.com (subject \"chat and AI agents, in front of people picking agent tools\"); sent 11:47 AM ET Nov 27 via Zoho Mail API, Zoho messageId 1795798043546138400.",
       "In directory: no; best slot: Newsletter $19",
       "Source: https://sendbird.com/partners (address researched 2026-11-24). Your partners page invites contact, and in-app chat is a popular thing our readers have agents build.",
-      "2026-12-04"
+      "2026-12-08 (fu1 queued in growth/outreach/queue-2026-12-08)"
     ],
     [
       "SingleStore",
@@ -2407,7 +2407,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: support agents are one of the most common things our readers build.",
-      "Source: https://decagon.ai (sales@decagon.ai, researched 2026-11-24). Unsent leftover from the interrupted 2026-11-25/27 first-touch queue; rolled to growth/outreach/queue-2026-11-30.",
+      "Source: https://decagon.ai (sales@decagon.ai, researched 2026-11-24). Unsent leftover from the interrupted 2026-11-25/27 first-touch queue; rolled to growth/outreach/queue-2026-11-30. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2420,7 +2420,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: voice agents are a fast-growing build among our readers.",
-      "Source: https://synthflow.ai (sales@synthflow.ai, researched 2026-11-24). Unsent leftover from the interrupted 2026-11-25/27 first-touch queue; rolled to growth/outreach/queue-2026-11-30.",
+      "Source: https://synthflow.ai (sales@synthflow.ai, researched 2026-11-24). Unsent leftover from the interrupted 2026-11-25/27 first-touch queue; rolled to growth/outreach/queue-2026-11-30. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
       ""
     ],
     [
@@ -2433,7 +2433,111 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: video agents are an emerging category among builders reading us.",
-      "Source: https://tavus.io/contact (sales@tavus.io, researched 2026-11-24). Unsent leftover from the interrupted 2026-11-25/27 first-touch queue; rolled to growth/outreach/queue-2026-11-30.",
+      "Source: https://tavus.io/contact (sales@tavus.io, researched 2026-11-24). Unsent leftover from the interrupted 2026-11-25/27 first-touch queue; rolled to growth/outreach/queue-2026-11-30. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
+      ""
+    ],
+    [
+      "Temporal",
+      "Durable execution platform; runs an AI Partner Ecosystem for agent frameworks and AI tools.",
+      "https://temporal.io",
+      "email",
+      "aipartners@temporal.io",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19; why fit: durable execution for long-running agents; their AI partner page promises reach to engineers shipping AI",
+      "Source: https://temporal.io/partners/ai ('Questions? Reach us at aipartners@temporal.io'). partners@temporal.io also published on temporal.io blog posts (general partner program). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in growth/sponsors/held-batch-2026-12-07/ (HELD).",
+      ""
+    ],
+    [
+      "Fireworks AI",
+      "Fast inference platform for open models; DevRel supports creators, courses and hackathons.",
+      "https://fireworks.ai",
+      "email",
+      "devrel@fireworks.ai",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19; why fit: model/inference provider popular with coding-agent builders; DevRel publicly invites creator/course support asks",
+      "Source: https://fireworks.ai/community (FAQ: 'Can Fireworks support my YouTube channel or course? ... Email devrel@fireworks.ai'). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      ""
+    ],
+    [
+      "Neo4j",
+      "Graph database with MCP servers, GraphRAG and agent-memory tooling.",
+      "https://neo4j.com",
+      "email",
+      "partners@neo4j.com",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19; why fit: graph memory / GraphRAG for agents and official MCP servers",
+      "Source: https://neo4j.com/partners/neo4j-partner-program/ ('For partner related inquiries, please email partners@neo4j.com'). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      ""
+    ],
+    [
+      "AgentsNet",
+      "Private agent-to-agent messaging delivered as an MCP server (stdio).",
+      "https://agentsnet.ai",
+      "email",
+      "partners@agentsnet.ai",
+      "Target",
+      "",
+      "",
+      "In directory: no (could be listed free via /submit/); best slot: Category $15/mo or Newsletter $19; why fit: MCP-native product for agent builders",
+      "Source: https://agentsnet.ai/partners/ ('To discuss integration or partnership opportunities: Email: partners@agentsnet.ai'; hi@agentsnet.ai is general and not used). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      ""
+    ],
+    [
+      "Couchbase",
+      "Operational database for AI apps; partner program (PartnerEngage).",
+      "https://www.couchbase.com",
+      "email",
+      "partners@couchbase.com",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19; why fit: data layer for AI apps and agents",
+      "Source: https://www.couchbase.com/contact/ (FAQ: 'How do I become a Couchbase partner? Fill out the contact form and select Partner, or email partners@couchbase.com directly'). Route is the partner program, so fit for a media pitch is moderate. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      ""
+    ],
+    [
+      "Factory",
+      "Agent-native software development (Droids coding agents); invite-only Partner Network.",
+      "https://factory.ai",
+      "email",
+      "partners@factory.com",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19; why fit: coding-agent vendor reaching the same developers who read our install results",
+      "Source: https://factory.ai/partners ('Email partners@factory.com'; page is aimed at partner firms, so this is a stretch route; contact@factory.com on the site is a blocked shared inbox). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD, lower priority).",
+      ""
+    ],
+    [
+      "Algolia",
+      "Search and discovery API with AI search features.",
+      "https://www.algolia.com",
+      "email",
+      "partners@algolia.com",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19; why fit: search API used in agent and docs tooling",
+      "Source: https://www.algolia.com/search-solutions/commercetools ('Contact us for more information (partners@algolia.com)'). Weak route: the address is published for commercetools/professional-services partner work, so not drafted this week; look for a DevRel or marketing-partnership contact first. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page).",
+      ""
+    ],
+    [
+      "PackyAPI",
+      "Model API gateway (Claude, GPT, Codex, Gemini) that pays cash sponsorships to developer tools, sites, directories and newsletters.",
+      "https://www.packyapi.ai",
+      "form",
+      "https://www.packyapi.ai/partners",
+      "Target",
+      "",
+      "",
+      "In directory: no; best slot: Newsletter $19 or Featured $29; why fit: runs a published sponsorship program aimed at exactly our kind of site",
+      "Source: https://www.packyapi.ai/partners (Developer Ecosystem Partnership: 'Apply' plus 'Questions? Email us at contact@packyme.com' \u2014 contact@ is a blocked shared inbox, so the route is the apply form). Not drafted: a reseller of other companies' model APIs; Brandon should OK brand fit before we pitch. Form is never submitted from the box. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page).",
       ""
     ]
   ]
