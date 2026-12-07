@@ -1,6 +1,6 @@
 # Sponsor pipeline
 
-**Machine-readable list:** [PIPELINE.csv](PIPELINE.csv) — 193 prospects (as of 2026-12-07), status column, public contact routes only (no guessed emails).  
+**Machine-readable list:** [PIPELINE.csv](PIPELINE.csv) — 210 prospects (as of 2026-12-07, after the held-email release added 17 ad-kit advertisers), status column, public contact routes only (no guessed emails).  
 **Templates + weekly cadence:** [OUTREACH.md](OUTREACH.md).  
 **Pricing / caps:** [../SPONSORS.md](../SPONSORS.md) · [SCALING.md](SCALING.md).  
 **Playbook:** [PLAYBOOK.md](PLAYBOOK.md).

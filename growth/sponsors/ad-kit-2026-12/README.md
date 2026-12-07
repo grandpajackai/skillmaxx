@@ -2,13 +2,13 @@
 
 Greenlit by Brandon via the COO on Fri Dec 4, 2026, 7:29 PM ET. Built the same evening.
 
-**Nothing in this folder has been sent, posted, queued or drafted in Zoho.** Dec 7: the founding sponsor bonus (written 5-agent deep-dive, one spotlight post, README badge) was added to the packages/media kit and to each of the 17 held pitches. Still HELD. All 17 pitches are HELD for Brandon's yes. They are deliberately not in any `growth/outreach/queue-*` folder, because the Mac sender auto-sends those.
+**The 17 pitches were RELEASED 2026-12-07** after Brandon approved sending the held emails. They are queued for the Mac (not sent from the box, no Zoho drafts) in `growth/outreach/queue-2026-12-08/jobs.json` and `queue-2026-12-09/jobs.json`. Dec 7 earlier: the founding sponsor bonus (written 5-agent deep-dive, one spotlight post, README badge) was added to the packages/media kit and to each of the 17 pitches. All 17 pitches are HELD for Brandon's yes. They are deliberately not in any `growth/outreach/queue-*` folder, because the Mac sender auto-sends those.
 
 | File | What it is |
 |---|---|
 | `MEDIA-KIT.md` | Real, sourced numbers with as-of times; niche and method first |
 | `PACKAGES.md` | Published founding prices plus 3 clearly marked proposals (report-page sponsor, social mention, all-in bundle) |
-| `advertisers-held.csv` | 17 advertisers, published contact + source URL, nightly result, proposed slot, status HELD |
+| `advertisers-held.csv` | 17 advertisers, published contact + source URL, nightly result, proposed slot, status RELEASED 2026-12-07 |
 | `pitches-held.md` | Full text of every pitch with footer and opt-out |
 | `numbers.json` | Raw snapshot of every number used |
 | `pitches_source.py`, `build_kit.py` | Regenerate the files above (`python3 build_kit.py`) |

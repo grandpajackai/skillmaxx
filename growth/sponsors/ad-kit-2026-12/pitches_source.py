@@ -107,7 +107,7 @@ dict(n=7, company="Base44", contact_name="Base44 affiliate team", email="affilia
  catalog="base44", result="pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
  slot="Newsletter sponsor, $19 for 1 issue", flags="",
  subject="Base44 passes our nightly install tests (36 for 36)",
- body="""Hi Base44 affiliate team,
+ body="""Hi Base team,
 
 I'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.
 
@@ -236,7 +236,7 @@ dict(n=15, company="Linkup", contact_name="Linkup team", email="contact@linkup.s
  src="https://www.linkup.so/contact", src2="", kind="published contact inbox",
  catalog="", result="not in our catalog (web search API for agents)",
  slot="Newsletter sponsor, $19 for 1 issue", flags="Not in catalog. contact@ is a general inbox.",
- subject="a $19 test in front of people picking agent tools",
+ subject="search for agents, in front of people picking agent tools",
  body="""Hi Linkup team,
 
 I'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across 5 coding agents. You sell a web search API for AI, and our readers are the people wiring tools into AI agents. https://skillmaxx.gilventures.ai/reports/latest/
