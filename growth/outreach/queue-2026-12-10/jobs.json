@@ -43,5 +43,80 @@
    "result": "pass: named founder, published",
    "source": "Daniel Han (co-founder, Unsloth AI; YC lists Daniel and Michael Han as founders): public GitHub commit author email by login danielhanchen in https://github.com/unslothai/unsloth-zoo (Nov 2026). MX gmail.com ok. Not in PIPELINE.csv."
   }
+ },
+ {
+  "company": "Novu",
+  "to": "dima@grossman.io",
+  "contact_name": "Dima Grossman",
+  "subject": "notifications for agents, in front of people choosing agent tools",
+  "body": "Hi Dima,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nNovu handles notifications for products and agents, and our readers are developers deciding which skills, plugins and MCP servers to add to their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/novuhq/novu",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Dima Grossman (creator of Novu; GitHub profile bio 'Creator of Novu'): public email on his GitHub profile https://github.com/scopsy, his commit author email in https://github.com/novuhq/novu (Dec 7, 2026), and npm maintainer 'scopsy <dima@grossman.io>'. MX grossman.io = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Maxim AI (Bifrost)",
+  "to": "akshay@akshaydeo.com",
+  "contact_name": "Akshay Deo",
+  "subject": "AI gateways, in front of people choosing agent tools",
+  "body": "Hi Akshay,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nBifrost is Maxim AI's open-source AI gateway, and our readers are developers choosing which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/maximhq/bifrost",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Akshay Deo (co-founder & CTO of Maxim AI, maker of Bifrost; GitHub profile bio 'Co-founder & CTO @maximhq'): public email on his GitHub profile https://github.com/akshaydeo and his commit author email in https://github.com/maximhq/bifrost (Dec 7, 2026). MX akshaydeo.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Atomic Agents",
+  "to": "kenny@eigenwise.io",
+  "contact_name": "Kenny Vaneetvelde",
+  "subject": "Atomic Agents in our nightly install tests",
+  "body": "Hi Kenny,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nAtomic Agents is in our directory (https://skillmaxx.gilventures.ai/skills/atomic-agents/) and passed in Claude Code and Grok Build last night; it has been in every nightly run since Oct 16.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://pypi.org/project/atomic-agents/",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Kenny Vaneetvelde (creator of Atomic Agents; GitHub profile bio 'Creator of Atomic Agents'): PyPI atomic-agents author_email 'Kenny Vaneetvelde <kenny@eigenwise.io>' (https://pypi.org/project/atomic-agents/) and his commit author email (2026). MX eigenwise.io = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "agent-postbox (Aethelgard Systems)",
+  "to": "marco@aethelgard-systems.de",
+  "contact_name": "Marco Gernand",
+  "subject": "agent-postbox passed in all 5 agents last night",
+  "body": "Hi Marco,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nagent-postbox is in our directory (https://skillmaxx.gilventures.ai/skills/agent-postbox/) and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/Aethelgard-Systems/agent-postbox",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Marco Gernand (creator of agent-postbox, Aethelgard Systems; GitHub profile bio 'Creator of agent-postbox'): public email on his GitHub profile https://github.com/marcogernand-hub. MX aethelgard-systems.de ok. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "ClaimIDX",
+  "to": "ahmitdarrow@gmail.com",
+  "contact_name": "Ahmi Darrow",
+  "subject": "ClaimIDX passed in all 5 agents last night",
+  "body": "Hi Ahmi,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nClaimIDX is in our directory (https://skillmaxx.gilventures.ai/skills/claimidx/) and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/claimidx/claimidx",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Ahmi Darrow (owner of ClaimIDX; GitHub profile bio 'ClaimIDX - Owner'): his GitHub commit author email by login AhmiDarrow in https://github.com/claimidx/claimidx (Dec 7, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]

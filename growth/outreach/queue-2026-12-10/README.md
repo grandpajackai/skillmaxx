@@ -9,3 +9,17 @@ Three new verified-founder first-touch emails (`outreach_first`, person inboxes,
 | Unsloth | danielhanchen@gmail.com | Daniel Han, co-founder | his commits in unslothai/unsloth-zoo |
 
 **Thursday Dec 10 total: 3.** Under the 20/day cap (20/day through Dec 14). More sourcing can follow in a second PR.
+
+## Update Dec 7 night: founder refill 2, Thursday batch 1 (5 new verified-founder leads)
+
+Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygiene` source), checked against PIPELINE.csv, every queue folder and the Mac suppression list (hash check):
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Novu | dima@grossman.io | Dima Grossman, creator | his GitHub profile email, commits in novuhq/novu, npm maintainer |
+| Maxim AI (Bifrost) | akshay@akshaydeo.com | Akshay Deo, co-founder & CTO | his GitHub profile email and commits in maximhq/bifrost |
+| Atomic Agents | kenny@eigenwise.io | Kenny Vaneetvelde, creator | PyPI atomic-agents author_email |
+| agent-postbox (Aethelgard Systems) | marco@aethelgard-systems.de | Marco Gernand, creator | his GitHub profile email |
+| ClaimIDX | ahmitdarrow@gmail.com | Ahmi Darrow, owner | his commits in claimidx/claimidx (profile bio "ClaimIDX - Owner") |
+
+**Thursday Dec 10 total: 8** first-touches, no follow-ups. Under the 20/day cap.
