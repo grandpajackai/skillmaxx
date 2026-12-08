@@ -39,3 +39,17 @@ The Dec 7 bounces (recorded with `date_contacted` 2026-12-07) cut the daily cap 
 | Zenrows (fu1) | partnerships@zenrows.com | dropped | Follow-up to a role inbox | `BRANDON-REACHOUT.md` |
 
 Wednesday now has 3 first-touches.
+
+## Update Dec 7 evening: founder refill
+
+Five new verified-founder leads were added (all `outreach_first`, person inboxes, each with a `hygiene` source):
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Klavis AI | zihaolin@klavis.ai | Zihao Lin, co-founder/CTO | his GitHub profile email |
+| HTML/CSS to Image | jeff@jsneedles.com | Jeff Needles, co-founder | his commits in htmlcsstoimage/go-client (in directory: html-css-to-image, Grok Build 39/39) |
+| mcp-use | pietro.zullo@gmail.com | Pietro Zullo, co-founder/CEO (Manufact) | his commits in mcp-use/manufact-leaderboard |
+| Supermemory | dhravya@supermemory.com | Dhravya Shah, founder | his GitHub profile email |
+| Crawl4AI | unclecode@kidocode.com | Hossein Tohidi (UncleCode), creator | his commits in unclecode/crawl4ai |
+
+**Wednesday Dec 9 total: 8** first-touches, no follow-ups. Under the 20/day cap.

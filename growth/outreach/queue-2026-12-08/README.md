@@ -92,3 +92,26 @@ Re-checked every Tuesday address. Kept or swapped only when the address belongs 
 | Sendbird, Arize AI, Teleport, Dify, Stack AI (fu1) | role inboxes | dropped | Follow-ups to role inboxes already emailed | See `BRANDON-REACHOUT.md` |
 
 Tuesday now has 7 emails: 6 first-touches (AI Hero, Superpowers, Postiz, Marmicode, Superdesign, MCPJam) + 1 follow-up (AgentOps). Daily cap 20 through Dec 14.
+
+## Update Dec 7 evening: founder refill after the COO sign-off (6:34 PM ET Dec 7)
+
+The 15 leads dropped by founder-only hygiene were reworked under skill section A. 8 of them are back on Tuesday as **fresh first-touches to a named founder** (`outreach_first`, with a `hygiene` block naming the published source):
+
+| Company | To | Founder | Source | Earlier contact |
+|---|---|---|---|---|
+| Lovable | anton.osika@gmail.com | Anton Osika, founder | his GitHub profile https://github.com/AntonOsika | none |
+| Temporal | samar@temporal.io | Samar Abbas, co-founder/CTO | his GitHub profile https://github.com/samarabbas | none |
+| TinyFish | shuhao@tinyfish.io | Shuhao Zhang, co-founder | his commits in tinyfish-io/agentql; profile bio | none |
+| Sendbird | john@sendbird.com | John S. Kim, co-founder/CEO | podcast show notes (Customer Service Academy ep. 184) | partnerships@ Nov 27 (`prior_role_inbox`) |
+| Arize AI | jason@arize.com | Jason Lopatecki, co-founder/CEO | his commits in Arize-ai/arize-skills | partnerships@ Nov 13 (`prior_role_inbox`) |
+| Zenrows | ander@zenrows.com | Ander Rodriguez, co-founder | PyPI zenrows 1.4.0 author metadata; zenrows.com/about | partnerships@ Nov 23 (`prior_role_inbox`) |
+| Dify | luyu@dify.ai | Luyu Zhang, founder/CEO | his commits in langgenius/dify | business@ Nov 23 (`prior_role_inbox`) |
+| Stack AI | arosinol@stack-ai.com | Toni Rosinol, co-founder/CEO | his GitHub profile https://github.com/ToniRV | founders@ Nov 27 (`prior_role_inbox`) |
+
+The four with an earlier role-inbox email are written as a first note to the founder, not a nudge. `run_day.py` gains a narrow exception: a dict job with `"prior_role_inbox": "<role address>"` may go out as a new first-touch even though the domain is in Sent, but only if the recipient is a different person-class address, was never emailed itself, and every earlier Sent message to that domain went to the named role address. Without that field the old domain-level "already in Sent" block is unchanged. Freemail recipients (gmail.com etc.) are now checked by exact address only, so one Gmail founder no longer blocks another.
+
+Five new verified-founder leads were added: Confident AI (jeffreyip@), CrewAI (joaomdmoura@gmail), Mastra (calcsam@gmail), Runloop (wall@), Restate (till@).
+
+**Tuesday Dec 8 total: 20** = 19 first-touches + 1 follow-up (AgentOps, adam@), exactly the 20/day cap. Follow-ups interleave after every two new sends. Morphik (adi@, first touch Nov 30) was considered as a second follow-up but left out: morphik.ai now presents Morphik as an AI back office for finance teams, so a sponsor pitch from a dev-tool directory no longer fits.
+
+The other 7 dropped leads: Fireworks AI and Mapbox → `growth/outreach/FORM-QUEUE.md` (forms, not submitted); Hostinger, OpenAny, Base44, Teleport, Altimate AI → LinkedIn DM drafts in `growth/outreach/BRANDON-REACHOUT.md`.
