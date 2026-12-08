@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07",
+  "generated": "2026-12-08",
   "status_legend": {
     "documented": "official source (compat_sources[agent]) publishes the install method; NOT tested by SkillMaxx",
     "unknown": "no official per-item documentation found"
@@ -86,7 +86,8 @@
         "https://www.npmjs.com/package/@4sh/ui-kit"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@4sh/ui-kit"
+      "listing_url": "https://www.npmjs.com/package/@4sh/ui-kit",
+      "version": "0.19.0"
     },
     {
       "slug": "benborla29-mcp-server-mysql",
@@ -120,7 +121,8 @@
         "https://www.npmjs.com/package/@benborla29/mcp-server-mysql"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@benborla29/mcp-server-mysql"
+      "listing_url": "https://www.npmjs.com/package/@benborla29/mcp-server-mysql",
+      "version": "2.0.9"
     },
     {
       "slug": "bitbonsai-mcpvault",
@@ -154,7 +156,8 @@
         "https://www.npmjs.com/package/@bitbonsai/mcpvault"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@bitbonsai/mcpvault"
+      "listing_url": "https://www.npmjs.com/package/@bitbonsai/mcpvault",
+      "version": "0.18.9"
     },
     {
       "slug": "currents-mcp",
@@ -188,7 +191,8 @@
         "https://www.npmjs.com/package/@currents/mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@currents/mcp"
+      "listing_url": "https://www.npmjs.com/package/@currents/mcp",
+      "version": "2.8.0"
     },
     {
       "slug": "cyanheads-git-mcp-server",
@@ -222,7 +226,8 @@
         "https://www.npmjs.com/package/@cyanheads/git-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@cyanheads/git-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/@cyanheads/git-mcp-server",
+      "version": "3.0.1"
     },
     {
       "slug": "cyanheads-pubmed-mcp-server",
@@ -256,7 +261,8 @@
         "https://www.npmjs.com/package/@cyanheads/pubmed-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@cyanheads/pubmed-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/@cyanheads/pubmed-mcp-server",
+      "version": "2.12.6"
     },
     {
       "slug": "dallay-agentsync",
@@ -290,7 +296,8 @@
         "https://www.npmjs.com/package/@dallay/agentsync"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@dallay/agentsync"
+      "listing_url": "https://www.npmjs.com/package/@dallay/agentsync",
+      "version": "1.53.2"
     },
     {
       "slug": "dangahagan-weather-mcp",
@@ -324,7 +331,8 @@
         "https://www.npmjs.com/package/@dangahagan/weather-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@dangahagan/weather-mcp"
+      "listing_url": "https://www.npmjs.com/package/@dangahagan/weather-mcp",
+      "version": "1.74.3"
     },
     {
       "slug": "haven_ai-mcp",
@@ -358,7 +366,8 @@
         "https://www.npmjs.com/package/@haven_ai/mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@haven_ai/mcp"
+      "listing_url": "https://www.npmjs.com/package/@haven_ai/mcp",
+      "version": "0.15.0-alpha.0"
     },
     {
       "slug": "imgly-codesign-mcp",
@@ -392,7 +401,8 @@
         "https://www.npmjs.com/package/@imgly/codesign-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@imgly/codesign-mcp"
+      "listing_url": "https://www.npmjs.com/package/@imgly/codesign-mcp",
+      "version": "0.9.0"
     },
     {
       "slug": "ironbee-ai-devtools",
@@ -426,7 +436,8 @@
         "https://www.npmjs.com/package/@ironbee-ai/devtools"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@ironbee-ai/devtools"
+      "listing_url": "https://www.npmjs.com/package/@ironbee-ai/devtools",
+      "version": "0.56.0"
     },
     {
       "slug": "microsoft-workiq",
@@ -460,7 +471,8 @@
         "https://www.npmjs.com/package/@microsoft/workiq"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@microsoft/workiq"
+      "listing_url": "https://www.npmjs.com/package/@microsoft/workiq",
+      "version": "1.0.1"
     },
     {
       "slug": "mozilla-firefox-devtools-mcp",
@@ -494,7 +506,8 @@
         "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp"
+      "listing_url": "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp",
+      "version": "0.11.2"
     },
     {
       "slug": "mozilla-firefox-devtools-mcp-moz",
@@ -528,7 +541,8 @@
         "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp-moz"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp-moz"
+      "listing_url": "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp-moz",
+      "version": "0.10.7"
     },
     {
       "slug": "next-ai-drawio-mcp-server",
@@ -562,7 +576,8 @@
         "https://www.npmjs.com/package/@next-ai-drawio/mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@next-ai-drawio/mcp-server"
+      "listing_url": "https://www.npmjs.com/package/@next-ai-drawio/mcp-server",
+      "version": "0.4.15"
     },
     {
       "slug": "postman-postman-mcp-server",
@@ -596,7 +611,8 @@
         "https://www.npmjs.com/package/@postman/postman-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@postman/postman-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/@postman/postman-mcp-server",
+      "version": "2.15.0"
     },
     {
       "slug": "putervision-state-memory-mcp",
@@ -630,7 +646,8 @@
         "https://www.npmjs.com/package/@putervision/state-memory-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@putervision/state-memory-mcp"
+      "listing_url": "https://www.npmjs.com/package/@putervision/state-memory-mcp",
+      "version": "1.4.1"
     },
     {
       "slug": "putervision-vision-memory-mcp",
@@ -664,7 +681,8 @@
         "https://www.npmjs.com/package/@putervision/vision-memory-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@putervision/vision-memory-mcp"
+      "listing_url": "https://www.npmjs.com/package/@putervision/vision-memory-mcp",
+      "version": "1.4.2"
     },
     {
       "slug": "putervision-world-model-mcp",
@@ -698,7 +716,8 @@
         "https://www.npmjs.com/package/@putervision/world-model-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@putervision/world-model-mcp"
+      "listing_url": "https://www.npmjs.com/package/@putervision/world-model-mcp",
+      "version": "0.6.1"
     },
     {
       "slug": "rate-api-mcp",
@@ -732,7 +751,8 @@
         "https://www.npmjs.com/package/@rate-api/mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@rate-api/mcp"
+      "listing_url": "https://www.npmjs.com/package/@rate-api/mcp",
+      "version": "1.1.1"
     },
     {
       "slug": "respira-wordpress-mcp-server",
@@ -766,7 +786,8 @@
         "https://www.npmjs.com/package/@respira/wordpress-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@respira/wordpress-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/@respira/wordpress-mcp-server",
+      "version": "8.9.7"
     },
     {
       "slug": "rigour-labs-mcp",
@@ -800,7 +821,8 @@
         "https://www.npmjs.com/package/@rigour-labs/mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@rigour-labs/mcp"
+      "listing_url": "https://www.npmjs.com/package/@rigour-labs/mcp",
+      "version": "7.2.1"
     },
     {
       "slug": "taazkareem-clickup-mcp-server",
@@ -834,7 +856,8 @@
         "https://www.npmjs.com/package/@taazkareem/clickup-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@taazkareem/clickup-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/@taazkareem/clickup-mcp-server",
+      "version": "0.14.6"
     },
     {
       "slug": "yawlabs-ctxlint",
@@ -868,7 +891,8 @@
         "https://www.npmjs.com/package/@yawlabs/ctxlint"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@yawlabs/ctxlint"
+      "listing_url": "https://www.npmjs.com/package/@yawlabs/ctxlint",
+      "version": "0.30.1"
     },
     {
       "slug": "yawlabs-postgres-mcp",
@@ -902,7 +926,8 @@
         "https://www.npmjs.com/package/@yawlabs/postgres-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@yawlabs/postgres-mcp"
+      "listing_url": "https://www.npmjs.com/package/@yawlabs/postgres-mcp",
+      "version": "0.14.3"
     },
     {
       "slug": "zereight-mcp-gitlab",
@@ -936,7 +961,8 @@
         "https://www.npmjs.com/package/@zereight/mcp-gitlab"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/@zereight/mcp-gitlab"
+      "listing_url": "https://www.npmjs.com/package/@zereight/mcp-gitlab",
+      "version": "3.1.2"
     },
     {
       "slug": "activecampaign",
@@ -1106,7 +1132,8 @@
         "https://www.npmjs.com/package/agent-device"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/agent-device"
+      "listing_url": "https://www.npmjs.com/package/agent-device",
+      "version": "0.21.47"
     },
     {
       "slug": "agent-postbox",
@@ -1379,7 +1406,8 @@
         "https://www.npmjs.com/package/aiterm-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/aiterm-mcp"
+      "listing_url": "https://www.npmjs.com/package/aiterm-mcp",
+      "version": "0.70.155"
     },
     {
       "slug": "aiven",
@@ -1792,7 +1820,8 @@
         "https://www.npmjs.com/package/apple-notes-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/apple-notes-mcp"
+      "listing_url": "https://www.npmjs.com/package/apple-notes-mcp",
+      "version": "2.16.14"
     },
     {
       "slug": "appwrite",
@@ -2716,7 +2745,8 @@
         "https://www.npmjs.com/package/blitzstrike"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/blitzstrike"
+      "listing_url": "https://www.npmjs.com/package/blitzstrike",
+      "version": "2.4.198"
     },
     {
       "slug": "boltz",
@@ -2886,7 +2916,8 @@
         "https://www.npmjs.com/package/brightspace-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/brightspace-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/brightspace-mcp-server",
+      "version": "6.0.4"
     },
     {
       "slug": "browser-use",
@@ -2955,7 +2986,8 @@
         "https://www.npmjs.com/package/browser-devtools-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/browser-devtools-mcp"
+      "listing_url": "https://www.npmjs.com/package/browser-devtools-mcp",
+      "version": "0.9.1"
     },
     {
       "slug": "build-ios-apps",
@@ -3840,7 +3872,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "claude-code-setup",
@@ -3913,7 +3946,7 @@
     {
       "slug": "claude-security",
       "name": "Claude Security",
-      "description": "Deep vulnerability scanning of your own code, run entirely inside your Claude Code session at a chosen effort tier, with every finding challenged before it is reported and the verification tally computed in code. Turns surviving findings into targeted patches, each verified by a panel of agents, tha",
+      "description": "Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you spend your time on real bugs. Get patches analyzed by a panel of agents, and apply them when you choose. Triage other scanners' results, build",
       "source_url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security",
       "category": "security",
       "type": "plugin",
@@ -4557,7 +4590,8 @@
         "https://www.npmjs.com/package/comfyui-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/comfyui-mcp"
+      "listing_url": "https://www.npmjs.com/package/comfyui-mcp",
+      "version": "0.52.206"
     },
     {
       "slug": "commit-commands",
@@ -4975,7 +5009,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "cwc-makers",
@@ -5009,7 +5044,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "dash0",
@@ -5658,7 +5694,8 @@
         "https://www.npmjs.com/package/dsh-mcp-connector"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/dsh-mcp-connector"
+      "listing_url": "https://www.npmjs.com/package/dsh-mcp-connector",
+      "version": "0.2.125"
     },
     {
       "slug": "duckdb-skills",
@@ -6001,7 +6038,8 @@
         "https://www.npmjs.com/package/ffmpeg-skill"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/ffmpeg-skill"
+      "listing_url": "https://www.npmjs.com/package/ffmpeg-skill",
+      "version": "4.40.11"
     },
     {
       "slug": "fiftyone",
@@ -6378,7 +6416,8 @@
         "https://www.npmjs.com/package/gdharness"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/gdharness"
+      "listing_url": "https://www.npmjs.com/package/gdharness",
+      "version": "1.4.26"
     },
     {
       "slug": "github",
@@ -6651,7 +6690,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "govisit",
@@ -8595,7 +8635,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "jfrog",
@@ -8697,7 +8738,8 @@
         "https://www.npmjs.com/package/kordoc"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/kordoc"
+      "listing_url": "https://www.npmjs.com/package/kordoc",
+      "version": "4.25.56"
     },
     {
       "slug": "korean-law-mcp",
@@ -8731,7 +8773,8 @@
         "https://www.npmjs.com/package/korean-law-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/korean-law-mcp"
+      "listing_url": "https://www.npmjs.com/package/korean-law-mcp",
+      "version": "4.15.44"
     },
     {
       "slug": "kotlin-lsp",
@@ -8765,7 +8808,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "langfuse",
@@ -9379,7 +9423,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "lumen",
@@ -9651,7 +9696,8 @@
         "https://www.npmjs.com/package/mbox-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/mbox-mcp"
+      "listing_url": "https://www.npmjs.com/package/mbox-mcp",
+      "version": "0.1.2"
     },
     {
       "slug": "mcp-apps",
@@ -9719,7 +9765,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2.4.1"
     },
     {
       "slug": "mcp-fetch",
@@ -9753,7 +9800,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2026.12.5"
     },
     {
       "slug": "mcp-filesystem",
@@ -9787,7 +9835,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2.4.2"
     },
     {
       "slug": "mcp-git",
@@ -9821,7 +9870,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2026.12.5"
     },
     {
       "slug": "mcp-memory",
@@ -9855,7 +9905,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2.2.3"
     },
     {
       "slug": "mcp-sequential-thinking",
@@ -9889,7 +9940,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2.2.1"
     },
     {
       "slug": "mcp-server-dev",
@@ -9957,7 +10009,8 @@
         "https://github.com/modelcontextprotocol/servers"
       ],
       "listing_url": "https://github.com/modelcontextprotocol/servers",
-      "notes": ""
+      "notes": "",
+      "version": "2026.12.5"
     },
     {
       "slug": "mcp-tunnels",
@@ -10025,7 +10078,8 @@
         "https://www.npmjs.com/package/mcp-local-rag"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/mcp-local-rag"
+      "listing_url": "https://www.npmjs.com/package/mcp-local-rag",
+      "version": "0.23.5"
     },
     {
       "slug": "mcp-tenant-isolation",
@@ -10059,7 +10113,8 @@
         "https://www.npmjs.com/package/mcp-tenant-isolation"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/mcp-tenant-isolation"
+      "listing_url": "https://www.npmjs.com/package/mcp-tenant-isolation",
+      "version": "2.0.0"
     },
     {
       "slug": "mercadopago",
@@ -10953,7 +11008,8 @@
         "https://www.npmjs.com/package/notion-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/notion-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/notion-mcp-server",
+      "version": "3.6.1"
     },
     {
       "slug": "nvidia",
@@ -11055,7 +11111,8 @@
         "https://www.npmjs.com/package/obsidian-mcp-server"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/obsidian-mcp-server"
+      "listing_url": "https://www.npmjs.com/package/obsidian-mcp-server",
+      "version": "3.9.0"
     },
     {
       "slug": "octen",
@@ -11669,7 +11726,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "pi-security",
@@ -12384,7 +12442,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "qdrant-skills",
@@ -12762,7 +12821,8 @@
         "https://www.npmjs.com/package/rea-agents"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/rea-agents"
+      "listing_url": "https://www.npmjs.com/package/rea-agents",
+      "version": "7.0.0"
     },
     {
       "slug": "receipts",
@@ -13102,7 +13162,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "runway-api",
@@ -13170,7 +13231,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "safari-mcp",
@@ -13204,7 +13266,8 @@
         "https://www.npmjs.com/package/safari-mcp"
       ],
       "notes": "Commands use each client's generic MCP stdio syntax; this package's npx entrypoint is not verified, so status stays unknown. Check the README for required env vars/args.",
-      "listing_url": "https://www.npmjs.com/package/safari-mcp"
+      "listing_url": "https://www.npmjs.com/package/safari-mcp",
+      "version": "2.24.2"
     },
     {
       "slug": "sagemaker-ai",
@@ -13544,7 +13607,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "2.0.23"
     },
     {
       "slug": "semgrep",
@@ -14648,7 +14712,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "synthflow",
@@ -15058,7 +15123,8 @@
         "https://github.com/anthropics/claude-plugins-official"
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
-      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+      "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically.",
+      "version": "1.0.0"
     },
     {
       "slug": "ui-theme-designer",
@@ -15503,7 +15569,8 @@
         "https://github.com/xai-org/plugin-marketplace"
       ],
       "listing_url": "https://github.com/xai-org/plugin-marketplace",
-      "notes": ""
+      "notes": "",
+      "version": "1.0.0"
     },
     {
       "slug": "vsql-extension-builder",
