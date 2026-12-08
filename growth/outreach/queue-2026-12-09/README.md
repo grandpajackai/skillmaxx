@@ -53,3 +53,17 @@ Five new verified-founder leads were added (all `outreach_first`, person inboxes
 | Crawl4AI | unclecode@kidocode.com | Hossein Tohidi (UncleCode), creator | his commits in unclecode/crawl4ai |
 
 **Wednesday Dec 9 total: 8** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, batch 1 (5 new verified-founder leads)
+
+Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygiene` source), checked against PIPELINE.csv, every queue folder and the Mac suppression list (`~/.skillmaxx-guard/email/suppressed.txt`, hash check):
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Glama | frank@glama.ai | Frank Fiegel, founder | his commits in punkpeye/awesome-mcp-servers (glama.ai JSON-LD names him founder) |
+| Open WebUI | tim@openwebui.com | Timothy (Tim) Baek, founder | his GitHub profile email and commits in open-webui/open-webui; PyPI open-webui author |
+| Remotion | jonny@remotion.dev | Jonny Burger, founder | npm `remotion` author field (remotion.dev/about: "Chief Hacker") |
+| Serena (Oraios AI) | dominik.jain@oraios-ai.de | Dr. Dominik Jain, co-founder | his commits in oraios/serena (profile bio "co-founder of Oraios AI") |
+| Lightpanda | pierre@lightpanda.io | Pierre Tachoire, co-founder | his commits in lightpanda-io/browser (profile bio) |
+
+**Wednesday Dec 9 total: 13** first-touches, no follow-ups. Under the 20/day cap. Nothing sent from the box.

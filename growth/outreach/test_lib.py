@@ -326,7 +326,7 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         # Dec 7 evening founder refill: 8 recovered dropped leads + 5 new founder leads on Tuesday (19 first-touches
         # + AgentOps fu1 = 20, the cap); 5 new on Wednesday; 3 new on Thursday.
         self.assertEqual(len(tue), 19)
-        self.assertEqual(len(wed), 8)
+        self.assertEqual(len(wed), 13)  # Dec 7 night founder refill 2: +5 new founder leads (13 of 20)
         self.assertEqual(len(thu), 3)
         self.assertEqual(len(fus), 1)
         names = [x["company"] for x in mon + tue + wed + thu]
@@ -355,10 +355,11 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         # person, then role, then generic on Monday; Wednesday is the remaining generics
         mon_classes = [inbox_class(x["to"]) for x in mon]
         self.assertEqual(mon_classes, sorted(mon_classes, key=lambda k: {"person": 0, "role": 1, "generic": 2}[k]))
-        self.assertEqual([inbox_class(x["to"]) for x in wed + thu], ["person"] * 11)
+        self.assertEqual([inbox_class(x["to"]) for x in wed + thu], ["person"] * (len(wed) + len(thu)))
         self.assertEqual(
             [x["company"] for x in wed],
-            ["Metorial", "Linkup", "Ref", "Klavis AI", "HTML/CSS to Image", "mcp-use", "Supermemory", "Crawl4AI"],
+            ["Metorial", "Linkup", "Ref", "Klavis AI", "HTML/CSS to Image", "mcp-use", "Supermemory", "Crawl4AI",
+             "Glama", "Open WebUI", "Remotion", "Serena (Oraios AI)", "Lightpanda"],
         )
         self.assertEqual([x["company"] for x in thu], ["AnythingLLM", "Ollama", "Unsloth"])
         # Every queued Tue/Wed/Thu address is a named founder with its published source recorded.

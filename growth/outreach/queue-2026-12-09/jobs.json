@@ -118,5 +118,80 @@
    "result": "pass: named founder, published",
    "source": "Hossein Tohidi ('UncleCode', creator of Crawl4AI; https://crawl4ai.com/blog/author/unclecode/ 'Unclecode (Hossein)'): public GitHub commit author email by login unclecode in https://github.com/unclecode/crawl4ai (2026); profile bio 'Author of Crawl4AI'. MX kidocode.com = Google. Not in PIPELINE.csv."
   }
+ },
+ {
+  "company": "Glama",
+  "to": "frank@glama.ai",
+  "contact_name": "Frank Fiegel",
+  "subject": "MCP servers, in front of people choosing which ones to install",
+  "body": "Hi Frank,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nGlama's MCP directory is one of the places developers browse servers; we install-test MCP servers and agent add-ons every night and publish the logs, so our readers can see what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://glama.ai",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Frank Fiegel (founder of Glama; glama.ai Organization JSON-LD names Frank Fiegel as founder): public GitHub commit author email by login punkpeye in https://github.com/punkpeye/awesome-mcp-servers (221 commits, latest Nov 26, 2026). MX glama.ai = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Open WebUI",
+  "to": "tim@openwebui.com",
+  "contact_name": "Timothy (Tim) Baek",
+  "subject": "self-hosted AI, in front of people choosing agent tools",
+  "body": "Hi Tim,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDevelopers running local and self-hosted AI are a big part of our audience, and they compare agent add-ons by what actually installs in their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/open-webui/open-webui",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Timothy (Tim) Baek (founder/creator of Open WebUI): public email on his GitHub profile https://github.com/tjbck and his commit author email in https://github.com/open-webui/open-webui (Dec 7, 2026); also PyPI open-webui author_email 'Timothy Jaeryang Baek <tim@openwebui.com>'. MX openwebui.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Remotion",
+  "to": "jonny@remotion.dev",
+  "contact_name": "Jonny Burger",
+  "subject": "Remotion passes in our nightly Codex install tests",
+  "body": "Hi Jonny,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nThe Remotion video skills are in our directory (https://skillmaxx.gilventures.ai/skills/remotion/) and passed in Codex in last night's run; Remotion has been in every nightly run since Oct 16.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://www.npmjs.com/package/remotion",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Jonny Burger (founder, 'Chief Hacker' on https://www.remotion.dev/about): npm package remotion author field 'Jonny Burger <jonny@remotion.dev>' (https://registry.npmjs.org/remotion). His commits in remotion-dev/remotion use his gmail. MX remotion.dev = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Serena (Oraios AI)",
+  "to": "dominik.jain@oraios-ai.de",
+  "contact_name": "Dr. Dominik Jain",
+  "subject": "Serena passes in our nightly install tests",
+  "body": "Hi Dominik,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nSerena is in our directory (https://skillmaxx.gilventures.ai/skills/serena/) and passed in both Claude Code and Grok Build last night; it has been in every nightly run since Oct 16.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/oraios/serena",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Dr. Dominik Jain (co-founder of Oraios AI, maker of Serena; GitHub profile bio 'co-founder of Oraios AI'): his GitHub commit author email by login opcode81 in https://github.com/oraios/serena (latest Nov 15, 2026). MX oraios-ai.de = secure-mailgate. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Lightpanda",
+  "to": "pierre@lightpanda.io",
+  "contact_name": "Pierre Tachoire",
+  "subject": "headless browsing for agents, in front of people installing agent tools",
+  "body": "Hi Pierre,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nBrowser and web-automation tools are among the most-installed add-ons we test, and our readers compare them by what actually runs in their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/lightpanda-io/browser",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Pierre Tachoire (co-founder of Lightpanda; GitHub profile bio '@lightpanda-io Co-founder'): his GitHub commit author email by login krichprollsch in https://github.com/lightpanda-io/browser (Dec 7, 2026). MX lightpanda.io = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]
