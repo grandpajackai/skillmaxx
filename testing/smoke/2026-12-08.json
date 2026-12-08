@@ -1,0 +1,569 @@
+{
+ "date": "2026-12-08",
+ "run_at": "2026-12-08T03:07:18-0500",
+ "selected_from_nightly": "2026-12-08",
+ "sandbox": "Docker (skillmaxx-sandbox:local, not privileged), fresh HOME, no credentials/API keys",
+ "method": "initialize, tools/list, then at most one read-only tools/call (annotated readOnlyHint, or a read-style name) with arguments only from schema defaults/enums",
+ "selected": 25,
+ "ran": 25,
+ "not_run": [],
+ "counts": {
+  "responds": 8,
+  "listed": 16,
+  "no_response": 1
+ },
+ "results": {
+  "mcp-everything": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 13,
+   "call": {
+    "tool": "get-env",
+    "why": "annotated read-only",
+    "ms": 1,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "mcp-servers/everything",
+   "names": [
+    "echo",
+    "get-annotated-message",
+    "get-env",
+    "get-resource-links",
+    "get-resource-reference",
+    "get-structured-content"
+   ],
+   "seconds": 6,
+   "name": "MCP everything (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "mcp-fetch": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 1,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "mcp-fetch",
+   "names": [
+    "fetch"
+   ],
+   "seconds": 1,
+   "name": "MCP fetch (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "mcp-git": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 14,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "mcp-git",
+   "names": [
+    "git_status",
+    "git_diff_unstaged",
+    "git_diff_staged",
+    "git_diff",
+    "git_commit",
+    "git_add"
+   ],
+   "seconds": 1,
+   "name": "MCP git (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "mcp-memory": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 9,
+   "call": {
+    "tool": "read_graph",
+    "why": "annotated read-only",
+    "ms": 4,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "memory-server",
+   "names": [
+    "create_entities",
+    "create_relations",
+    "add_observations",
+    "delete_entities",
+    "delete_observations",
+    "delete_relations"
+   ],
+   "seconds": 6,
+   "name": "MCP memory (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "mcp-sequential-thinking": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 1,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "sequential-thinking-server",
+   "names": [
+    "sequentialthinking"
+   ],
+   "seconds": 6,
+   "name": "MCP sequential-thinking (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "mcp-time": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 3,
+   "call": {
+    "tool": "get_current_time",
+    "why": "annotated read-only",
+    "ms": 36,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "mcp-time",
+   "names": [
+    "get_current_time",
+    "convert_time",
+    "get_time_ago"
+   ],
+   "seconds": 2,
+   "name": "MCP time (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "mcp-filesystem": {
+   "outcome": "no_response",
+   "started": true,
+   "tools": 0,
+   "call": null,
+   "detail": "initialize ok but tools/list returned no tools",
+   "server": "secure-filesystem-server",
+   "seconds": 45,
+   "name": "MCP filesystem (reference)",
+   "kind": "stdio",
+   "stars": 92641
+  },
+  "claimidx": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 32,
+   "call": {
+    "tool": "claimidx_doctor",
+    "why": "annotated read-only",
+    "ms": 550,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "claimidx",
+   "names": [
+    "claimidx_ask",
+    "claimidx_hook",
+    "claimidx_run",
+    "claimidx_home_ask",
+    "claimidx_explain",
+    "claimidx_alternatives"
+   ],
+   "seconds": 1,
+   "name": "Claimidx",
+   "kind": "stdio",
+   "stars": 3
+  },
+  "4sh-ui-kit": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 4,
+   "call": {
+    "tool": "list_components",
+    "why": "read-only by name",
+    "ms": 10,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "@4sh/ui-kit-mcp",
+   "names": [
+    "list_components",
+    "get_component_doc",
+    "search_docs",
+    "get_shared_config"
+   ],
+   "seconds": 9,
+   "name": "@4sh/ui-kit",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "agent-postbox": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 9,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "agent-postbox",
+   "names": [
+    "inbox",
+    "read",
+    "comment",
+    "label",
+    "propose",
+    "review"
+   ],
+   "seconds": 6,
+   "name": "agent-postbox",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "aiterm-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 28,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "aiterm",
+   "names": [
+    "diagnostics",
+    "ensure_forward",
+    "release_forward",
+    "forward_status",
+    "image_put",
+    "image_read"
+   ],
+   "seconds": 6,
+   "name": "aiterm-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "bitbonsai-mcpvault": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 18,
+   "call": {
+    "tool": "get_vault_stats",
+    "why": "read-only by name",
+    "ms": 6,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "mcpvault",
+   "names": [
+    "read_note",
+    "write_note",
+    "patch_note",
+    "list_directory",
+    "delete_note",
+    "search_notes"
+   ],
+   "seconds": 6,
+   "name": "@bitbonsai/mcpvault",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "browser-devtools-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 51,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "browser-devtools-mcp",
+   "names": [
+    "a11y_take-aria-snapshot",
+    "a11y_take-ax-tree-snapshot",
+    "content_get-as-html",
+    "content_get-as-text",
+    "content_save-as-pdf",
+    "content_start-recording"
+   ],
+   "seconds": 18,
+   "name": "browser-devtools-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "cyanheads-git-mcp-server": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 28,
+   "call": {
+    "tool": "git_diff",
+    "why": "annotated read-only",
+    "ms": 4,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "@cyanheads/git-mcp-server",
+   "names": [
+    "git_add",
+    "git_blame",
+    "git_branch",
+    "git_changelog_analyze",
+    "git_checkout",
+    "git_cherry_pick"
+   ],
+   "seconds": 3,
+   "name": "@cyanheads/git-mcp-server",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "cyanheads-pubmed-mcp-server": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 9,
+   "call": {
+    "tool": "pubmed_fetch_fulltext",
+    "why": "annotated read-only",
+    "ms": 1,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "@cyanheads/mcp-ts-core",
+   "names": [
+    "pubmed_search_articles",
+    "pubmed_fetch_articles",
+    "pubmed_fetch_fulltext",
+    "pubmed_format_citations",
+    "pubmed_find_related",
+    "pubmed_spell_check"
+   ],
+   "seconds": 13,
+   "name": "@cyanheads/pubmed-mcp-server",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "dangahagan-weather-mcp": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 6,
+   "call": {
+    "tool": "check_service_status",
+    "why": "annotated read-only",
+    "ms": 849,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "weather-mcp",
+   "names": [
+    "get_weather_summary",
+    "get_forecast",
+    "get_current_conditions",
+    "get_alerts",
+    "search_location",
+    "check_service_status"
+   ],
+   "seconds": 12,
+   "name": "@dangahagan/weather-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "korean-law-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 10,
+   "call": {
+    "tool": "get_law_text",
+    "why": "annotated read-only",
+    "ms": 2,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "korean-law",
+   "names": [
+    "search_law",
+    "get_law_text",
+    "ordinance_radar",
+    "get_annexes",
+    "legal_research",
+    "legal_analysis"
+   ],
+   "seconds": 16,
+   "name": "korean-law-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "mbox-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 3,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "mbox",
+   "names": [
+    "open_archive",
+    "search_messages",
+    "get_message"
+   ],
+   "seconds": 3,
+   "name": "mbox-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "mcp-local-rag": {
+   "outcome": "responds",
+   "started": true,
+   "tools": 9,
+   "call": {
+    "tool": "list_files",
+    "why": "read-only by name",
+    "ms": 863,
+    "result": "ok"
+   },
+   "detail": "",
+   "server": "rag-mcp-server",
+   "names": [
+    "query_documents",
+    "ingest_file",
+    "ingest_data",
+    "delete_file",
+    "list_files",
+    "status"
+   ],
+   "seconds": 26,
+   "name": "mcp-local-rag",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "mozilla-firefox-devtools-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 37,
+   "call": {
+    "tool": "get_firefox_info",
+    "why": "annotated read-only",
+    "ms": 1855,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "@mozilla/firefox-mcp",
+   "names": [
+    "list_pages",
+    "new_page",
+    "navigate_page",
+    "select_page",
+    "close_page",
+    "get_page_text"
+   ],
+   "seconds": 10,
+   "name": "@mozilla/firefox-devtools-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "mozilla-firefox-devtools-mcp-moz": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 35,
+   "call": {
+    "tool": "get_firefox_info",
+    "why": "annotated read-only",
+    "ms": 1205,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "@mozilla/firefox-devtools-mcp",
+   "names": [
+    "list_pages",
+    "new_page",
+    "navigate_page",
+    "select_page",
+    "close_page",
+    "get_page_text"
+   ],
+   "seconds": 7,
+   "name": "@mozilla/firefox-devtools-mcp-moz",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "next-ai-drawio-mcp-server": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 16,
+   "call": {
+    "tool": "get_diagram",
+    "why": "annotated read-only",
+    "ms": 1,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "next-ai-drawio",
+   "names": [
+    "get_drawing_guide",
+    "get_shape_library",
+    "start_session",
+    "list_saved_diagrams",
+    "create_new_diagram",
+    "load_diagram"
+   ],
+   "seconds": 9,
+   "name": "@next-ai-drawio/mcp-server",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "notion-mcp-server": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 3,
+   "call": null,
+   "detail": "no tool with a safe read-only call (all need arguments we cannot fill, or are not read-only)",
+   "server": "notion-mcp-server",
+   "names": [
+    "notion_read",
+    "notion_write",
+    "notion_describe"
+   ],
+   "seconds": 5,
+   "name": "notion-mcp-server",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "putervision-state-memory-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 13,
+   "call": {
+    "tool": "get_analytics",
+    "why": "annotated read-only",
+    "ms": 0,
+    "result": "error",
+    "error": "Parameter \"project\" is required for tool \"get_analytics\". Provide the \"project\" parameter or set the STATE_MEMORY_MCP_PR"
+   },
+   "detail": "the read-only call returned an error",
+   "server": "io.github.putervision/state-memory-mcp",
+   "names": [
+    "manage_nodes",
+    "manage_edges",
+    "manage_sessions",
+    "manage_tasks",
+    "manage_snapshots",
+    "manage_specs"
+   ],
+   "seconds": 1,
+   "name": "@putervision/state-memory-mcp",
+   "kind": "stdio",
+   "stars": 0
+  },
+  "putervision-vision-memory-mcp": {
+   "outcome": "listed",
+   "started": true,
+   "tools": 15,
+   "call": {
+    "tool": "compare_states",
+    "why": "annotated read-only",
+    "ms": 1,
+    "result": "error"
+   },
+   "detail": "the read-only call returned isError",
+   "server": "vision-memory-mcp",
+   "names": [
+    "analyze_screenshot",
+    "recall_memory",
+    "record_outcome",
+    "get_navigation_paths",
+    "compare_states",
+    "get_session_context"
+   ],
+   "seconds": 6,
+   "name": "@putervision/vision-memory-mcp",
+   "kind": "stdio",
+   "stars": 0
+  }
+ }
+}
