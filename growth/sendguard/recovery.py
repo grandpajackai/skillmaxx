@@ -22,7 +22,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .ledger import Ledger
-from .pause import PauseSwitch, _atomic_write
+from .pause import PauseSwitch, _atomic_write, unacked
 from .rules import redact, sha
 
 ET = ZoneInfo("America/New_York")
@@ -200,7 +200,10 @@ class Recovery:
             except Exception:
                 continue
         sent_24h = sum(1 for t in sent_times if t and t >= win)
-        bounce_24h = len([e for e in recent if e["kind"] != "delay"])
+        # Hard bounces below are still suppressed for every recent notice; counts and escalation use only
+        # notices that arrived after the last resume (acknowledged ones were already handled).
+        fresh = unacked(recent, self.state_dir)
+        bounce_24h = len([e for e in fresh if e["kind"] != "delay"])
         rate = round(bounce_24h / sent_24h, 4) if sent_24h else (1.0 if bounce_24h else 0.0)
 
         ledger = Ledger(self.state_dir)
@@ -213,7 +216,7 @@ class Recovery:
                     suppressed_now.append(e["recipient_sha"])
 
         kinds: dict[str, int] = {}
-        for e in recent:
+        for e in fresh:
             kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
 
         escalate = []

@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from .config import GuardConfig
 from .gate import READONLY_ENV
 from .ledger import locked
-from .pause import PauseSwitch, _atomic_write
+from .pause import PauseSwitch, _atomic_write, unacked
 from .rules import check_copy, check_recipient, in_window, redact, send_key, to_et
 from . import status as status_mod
 
@@ -87,6 +87,8 @@ def run_audit(cfg: GuardConfig, fetch_sent: Callable[[datetime | None], Iterable
                 violations.append({"id": mid[-12:], "problems": sorted(probs)})
             seen.add(mid)
         events = list(fetch_events(since) if fetch_events else [])
+        # Bounces already seen when the pause was last resumed do not count again (recount bug, Dec 8 2026).
+        events = [e for e in events if e.get("type") != "bounce"] + unacked([e for e in events if e.get("type") == "bounce"], cfg.state_dir)
         bounces, errors, spike = spike_reason(cfg, events, now)
         warnings: list[str] = []
         tripped_reason = ""
