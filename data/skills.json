@@ -16152,6 +16152,881 @@
       ],
       "listing_url": "https://github.com/anthropics/claude-plugins-official",
       "notes": "Grok Build status relies on xAI docs saying Grok reads Claude Code plugins automatically."
+    },
+    {
+      "slug": "scrapling",
+      "name": "Scrapling MCP Server",
+      "description": "Web scraping with stealth HTTP, real browsers, and Cloudflare bypass. CSS selectors supported.",
+      "source_url": "https://github.com/d4vinci/scrapling",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add scrapling -- uvx scrapling",
+        "codex": "codex mcp add scrapling -- uvx scrapling",
+        "grok_build": "grok mcp add scrapling -- uvx scrapling",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"scrapling\":{\"command\":\"uvx\",\"args\":[\"scrapling\"]}}}",
+        "pi": "pi mcp add scrapling -- uvx scrapling"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/d4vinci/scrapling",
+        "https://pypi.org/project/scrapling/"
+      ],
+      "listing_url": "https://github.com/d4vinci/scrapling",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.D4Vinci/Scrapling). Popularity: 108,472 GitHub stars on d4vinci/scrapling. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "ruflo",
+      "name": "Ruflo",
+      "description": "Agent teams, swarms, memory and hooks for Claude Code and Codex, served over MCP.",
+      "source_url": "https://github.com/ruvnet/ruflo",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add ruflo -- npx -y ruflo mcp start",
+        "codex": "codex mcp add ruflo -- npx -y ruflo mcp start",
+        "grok_build": "grok mcp add ruflo -- npx -y ruflo mcp start",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"ruflo\":{\"command\":\"npx\",\"args\":[\"-y\",\"ruflo\",\"mcp\",\"start\"]}}}",
+        "pi": "pi mcp add ruflo -- npx -y ruflo mcp start"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/ruvnet/ruflo",
+        "https://www.npmjs.com/package/ruflo"
+      ],
+      "listing_url": "https://github.com/ruvnet/ruflo",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.ruvnet/ruflo). Popularity: 83,152 GitHub stars on ruvnet/ruflo. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "codebase-memory-mcp",
+      "name": "Codebase Memory",
+      "description": "Codebase knowledge graph for AI agents — 162 languages, sub-ms queries, 99% fewer tokens.",
+      "source_url": "https://github.com/deusdata/codebase-memory-mcp",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add codebasememorymcp -- npx -y codebase-memory-mcp",
+        "codex": "codex mcp add codebasememorymcp -- npx -y codebase-memory-mcp",
+        "grok_build": "grok mcp add codebasememorymcp -- npx -y codebase-memory-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"codebasememorymcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"codebase-memory-mcp\"]}}}",
+        "pi": "pi mcp add codebasememorymcp -- npx -y codebase-memory-mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/deusdata/codebase-memory-mcp",
+        "https://www.npmjs.com/package/codebase-memory-mcp"
+      ],
+      "listing_url": "https://github.com/deusdata/codebase-memory-mcp",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.DeusData/codebase-memory-mcp). Popularity: 49,788 GitHub stars on deusdata/codebase-memory-mcp. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "ccxt-mcp",
+      "name": "CCXT",
+      "description": "Official CCXT MCP server - Market data and trading across 100+ exchanges and prediction markets",
+      "source_url": "https://github.com/ccxt/ccxt",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add ccxtmcp -- npx -y ccxt-mcp",
+        "codex": "codex mcp add ccxtmcp -- npx -y ccxt-mcp",
+        "grok_build": "grok mcp add ccxtmcp -- npx -y ccxt-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"ccxtmcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"ccxt-mcp\"]}}}",
+        "pi": "pi mcp add ccxtmcp -- npx -y ccxt-mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/ccxt/ccxt",
+        "https://www.npmjs.com/package/ccxt-mcp"
+      ],
+      "listing_url": "https://github.com/ccxt/ccxt",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.ccxt/ccxt-mcp). Popularity: 45,122 GitHub stars on ccxt/ccxt. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "playwright-mcp",
+      "name": "@playwright/mcp",
+      "description": "Playwright Tools for MCP",
+      "source_url": "https://github.com/microsoft/playwright-mcp",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add playwrightmcp -- npx -y @playwright/mcp",
+        "codex": "codex mcp add playwrightmcp -- npx -y @playwright/mcp",
+        "grok_build": "grok mcp add playwrightmcp -- npx -y @playwright/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"playwrightmcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"@playwright/mcp\"]}}}",
+        "pi": "pi mcp add playwrightmcp -- npx -y @playwright/mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/microsoft/playwright-mcp",
+        "https://www.npmjs.com/package/@playwright/mcp"
+      ],
+      "listing_url": "https://github.com/microsoft/playwright-mcp",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.microsoft/playwright-mcp). Popularity: 40,728 GitHub stars on microsoft/playwright-mcp. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "agent-infra-mcp-server-browser",
+      "name": "@agent-infra/mcp-server-browser",
+      "description": "MCP server for browser use access",
+      "source_url": "https://github.com/bytedance/ui-tars-desktop",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add nframcpserverbrowser -- npx -y @agent-infra/mcp-server-browser",
+        "codex": "codex mcp add nframcpserverbrowser -- npx -y @agent-infra/mcp-server-browser",
+        "grok_build": "grok mcp add nframcpserverbrowser -- npx -y @agent-infra/mcp-server-browser",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"nframcpserverbrowser\":{\"command\":\"npx\",\"args\":[\"-y\",\"@agent-infra/mcp-server-browser\"]}}}",
+        "pi": "pi mcp add nframcpserverbrowser -- npx -y @agent-infra/mcp-server-browser"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/bytedance/ui-tars-desktop",
+        "https://www.npmjs.com/package/@agent-infra/mcp-server-browser"
+      ],
+      "listing_url": "https://github.com/bytedance/ui-tars-desktop",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.bytedance/mcp-server-browser). Popularity: 39,612 GitHub stars on bytedance/ui-tars-desktop. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "dbx-app-mcp-server",
+      "name": "@dbx-app/mcp-server",
+      "description": "Query databases from AI agents using connections configured in DBX.",
+      "source_url": "https://github.com/t8y2/dbx",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add dbxappmcpserver -- npx -y @dbx-app/mcp-server",
+        "codex": "codex mcp add dbxappmcpserver -- npx -y @dbx-app/mcp-server",
+        "grok_build": "grok mcp add dbxappmcpserver -- npx -y @dbx-app/mcp-server",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"dbxappmcpserver\":{\"command\":\"npx\",\"args\":[\"-y\",\"@dbx-app/mcp-server\"]}}}",
+        "pi": "pi mcp add dbxappmcpserver -- npx -y @dbx-app/mcp-server"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/t8y2/dbx",
+        "https://www.npmjs.com/package/@dbx-app/mcp-server"
+      ],
+      "listing_url": "https://github.com/t8y2/dbx",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.t8y2/dbx). Popularity: 32,672 GitHub stars on t8y2/dbx. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "serena-agent",
+      "name": "Serena MCP: the IDE for your agent",
+      "description": "A powerful toolkit for coding, providing semantic retrieval and editing capabilities.",
+      "source_url": "https://github.com/oraios/serena",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add serenaagent -- uvx serena-agent -p 3.13 start-mcp-server --project-from-cwd --context desktop-app",
+        "codex": "codex mcp add serenaagent -- uvx serena-agent -p 3.13 start-mcp-server --project-from-cwd --context desktop-app",
+        "grok_build": "grok mcp add serenaagent -- uvx serena-agent -p 3.13 start-mcp-server --project-from-cwd --context desktop-app",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"serenaagent\":{\"command\":\"uvx\",\"args\":[\"serena-agent\",\"-p\",\"3.13\",\"start-mcp-server\",\"--project-from-cwd\",\"--context\",\"desktop-app\"]}}}",
+        "pi": "pi mcp add serenaagent -- uvx serena-agent -p 3.13 start-mcp-server --project-from-cwd --context desktop-app"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/oraios/serena",
+        "https://pypi.org/project/serena-agent/"
+      ],
+      "listing_url": "https://github.com/oraios/serena",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.oraios/serena). Popularity: 32,047 GitHub stars on oraios/serena. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "repomix",
+      "name": "Repomix",
+      "description": "Pack local or remote codebases into AI-friendly files that LLMs and coding agents can read or search",
+      "source_url": "https://github.com/yamadashy/repomix",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add repomix -- npx -y repomix --mcp",
+        "codex": "codex mcp add repomix -- npx -y repomix --mcp",
+        "grok_build": "grok mcp add repomix -- npx -y repomix --mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"repomix\":{\"command\":\"npx\",\"args\":[\"-y\",\"repomix\",\"--mcp\"]}}}",
+        "pi": "pi mcp add repomix -- npx -y repomix --mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/yamadashy/repomix",
+        "https://www.npmjs.com/package/repomix"
+      ],
+      "listing_url": "https://github.com/yamadashy/repomix",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.yamadashy/repomix). Popularity: 29,725 GitHub stars on yamadashy/repomix. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "d2lang",
+      "name": "D2",
+      "description": "Look up D2 syntax, render diagrams locally, and review animations with storyboards and motion lint.",
+      "source_url": "https://github.com/d2lang/d2",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add d2lang -- uvx d2lang mcp",
+        "codex": "codex mcp add d2lang -- uvx d2lang mcp",
+        "grok_build": "grok mcp add d2lang -- uvx d2lang mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"d2lang\":{\"command\":\"uvx\",\"args\":[\"d2lang\",\"mcp\"]}}}",
+        "pi": "pi mcp add d2lang -- uvx d2lang mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/d2lang/d2",
+        "https://pypi.org/project/d2lang/"
+      ],
+      "listing_url": "https://github.com/d2lang/d2",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.d2lang/d2). Popularity: 26,078 GitHub stars on d2lang/d2. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "pascal-app-mcp",
+      "name": "Pascal 3D Editor",
+      "description": "Create, inspect, validate, and save editable 3D building scenes with Pascal's MCP server.",
+      "source_url": "https://github.com/pascalorg/editor",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add pascalappmcp -- npx -y @pascal-app/mcp",
+        "codex": "codex mcp add pascalappmcp -- npx -y @pascal-app/mcp",
+        "grok_build": "grok mcp add pascalappmcp -- npx -y @pascal-app/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"pascalappmcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"@pascal-app/mcp\"]}}}",
+        "pi": "pi mcp add pascalappmcp -- npx -y @pascal-app/mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/pascalorg/editor",
+        "https://www.npmjs.com/package/@pascal-app/mcp"
+      ],
+      "listing_url": "https://github.com/pascalorg/editor",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (app.pascal/editor). Popularity: 26,068 GitHub stars on pascalorg/editor. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "screenpipe-mcp",
+      "name": "screenpipe",
+      "description": "Search your local screen recordings, audio transcripts, and computer activity from screenpipe.",
+      "source_url": "https://github.com/screenpipe/screenpipe",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add screenpipemcp -- npx -y screenpipe-mcp",
+        "codex": "codex mcp add screenpipemcp -- npx -y screenpipe-mcp",
+        "grok_build": "grok mcp add screenpipemcp -- npx -y screenpipe-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"screenpipemcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"screenpipe-mcp\"]}}}",
+        "pi": "pi mcp add screenpipemcp -- npx -y screenpipe-mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/screenpipe/screenpipe",
+        "https://www.npmjs.com/package/screenpipe-mcp"
+      ],
+      "listing_url": "https://github.com/screenpipe/screenpipe",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.screenpipe/screenpipe-mcp). Popularity: 22,705 GitHub stars on screenpipe/screenpipe. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "rust-anything",
+      "name": "rust-anything",
+      "description": "Rewrite an app in Rust one piece at a time, checked against the original's recorded behavior.",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add rustanything -- npx -y rust-anything mcp",
+        "codex": "codex mcp add rustanything -- npx -y rust-anything mcp",
+        "grok_build": "grok mcp add rustanything -- npx -y rust-anything mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"rustanything\":{\"command\":\"npx\",\"args\":[\"-y\",\"rust-anything\",\"mcp\"]}}}",
+        "pi": "pi mcp add rustanything -- npx -y rust-anything mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/erkamyaman/rust-anything",
+        "https://www.npmjs.com/package/rust-anything"
+      ],
+      "listing_url": "https://github.com/erkamyaman/rust-anything",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.erkamyaman/rust-anything). Popularity: 15,053 GitHub stars on erkamyaman/rust-anything. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "e2e",
+      "name": "e2e",
+      "description": "Open live web and mobile app sessions from an e2e project to inspect the app and try locators.",
+      "source_url": "https://github.com/e2e-inc/e2e",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add e2e -- npx -y e2e mcp",
+        "codex": "codex mcp add e2e -- npx -y e2e mcp",
+        "grok_build": "grok mcp add e2e -- npx -y e2e mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"e2e\":{\"command\":\"npx\",\"args\":[\"-y\",\"e2e\",\"mcp\"]}}}",
+        "pi": "pi mcp add e2e -- npx -y e2e mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/e2e-inc/e2e",
+        "https://www.npmjs.com/package/e2e"
+      ],
+      "listing_url": "https://github.com/e2e-inc/e2e",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.e2e-inc/e2e). Popularity: 14,878 GitHub stars on e2e-inc/e2e. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "seleniumbase",
+      "name": "SeleniumBase MCP",
+      "description": "Stealthy browser automation, testing, and web-scraping via CDP Mode.",
+      "source_url": "https://github.com/seleniumbase/seleniumbase",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add seleniumbase -- uvx seleniumbase",
+        "codex": "codex mcp add seleniumbase -- uvx seleniumbase",
+        "grok_build": "grok mcp add seleniumbase -- uvx seleniumbase",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"seleniumbase\":{\"command\":\"uvx\",\"args\":[\"seleniumbase\"]}}}",
+        "pi": "pi mcp add seleniumbase -- uvx seleniumbase"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/seleniumbase/seleniumbase",
+        "https://pypi.org/project/seleniumbase/"
+      ],
+      "listing_url": "https://github.com/seleniumbase/seleniumbase",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.seleniumbase/seleniumbase). Popularity: 13,317 GitHub stars on seleniumbase/seleniumbase. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "windows-mcp",
+      "name": "windows-mcp",
+      "description": "An MCP Server for computer-use in Windows OS",
+      "source_url": "https://github.com/cursortouch/windows-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add windowsmcp -- uvx windows-mcp",
+        "codex": "codex mcp add windowsmcp -- uvx windows-mcp",
+        "grok_build": "grok mcp add windowsmcp -- uvx windows-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"windowsmcp\":{\"command\":\"uvx\",\"args\":[\"windows-mcp\"]}}}",
+        "pi": "pi mcp add windowsmcp -- uvx windows-mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/cursortouch/windows-mcp",
+        "https://pypi.org/project/windows-mcp/"
+      ],
+      "listing_url": "https://github.com/cursortouch/windows-mcp",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.CursorTouch/Windows-MCP). Popularity: 12,604 GitHub stars on cursortouch/windows-mcp. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "codeburn",
+      "name": "CodeBurn",
+      "description": "AI coding spend, tokens and plan quotas across Claude Code, Codex, Cursor and 40+ more tools",
+      "source_url": "https://github.com/getagentseal/codeburn",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add codeburn -- npx -y codeburn mcp",
+        "codex": "codex mcp add codeburn -- npx -y codeburn mcp",
+        "grok_build": "grok mcp add codeburn -- npx -y codeburn mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"codeburn\":{\"command\":\"npx\",\"args\":[\"-y\",\"codeburn\",\"mcp\"]}}}",
+        "pi": "pi mcp add codeburn -- npx -y codeburn mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/getagentseal/codeburn",
+        "https://www.npmjs.com/package/codeburn"
+      ],
+      "listing_url": "https://github.com/getagentseal/codeburn",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.getagentseal/codeburn). Popularity: 12,042 GitHub stars on getagentseal/codeburn. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "mobilenext-mobile-mcp",
+      "name": "@mobilenext/mobile-mcp",
+      "description": "MCP server for iOS and Android Mobile Development, Automation and Testing",
+      "source_url": "https://github.com/mobile-next/mobile-mcp",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add mobilenextmobilemcp -- npx -y @mobilenext/mobile-mcp",
+        "codex": "codex mcp add mobilenextmobilemcp -- npx -y @mobilenext/mobile-mcp",
+        "grok_build": "grok mcp add mobilenextmobilemcp -- npx -y @mobilenext/mobile-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"mobilenextmobilemcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"@mobilenext/mobile-mcp\"]}}}",
+        "pi": "pi mcp add mobilenextmobilemcp -- npx -y @mobilenext/mobile-mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/mobile-next/mobile-mcp",
+        "https://www.npmjs.com/package/@mobilenext/mobile-mcp"
+      ],
+      "listing_url": "https://github.com/mobile-next/mobile-mcp",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.mobile-next/mobile-mcp). Popularity: 11,184 GitHub stars on mobile-next/mobile-mcp. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "wonderwhy-er-desktop-commander",
+      "name": "Desktop Commander",
+      "description": "MCP server for terminal commands, file operations, and process management",
+      "source_url": "https://github.com/wonderwhy-er/desktopcommandermcp",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add hyerdesktopcommander -- npx -y @wonderwhy-er/desktop-commander",
+        "codex": "codex mcp add hyerdesktopcommander -- npx -y @wonderwhy-er/desktop-commander",
+        "grok_build": "grok mcp add hyerdesktopcommander -- npx -y @wonderwhy-er/desktop-commander",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"hyerdesktopcommander\":{\"command\":\"npx\",\"args\":[\"-y\",\"@wonderwhy-er/desktop-commander\"]}}}",
+        "pi": "pi mcp add hyerdesktopcommander -- npx -y @wonderwhy-er/desktop-commander"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/wonderwhy-er/desktopcommandermcp",
+        "https://www.npmjs.com/package/@wonderwhy-er/desktop-commander"
+      ],
+      "listing_url": "https://github.com/wonderwhy-er/desktopcommandermcp",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.wonderwhy-er/desktop-commander). Popularity: 10,573 GitHub stars on wonderwhy-er/desktopcommandermcp. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "open-pencil-mcp",
+      "name": "OpenPencil",
+      "description": "Read, create, and edit designs in OpenPencil, locally or in OpenPencil Cloud, and export them.",
+      "source_url": "https://github.com/open-pencil/open-pencil",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add openpencilmcp -- npx -y @open-pencil/mcp",
+        "codex": "codex mcp add openpencilmcp -- npx -y @open-pencil/mcp",
+        "grok_build": "grok mcp add openpencilmcp -- npx -y @open-pencil/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"openpencilmcp\":{\"command\":\"npx\",\"args\":[\"-y\",\"@open-pencil/mcp\"]}}}",
+        "pi": "pi mcp add openpencilmcp -- npx -y @open-pencil/mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/open-pencil/open-pencil",
+        "https://www.npmjs.com/package/@open-pencil/mcp"
+      ],
+      "listing_url": "https://github.com/open-pencil/open-pencil",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (dev.openpencil/mcp). Popularity: 10,474 GitHub stars on open-pencil/open-pencil. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "praisonai",
+      "name": "PraisonAI",
+      "description": "AI Agents Framework with Self Reflection and MCP support",
+      "source_url": "https://github.com/mervinpraison/praisonai",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add praisonai -- uvx praisonai",
+        "codex": "codex mcp add praisonai -- uvx praisonai",
+        "grok_build": "grok mcp add praisonai -- uvx praisonai",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"praisonai\":{\"command\":\"uvx\",\"args\":[\"praisonai\"]}}}",
+        "pi": "pi mcp add praisonai -- uvx praisonai"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/mervinpraison/praisonai",
+        "https://pypi.org/project/praisonai/"
+      ],
+      "listing_url": "https://github.com/mervinpraison/praisonai",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.MervinPraison/praisonai). Popularity: 9,872 GitHub stars on mervinpraison/praisonai. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "financedatabase",
+      "name": "Finance Database",
+      "description": "Equities, ETFs, indices, currencies and cryptos, categorised.",
+      "source_url": "https://github.com/jerbouma/financedatabase",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add financedatabase -- uvx financedatabase",
+        "codex": "codex mcp add financedatabase -- uvx financedatabase",
+        "grok_build": "grok mcp add financedatabase -- uvx financedatabase",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"financedatabase\":{\"command\":\"uvx\",\"args\":[\"financedatabase\"]}}}",
+        "pi": "pi mcp add financedatabase -- uvx financedatabase"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/jerbouma/financedatabase",
+        "https://pypi.org/project/financedatabase/"
+      ],
+      "listing_url": "https://github.com/jerbouma/financedatabase",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.JerBouma/financedatabase). Popularity: 9,708 GitHub stars on jerbouma/financedatabase. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "xberg-io-xberg-cli",
+      "name": "Xberg",
+      "description": "Extract text, tables, metadata, and images from documents via local CLI.",
+      "source_url": "https://github.com/xberg-io/xberg",
+      "category": "mcp servers",
+      "type": "npm-mcp-package",
+      "install": {
+        "claude_code": "claude mcp add xbergioxbergcli -- npx -y @xberg-io/xberg-cli mcp --transport stdio",
+        "codex": "codex mcp add xbergioxbergcli -- npx -y @xberg-io/xberg-cli mcp --transport stdio",
+        "grok_build": "grok mcp add xbergioxbergcli -- npx -y @xberg-io/xberg-cli mcp --transport stdio",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"xbergioxbergcli\":{\"command\":\"npx\",\"args\":[\"-y\",\"@xberg-io/xberg-cli\",\"mcp\",\"--transport\",\"stdio\"]}}}",
+        "pi": "pi mcp add xbergioxbergcli -- npx -y @xberg-io/xberg-cli mcp --transport stdio"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/xberg-io/xberg",
+        "https://www.npmjs.com/package/@xberg-io/xberg-cli"
+      ],
+      "listing_url": "https://github.com/xberg-io/xberg",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.xberg-io/xberg). Popularity: 9,672 GitHub stars on xberg-io/xberg. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "repowise",
+      "name": "Repowise",
+      "description": "Codebase intelligence for AI coding agents: graph, git history, docs, decisions, code health.",
+      "source_url": "https://github.com/repowise-dev/repowise",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add repowise -- uvx repowise mcp --transport stdio",
+        "codex": "codex mcp add repowise -- uvx repowise mcp --transport stdio",
+        "grok_build": "grok mcp add repowise -- uvx repowise mcp --transport stdio",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"repowise\":{\"command\":\"uvx\",\"args\":[\"repowise\",\"mcp\",\"--transport\",\"stdio\"]}}}",
+        "pi": "pi mcp add repowise -- uvx repowise mcp --transport stdio"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/repowise-dev/repowise",
+        "https://pypi.org/project/repowise/"
+      ],
+      "listing_url": "https://github.com/repowise-dev/repowise",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (dev.repowise/repowise). Popularity: 8,553 GitHub stars on repowise-dev/repowise. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
+    },
+    {
+      "slug": "ha-mcp",
+      "name": "ha-mcp",
+      "description": "Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.",
+      "source_url": "https://github.com/homeassistant-ai/ha-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add hamcp -- uvx ha-mcp",
+        "codex": "codex mcp add hamcp -- uvx ha-mcp",
+        "grok_build": "grok mcp add hamcp -- uvx ha-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"hamcp\":{\"command\":\"uvx\",\"args\":[\"ha-mcp\"]}}}",
+        "pi": "pi mcp add hamcp -- uvx ha-mcp"
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/homeassistant-ai/ha-mcp",
+        "https://pypi.org/project/ha-mcp/"
+      ],
+      "listing_url": "https://github.com/homeassistant-ai/ha-mcp",
+      "notes": "Untested candidate, auto-ingested on 2026-12-08 from the official MCP registry (io.github.homeassistant-ai/ha-mcp). Popularity: 8,350 GitHub stars on homeassistant-ai/ha-mcp. The install command is built from the registry's package entry (keyless stdio). Not tested yet: the next nightly install test picks it up."
     }
   ]
 }
