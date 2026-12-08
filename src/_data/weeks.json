@@ -4,8 +4,8 @@
   "start": "2026-12-07",
   "end": "2026-12-13",
   "first": "2026-12-07",
-  "last": "2026-12-07",
-  "runs": 1,
+  "last": "2026-12-08",
+  "runs": 2,
   "trend": [
    {
     "date": "2026-12-07",
@@ -14,53 +14,61 @@
     "total": 1243,
     "needs_key": 28,
     "rate": 88.2
+   },
+   {
+    "date": "2026-12-08",
+    "pass": 1073,
+    "tested": 1215,
+    "total": 1243,
+    "needs_key": 28,
+    "rate": 88.3
    }
   ],
   "ranking": [
    {
     "agent": "claude_code",
     "name": "Claude Code",
-    "pass": 376,
-    "tested": 402,
-    "rate": 93.5,
-    "flaky": 2,
-    "needs_key": 6
+    "pass": 753,
+    "tested": 804,
+    "rate": 93.7,
+    "flaky": 5,
+    "needs_key": 12
    },
    {
     "agent": "grok_build",
     "name": "Grok Build",
-    "pass": 384,
-    "tested": 412,
+    "pass": 768,
+    "tested": 824,
     "rate": 93.2,
-    "flaky": 2,
-    "needs_key": 5
+    "flaky": 3,
+    "needs_key": 10
    },
    {
     "agent": "codex",
     "name": "Codex",
-    "pass": 128,
-    "tested": 150,
+    "pass": 256,
+    "tested": 300,
     "rate": 85.3,
     "flaky": 1,
-    "needs_key": 6
+    "needs_key": 12
    },
    {
     "agent": "cursor",
     "name": "Cursor",
-    "pass": 66,
-    "tested": 85,
+    "pass": 132,
+    "tested": 170,
     "rate": 77.6,
-    "flaky": 2,
-    "needs_key": 6
+    "flaky": 3,
+    "needs_key": 12
    },
    {
     "agent": "pi",
     "name": "Pi",
-    "pass": 118,
-    "tested": 166,
+    "pass": 236,
+    "tested": 332,
     "rate": 71.1,
-    "flaky": 2,
-    "needs_key": 5
+    "flaky": 3,
+    "needs_key": 10
    }
   ],
   "fixed": [],
@@ -85,17 +93,27 @@
    {
     "slug": "comfyui-mcp",
     "name": "comfyui-mcp",
-    "n": 2
+    "n": 4
    },
    {
     "slug": "mcp-local-rag",
     "name": "mcp-local-rag",
     "n": 2
+   },
+   {
+    "slug": "hyperframes",
+    "name": "Hyperframes",
+    "n": 1
+   },
+   {
+    "slug": "rill",
+    "name": "Rill",
+    "n": 1
    }
   ],
   "fixed_n": 0,
   "broke_n": 3,
-  "flaky_n": 3,
+  "flaky_n": 7,
   "needs_key": 28,
   "standout": {
    "slug": "mcp-time",
@@ -112,7 +130,7 @@
    "stars": 91859
   },
   "version_changes": [],
-  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-07 88.2%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M280.0,66.0\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"280.0\" cy=\"66.0\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"57.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-07</text></svg>",
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-07 88.2%, 2026-12-08 88.3%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,67.1 L526.0,65.5\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"67.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"58.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-07</text><circle cx=\"526.0\" cy=\"65.5\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"56.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.3%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-08</text></svg>",
   "baseline_start": null,
   "no_valid_run": []
  },
