@@ -268,5 +268,35 @@
    "result": "pass: named founder, published",
    "source": "Steve Ruiz (founder & CEO of tldraw; GitHub profile bio 'Founder & CEO, @tldraw'): public email on his GitHub profile https://github.com/steveruizok. MX tldraw.com = Google. Not in PIPELINE.csv, queues or suppression list."
   }
+ },
+ {
+  "company": "Windmill",
+  "to": "ruben@windmill.dev",
+  "contact_name": "Ruben Fiszel",
+  "subject": "developer workflows, in front of people choosing agent tools",
+  "body": "Hi Ruben,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nWindmill turns scripts into workflows and internal tools, and our readers are developers deciding which skills, plugins and MCP servers to add to their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/windmill-labs/windmill",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Ruben Fiszel (founder of Windmill; GitHub profile bio 'Founder @ Windmill'): public email on his GitHub profile https://github.com/rubenfiszel and his commit author email in https://github.com/windmill-labs/windmill (Dec 8, 2026). MX windmill.dev = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Agenta",
+  "to": "mahmoud@agenta.ai",
+  "contact_name": "Mahmoud Mabrouk",
+  "subject": "LLM app development, in front of people building with agents",
+  "body": "Hi Mahmoud,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nAgenta helps teams build and evaluate LLM apps, and our readers are developers choosing which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/Agenta-AI/agenta",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Mahmoud Mabrouk (cofounder of Agenta; GitHub profile bio 'Cofounder of @Agenta-AI'): public email on his GitHub profile https://github.com/mmabrouk, his commit author email in https://github.com/Agenta-AI/agenta (Dec 7, 2026), and PyPI agenta author_email 'Mahmoud Mabrouk <mahmoud@agenta.ai>'. MX agenta.ai = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]

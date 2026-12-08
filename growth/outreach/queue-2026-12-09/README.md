@@ -79,3 +79,12 @@ Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygien
 | tldraw | steve@tldraw.com | Steve Ruiz, founder & CEO | his GitHub profile email |
 
 **Wednesday Dec 9 total: 18** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, batch 3 (last 2 for Wednesday)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Windmill | ruben@windmill.dev | Ruben Fiszel, founder | his GitHub profile email and commits in windmill-labs/windmill |
+| Agenta | mahmoud@agenta.ai | Mahmoud Mabrouk, cofounder | his GitHub profile email, commits in Agenta-AI/agenta, PyPI agenta author |
+
+**Wednesday Dec 9 total: 20** first-touches (8 existing + 12 new), no follow-ups. At the 20/day cap. No follow-ups are due on Wednesday to a named founder, so there is nothing to interleave.
