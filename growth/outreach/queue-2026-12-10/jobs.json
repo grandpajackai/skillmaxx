@@ -193,5 +193,80 @@
    "result": "pass: named founder, published",
    "source": "Dax Raad (co-founder of OpenCode/Anomaly; GitHub profile bio 'building opencode'; Tech Funding News Jan 2026 lists Dax as co-founder): npm maintainer 'thdxr <d@ironbay.co>' on https://registry.npmjs.org/opencode-ai and his commit author email in https://github.com/sst/sst (Nov 10, 2026). MX ironbay.co ok. Not in PIPELINE.csv, queues or suppression list."
   }
+ },
+ {
+  "company": "Dokploy",
+  "to": "siumauricio@icloud.com",
+  "contact_name": "Mauricio Siu",
+  "subject": "self-hosted deploys, in front of people choosing agent tools",
+  "body": "Hi Mauricio,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDevelopers who self-host their tooling are a big part of our audience, and our readers compare agent add-ons by what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/Dokploy/dokploy",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Mauricio Siu (founder & CEO of Dokploy; his GitHub Sponsors page says 'I'm Mauricio Siu, the creator of Dokploy': https://github.com/sponsors/Siumauricio): his GitHub commit author email by login Siumauricio in https://github.com/Dokploy/dokploy (Dec 7, 2026). MX icloud.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "LocalAI",
+  "to": "mudler@localai.io",
+  "contact_name": "Ettore Di Giacinto",
+  "subject": "local AI, in front of people choosing agent tools",
+  "body": "Hi Ettore,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDevelopers running models locally are a big part of our audience, and our readers compare agent add-ons by what actually installs in their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/mudler/LocalAI",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Ettore Di Giacinto (creator of LocalAI; his site https://mudler.pm says 'Creator of LocalAI'; localai.io JSON-LD author 'Ettore Di Giacinto'): his GitHub commit author email by login mudler in https://github.com/mudler/LocalAI (Dec 6, 2026). MX localai.io = Cloudflare email routing. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Logseq",
+  "to": "tiensonqin@gmail.com",
+  "contact_name": "Tienson Qin",
+  "subject": "knowledge tools, in front of people choosing agent tools",
+  "body": "Hi Tienson,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDevelopers connecting their notes and knowledge bases to agents are part of our audience, and our readers compare agent add-ons by what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/logseq/logseq",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Tienson Qin (maker of Logseq; GitHub profile bio 'Maker of @logseq'): public email on his GitHub profile https://github.com/tiensonqin and his commit author email in https://github.com/logseq/logseq (Dec 5, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "assistant-ui",
+  "to": "simon@assistant-ui.com",
+  "contact_name": "Simon Farshid",
+  "subject": "AI chat UI, in front of people building with agents",
+  "body": "Hi Simon,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nassistant-ui helps developers build AI chat interfaces, and our readers are developers choosing which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/assistant-ui/assistant-ui",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Simon Farshid (founder/CEO of assistant-ui; https://www.ycombinator.com/companies/assistant-ui lists him as Founder/CEO): his GitHub commit author email by login Yonom in https://github.com/assistant-ui/assistant-ui (Dec 8, 2026). MX assistant-ui.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Excalidraw",
+  "to": "maielo.mv@gmail.com",
+  "contact_name": "Milos Vetesnik",
+  "subject": "diagrams, in front of people choosing agent tools",
+  "body": "Hi Milos,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDiagram and whiteboard tools are showing up as agent add-ons, and our readers compare them by what actually installs in their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/excalidraw/excalidraw",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Milos Vetesnik (co-founder of Excalidraw; GitHub profile bio 'co-founder @excalidraw'): his GitHub commit author email by login maielo in https://github.com/excalidraw/excalidraw (Nov 27, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]

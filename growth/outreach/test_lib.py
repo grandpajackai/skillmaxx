@@ -327,7 +327,7 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         # + AgentOps fu1 = 20, the cap); 5 new on Wednesday; 3 new on Thursday.
         self.assertEqual(len(tue), 19)
         self.assertEqual(len(wed), 20)  # Dec 7 night founder refill 2: +12 new founder leads (20 = cap)
-        self.assertEqual(len(thu), 13)  # Dec 7 night founder refill 2: +10 new founder leads (13 of 20)
+        self.assertEqual(len(thu), 18)  # Dec 7 night founder refill 2: +15 new founder leads (18 of 20)
         self.assertEqual(len(fus), 1)
         names = [x["company"] for x in mon + tue + wed + thu]
         emails = [x["to"].lower() for x in mon + tue + wed + thu]
@@ -366,7 +366,8 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         self.assertEqual([x["company"] for x in thu], ["AnythingLLM", "Ollama", "Unsloth",
                                                                        "Novu", "Maxim AI (Bifrost)", "Atomic Agents",
                                                                        "agent-postbox (Aethelgard Systems)", "ClaimIDX",
-                                                                       "Meilisearch", "SurrealDB", "VoltAgent", "Sim", "OpenCode"])
+                                                                       "Meilisearch", "SurrealDB", "VoltAgent", "Sim", "OpenCode",
+                                                                       "Dokploy", "LocalAI", "Logseq", "assistant-ui", "Excalidraw"])
         # Every queued Tue/Wed/Thu address is a named founder with its published source recorded.
         for x in tue + wed + thu + fus + wed_fus:
             self.assertIsInstance(x, dict)

@@ -35,3 +35,15 @@ Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygien
 | OpenCode | d@ironbay.co | Dax Raad, co-founder | npm `opencode-ai` maintainer email and his commits in sst/sst |
 
 **Thursday Dec 10 total: 13** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, Thursday batch 3 (5 more verified-founder leads)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Dokploy | siumauricio@icloud.com | Mauricio Siu, founder & CEO | his commits in Dokploy/dokploy (his GitHub Sponsors page: "the creator of Dokploy") |
+| LocalAI | mudler@localai.io | Ettore Di Giacinto, creator | his commits in mudler/LocalAI (mudler.pm: "Creator of LocalAI") |
+| Logseq | tiensonqin@gmail.com | Tienson Qin, maker | his GitHub profile email and commits in logseq/logseq |
+| assistant-ui | simon@assistant-ui.com | Simon Farshid, founder/CEO (YC) | his commits in assistant-ui/assistant-ui (YC company page) |
+| Excalidraw | maielo.mv@gmail.com | Milos Vetesnik, co-founder | his commits in excalidraw/excalidraw (profile bio) |
+
+**Thursday Dec 10 total: 18** first-touches, no follow-ups. Under the 20/day cap.
