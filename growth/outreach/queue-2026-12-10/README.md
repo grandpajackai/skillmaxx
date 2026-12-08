@@ -47,3 +47,12 @@ Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygien
 | Excalidraw | maielo.mv@gmail.com | Milos Vetesnik, co-founder | his commits in excalidraw/excalidraw (profile bio) |
 
 **Thursday Dec 10 total: 18** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, Thursday batch 4 (last 2 for Thursday)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Circleback | alihaghani96@gmail.com | Ali Haghani, co-founder & CEO (YC) | his commits in circlebackai/claude-code-plugin and cursor-plugin. Also on Brandon's LinkedIn Sales Nav list (2026-11-30): if Brandon sends that LinkedIn note, skip one of the two channels. |
+| GoVisit (inHotel) | jan@inhotel.io | Jan Popovic, co-founder & CEO of inHotel | his GitHub profile email and commits in inhotel-io/govisit-toolkit (inhotel.io team page) |
+
+**Thursday Dec 10 total: 20** first-touches (3 existing + 17 new), no follow-ups. At the 20/day cap. No follow-ups are due on Thursday to a named founder, so there is nothing to interleave. Nothing sent from the box.

@@ -268,5 +268,36 @@
    "result": "pass: named founder, published",
    "source": "Milos Vetesnik (co-founder of Excalidraw; GitHub profile bio 'co-founder @excalidraw'): his GitHub commit author email by login maielo in https://github.com/excalidraw/excalidraw (Nov 27, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
   }
+ },
+ {
+  "company": "Circleback",
+  "to": "alihaghani96@gmail.com",
+  "contact_name": "Ali Haghani",
+  "subject": "Circleback in our nightly install tests",
+  "body": "Hi Ali,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nThe Circleback plugin is in our directory (https://skillmaxx.gilventures.ai/skills/circleback/) and has passed in Claude Code and Grok Build in all 39 nightly runs since Oct 16; Pi is the odd one out, and we publish that too.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIf Pi should pass, send the install path and we'll rerun it.",
+  "purpose": "outreach_first",
+  "source": "https://github.com/circlebackai/claude-code-plugin",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Ali Haghani (co-founder & CEO of Circleback; https://www.ycombinator.com/companies/circleback lists Founder/CEO): his GitHub commit author email by login alihaghani in https://github.com/circlebackai/claude-code-plugin (Jul 10, 2026) and circlebackai/cursor-plugin. His GitHub profile also lists ali@haghani.me (forwarding MX). MX gmail.com ok. Not in PIPELINE.csv; on Brandon's Sales Nav LinkedIn list (queued 2026-11-30, not sent by email)."
+  },
+  "note": "Also on Brandon's LinkedIn Sales Nav list (queued for Brandon 2026-11-30). If Brandon sends that LinkedIn note, skip one of the two channels."
+ },
+ {
+  "company": "GoVisit (inHotel)",
+  "to": "jan@inhotel.io",
+  "contact_name": "Jan Popovic",
+  "subject": "GoVisit passed every install test last night",
+  "body": "Hi Jan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nGoVisit's MCP server and skills are in our directory (https://skillmaxx.gilventures.ai/skills/govisit/), and every GoVisit install passed in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/inhotel-io/govisit-toolkit",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Jan Popovic (co-founder and CEO of inHotel, maker of GoVisit; https://www.inhotel.io/team/jan-popovic 'Co-Founder and CEO inHotel'): public email on his GitHub profile https://github.com/janpopovic and his commit author email in https://github.com/inhotel-io/govisit-toolkit (Dec 6, 2026). MX inhotel.io = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]
