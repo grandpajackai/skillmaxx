@@ -53,3 +53,38 @@ Five new verified-founder leads were added (all `outreach_first`, person inboxes
 | Crawl4AI | unclecode@kidocode.com | Hossein Tohidi (UncleCode), creator | his commits in unclecode/crawl4ai |
 
 **Wednesday Dec 9 total: 8** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, batch 1 (5 new verified-founder leads)
+
+Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygiene` source), checked against PIPELINE.csv, every queue folder and the Mac suppression list (`~/.skillmaxx-guard/email/suppressed.txt`, hash check):
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Glama | frank@glama.ai | Frank Fiegel, founder | his commits in punkpeye/awesome-mcp-servers (glama.ai JSON-LD names him founder) |
+| Open WebUI | tim@openwebui.com | Timothy (Tim) Baek, founder | his GitHub profile email and commits in open-webui/open-webui; PyPI open-webui author |
+| Remotion | jonny@remotion.dev | Jonny Burger, founder | npm `remotion` author field (remotion.dev/about: "Chief Hacker") |
+| Serena (Oraios AI) | dominik.jain@oraios-ai.de | Dr. Dominik Jain, co-founder | his commits in oraios/serena (profile bio "co-founder of Oraios AI") |
+| Lightpanda | pierre@lightpanda.io | Pierre Tachoire, co-founder | his commits in lightpanda-io/browser (profile bio) |
+
+**Wednesday Dec 9 total: 13** first-touches, no follow-ups. Under the 20/day cap. Nothing sent from the box.
+
+## Update Dec 7 night: founder refill 2, batch 2 (5 more verified-founder leads)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Browserless | joel@joelgriffith.net | Joel Griffith, CEO | his GitHub profile email and commits in Browserless/browserless |
+| BAML (BoundaryML) | vaibhav@boundaryml.com | Vaibhav Gupta, co-founder & CEO | https://boundaryml.com/who-are-we ("Email me directly") |
+| BMad Method | bmadcode@gmail.com | Brian "BMad" Madison, creator/founder | his commits in bmad-code-org/BMAD-METHOD |
+| Charm (Crush) | christian@charm.land | Christian Rocha, founder | his GitHub profile email and commits in charmbracelet/crush |
+| tldraw | steve@tldraw.com | Steve Ruiz, founder & CEO | his GitHub profile email |
+
+**Wednesday Dec 9 total: 18** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, batch 3 (last 2 for Wednesday)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Windmill | ruben@windmill.dev | Ruben Fiszel, founder | his GitHub profile email and commits in windmill-labs/windmill |
+| Agenta | mahmoud@agenta.ai | Mahmoud Mabrouk, cofounder | his GitHub profile email, commits in Agenta-AI/agenta, PyPI agenta author |
+
+**Wednesday Dec 9 total: 20** first-touches (8 existing + 12 new), no follow-ups. At the 20/day cap. No follow-ups are due on Wednesday to a named founder, so there is nothing to interleave.
