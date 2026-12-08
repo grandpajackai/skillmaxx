@@ -1,47 +1,122 @@
 [
-  {
-    "company": "Metorial",
-    "to": "karim@metorial.com",
-    "subject": "founding sponsor of our MCP Servers page?",
-    "body": "Hi Karim,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi. Last night 1,066 of 1,243 installs passed, and we publish the failures too. https://skillmaxx.gilventures.ai/reports/latest/\n\nOur MCP Servers page is where developers compare servers that actually install. Would you be its founding sponsor for $15 for a month? Logo and link at the top, one sponsor per category, labeled Sponsored. https://skillmaxx.gilventures.ai/best/mcp-servers/\n\nWe're early and the audience is small, hence the price.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIf this should go to someone else, a forward would be lovely.",
-    "purpose": "outreach_first",
-    "source": "https://metorial.com",
-    "contact_name": "Karim Rahme",
-    "hygiene": {
-      "checked_et": "2026-12-07",
-      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
-      "result": "pass: named founder, published",
-      "source": "Karim Rahme (co-founder & CEO): https://karimrahme.com/ Person JSON-LD email"
-    }
-  },
-  {
-    "company": "Linkup",
-    "to": "denis@linkup.so",
-    "subject": "search for agents, in front of people picking agent tools",
-    "body": "Hi Denis,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across 5 coding agents. You sell a web search API for AI, and our readers are the people wiring tools into AI agents. https://skillmaxx.gilventures.ai/reports/latest/\n\nWould you take a founding sponsor line in our newsletter for $19? About 50 words and a link, labeled Sponsor. We're early and small, which is why it's $19, and every sponsor gets a monthly report with real numbers.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nAnd if you have an MCP server you'd like us to test nightly, send the install command.",
-    "purpose": "outreach_first",
-    "source": "https://www.linkup.so/contact",
-    "contact_name": "Denis Charrier",
-    "hygiene": {
-      "checked_et": "2026-12-07",
-      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
-      "result": "pass: named founder, published",
-      "source": "Denis Charrier (co-founder & CTO): public GitHub commit author email in https://github.com/LinkupPlatform/linkup-python-sdk"
-    }
-  },
-  {
-    "company": "Ref",
-    "to": "matt@ref.tools",
-    "subject": "want the Ref MCP server in our nightly install tests?",
-    "body": "Hi Matt,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across 5 coding agents and publishes what installed. https://skillmaxx.gilventures.ai/reports/latest/\n\nRef isn't in our nightly tests yet. Happy to add it for free if you confirm the install command.\n\nAnd one honest ask: would a founding newsletter sponsor line be worth $19 to you? Labeled, about 50 words and a link. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.",
-    "purpose": "outreach_first",
-    "source": "https://docs.ref.tools/usage/enterprise",
-    "contact_name": "Matt Dailey",
-    "hygiene": {
-      "checked_et": "2026-12-07",
-      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
-      "result": "pass: named founder, published",
-      "source": "Matt Dailey (founder & CEO): his blog post https://ref.tools/blog/ai-broke-alignment 'reach out to me at matt@ref.tools'; also commit author email in https://github.com/ref-tools/docs"
-    }
+ {
+  "company": "Metorial",
+  "to": "karim@metorial.com",
+  "subject": "founding sponsor of our MCP Servers page?",
+  "body": "Hi Karim,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi. Last night 1,066 of 1,243 installs passed, and we publish the failures too. https://skillmaxx.gilventures.ai/reports/latest/\n\nOur MCP Servers page is where developers compare servers that actually install. Would you be its founding sponsor for $15 for a month? Logo and link at the top, one sponsor per category, labeled Sponsored. https://skillmaxx.gilventures.ai/best/mcp-servers/\n\nWe're early and the audience is small, hence the price.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIf this should go to someone else, a forward would be lovely.",
+  "purpose": "outreach_first",
+  "source": "https://metorial.com",
+  "contact_name": "Karim Rahme",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Karim Rahme (co-founder & CEO): https://karimrahme.com/ Person JSON-LD email"
   }
+ },
+ {
+  "company": "Linkup",
+  "to": "denis@linkup.so",
+  "subject": "search for agents, in front of people picking agent tools",
+  "body": "Hi Denis,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across 5 coding agents. You sell a web search API for AI, and our readers are the people wiring tools into AI agents. https://skillmaxx.gilventures.ai/reports/latest/\n\nWould you take a founding sponsor line in our newsletter for $19? About 50 words and a link, labeled Sponsor. We're early and small, which is why it's $19, and every sponsor gets a monthly report with real numbers.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nAnd if you have an MCP server you'd like us to test nightly, send the install command.",
+  "purpose": "outreach_first",
+  "source": "https://www.linkup.so/contact",
+  "contact_name": "Denis Charrier",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Denis Charrier (co-founder & CTO): public GitHub commit author email in https://github.com/LinkupPlatform/linkup-python-sdk"
+  }
+ },
+ {
+  "company": "Ref",
+  "to": "matt@ref.tools",
+  "subject": "want the Ref MCP server in our nightly install tests?",
+  "body": "Hi Matt,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across 5 coding agents and publishes what installed. https://skillmaxx.gilventures.ai/reports/latest/\n\nRef isn't in our nightly tests yet. Happy to add it for free if you confirm the install command.\n\nAnd one honest ask: would a founding newsletter sponsor line be worth $19 to you? Labeled, about 50 words and a link. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.",
+  "purpose": "outreach_first",
+  "source": "https://docs.ref.tools/usage/enterprise",
+  "contact_name": "Matt Dailey",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Matt Dailey (founder & CEO): his blog post https://ref.tools/blog/ai-broke-alignment 'reach out to me at matt@ref.tools'; also commit author email in https://github.com/ref-tools/docs"
+  }
+ },
+ {
+  "company": "Klavis AI",
+  "to": "zihaolin@klavis.ai",
+  "subject": "MCP integrations, in front of people installing MCP servers",
+  "body": "Hi Zihao,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nOur readers install MCP servers into their coding agents every day, and they want to know which ones connect cleanly.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nUseful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/zihaolin96",
+  "contact_name": "Zihao Lin",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Zihao Lin (co-founder & CTO, Klavis AI; https://www.ycombinator.com/companies/klavis-ai): public email on his GitHub profile https://github.com/zihaolin96 (company Klavis AI). MX klavis.ai = Google. Not in PIPELINE.csv."
+  }
+ },
+ {
+  "company": "HTML/CSS to Image",
+  "to": "jeff@jsneedles.com",
+  "subject": "HTML/CSS to Image passes in Grok Build every night",
+  "body": "Hi Jeff,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.\n\nHTML/CSS to Image installed clean in Grok Build last night, and it has passed there in all 39 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/html-css-to-image/\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/htmlcsstoimage/go-client",
+  "contact_name": "Jeff Needles",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Jeff Needles (co-founder, HTML/CSS to Image; his LinkedIn lists Co-Founder): public GitHub commit author email by login jsneedles in https://github.com/htmlcsstoimage/go-client (Nov 2026); profile company 'HTML/CSS to Image'. MX jsneedles.com = Google. Not in PIPELINE.csv."
+  }
+ },
+ {
+  "company": "mcp-use",
+  "to": "pietro.zullo@gmail.com",
+  "subject": "MCP servers, in front of people installing them",
+  "body": "Hi Pietro,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nmcp-use makes it easy to build MCP servers; we check which servers actually install in Claude Code, Codex, Grok Build, Cursor and Pi. Feels like two halves of the same problem.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nWant us to add an mcp-use server to the nightly tests? Send the install command.",
+  "purpose": "outreach_first",
+  "source": "https://github.com/mcp-use/manufact-leaderboard",
+  "contact_name": "Pietro Zullo",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Pietro Zullo (co-founder & CEO, Manufact, formerly mcp-use; https://www.ycombinator.com/companies/manufact): public GitHub commit author email by login pietrozullo in https://github.com/mcp-use/manufact-leaderboard (Nov 20, 2026). MX gmail.com ok. Not in PIPELINE.csv."
+  }
+ },
+ {
+  "company": "Supermemory",
+  "to": "dhravya@supermemory.com",
+  "subject": "memory for agents, in front of people installing agent tools",
+  "body": "Hi Dhravya,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nMemory add-ons and MCP servers are a growing slice of what we install-test, and our readers compare them by what actually connects.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/Dhravya",
+  "contact_name": "Dhravya Shah",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Dhravya Shah (founder @ Supermemory): public email on his GitHub profile https://github.com/Dhravya (bio 'founder @supermemoryai') and commit author email (2026). MX supermemory.com = Google. Not in PIPELINE.csv."
+  }
+ },
+ {
+  "company": "Crawl4AI",
+  "to": "unclecode@kidocode.com",
+  "subject": "crawling for agents, in front of people installing agent tools",
+  "body": "Hi Hossein,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nCrawling and scraping tools are among the most-installed add-ons we test, and our readers compare them by what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nUseful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/unclecode/crawl4ai",
+  "contact_name": "Hossein Tohidi (UncleCode)",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Hossein Tohidi ('UncleCode', creator of Crawl4AI; https://crawl4ai.com/blog/author/unclecode/ 'Unclecode (Hossein)'): public GitHub commit author email by login unclecode in https://github.com/unclecode/crawl4ai (2026); profile bio 'Author of Crawl4AI'. MX kidocode.com = Google. Not in PIPELINE.csv."
+  }
+ }
 ]

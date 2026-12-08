@@ -172,6 +172,65 @@ def job_to(x) -> str:
     return str(x[1])
 
 
+
+FREEMAIL_DOMAINS = {"gmail.com", "googlemail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com",
+                    "proton.me", "protonmail.com", "me.com", "aol.com", "pm.me"}
+
+
+def exact_sent_to(messages: list, to: str) -> list:
+    """Sent messages addressed to exactly this recipient."""
+    want = (to or "").strip().lower()
+    out = []
+    for m in messages:
+        found = re.findall(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}", html.unescape(m.get("toAddress") or "").lower())
+        if want and want in found:
+            out.append(m)
+    return out
+
+
+def _recipients(messages: list) -> set:
+    out = set()
+    for m in messages:
+        out.update(re.findall(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}", html.unescape(m.get("toAddress") or "").lower()))
+    return out
+
+
+def prior_sent_conflict(x, sent: list, mine: list) -> str:
+    """'' when a new first-touch may go out; otherwise why it is skipped as already contacted.
+
+    Default: any earlier Sent message to the recipient's domain blocks a new first-touch. A recipient on a
+    freemail domain (gmail.com, ...) shares that domain with unrelated people, so only an earlier send to the
+    exact address blocks it.
+    A dict job with "prior_role_inbox": "<role address>" is a fresh first note to a named founder at a
+    company we only emailed at a role inbox (skill outreach-list-hygiene-and-bounce-recovery, section A).
+    It is allowed only when the job's recipient is a different, person-class address and every earlier
+    Sent message to that domain went to the named role address. Anything else (a prior send to this
+    address, or to any other address at the domain) still blocks it.
+    """
+    role = (x.get("prior_role_inbox") or "").strip().lower() if isinstance(x, dict) else ""
+    to = job_to(x).strip().lower()
+    dom = to.split("@", 1)[1] if "@" in to else ""
+    if not role:
+        if dom in FREEMAIL_DOMAINS:
+            return "already in Sent (this address)" if exact_sent_to(sent, to) else ""
+        return "already in Sent" if mine else ""
+    if role == to:
+        return "prior_role_inbox equals recipient"
+    if guardlib.inbox_class(to) != "person":
+        return "founder first note needs a person inbox"
+    if exact_sent_to(sent, to):
+        return "already in Sent (this address)"
+    if dom in FREEMAIL_DOMAINS:
+        return ""
+    role_dom = role.split("@", 1)[1] if "@" in role else ""
+    if role_dom != dom:
+        return "prior_role_inbox is on another domain"
+    prior = _recipients(mine)
+    if any(a != role for a in prior):
+        return "already in Sent (another address at this domain)"
+    return ""
+
+
 def approved_generic(x) -> bool:
     """True when a job is a Brandon-approved one-off (generic inboxes allowed by the existing guard rule)."""
     return (
@@ -954,8 +1013,9 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
                 continue
             purpose, mid = (x.get("purpose") or "outreach_followup"), m["messageId"]
         elif kind == "new":
-            if mine:
-                skip(company, kind, "already in Sent")
+            prior = prior_sent_conflict(x, S, mine)
+            if prior:
+                skip(company, kind, prior)
                 continue
             try:
                 subj, body, purpose, approval = compose_new(x, facts)

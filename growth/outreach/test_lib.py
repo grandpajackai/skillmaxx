@@ -321,13 +321,18 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         # Dec 7: the 5 Monday leftovers (Hostinger, Mapbox, AI Hero, OpenAny, TinyFish) moved to the
         # front of Tuesday's queue after the bounce pause (COO decision, Dec 7).
         self.assertEqual(len(mon), 5)
-        self.assertEqual(len(tue), 6)
-        self.assertEqual(len(wed), 3)
+        thu_path = HERE / "queue-2026-12-10" / "jobs.json"
+        thu = json.loads(thu_path.read_text()) if thu_path.is_file() else []
+        # Dec 7 evening founder refill: 8 recovered dropped leads + 5 new founder leads on Tuesday (19 first-touches
+        # + AgentOps fu1 = 20, the cap); 5 new on Wednesday; 3 new on Thursday.
+        self.assertEqual(len(tue), 19)
+        self.assertEqual(len(wed), 8)
+        self.assertEqual(len(thu), 3)
         self.assertEqual(len(fus), 1)
-        names = [x["company"] for x in mon + tue + wed]
-        emails = [x["to"].lower() for x in mon + tue + wed]
-        self.assertEqual(len(set(names)), 14)
-        self.assertEqual(len(set(emails)), 14)
+        names = [x["company"] for x in mon + tue + wed + thu]
+        emails = [x["to"].lower() for x in mon + tue + wed + thu]
+        self.assertEqual(len(set(names)), len(names))
+        self.assertEqual(len(set(emails)), len(emails))
         self.assertNotIn("Morphik", names)
         self.assertNotIn("Cerbos", names)
         self.assertNotIn("Toolsmith", names)
@@ -350,13 +355,14 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
         # person, then role, then generic on Monday; Wednesday is the remaining generics
         mon_classes = [inbox_class(x["to"]) for x in mon]
         self.assertEqual(mon_classes, sorted(mon_classes, key=lambda k: {"person": 0, "role": 1, "generic": 2}[k]))
-        self.assertEqual([inbox_class(x["to"]) for x in wed], ["person"] * 3)
+        self.assertEqual([inbox_class(x["to"]) for x in wed + thu], ["person"] * 11)
         self.assertEqual(
             [x["company"] for x in wed],
-            ["Metorial", "Linkup", "Ref"],
+            ["Metorial", "Linkup", "Ref", "Klavis AI", "HTML/CSS to Image", "mcp-use", "Supermemory", "Crawl4AI"],
         )
-        # Every queued Tue/Wed address is a named founder with its published source recorded.
-        for x in tue + wed + fus + wed_fus:
+        self.assertEqual([x["company"] for x in thu], ["AnythingLLM", "Ollama", "Unsloth"])
+        # Every queued Tue/Wed/Thu address is a named founder with its published source recorded.
+        for x in tue + wed + thu + fus + wed_fus:
             self.assertIsInstance(x, dict)
             self.assertEqual(inbox_class(x["to"]), "person", x["company"])
             self.assertIn("pass: named founder", (x.get("hygiene") or {}).get("result", ""), x["company"])
@@ -364,7 +370,7 @@ class ReleasedHeldFirstTouchTests(unittest.TestCase):
 
         cfg = email_config(inject_postal=True)
         bonus = "Founding sponsors (the first 10) also get a written install deep-dive"
-        for x in mon + tue + wed:
+        for x in mon + tue + wed + thu:
             self.assertNotIn("$", x["subject"])
             self.assertIsNone(PRODUCT_CODE_RE.search(x["subject"]), x["subject"])
             subj, body, purpose, approval = run_day.compose_new(x, "")

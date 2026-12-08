@@ -1,0 +1,47 @@
+[
+ {
+  "company": "AnythingLLM",
+  "to": "rambat1010@gmail.com",
+  "subject": "local AI apps, in front of people choosing agent tools",
+  "body": "Hi Timothy,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nOur readers are developers deciding which skills, plugins and MCP servers to add to their agents, and local-first tools like AnythingLLM come up a lot.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/Mintplex-Labs/anything-llm",
+  "contact_name": "Timothy Carambat",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Timothy Carambat (founder, Mintplex Labs / AnythingLLM): public GitHub commit author email by login timothycarambat in https://github.com/Mintplex-Labs/anything-llm (May 2026); profile bio 'Founder of @Mintplex-Labs (AnythingLLM)'. MX gmail.com ok. Not in PIPELINE.csv."
+  }
+ },
+ {
+  "company": "Ollama",
+  "to": "jmorganca@gmail.com",
+  "subject": "open models, in front of people wiring agents",
+  "body": "Hi Jeffrey,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nPlenty of our readers run open models under their coding agents, and they're choosing which add-ons to pair with them.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nEven a \"not now\" helps.",
+  "purpose": "outreach_first",
+  "source": "https://github.com/jmorganca",
+  "contact_name": "Jeffrey Morgan",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Jeffrey Morgan (co-founder & CEO, Ollama): public email on his GitHub profile https://github.com/jmorganca (bio 'Building @ollama') and commit author email in https://github.com/ollama/ollama. MX gmail.com ok. Not in PIPELINE.csv."
+  }
+ },
+ {
+  "company": "Unsloth",
+  "to": "danielhanchen@gmail.com",
+  "subject": "fine-tuning, in front of people building with agents",
+  "body": "Hi Daniel,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nOur readers are developers building with agents and models, and they're picky about which tools they install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nUseful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/unslothai/unsloth",
+  "contact_name": "Daniel Han",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Daniel Han (co-founder, Unsloth AI; YC lists Daniel and Michael Han as founders): public GitHub commit author email by login danielhanchen in https://github.com/unslothai/unsloth-zoo (Nov 2026). MX gmail.com ok. Not in PIPELINE.csv."
+  }
+ }
+]
