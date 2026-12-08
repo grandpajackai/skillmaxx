@@ -118,5 +118,80 @@
    "result": "pass: named founder, published",
    "source": "Ahmi Darrow (owner of ClaimIDX; GitHub profile bio 'ClaimIDX - Owner'): his GitHub commit author email by login AhmiDarrow in https://github.com/claimidx/claimidx (Dec 7, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
   }
+ },
+ {
+  "company": "Meilisearch",
+  "to": "clement@meilisearch.com",
+  "contact_name": "Clément Renault",
+  "subject": "search for agents, in front of people choosing agent tools",
+  "body": "Hi Clément,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nSearch and retrieval tools are a big part of what developers wire into their agents, and our readers compare agent add-ons by what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/meilisearch/meilisearch",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Clément Renault (co-founder & CTO of Meilisearch; GitHub profile bio 'I am the co-founder and CTO of @meilisearch'): public email on his GitHub profile https://github.com/Kerollmops and his commit author email in https://github.com/meilisearch/meilisearch (Dec 3, 2026). MX meilisearch.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "SurrealDB",
+  "to": "tobie@surrealdb.com",
+  "contact_name": "Tobie Morgan Hitchcock",
+  "subject": "databases for agents, in front of people choosing agent tools",
+  "body": "Hi Tobie,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDatabases and memory stores are a growing slice of what developers connect to their agents, and our readers compare agent add-ons by what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/surrealdb/surrealdb",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Tobie Morgan Hitchcock (creator of SurrealDB; GitHub profile bio 'the creator of @surrealdb'): public email on his GitHub profile https://github.com/tobiemh and his commit author email in https://github.com/surrealdb/surrealdb (Nov 3, 2026). MX surrealdb.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "VoltAgent",
+  "to": "omeraplak@gmail.com",
+  "contact_name": "Omer Aplak",
+  "subject": "TypeScript agents, in front of people choosing agent tools",
+  "body": "Hi Omer,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nVoltAgent is a TypeScript framework for building AI agents, and our readers are developers deciding which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/VoltAgent/voltagent",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Omer Aplak (CEO of VoltAgent; GitHub profile bio 'CEO @VoltAgent'): his GitHub commit author email by login omeraplak in https://github.com/VoltAgent/voltagent (Aug 10, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Sim",
+  "to": "walif6@gmail.com",
+  "contact_name": "Waleed Latif",
+  "subject": "agent workflows, in front of people building with agents",
+  "body": "Hi Waleed,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nSim gives teams a canvas for building agent workflows, and our readers are developers choosing which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/simstudioai/sim",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Waleed Latif (founder of Sim, YC; https://www.ycombinator.com/founders/waleed-latif 'Founder of Sim'): his GitHub commit author email by login waleedlatif1 in https://github.com/simstudioai/sim (Dec 5, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "OpenCode",
+  "to": "d@ironbay.co",
+  "contact_name": "Dax Raad",
+  "subject": "open-source coding agents, in front of people choosing agent tools",
+  "body": "Hi Dax,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nOpen-source coding agents like OpenCode are exactly what our readers compare, and we publish which agent add-ons actually install in them every night.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/anomalyco/opencode",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Dax Raad (co-founder of OpenCode/Anomaly; GitHub profile bio 'building opencode'; Tech Funding News Jan 2026 lists Dax as co-founder): npm maintainer 'thdxr <d@ironbay.co>' on https://registry.npmjs.org/opencode-ai and his commit author email in https://github.com/sst/sst (Nov 10, 2026). MX ironbay.co ok. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]

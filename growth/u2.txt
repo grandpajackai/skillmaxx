@@ -1,0 +1,31 @@
+== kestra-io/kestra
+38	elevatebart	Barthélémy Ledoux	bledoux@kestra.io	2026-12-07
+20	loicmathieu	Loïc Mathieu	loikeseke@gmail.com	2026-12-07
+17	fhussonnois	Florian Hussonnois	fhussonnois@kestra.io	2026-12-07
+16	brian-mulier-p	brian.mulier	bmmulier@hotmail.fr	2026-11-27
+13	AcevedoR	Roman Acevedo	roman.acevedo62@gmail.com	2026-12-02
+== simstudioai/sim
+290	waleedlatif1	Waleed	walif6@gmail.com	2026-12-05
+== rowboatlabs/rowboat
+40	Gagancreates	Gagan	gaganp000999@gmail.com	2026-11-13
+30	Gagancreates	gagan	gaganp000999@gmail.com	2026-12-07
+2	breken-ai	breken	support@brekfuz.com	2026-11-17
+1	raullenchai	Raullen Chai	raullenchai@gmail.com	2026-12-01
+1	georgeatparallel	George Pickett	george@parallel.ai	2026-11-17
+== Scenario-dev/scenario
+gh: Not Found (HTTP 404)
+gh: Not Found (HTTP 404)
+gh: Not Found (HTTP 404)
+1	{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#list-commits","status":"404"}{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#list-commits","status":"404"}{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#list-commits","status":"404"}			
+== mastra-ai/mastra
+41	TylerBarnes	Tyler Barnes	tylerdbarnes@gmail.com	2026-12-08
+16	wardpeet	Ward Peeters	ward@coding-tech.com	2026-12-07
+12	mfrachet	Marvin Frachet	marvin@mastra.ai	2026-12-07
+12	maxktz	Max Katz	me@maxkatz.me	2026-12-07
+9	abhiaiyer91	Abhi Aiyer	abhiaiyer91@gmail.com	2026-12-07
+== daytonaio/daytona
+34	MDzaja	Mirko Džaja	mirkodzaja0@gmail.com	2026-06-17
+27	Tpuljak	Toma Puljak	toma.puljak@hotmail.com	2026-06-25
+18	fabjanvucina	Fabjan Vučina	fabjanvucina@gmail.com	2026-06-15
+18	brunogrbavac	Bruno Grbavac	bruno.grbavac@outlook.com	2026-06-19
+16	idagelic	Ivan Dagelic	dagelic.ivan@gmail.com	2026-06-17

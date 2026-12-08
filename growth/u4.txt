@@ -1,0 +1,35 @@
+== PaddlePaddle/PaddleOCR
+65	Bobholamovic	Lin Manhui	mhlin425@whu.edu.cn	2026-07-22
+15	TingquanGao	Tingquan Gao	gaotingquan@baidu.com	2026-06-12
+6	Sunting78	Sunflower7788	sunting13@baidu.com	2026-02-03
+6	Luxorion-12	Luxorion-12	1227813494@qq.com	2026-01-16
+5	Aidenwu0209	Aidenwu0209	1418557225@qq.com	2026-03-11
+== docling-project/docling
+11	DanielNg0729	Nguyen Hoang Duong	danielnguyenh07@gmail.com	2026-11-26
+5	cau-git	Christoph Auer	cau@zurich.ibm.com	2026-10-27
+5	Fahmid-Arman	Fahmid Arman	fahmid.brac@gmail.com	2026-11-17
+4	chrikrah	Christopher Krah	github@christopher-krah.com	2026-11-25
+3	b84330808	Wei-Lun Li	b84330808@gmail.com	2026-11-24
+== unstructured-io/unstructured
+37	badGarnet	Yao You	theyaoyou@gmail.com	2026-10-24
+24	Afloat16	Afloat	ShuffleMonkey@163.com	2026-12-05
+21	cragwolfe	cragwolfe	crag@unstructured.io	2026-12-04
+10	lawrence-u10d	Lawrence Elitzer (LoLo)	lawrence@unstructured.io	2026-10-21
+8	aseembits93	Aseem Saxena	aseem.bits@gmail.com	2026-01-16
+== vikhyat/moondream
+166	vikhyat	vik	vikhyatk@gmail.com	2025-11-14
+25	vikhyat	Vik Korrapati	vikhyatk@gmail.com	2024-10-29
+12	EthanReid	Ethan Reid	erpreid@gmail.com	2026-04-20
+9	parsakhaz	ParsaKhaz	khazapar7@gmail.com	2025-01-30
+7	openhands-agent	openhands	openhands@all-hands.dev	2025-01-28
+== ragas-io/ragas
+gh: Not Found (HTTP 404)
+gh: Not Found (HTTP 404)
+gh: Not Found (HTTP 404)
+1	{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#list-commits","status":"404"}{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#list-commits","status":"404"}{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#list-commits","status":"404"}			
+== vibrantlabsai/ragas
+24	jjmachan	Jithin James	jithin@explodinggradients.com	2026-11-13
+2	rvernica	Rares Vernica	rvernica@gmail.com	2025-11-21
+2	injaeryou	Injae Ryou	injaeryou@gmail.com	2026-01-16
+2	contextablemark	Mark	mark@contextable.com	2025-12-17
+2	anupamck	Anupam Krishnamurthy	anupam.ck@gmail.com	2025-09-09

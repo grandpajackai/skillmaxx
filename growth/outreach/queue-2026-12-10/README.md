@@ -23,3 +23,15 @@ Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygien
 | ClaimIDX | ahmitdarrow@gmail.com | Ahmi Darrow, owner | his commits in claimidx/claimidx (profile bio "ClaimIDX - Owner") |
 
 **Thursday Dec 10 total: 8** first-touches, no follow-ups. Under the 20/day cap.
+
+## Update Dec 7 night: founder refill 2, Thursday batch 2 (5 more verified-founder leads)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Meilisearch | clement@meilisearch.com | Clément Renault, co-founder & CTO | his GitHub profile email and commits in meilisearch/meilisearch |
+| SurrealDB | tobie@surrealdb.com | Tobie Morgan Hitchcock, creator | his GitHub profile email and commits in surrealdb/surrealdb |
+| VoltAgent | omeraplak@gmail.com | Omer Aplak, CEO | his commits in VoltAgent/voltagent (profile bio "CEO @VoltAgent") |
+| Sim | walif6@gmail.com | Waleed Latif, founder (YC) | his commits in simstudioai/sim (YC founder page) |
+| OpenCode | d@ironbay.co | Dax Raad, co-founder | npm `opencode-ai` maintainer email and his commits in sst/sst |
+
+**Thursday Dec 10 total: 13** first-touches, no follow-ups. Under the 20/day cap.

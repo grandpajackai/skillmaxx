@@ -1,0 +1,36 @@
+== TabbyML/tabby
+99	zwpaper	Wei Zhang	kweizh@tabbyml.com	2026-02-06
+64	liangfung	aliang	jueliang@tabbyml.com	2026-01-23
+33	icycodes	Zhiming Ma	codes.icy@gmail.com	2025-05-14
+32	wsxiaoys	Meng Zhang	meng@tabbyml.com	2026-06-30
+7	Sma1lboy	Sma1lboy	541898146chen@gmail.com	2025-03-11
+== continuedev/continue
+69	RomneyDa	Dallin Romney	dallinromney@gmail.com	2026-04-17
+34	Patrick-Erichsen	Patrick Erichsen	patrick.a.erichsen@gmail.com	2026-03-27
+25	sestinj	Nate	sestinj@gmail.com	2026-06-07
+5	TyDunn	Ty Dunn	ty@tydunn.com	2026-06-06
+3	amabito	Keita A.	keita.a.0609@gmail.com	2026-03-24
+== voideditor/void
+138	andrewpareles	Andrew Pareles	andrewpareles@gmail.com	2026-06-02
+49	bjoaquinc	Joaquin Coromina	bjoaquinc@gmail.com	2025-05-30
+15	steaks	Steven Wexler	steven.m.wexler@gmail.com	2025-06-05
+5	mathewpareles	Mathew Pareles	mathewpareles@gmail.com	2025-06-21
+3	chrisnumbers	Chris	ccombs0418@gmail.com	2025-08-04
+== onlook-dev/onlook
+28	drfarrell	Daniel R Farrell	danielfarrell.r@gmail.com	2026-12-01
+21	saddlepaddle	Satya Patel	satyapatel111@gmail.com	2025-11-06
+1	samschooler	Sam Schooler	git-commit@samschooler.com	2025-09-27
+1	samschooler	Sam Schooler	accounts@sam.ink	2025-09-25
+1	RestartDK	Daniel Kumlin	danielkumlinwork@gmail.com	2025-09-30
+== dyad-sh/dyad
+49	azizmejri1	Mohamed Aziz Mejri	mjrmohamedaziz@gmail.com	2026-12-07
+2	fitzgpt	fitzgpt	fitzgpt@gmail.com	2026-09-21
+1	orev7s	v80q	doraenside@gmail.com	2026-11-15
+1	EmanueleCell4	Emanuele Cella	leletto123123@gmail.com	2026-10-22
+1	Apasmara	René Kosche	dgts.kosche@gmail.com	2026-10-14
+== stackblitz/bolt.new
+17	d3lm	Dominic Elm	elmdominic@gmx.net	2024-10-07
+13	?	Sam Denty	sam@samdenty.com	2024-10-03
+10	kc0tlh	Alexander Berger	kc0tlh@gmail.com	2024-10-03
+6	samdenty	Sam Denty	samddenty@gmail.com	2024-10-07
+4	jrvidal	Roberto Vidal	roberto.vidal@ikumene.com	2024-08-22
