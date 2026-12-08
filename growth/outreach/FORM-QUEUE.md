@@ -1,6 +1,6 @@
-# Form queue: partner/sponsor forms to submit by browser (not submitted)
+# Form queue: partner/sponsor forms to submit by browser (both submitted 2026-12-08)
 
-Skill: `outreach-list-hygiene-and-bounce-recovery`, section A, step 7. These leads had no published named-founder email, but the company publishes a partner or contact form on its own site. **Nothing here has been submitted.** The parent submits each form once through the browser, screenshots the confirmation, then updates the company's PIPELINE.csv row.
+Skill: `outreach-list-hygiene-and-bounce-recovery`, section A, step 7. These leads had no published named-founder email, but the company publishes a partner or contact form on its own site. **Both forms below were submitted once each on Tue Dec 8 2026 (see Results).** Submissions were made through the browser in an incognito window, the confirmation was screenshotted, and the company's PIPELINE.csv row was updated.
 
 **Always use:** Name **Brandon Gil** · Company **SkillMaxx** · Email **skillmaxx@gilventures.ai** · Website **https://skillmaxx.gilventures.ai** · Role (if asked) Founder.
 
@@ -12,6 +12,15 @@ Both forms below are HubSpot embeds that load in the browser, so the exact field
 |---|---|---|---|---|
 | 1 | Fireworks AI | https://fireworks.ai/partner-submit | "Join the Fireworks Frontier Ecosystem ... Tell us about your work in the form, and our partnerships team will review your submission and contact you to discuss how we can partner." A partner form on Fireworks' own site (HubSpot form 7c39b9fb-e4f2-46e5-b0e1-1b44f79521e9). | Newsletter sponsor line, $19/issue ($59/mo for 4) |
 | 2 | Mapbox | https://www.mapbox.com/contact | The contact form asks you to "select a request type"; the page lists "Ways to partner with Mapbox" among the things its team handles (HubSpot portal 51165521, form 3be20b1f-d14d-48e4-a4d1-3520777d54ee). | Newsletter sponsor line, $19 |
+
+## Results (Tue Dec 8 2026, submitted from the box browser, incognito window)
+
+| # | Company | Form URL | Submitted | Time (ET) | Confirmation shown | What was entered |
+|---|---|---|---|---|---|---|
+| 1 | Fireworks AI | https://fireworks.ai/partner-submit | Yes, once | ~10:00 AM | "Thanks for submitting the form." | First name Brandon, Last name Gil, Business Email skillmaxx@gilventures.ai, Company name SkillMaxx, Partnership Type = Technology (optional dropdown; other options: Cloud and Infra, Technology and Consulting), message = section 1 pitch. No website, phone, state, budget or opt-in fields on the form. |
+| 2 | Mapbox | https://www.mapbox.com/contact | Yes, once | ~10:02 AM | "Thank you, we'll be in touch soon." | "How can we help you?" = **My request is not covered here** (required; the dropdown had no partnership option: "I am interested in Mapbox products and solutions for my business", "I am looking for Mapbox technical support", "I have a question about my account", "I would like to report a map error", "My request is not covered here". "Ways to partner with Mapbox" is only page copy beside the form). First Name Brandon, Last Name Gil, Business Email skillmaxx@gilventures.ai, Country = United States (required), Job Title = Founder (optional), Company Name SkillMaxx, "Describe your request here" = section 2 pitch. No website, phone or opt-in fields on the form. |
+
+No phone number was given, no marketing opt-ins were present to tick, and no calls or demos were booked.
 
 ## 1. Fireworks AI
 
