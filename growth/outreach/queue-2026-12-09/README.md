@@ -67,3 +67,15 @@ Added 5 new first-touches (`outreach_first`, person inboxes, each with a `hygien
 | Lightpanda | pierre@lightpanda.io | Pierre Tachoire, co-founder | his commits in lightpanda-io/browser (profile bio) |
 
 **Wednesday Dec 9 total: 13** first-touches, no follow-ups. Under the 20/day cap. Nothing sent from the box.
+
+## Update Dec 7 night: founder refill 2, batch 2 (5 more verified-founder leads)
+
+| Company | To | Founder | Source |
+|---|---|---|---|
+| Browserless | joel@joelgriffith.net | Joel Griffith, CEO | his GitHub profile email and commits in Browserless/browserless |
+| BAML (BoundaryML) | vaibhav@boundaryml.com | Vaibhav Gupta, co-founder & CEO | https://boundaryml.com/who-are-we ("Email me directly") |
+| BMad Method | bmadcode@gmail.com | Brian "BMad" Madison, creator/founder | his commits in bmad-code-org/BMAD-METHOD |
+| Charm (Crush) | christian@charm.land | Christian Rocha, founder | his GitHub profile email and commits in charmbracelet/crush |
+| tldraw | steve@tldraw.com | Steve Ruiz, founder & CEO | his GitHub profile email |
+
+**Wednesday Dec 9 total: 18** first-touches, no follow-ups. Under the 20/day cap.

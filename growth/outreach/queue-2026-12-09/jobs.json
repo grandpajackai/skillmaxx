@@ -193,5 +193,80 @@
    "result": "pass: named founder, published",
    "source": "Pierre Tachoire (co-founder of Lightpanda; GitHub profile bio '@lightpanda-io Co-founder'): his GitHub commit author email by login krichprollsch in https://github.com/lightpanda-io/browser (Dec 7, 2026). MX lightpanda.io = Google. Not in PIPELINE.csv, queues or suppression list."
   }
+ },
+ {
+  "company": "Browserless",
+  "to": "joel@joelgriffith.net",
+  "contact_name": "Joel Griffith",
+  "subject": "browser automation for agents, in front of people installing agent tools",
+  "body": "Hi Joel,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nBrowser automation and scraping tools are among the most-installed add-ons we test, and our readers compare them by what actually runs in their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://browserless.io",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Joel Griffith (CEO of Browserless; GitHub profile bio 'CEO @browserless'): public email on his GitHub profile https://github.com/joelgriffith and his commit author email in https://github.com/Browserless/browserless (Nov 24, 2026). MX joelgriffith.net = Namecheap email forwarding. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "BAML (BoundaryML)",
+  "to": "vaibhav@boundaryml.com",
+  "contact_name": "Vaibhav Gupta",
+  "subject": "structured outputs, in front of people building with agents",
+  "body": "Hi Vaibhav,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nBAML helps developers get reliable structured output from models, and our readers are developers deciding which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://boundaryml.com/who-are-we",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Vaibhav Gupta (co-founder and CEO, BoundaryML / BAML): published on https://boundaryml.com/who-are-we ('Email me directly. Vaibhav Gupta, co-founder and CEO vaibhav@boundaryml.com'). MX boundaryml.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "BMad Method",
+  "to": "bmadcode@gmail.com",
+  "contact_name": "Brian \"BMad\" Madison",
+  "subject": "agent workflows, in front of people installing agent skills",
+  "body": "Hi Brian,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nThe BMad Method gives developers structured agent workflows, and our readers are developers choosing which skills and agent add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Brian \"BMad\" Madison (creator/founder of the BMad Method; https://blog.bmadcode.com/about/ 'Founder ... Creator of the BMad Method'): his GitHub commit author email by login bmadcode in https://github.com/bmad-code-org/BMAD-METHOD (Dec 7, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "Charm (Crush)",
+  "to": "christian@charm.land",
+  "contact_name": "Christian Rocha",
+  "subject": "terminal coding agents, in front of people choosing agent tools",
+  "body": "Hi Christian,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nTerminal-first coding agents like Crush are exactly what our readers compare, and we publish which agent add-ons actually install every night.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/charmbracelet/crush",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Christian Rocha (founder of Charm, maker of Crush; GitHub profile bio 'Founder/Hacker at Charm'): public email on his GitHub profile https://github.com/meowgorithm and his commit author email in https://github.com/charmbracelet/crush (Dec 8, 2026). MX charm.land = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
+ },
+ {
+  "company": "tldraw",
+  "to": "steve@tldraw.com",
+  "contact_name": "Steve Ruiz",
+  "subject": "canvas tools for AI, in front of people choosing agent tools",
+  "body": "Hi Steve,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. Last night's run: 1,072 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-07/\n\nDevelopers building AI features on top of canvases and editors are part of our audience, and our readers compare agent add-ons by what actually installs.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/tldraw/tldraw",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Steve Ruiz (founder & CEO of tldraw; GitHub profile bio 'Founder & CEO, @tldraw'): public email on his GitHub profile https://github.com/steveruizok. MX tldraw.com = Google. Not in PIPELINE.csv, queues or suppression list."
+  }
  }
 ]
