@@ -8,6 +8,13 @@
 
 A standalone MCP server that enables AI coding agents to create, manage, and interact with Quarkus applications. It runs as a separate process that survives app crashes, giving agents the ability to create projects, check for updates, read extension skills, control application lifecycle, proxy Dev MCP tools, and search Quarkus documentation.
 
+
+
+https://github.com/user-attachments/assets/83d2f72a-1f2e-4f43-9e3a-68f0ab5a54fd
+
+
+
+
 Part of the [DevStar](https://github.com/quarkusio/quarkus/discussions/53093) working group.
 
 ## Prerequisites
@@ -209,6 +216,16 @@ curl -sL https://raw.githubusercontent.com/quarkusio/quarkus-agent-mcp/main/inst
 
 To update to a newer version, run the same command again.
 
+The binary is installed as `~/.local/bin/quarkus-agent-mcp-<version>`, with `~/.local/bin/quarkus-agent-mcp` as a symlink to it, so you can see the installed version with `ls -l ~/.local/bin/quarkus-agent-mcp`. Updating replaces the symlink and removes older versions; agent sessions that are already running keep using the binary they started with.
+
+#### Checking the installed version
+
+```bash
+quarkus-agent-mcp --version
+```
+
+With JBang, use `jbang quarkus-agent-mcp@quarkusio --version`.
+
 #### Manual install
 
 ##### Linux (x86_64)
@@ -260,7 +277,7 @@ cd quarkus-agent-mcp
 This produces the uber-jar at `target/quarkus-agent-mcp-1.0.0-SNAPSHOT-runner.jar` (version may vary).
 
 ```bash
-claude mcp add -s user quarkus-agent -- java -jar /path/to/quarkus-agent-mcp/target/quarkus-agent-mcp-1.2.13-runner.jar
+claude mcp add -s user quarkus-agent -- java -jar /path/to/quarkus-agent-mcp/target/quarkus-agent-mcp-1.2.16-runner.jar
 ```
 
 #### Verify
@@ -329,11 +346,4 @@ Since the process belongs to your terminal, `quarkus_stop` only detaches, and `q
 - **The MCP server survives crashes** — if the app crashes due to a code error, the agent can use `devui-exceptions_getLastException` to get structured exception details (class, message, stack trace, user code location) and fix it. Use `quarkus_logs` for broader context.
 - **AGENTS.md** — every new project gets an `AGENTS.md` with Quarkus-specific workflow instructions that guide the agent.
 
-### What the agent can do with a running app
-
-Once a Quarkus app is running in dev mode, the agent can discover and use all Dev MCP tools via `quarkus_searchTools` and `quarkus_callTool`. The tool list is **dynamic** — it changes when extensions are added or removed, so the agent should re-discover tools after any extension change. Typical tools include:
-
-| Capability | How to discover | Example |
-|-----------|----------------|---------|
-| Testing | `quarkus_searchTools` query: `test` | Run all tests, run a specific test class |
-| Configuration | `quarkus_searchTools` query: `config` | View and change config prop
+### What the agent can do with a running 

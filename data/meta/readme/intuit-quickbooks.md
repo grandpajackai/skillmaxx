@@ -2,9 +2,9 @@
 
 Skills that turn your QuickBooks Online data into plain-language business insights.
 
-> **Requires the QuickBooks connector.** Connect it at
-> https://claude.ai/customize/connectors (sign in with your Intuit account). See
-> [SETUP.md](./SETUP.md) for step-by-step instructions, including Claude Code.
+> **The QuickBooks connector is bundled with this plugin** (see [`.mcp.json`](./.mcp.json)). Sign in
+> with your Intuit account when prompted. See [SETUP.md](./SETUP.md) for step-by-step
+> instructions, including Claude Code.
 
 ## Skills
 
@@ -31,10 +31,42 @@ Try prompts like:
 
 ## Connecting QuickBooks
 
-The skills use the QuickBooks connector from your Claude account. Connect it at
-https://claude.ai/customize/connectors by signing in with your Intuit account and authorizing
-access to your QuickBooks company. In Claude Code, sign in with your claude.ai account (`/login`)
-so the connector is available in your sessions.
+The QuickBooks connector is bundled with this plugin: installing the plugin adds the `quickbooks`
+MCP server declared in [`.mcp.json`](./.mcp.json) (`https://ai-inc.quickbooks.intuit.com/v1/mcp`).
+Authorize it with your Intuit account and choose the QuickBooks company to use. In Claude Code,
+run `/mcp`, select the **claude.ai Intuit QuickBooks** connector, and connect.
+
+## What the bundled QuickBooks connector can do
+
+Once you authorize it, the connector gives Claude tools that read and change data in the
+QuickBooks Online company you choose. In plain words, it can:
+
+- **Read:** company details; invoices, estimates, recurring invoices, payment links, customers,
+  products and services, vendor bills, bills waiting for review, and bill payments; reports
+  (profit and loss, balance sheet, cash flow, A/R and A/P aging, sales by customer and by
+  product); industry and peer benchmarks; QuickBooks Capital loans, offers, and approval
+  factors; payroll employees, pay rates, deductions, time off, payslips, pay schedules, and
+  payroll tax setup and filing status; and CRM leads, notes, opportunities, and tasks.
+- **Send:** invoices, estimates, overdue-invoice payment reminders, and payment links, by email
+  to your customers.
+- **Create and change:** invoices (including several at once), estimates, recurring invoices
+  (including pause, resume, and skip), customers, products and services, vendor bills, CRM
+  records, sales settings (payment methods, payment terms, late fees, classes, locations),
+  company profile details, imported transactions, payroll employee records, employee pay rates
+  and contract details, and employee work locations.
+- **Delete:** invoices, estimates, and recurring invoice templates.
+- **Prepare, but not complete, payments:** it can prepare a bill payment and give you a
+  QuickBooks link to schedule it. It cannot pay a bill or submit payroll itself. It can also
+  create payment links that customers use to pay you.
+- **Start sign-up:** show an on-screen form to start a QuickBooks account or QuickBooks Money
+  application, which you confirm yourself.
+
+It has no tools to void transactions, close the books, or add or remove QuickBooks users or
+change their permissions.
+
+Claude can use any of these tools once the connector is authorized, not only through this
+plugin's skills. The skills that send, delete, or change data are written to ask you to confirm
+first, and the read-only skills are instructed not to write.
 
 ## Notes
 

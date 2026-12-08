@@ -21,6 +21,7 @@ Public Netlify skills for AI coding agents. Each skill is a focused, factual ref
 | [netlify-access-control](skills/netlify-access-control/SKILL.md) | Protecting sites and previews — password protection, team-only access, visibility defaults, SSO |
 | [netlify-agent-runner](skills/netlify-agent-runner/SKILL.md) | Running Claude, Codex, or Gemini agent tasks remotely against a site's repo |
 | [netlify-mcp-servers](skills/netlify-mcp-servers/SKILL.md) | MCP servers on Netlify Functions — transport, authentication, connecting clients |
+| [netlify-server](skills/netlify-server/SKILL.md) | Long-lived Node.js backends (Early Access) — Express/Hono apps, WebSockets/SSE, background work, region/scale config |
 
 ### References
 
@@ -184,6 +185,4 @@ Every release publishes the skills to two places you can consume without cloning
 - **Hosted:** `https://netlify-agent-skills.netlify.app` — `manifest.json` and `skills/<name>/<file>` for the latest release, `versions.json` listing every published version, and immutable copies at `v/<version>/…`.
 - **npm:** [`@netlify/skills`](https://www.npmjs.com/package/@netlify/skills) — every skill plus `manifest.json` and the `netlify-skills` command, which installs single skills out of the package.
 
-Skill files under `v/<version>/` are exact `git archive` bytes of the tag and never change. Each `v/<version>/manifest.json` is regenerated on publish, but its `tree_hash` formula is frozen for `schema_version: 1`, so a pinned hash stays valid.
-
-The manifest is the contract every client syncs against. It lists each skill's name, status (`active` or `deprecated`), its own `version
+Skill files under `v/<version>/` are exact `git archive` bytes of the tag and never change. Each `v/<version>/manifest.json` is regenerated on publish, but its `tree_hash` formula is frozen for `schema_version:

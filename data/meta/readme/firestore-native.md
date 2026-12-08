@@ -78,7 +78,7 @@ To start interacting with your database, install the extension for your preferre
 
 For the latest version, check the [releases page][releases].
 
-[releases]: https://github.com/gemini-cli-extensions/firestore-native/releases
+[releases]: https://github.com/GoogleCloudPlatform/firestore-native-plugin/releases
 
 <!-- {x-release-please-start-version} -->
 
@@ -86,8 +86,8 @@ For the latest version, check the [releases page][releases].
 <summary id="antigravity">Antigravity</summary>
 
 You can use either of these two agents for Antigravity:
-- [Antigravity CLI](https://github.com/google-gemini/gemini-cli) version **v1.6.0** or higher
-- [Antigravity 2.0](https://antigravity.google/product/antigravity-2) version **v2.0.0** or higher.
+- [Antigravity CLI](https://github.com/google-gemini/gemini-cli) version **v0.3.5** or higher
+- [Antigravity 2.0](https://antigravity.google/product/antigravity-2) version **v0.3.5** or higher.
 
 <blockquote>
 💡 <strong>Tip — Migrating from Gemini CLI?</strong><br>
@@ -108,7 +108,7 @@ See <a href="https://antigravity.google/docs/gcli-migration">Migrating from Gemi
 Install the plugin directly from the remote GitHub repository:
 
 ```bash
-agy plugin install https://github.com/gemini-cli-extensions/firestore-native
+agy plugin install https://github.com/GoogleCloudPlatform/firestore-native-plugin
 ```
 
 **2. Set env vars:**
@@ -123,7 +123,7 @@ You can install plugins directly from a remote GitHub repository.
 **1. Install the plugin:**
 
 ```bash
-agy plugin install https://github.com/gemini-cli-extensions/firestore-native
+agy plugin install https://github.com/GoogleCloudPlatform/firestore-native-plugin
 ```
 
 **2. Set env vars:**
@@ -183,7 +183,7 @@ codex plugin marketplace upgrade data-cloud-plugins
 This repository is a valid [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) (v1) plugin. Any [Agent Plugins–compatible client](https://agent-plugins.org/compatible-clients) can install it directly using its own built-in plugin command — no extra tooling required — by pointing at this repository:
 
 ```
-https://github.com/gemini-cli-extensions/firestore-native
+https://github.com/GoogleCloudPlatform/firestore-native-plugin
 ```
 
 Beyond harnesses covered by the native install above, compatible clients include VS Code, Cursor, GitHub Copilot, and Kiro. See your agent's documentation for its exact install command.

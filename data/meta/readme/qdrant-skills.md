@@ -32,9 +32,19 @@ These skills are under active development. Skill content and structure may chang
 
 Qdrant maintains a growing set of skills, and their content changes as Qdrant evolves. There are a few ways to give your agent access to them.
 
-### Recommended: install the Qdrant Advisor
+### Start here: give this to your agent
 
-Install one skill — the **Qdrant Advisor** — and your agent always has the freshest, most relevant Qdrant guidance, with nothing to manage as the skills change:
+Paste this into your coding agent:
+
+```
+set up qdrant with https://qdrant.tech/llms.txt
+```
+
+The agent reads the Qdrant `llms.txt` and sets up Qdrant for you. By default, it recommends a free Qdrant Cloud cluster, or Docker if you ask for a local setup. It asks before it creates anything, and you never paste a key into the chat. The same file points it to the documentation and to these skills.
+
+### Install the Qdrant Advisor
+
+To keep Qdrant guidance available in every session, install one skill, the **Qdrant Advisor**. Your agent then always has the freshest, most relevant Qdrant guidance, with nothing to manage as the skills change:
 
 ```bash
 npx skills add qdrant/skills/meta/qdrant-advisor
@@ -93,6 +103,7 @@ Prefer the URL method? Add `Use skills.qdrant.tech` to the same prompts:
 | qdrant-monitoring | Metrics, health checks, debugging optimizer and cluster issues |
 | qdrant-multitenancy | Isolating multiple tenants within a Qdrant deployment: payload partitioning, tiered multitenancy, and region-based data isolation |
 | qdrant-deployment-options | Choosing between local, self-hosted, cloud, and hybrid |
+| qdrant-cloud | Running and managing Managed Cloud clusters with the Cloud MCP, qcloud, the Cloud API, and Terraform: health, scaling, backups, updates, and choosing an interface |
 | qdrant-managed-cloud-quickstart | Getting a first Managed Cloud cluster running and connected: free vs standard, API keys, strict mode, Cloud Inference, and choices you can't undo |
 | qdrant-hybrid-cloud-setup | Setting up Hybrid Cloud on your own Kubernetes: prerequisites, storage/CSI, agent/operator install, exposure, and pitfalls |
 | qdrant-edge | Building on the embedded shard: server sync, on-device BM25, snapshots, reuse vs reimplement |
@@ -102,7 +113,7 @@ Prefer the URL method? Add `Use skills.qdrant.tech` to the same prompts:
 
 ## Installation
 
-### Qdrant Advisor (recommended)
+### Qdrant Advisor
 
 If you want a single, always-current skill instead of the full set, install only the **Qdrant Advisor**:
 
@@ -110,7 +121,7 @@ If you want a single, always-current skill instead of the full set, install only
 npx skills add qdrant/skills/meta/qdrant-advisor
 ```
 
-This installs just the `qdrant-advisor` meta-skill. It ships no static content of its own, it loads the relevant Qdrant skills live from [skills.qdrant.tech](https://skills.qdrant.tech) on demand, so you always get the latest guidance without reinstalling. It is not part of the `npx skills add qdrant/skills` bundle.
+This installs just the `qdrant-advisor` meta-skill. It ships no static content of its own, it loads the relevant Qdrant skills live from [skills.qdrant.tech](https://skills.qdrant.tech) on demand, so you always get the latest guidance without reinstalling. It is a separate install, not part of the `npx skills add qdrant/skills` bundle. In Claude Code, install it as the `qdrant-advisor` plugin instead (see [Claude Code](#claude-code)).
 
 ### npx skills
 
@@ -128,6 +139,14 @@ Add the marketplace, then install all Qdrant skills:
 /plugin marketplace add qdrant/skills
 /plugin install qdrant@qdrant
 ```
+
+To install only the Qdrant Advisor, which loads the latest skills live from [skills.qdrant.tech](https://skills.qdrant.tech) instead of bundling them:
+
+```
+/plugin install qdrant-advisor@qdrant
+```
+
+The plugin also bundles two hosted MCP servers: [Qdrant Docs](https://qdrant.tech/documentation/qdrant-mcp/docs/) (no sign-in) and [Qdrant Cloud](https://qdrant.tech/documentation/qdrant-mcp/cloud/) (OAuth, run `/mcp` and select `qdrant-cloud` to sign in).
 
 ### Cursor
 

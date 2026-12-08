@@ -195,6 +195,7 @@ Try: "Save these companies to a Target Accounts list."
 | `Delete-Company-List-Folder` | Delete Company List Folder | Free | Irreversible |
 | `Favorite-Company-List` | Favorite Company List | Free | Writes |
 | `Get-Company-List` | Get Company List | Free | Reads |
+| `List-Company-List-Companies` | List Company List Companies | Free | Reads |
 | `List-Company-List-Folders` | List Company List Folders | Free | Reads |
 | `List-Company-Lists` | List Company Lists | Free | Reads |
 | `Remove-Company-From-List` | Remove Company from List | Free | Writes |
@@ -231,6 +232,4 @@ Try: "Create a 3-step sequence for my Q4 Outreach list, then start it."
 | `Get-Sequence-Stats` | Get Sequence Stats | Free | Reads |
 | `List-Sequences` | List Sequences | Free | Reads |
 | `Pause-Sequence` | Pause Sequence | Free | Writes |
-| `Resume-Sequence` | Resume Sequence | Free | Irreversible |
-| `Start-Sequence` | Start Sequence | Free | Irreversible |
-|
+| `Resume-Sequence` | Resume Sequence | Free

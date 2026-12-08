@@ -96,8 +96,9 @@ skills/                           # All skills live here
 mcp/                              # MCP servers bundled with the plugin
   qt-documentation-mcp/           #   Each server is a directory
     README.md                     #   with its own README
-.mcp.json                         # MCP registration for Claude Code
+.mcp.json                         # MCP registration for Claude Code and Cursor
 .claude-plugin/                   # Claude Code CLI & Copilot CLI plugin config
+.cursor-plugin/                   # Cursor plugin & marketplace manifests
 gemini-extension.json             # Gemini CLI extension manifest
 docs/                             # Source for the docs site (MkDocs)
 CONTRIBUTING.md
@@ -263,6 +264,4 @@ loaded.
 `qt-qml-test` also ships a self-contained Copilot variant in
 `skills/qt-qml-test/platforms/copilot.prompt.md`.
 
-### VSCode Agents (Copilot and others)
-
-Run `Chat: Install Plugin From Source` from the Comm
+### VSC

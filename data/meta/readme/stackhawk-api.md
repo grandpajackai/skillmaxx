@@ -72,12 +72,12 @@ export HAWK_API_KEY=hawk.xxxxxxxxxxxx.xxxxxxxxxxxx
 
 ### 2. Install for your platform
 
-Commands that install from this repository (`stackhawk/agent-skills`) track `main` and show the development version (`0.0.0-dev`, or no version at all). Released, versioned builds come from [`stackhawk/agent-skills-marketplace`](https://github.com/stackhawk/agent-skills-marketplace), which every release syncs with the version stamped in.
+Install released builds from [`stackhawk/agent-skills-marketplace`](https://github.com/stackhawk/agent-skills-marketplace). Every release of this repository syncs there with its version stamped in, and one marketplace commit pins one tested release for every agent. This repository (`stackhawk/agent-skills`) is the source: an install from it tracks unreleased `main` and shows the development version (`0.0.0-dev`, or no version at all). Use it only to try a change before it ships ([Development builds](#development-builds-from-this-repository)).
 
 #### Claude Code
 
 ```
-/plugin marketplace add stackhawk/agent-skills
+/plugin marketplace add stackhawk/agent-skills-marketplace
 /plugin install wingman@stackhawk      # installs hawkscan + api + data-seed + optimize
 ```
 
@@ -94,7 +94,7 @@ Advanced — install individually instead:
 #### Codex
 
 ```
-/plugin marketplace add stackhawk/agent-skills
+/plugin marketplace add stackhawk/agent-skills-marketplace
 /plugin install hawkscan@stackhawk
 /plugin install stackhawk-api@stackhawk
 /plugin install hawkscan-ci@stackhawk
@@ -105,6 +105,8 @@ Advanced — install individually instead:
 Or use `/plugin install wingman@stackhawk` to get hawkscan, stackhawk-api, stackhawk-data-seed, and stackhawk-optimize in one install.
 
 #### Gemini CLI
+
+The marketplace has no Gemini extension, so Gemini CLI installs from this repository:
 
 ```bash
 gemini extensions install https://github.com/stackhawk/agent-skills
@@ -151,8 +153,10 @@ on every platform, so it is deferred to a separate major release.
 
 #### OpenCode
 
-Skills are auto-discovered from `.opencode/skills/`. Clone and copy (`-L` dereferences
-the repo's internal skill symlinks so the copies work standalone):
+For the released skills, use the [skills CLI](#skills-cli-npx), which supports OpenCode. To
+copy the development build instead: skills are auto-discovered from `.opencode/skills/`.
+Clone and copy (`-L` dereferences the repo's internal skill symlinks so the copies work
+standalone):
 
 ```bash
 git clone https://github.com/stackhawk/agent-skills.git
@@ -168,124 +172,34 @@ Installs `hawkscan`, `stackhawk-api`, `hawkscan-ci`, `stackhawk-data-seed`, and 
 
 #### Cursor
 
+Cursor reads the five skills as Agent Skills and loads a skill body only when the skill applies. StackHawk adds three small Cursor-only parts: an always-applied router rule (about 1.2 KB) that names the skills and when each applies, a rule that applies while `stackhawk.yml` is in context, and a stop hook. When a turn ends normally after a code change with no scan, the stop hook asks the agent to run the hawkscan skill, once per conversation. It stays silent after you press stop, after an error, and after its own follow-up turn.
+
+The marketplace gets its Cursor catalog and `install/` from the first release that ships them ([RELEASING.md](RELEASING.md#cursor-distribution-prerequisites)). Until then, use the [development build](#development-builds-from-this-repository).
+
+**Project install** (recommended; Cursor Cloud Agents and automations read only the repository's `.cursor/`). Run the released installer from a clone of the marketplace:
+
 ```bash
 # macOS / Linux
-git clone https://github.com/stackhawk/agent-skills.git
-bash agent-skills/scripts/install.sh --platform cursor --target .
+git clone https://github.com/stackhawk/agent-skills-marketplace.git
+bash agent-skills-marketplace/install/install.sh --platform cursor --target .
 ```
 
 ```powershell
 # Windows
-git clone https://github.com/stackhawk/agent-skills.git
-.\agent-skills\scripts\install.ps1 -Platform cursor
+git clone https://github.com/stackhawk/agent-skills-marketplace.git
+.\agent-skills-marketplace\install\install.ps1 -Platform cursor -Target .
 ```
 
-Installs Cursor rules (`.cursor/rules/`), skills (`.cursor/skills/`), and the stop hook that auto-triggers a scan when you finish coding.
+This installs the skills into `.cursor/skills/`, `stackhawk.mdc` and `stackhawk-config.mdc` into `.cursor/rules/`, and `.cursor/hooks/stackhawk-stop.sh` with one entry merged into `.cursor/hooks.json`. Your other rules, skills and hooks stay.
 
-#### skills CLI (npx)
+**User-level install** (every project on this machine): give your home directory as the target (`--target ~`; on Windows, leave out `-Target`). This installs the skills into `~/.cursor/skills/` and the stop hook into `~/.cursor/hooks.json`. Cursor has no file-based user rules, so a user-level install has no router rule. For the router rule, use project installs instead of a user-level install, not both: each adds a stop hook.
 
-Works with any agent the [`skills` CLI](https://github.com/vercel-labs/skills) supports. One command installs the current GA release for every agent it detects:
+**Team marketplace:** a Cursor team admin can import `stackhawk/agent-skills-marketplace` as a team marketplace. Its Cursor catalog lists the six plugins; `wingman` installs from `bundles/wingman/`, which bundles its four skills, and `hawkscan` from `cursor-plugins/hawkscan/`. Enable `wingman` or the separate plugins, not both: `hawkscan` and `wingman` each carry the router rule and the stop hook. A team marketplace that imports this source repository (`stackhawk/agent-skills`) does not install releases. StackHawk plugins that it installed before the Cursor-only folders existed have no Cursor manifest, so Cursor runs their Claude Code hooks. Import `stackhawk/agent-skills-marketplace` instead, once it has the Cursor catalog.
 
-```bash
-npx skills add stackhawk/agent-skills-marketplace --all
-```
+**One Cursor channel per project.** A project install and a Cursor plugin (`hawkscan` or `wingman`) each bring their own router rule and stop hook, so use one of them in a project, not both. A user-level install is a channel for every project on this machine: its stop hook runs in each of them, so do not combine it with a project install or a Cursor plugin. Cursor does not merge two channels, and the installers do not look for another channel. A Claude Code install can stay: Cursor imports Claude Code plugins from `~/.claude`, but the StackHawk Claude Code plugins carry no Cursor rule, and their hooks do nothing when Cursor runs them (Claude Code installs of earlier releases need an update first: see "Upgrade"). Cursor then lists the StackHawk skills of that Claude Code install next to those of the Cursor channel. In the live skill smoke test (`scripts/cursor-plugin-smoke.sh`), a headless run (`-p`) of the Cursor CLI 2026.11.11 loaded a plugin's skills but did not give its rules to the agent. That CLI runs stop hooks only in interactive sessions. For the router rule in headless runs, use a project install.
 
-Add `-g` to install globally (every project) instead of into the current one. To move to the next release later (the CLI re-fetches the marketplace repo and re-copies changed skills; this update path is expected from the CLI source and is checked after each release):
+The stop hook is a bash script. On Windows, Cursor needs bash (for example Git for Windows) to run it. The old generated rules and their source generator have been removed. Install or upgrade with the released installer or a native Cursor plugin. A direct copy of the old source `cursor/` directory must migrate to one of those supported paths.
 
-```bash
-npx skills update
-```
+**Upgrade.**
 
-Skill names are the namespaced ones: `hawkscan`, `stackhawk-api`, `hawkscan-ci`, `stackhawk-data-seed`, and `stackhawk-optimize`. Install from `stackhawk/agent-skills-marketplace`, not this repo — the marketplace carries the released skills, while this repo's `main` is unreleased work.
-
-**Skills only, no hooks.** The `skills` CLI installs `SKILL.md` and `references/` for each skill. It does not install the hawkscan plugin's hooks, so the automatic scan after a code change does not fire. Claude Code, Codex, and Copilot users who want the hooks should install the plugin instead — the slash commands above, or the scriptable form:
-
-```bash
-# Claude Code (no global install needed)
-npx @anthropic-ai/claude-code plugin marketplace add stackhawk/agent-skills-marketplace
-npx @anthropic-ai/claude-code plugin install wingman@stackhawk
-
-# Codex
-codex plugin marketplace add stackhawk/agent-skills-marketplace
-codex plugin add hawkscan@stackhawk
-
-# GitHub Copilot
-copilot plugin marketplace add stackhawk/agent-skills-marketplace
-copilot plugin install wingman@stackhawk
-```
-
-### 3. Try it
-
-```
-> "Scan my API for security vulnerabilities"
-
-> "What's my security posture across all apps?"
-```
-
----
-
-## What You Can Do
-
-### Scanning Workflows (hawkscan skill)
-
-| Say this... | Your agent will... |
-|-------------|---------------|
-| "Set up HawkScan for my Express API" | Generate a `stackhawk.yml` config based on your stack |
-| "Scan my app for security issues" | Validate config, run `hawk scan`, parse findings |
-| "Turn these scan findings into fix tasks" | Prioritize by severity, generate actionable fix guidance |
-| "I'm finishing up this feature" | Proactively suggest a security scan before you merge |
-| "My HawkScan auth is failing" | Debug your authentication configuration |
-| "Set up HawkScan in my CI pipeline" | Generate CI-specific config with commit tagging |
-
-### Reporting Workflows (api skill)
-
-| Say this... | Your agent will... |
-|-------------|---------------|
-| "What's my security posture?" | Pull untriaged findings across all apps, present as a summary table |
-| "Show me findings for payment-api" | Drill down: scan → alerts → findings with severity, CWE, paths |
-| "Which apps haven't been scanned recently?" | Flag stale apps with no scan in 30+ days |
-| "What changed since the last scan?" | Diff two scans, show new and resolved findings |
-
----
-
-## Supported Configurations
-
-**API & App Types:** REST/OpenAPI, GraphQL, gRPC, SOAP, JSON-RPC, standard web apps
-
-**Authentication Patterns:** Bearer token injection, form login (username/password), cookie sessions, OAuth2/external IdP (Auth0, Okta, Cognito), external command, custom scripts
-
-**Scan Runtimes:** `hawk` CLI (recommended for local/agentic use), Docker (`stackhawk/hawkscan`)
-
-**Environments:** Local development, CI/CD (GitHub Actions, GitLab CI, Jenkins, etc.)
-
----
-
-## How It Works
-
-These are [Agent Skills](https://agentskills.io) — they teach AI coding agents domain-specific knowledge through structured markdown files. No runtime dependencies are installed. No code runs in the background.
-
-- **Skill files** define step-by-step workflows with decision logic (assess → configure → execute → parse → act)
-- **Reference files** provide endpoint catalogs, config patterns, and pre-built recipes loaded on demand
-- The hawkscan skill calls the `hawk` CLI or Docker to run scans
-- The api skill calls the StackHawk REST API via `curl` and `jq`
-
-### Repository Structure
-
-```
-plugins/
-├── hawkscan/                    HawkScan DAST scanning
-│   └── skills/hawkscan/
-│       ├── SKILL.md             scan workflow
-│       └── references/          CLI flags, config patterns, findings schema, Docker, install
-├── api/                         StackHawk API reporting
-│   └── skills/api/
-│       ├── SKILL.md             reporting workflow
-│       └── references/          auth flow, endpoint catalog, reporting recipes
-├── hawkscan-ci/                 CI/CD pipeline integration
-│   └── skills/hawkscan-ci/
-│       ├── SKILL.md             CI wiring workflow
-│       └── references/          execution shapes, app startup, failure semantics
-└── stackhawk-data-seed/         Scan data seeding
-    └── skills/stackhawk-data-seed/
-        └── SKILL.md             hawk perch seed workflow
-skills/
+- A project install or a user-level install: update the clone that you install from (`git pull`), then run its installer again with the same target. `git pull` updates only the clone; it does not clean the rules and hooks already copied into a project or home directory. The installer replaces the StackHawk skills, rules and stop hook. It also removes what older versions installed: the generated `stackhawk-*.mdc` rules listed in `cursor-legacy-rules.txt` (it prints how many) and the old `hooks/stop.sh` hook with its `hooks.json` entry. Your other rules, skills and hooks stay, and a second run changes nothing. To move 

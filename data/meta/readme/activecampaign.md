@@ -2,7 +2,7 @@
 
 Bring your ActiveCampaign marketing automation, CRM, and email marketing into your AI agent. This plugin adds ActiveCampaign domain expertise, guided workflows, intelligent reporting, and safe write operations on top of ActiveCampaign's MCP server, so your agent can analyze your account, plan your marketing, and make changes for you, all in plain conversation.
 
-**Packaged in the open [Agent Plugins](https://agent-plugins.org/) format.** The full experience runs in Claude Code and Claude Co-Work; the skills and MCP connection are portable to any client that supports [Agent Skills](https://agentskills.io/) and MCP — including Codex and Cursor. See [Compatibility](#compatibility).
+**Packaged in the open [Agent Plugins](https://agent-plugins.org/) format.** It installs as a plugin in Claude Code, Claude Co-Work, Cursor, and Grok Bot, and ChatGPT has its own listing. The skills and MCP connection are portable to any other client that supports [Agent Skills](https://agentskills.io/) and MCP, including Codex. See [Setup](#setup) and [Compatibility](#compatibility).
 
 ---
 
@@ -17,6 +17,7 @@ Bring your ActiveCampaign marketing automation, CRM, and email marketing into yo
 - [Data Handling & Privacy](#data-handling--privacy)
 - [Known Limitations](#known-limitations)
 - [Support](#support)
+- [Maintaining](#maintaining)
 
 ---
 
@@ -24,164 +25,83 @@ Bring your ActiveCampaign marketing automation, CRM, and email marketing into yo
 
 ### Skills (used automatically)
 
-Skills activate on their own when Claude detects relevant context — you don't need to invoke them. Just describe what you want.
+Skills activate on their own when Claude detects relevant context, so you don't need to invoke them. Just describe what you want.
 
 | Skill | Helps with | What it does |
 |-------|------------|--------------|
-| **Reporting Analyst** | Performance questions, metrics, reports | Pulls your campaign, automation, and deal records and produces structured analysis grounded in your real data |
-| **Campaign Strategist** | Campaign planning, email content, targeting | Plans the campaign from your account data, then generates the email itself: a new AI-drafted campaign from a prompt, edits to copy or tone, copies of past sends, subject and preheader changes |
-| **Automation Builder** | Workflow design, triggers, drip sequences | Recommends automation patterns and triggers; can enroll contacts and manage the tags that trigger workflows |
-| **Contact Operations** | Segmentation, bulk updates, list/field management | Advises on organization strategy and executes contact/tag/list/field changes with a preview-and-confirm step |
-| **Deals & CRM** | Pipelines, stages, deals, owners, custom objects | Builds and operates your CRM — creates pipelines, stages, and deals, moves deals, reassigns owners, models custom objects, all with preview-and-confirm |
-| **Deliverability Advisor** | Spam issues, bounces, authentication | Diagnoses deliverability problems and provides SPF/DKIM/DMARC guidance |
+| **Reporting Analyst** | Performance questions, metrics, revenue, goals, ecommerce, reports, dashboard widgets | Answers from your report data: a campaign's sends, opens, clicks, bounces, unsubscribes and attributed revenue, who opened, didn't open, unsubscribed or bounced, split-test variations, the emails inside an automation, SMS broadcast and automation SMS results, contact growth and automation goal rates, and rankings over any date range. Also reads revenue and conversions, how your business goals are tracking against their targets, store orders, abandoned carts, repeat customers and top products, and what one contact converted on; it never creates or changes a goal or conversion. Creates a dashboard widget after your yes (each one runs a billable design pass). Read-only otherwise; recaps go to Weekly Digest and bounce causes to Deliverability Advisor |
+| **Forms** | Signup forms, embed code, why a form isn't working | Reads your forms: what each does on submit, its thank-you or redirect, opt-in and blocked-domain settings, sign-up counts, and the embed code. Read-only: it can't create or change a form |
+| **Segments** | "How many contacts...", who visited the site, why a contact is in a segment | Counts and samples contacts by list, tag, status, site visits, opens, clicks and events, checks a segment you describe in plain words, and explains why a contact is or is not in a saved segment. A segment built here is a 24-hour preview that is never saved; saving, editing and deleting are done in the segment builder |
+| **Campaign Strategist** | Campaign planning, email content, targeting, sending | Plans the campaign from your account data, then generates it from a prompt or web page, imports an email you already have, edits or copies past sends, undoes changes, and sends or schedules after you confirm the summary |
+| **Automation Builder** | Workflow design, triggers, drip sequences, why an automation isn't working | Designs automations, checks what your account can build, drafts them for review or builds and saves them, and edits existing ones. Finds why an automation sends nothing or a contact is stuck by reading its start, steps and the contact's run, and enrolls a contact or ends their run after your yes (ending keeps the history). It can't turn an automation on or off, which is done in ActiveCampaign; opens and clicks for automation emails go to Reporting Analyst |
+| **Contact Operations** | Find one contact, its tags, lists and notes, deleted contacts, failed imports, exclusions | Finds one contact and reads its record, tags, list subscriptions and notes; looks in the archive of deleted contacts; explains why an import had errors and which exclusions block an address. After your yes it tags a contact, adds one to a list or unsubscribes it, updates it, adds a note, and imports contacts you supply; it also manages lists and custom fields. It does not count contacts or build sets by criteria (Segments), never loops over a large set (Data Operations, or ActiveCampaign's bulk actions), and can't remove a tag, merge contacts or restore a deleted one |
+| **Deals & CRM** | Pipelines, deals, tasks, companies, custom objects | Builds and operates your CRM: creates pipelines, stages, and deals, moves deals, reassigns owners, adds contacts and notes to deals, creates tasks and companies, models custom objects, all with preview-and-confirm. It can't complete or edit an existing task |
+| **Deliverability Advisor** | Why bounces, spam placement or unsubscribes are high, why one contact bounced, domain authentication, warming up a new domain | Reads the number first, then the cause: bounce codes for a campaign or one contact, the From domain's DKIM and authentication checks, and the pattern in bounces, complaints and unsubscribes. Sizes a domain warm-up from your own recent send volumes. Read-only; it can't see inbox placement or sender reputation, and it hands changes to Contact Operations for one contact and to Data Operations for a set |
+| **Weekly Digest** | "My Monday digest", "how did we do this week", period recaps | Read-only summary across campaigns, automations, contacts, and deals; also runs by `/activecampaign:weekly-digest` |
+| **Brand Kit** | Brand kit, brand voice, account-wide instructions | Reads your kits, their tone and competitors, and the account's custom instruction; creates a kit from a website, or saves the one account-wide instruction, after your yes. It doesn't write emails, and it can't edit or delete a kit or change the instruction |
+| **Connect and Capabilities** | "What can you do?", "why can't you do X?", a connection that fails | Says what your connection can read and change and where to do the rest in ActiveCampaign, checks which account you are connected to, and walks through the connector URL and sign-in; read-only, and never asks for an API key or password |
 
-### Commands (you trigger)
+### Report skills (you trigger)
 
-Type these directly. They produce read-only reports.
+These four skills run only when you type their name; a matching question does not start them. They produce read-only reports, and each takes an optional argument such as a list, campaign, or pipeline name.
 
-| Command | What it produces |
-|---------|-----------------|
+| Skill | What it produces |
+|-------|-----------------|
 | `/activecampaign:campaign-report` | Performance report for your recent campaigns |
-| `/activecampaign:weekly-digest` | Weekly summary across campaigns, automations, contacts, and deals |
-| `/activecampaign:automation-audit` | Automation health read — entry/completion counts, likely drop-off, stale workflows |
-| `/activecampaign:audience-health` | Contact database health — status counts, list sizes, engagement, data quality |
+| `/activecampaign:automation-audit` | Automation health read: entry/completion counts, likely drop-off, stale workflows |
+| `/activecampaign:audience-health` | Contact database health: active, bounced and recently unsubscribed contacts, list sizes, engagement, data quality |
 | `/activecampaign:deal-pipeline-review` | Pipeline structure, deals by stage, top deals by value, likely stuck deals |
 
 ### Agents (multi-step tasks)
 
 | Agent | What it does |
 |-------|-------------|
-| **Marketing Planner** | Creates 30/60/90-day marketing plans grounded in your account data. Read-only — it produces the plan, it doesn't execute. |
-| **Data Operations** | Runs bulk contact operations (mass tagging, list migration, field cleanup, bulk import) with safety previews and automation-trigger warnings. |
+| **Marketing Planner** | Creates 30/60/90-day marketing plans grounded in your account data. Read-only: it produces the plan, it doesn't execute. |
+| **Data Operations** | Tags or moves a set of contacts chosen by criteria (everyone who opened a campaign, everyone in a saved segment) and migrates contacts between lists, with safety previews and automation-trigger warnings. One contact and imports go to Contact Operations. |
 
 ---
 
 ## Compatibility
 
-This repository follows the [Agent Plugins specification v1.0.0](https://agent-plugins.org/) — an open, vendor-neutral format for packaging agent extensions.
+This repository follows the [Agent Plugins specification v1.0.0](https://agent-plugins.org/), an open, vendor-neutral format for packaging agent extensions.
 
-| Component | Portability | Notes |
-|-----------|-------------|-------|
-| `plugin.json` | Portable ([Agent Plugins](https://agent-plugins.org/) manifest) | Identifies the plugin for any compliant client |
-| `skills/` | Portable ([Agent Skills](https://agentskills.io/)) | The six skills work in any skills-capable client — Claude, Codex, Cursor, and others |
-| `mcp.json` | Portable ([Agent Plugins](https://agent-plugins.org/) MCP config) | Connects compliant clients to ActiveCampaign's shared MCP endpoint; OAuth links it to your account |
-| `commands/` | Claude Code only | Slash commands aren't part of the portable standard yet |
-| `agents/` | Claude Code only | Subagents aren't part of the portable standard yet |
-| `.claude-plugin/`, `.mcp.json` | Claude Code only | Claude Code's native plugin manifest and MCP config |
+| Component | Used by | Notes |
+|-----------|---------|-------|
+| `plugin.json`, `mcp.json` | Any [Agent Plugins](https://agent-plugins.org/) client | The manifest and the portable MCP config. `mcp.json` points at ActiveCampaign's shared MCP endpoint (`https://mcp.app-us1.com/http`); OAuth links the connection to your account on first use |
+| `skills/` | Every client | Portable [Agent Skills](https://agentskills.io/): Claude, Cursor, Codex, and others |
+| `agents/` | Claude Code, Claude Co-Work, Cursor | Subagents aren't part of the portable standard yet |
+| `.claude-plugin/`, `.mcp.json` | Claude Code, Claude Co-Work | Claude's plugin manifest and MCP config, which asks for your account-specific MCP Server URL at install time |
+| `.cursor-plugin/` | Cursor, Grok Bot | Cursor's plugin manifest; it points at the portable `mcp.json` |
+| `openai/` | ChatGPT | The listing details and per-skill settings used to build the ChatGPT package. ChatGPT installs from its own plugin directory, not from this repo |
 
-The portable `mcp.json` points at ActiveCampaign's shared MCP endpoint (`https://mcp.app-us1.com/http`); OAuth authorization links the connection to your account on first use. Claude Code uses its own `.mcp.json` and collects your account-specific MCP Server URL at install time. Clients that support Agent Skills but not the full plugin format can add the server manually (see [Setup](#setup)).
+Clients that support Agent Skills but not the full plugin format can add the skills and the MCP server by hand (see [Setup](#setup)).
 
 ---
 
 ## What the Plugin Can and Can't Do
 
 ### Can read
-Contacts, tags, custom fields, campaigns, email activities, automations, lists, deals, pipelines, stages, deal activities, custom objects, and groups.
+Contacts and their tags, list subscriptions and notes, deleted contacts, import history and failed rows, exclusions, custom fields, campaigns and their performance reports, email activities, automations, lists, deals, pipelines, stages, deal activities, deal notes, tasks, companies, custom objects, groups, and (for admins) your sending domain's DKIM and DMARC status.
 
-### Can change (with preview-and-confirm)
+Also brand kits, their voice and tone and competitors, the account branding, and the account's custom instruction.
+
+Also signup forms: their actions, thank-you or redirect, opt-in and blocked-domain settings, sign-up counts, public link and embed code.
+
+Also contact counts by list, tag, status, site visits, opens, clicks and tracked events, a sample of the contacts behind a count, saved segments with their conditions and last counts, and why one contact is or is not in a segment.
+
+### Can change (with a preview and your explicit yes)
 - **Contacts & data:** create/update contacts, create and apply tags, list membership, custom fields and values, bulk import contacts.
-- **CRM / deals:** create and update deals, deal notes, bulk owner reassignment, create/update pipelines and stages, move deals between stages, create custom objects.
-- **Automation membership:** enroll/remove contacts from automations, and manage the tags that trigger them.
-- **Campaigns:** generate a new AI-drafted email campaign from a prompt (using your brand kit and content-manager images), rewrite copy or tone on an existing campaign, copy a past campaign as a new draft, rename it, and change the subject line, preheader, or sender. Drafts land in your account ready to review.
+- **CRM / deals:** create and update deals, deal and company notes, deal custom field values, bulk owner reassignment, contacts on a deal, create/update pipelines and stages, move deals between stages, create tasks and task reminders, create companies and link contacts to them, create custom objects.
+- **Automations:** draft an automation for review, build and save one from a description, edit an existing one, and enroll or remove contacts.
+- **Campaigns:** generate a campaign from a prompt or web page (brand is applied automatically), import an email you already have, edit copy or design, copy a past campaign with changes, undo a change, set the audience, and send now or schedule a one-time or A/B campaign. Sending always shows you a summary first and waits for your yes.
+- **Brand:** create a brand kit from your website, or save the one custom instruction every user on the account follows.
 
-Every change follows a **read → preview → confirm → execute → verify** flow, and each one also triggers Claude's own permission prompt — a deliberate second check before anything is written to your live account.
+Every change follows a **read, preview, confirm, execute, verify** flow, and nothing changes in your account until you say yes.
 
 ### Can't do
-- **Send or schedule campaigns** — the plugin creates and edits the draft; you review and send it in the ActiveCampaign UI.
-- **Create automations or edit automation steps** — the plugin designs the flow; you build it in ActiveCampaign's automation builder.
-- **Compute aggregate metrics** (win rate, completion rate, average deal value, totals) — reports show the underlying records and counts; use ActiveCampaign's native reporting for true roll-ups.
-- **Verify DNS / inbox placement** — the Deliverability Advisor guides SPF/DKIM/DMARC but can't read your DNS directly.
-
----
-
-## Setup
-
-### Claude Code / Claude Co-Work
-
-1. **Install** the ActiveCampaign plugin.
-2. **Enter your ActiveCampaign MCP Server URL** when prompted. Find it in your ActiveCampaign account under **Settings > Developer > MCP**. It looks like `https://yoursubdomain.activehosted.com/api/agents/mcp/http`.
-3. **Authorize** Claude to access your ActiveCampaign account (OAuth).
-4. **Start using it** — ask a question, run a command, or ask Claude to set something up.
-
-### Agent Plugins-compatible clients
-
-If your client supports the [Agent Plugins](https://agent-plugins.org/) format, install the plugin and you're set: the bundled `mcp.json` connects to ActiveCampaign's shared MCP endpoint (`https://mcp.app-us1.com/http`), and OAuth links it to your account on first use.
-
-### Codex, Cursor, and other Agent Skills clients
-
-If your client supports skills but not the full plugin format, the portable pieces are the six skills and the MCP connection:
-
-1. **Install the skills.** Each folder under `skills/` is a self-contained [Agent Skill](https://agentskills.io/). Copy the folders into your client's skills directory (for example `~/.codex/skills/` for Codex — check your client's documentation for the exact location).
-2. **Connect the MCP server** through your client's MCP configuration, using the shared endpoint. For example, in Cursor's `mcp.json`:
-
-   ```json
-   {
-     "mcpServers": {
-       "activecampaign": {
-         "url": "https://mcp.app-us1.com/http"
-       }
-     }
-   }
-   ```
-
-   Or in Codex's `~/.codex/config.toml`:
-
-   ```toml
-   [mcp_servers.activecampaign]
-   url = "https://mcp.app-us1.com/http"
-   ```
-
-   Syntax varies by client and version — see your client's MCP documentation. Your account-specific MCP URL (**Settings > Developer > MCP** in ActiveCampaign) works here too.
-3. **Authorize** access (OAuth) when your client first connects to the server.
-
-> The `/activecampaign:*` commands and the two agents are Claude Code features and won't appear in other clients; the skills carry the core expertise everywhere.
-
----
-
-## How It Works
-
-The plugin connects your agent to ActiveCampaign through ActiveCampaign's MCP server. From there:
-
-- **Skills** add ActiveCampaign expertise so the agent uses the right data in the right order, with marketing best practices built in.
-- **Commands** run pre-built reporting workflows (Claude Code).
-- **Agents** handle multi-step tasks (Claude Code).
-
-Reading your data is seamless. Anything that **changes** your account is always previewed for your confirmation first and gated by a permission prompt — so nothing is modified without your explicit go-ahead.
-
----
-
-## Examples
-
-- **Analyze:** "How are my recent campaigns performing?"
-- **Report:** `/activecampaign:weekly-digest`
-- **Plan:** "Build me a 30-day re-engagement plan for contacts who haven't opened in 90 days."
-- **Organize contacts:** "Tag everyone who hasn't opened an email in 90 days as `cold`." → Claude shows you how many match and warns if it would trigger an automation, then applies it on your confirmation.
-- **Build CRM:** "Set up a Partnerships pipeline with stages Outreach, Demo, Negotiation, Closed." → Claude previews the pipeline, then creates it on your confirmation and verifies the result.
-- **Troubleshoot:** "Why are my emails going to spam?"
-
----
-
-## Data Handling & Privacy
-
-- **What the plugin is.** Configuration only — skills, commands, agents, and an MCP connection. It contains no code of its own and stores none of your data.
-- **Where your data goes.** When you use the plugin, Claude calls ActiveCampaign's MCP server using your account URL and your authorization. Your ActiveCampaign data flows between your account and Claude to answer your requests, governed by ActiveCampaign's Terms of Service and Privacy Policy and Anthropic's terms for Claude.
-- **Authentication.** Access is via OAuth against your own ActiveCampaign account. The plugin never asks for or stores API keys; the only setting it collects is your MCP Server URL.
-- **Changes are gated.** Every write to your account is previewed for your confirmation and additionally gated by Claude's permission prompt.
-- **Scope.** The plugin can only do what the MCP server exposes and what your account permissions allow. It cannot reach other accounts or data outside your ActiveCampaign account.
-
----
-
-## Known Limitations
-
-1. **Campaigns and automations are guided, not built** — the plugin can read them and design new ones, but creating/sending campaigns and building automations is done in the ActiveCampaign UI.
-2. **No aggregate metrics** — reports present records and counts; use ActiveCampaign's native reporting for win rates, averages, and totals.
-3. **Per-account URL** — you enter your subdomain URL during setup.
-4. **No DNS verification** — the Deliverability Advisor guides authentication but can't read your DNS records directly.
-
----
-
-## Support
-
-Questions or issues: `amurrey@activecampaign.com`
-
-ActiveCampaign — [activecampaign.com](https://www.activecampaign.com)
+- **Send RSS, recurring, or date-based campaigns**, verify a sender domain, or lift contact limits. Those stay in ActiveCampaign.
+- **Compute automation or deal aggregates** (automation-wide completion rate, win rate, average deal value, totals). Reports show the records and counts; use ActiveCampaign's native reporting for those roll-ups. Campaign rates and rankings, and per-goal automation rates, are available.
+- **Edit or delete a brand kit**, change which kit is the default, or edit the custom instruction. Those stay in ActiveCampaign.
+- **Complete, edit, or delete an existing task**, edit or delete a company, or delete a deal, pipeline, stage, or note. Creating tasks and companies works; these changes stay in ActiveCampaign.
+- **See inbox placement.** The Deliverability Advisor checks authentication and campaign metrics, not where mail lands.
+- **Create or change a form**, copy

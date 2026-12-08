@@ -19,15 +19,23 @@ Published on npm as [`@modelcontextprotocol/server-filesystem`](https://www.npmj
 The server may touch only its **allowed directories**. Pass them on the command line. A 2025-era client that supports [Roots](https://modelcontextprotocol.io/docs/learn/client-concepts#roots) can also replace them at runtime, but Roots is [deprecated as of protocol version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) and a 2026-07-28 connection cannot use it.
 
 ### Method 1: Command-line Arguments (Recommended)
+
 Specify Allowed directories when starting the server:
+
 ```bash
 mcp-server-filesystem /path/to/dir1 /path/to/dir2
 ```
 
+Options may come before, between or after the directories: `--read-only`, `--read-only-dir <path>` (both below) and `--confine-roots` (under Method 2).
+
 This is the only method that works on every protocol version, so it is the one to use.
 
+Each directory, including one given with `--read-only-dir`, must have a path that is valid UTF-8 text: as given, once made absolute (a relative path against the working directory, `~` against the home directory), and once symlinks in it are resolved. The server refuses to start when one does not (its path holds bytes that are not valid UTF-8, or the replacement character U+FFFD), naming the argument, because it could not tell which directory was meant. Rename the directory, and any directory above it, so that its whole path is valid UTF-8; a symlink to it with a valid name is refused too, since its target is resolved.
+
 ### Read-only Mode
+
 Add `--read-only` to serve only the tools that cannot change the filesystem:
+
 ```bash
 mcp-server-filesystem --read-only /path/to/dir1 /path/to/dir2
 ```
@@ -36,15 +44,36 @@ The server then registers only the tools annotated `readOnlyHint: true` in the [
 
 The flag may appear anywhere among the arguments. `--` ends the options, so a directory literally named `--read-only` can be given after it.
 
-Read-only mode covers every allowed directory. To make only some of them read-only, run two servers: one with `--read-only` for the directories to protect, and one without it for the rest. That separation holds only while the writable server keeps its command-line directories: a 2025-era client that supports Roots replaces them (see Method 2), so it could expose a protected directory to the writable server, unless that server is started with `--confine-roots` (see below). Where that matters, make the protected directories read-only at the operating-system level as well, with file permissions or, with Docker, a bind mount's `ro` flag.
+Read-only mode covers every allowed directory. To make only some of them read-only, use `--read-only-dir` below.
+
+#### Read-only directories
+
+Add `--read-only-dir <path>` to make one directory read-only while the others stay writable. Repeat it for each directory to protect:
+
+```bash
+mcp-server-filesystem --read-only-dir /path/to/reference /path/to/workspace
+```
+
+- A read-only directory is an allowed directory too, so it need not also be listed on its own.
+- Every write tool (`write_file`, `append_file`, `edit_file`, `create_directory`, `move_file` and `copy_file`) stays listed, since the other directories are writable, but refuses a target inside a read-only directory with an error such as `Access denied - read-only directory: /path/to/reference/notes.md is in /path/to/reference, which the server was started with --read-only-dir`. `move_file` is refused when either its source or its destination is inside one or contains one, so a protected directory cannot be carried away by moving its parent; `copy_file` may copy out of one, never into it. `edit_file` is refused there even with `dryRun`.
+- The check runs on a path's resolved location, so a symlink in a writable directory cannot route a write into a read-only one, and it follows the directory itself, not only its path. A read-only directory must therefore exist when the server starts: one that cannot be resolved (missing, not a directory, or a dangling symlink) stops the server from starting, rather than leaving a path it could not pin down writable.
+- The server keeps each read-only directory open while it runs, so the volume it is on cannot be unmounted until the server stops.
+- A path inside any read-only directory is refused, so a directory nested inside a read-only one is read-only too, even if it is also given as a writable directory.
+- The marking is fixed at startup and holds on both protocol eras. A 2025-era client's Roots can replace the allowed directories (see Method 2), but Roots say nothing about writing, so they never lift it: a write into a read-only directory is refused whichever directories are in force, with or without `--confine-roots`.
+- `list_allowed_directories` lists the read-only directories after the allowed ones, and the server logs them to stderr at startup.
+
+The option may appear anywhere among the arguments, and takes the next argument as its directory, whatever it is. `--` ends the options, so after it `--read-only-dir` is a directory name. With `--read-only` as well, every write tool is withheld anyway. For defence in depth, make the protected directories read-only at the operating-system level as well, with file permissions or, with Docker, a bind mount's `ro` flag.
 
 ### Method 2: MCP Roots (Deprecated, 2025-era clients only)
+
 A client that connects with a 2025-era protocol version (the `initialize` handshake) and supports [Roots](https://modelcontextprotocol.io/docs/learn/client-concepts#roots) can dynamically update the Allowed directories.
 
 Roots notified by Client to Server, completely replace any server-side Allowed directories when provided.
 
 #### Confining Roots to the command-line directories
+
 To keep a client's Roots inside the directories you gave on the command line, add `--confine-roots`:
+
 ```bash
 mcp-server-filesystem --confine-roots /path/to/dir1 /path/to/dir2
 ```
@@ -57,7 +86,7 @@ The client's Roots can then narrow the command-line directories but never replac
 
 This suits an operator who decides what may be shared (the command line) while letting a client say what it wants to work on (its Roots), and it keeps a client from discarding the command-line directories by advertising its working directory. Without command-line directories the flag has no effect, and the server warns at startup. Without the flag, Roots replace the command-line directories as described above.
 
-A Root reached through a symlink is allowed in both its advertised form and its resolved form, as a command-line directory is: a Root of `file:///tmp/project` on macOS allows `/tmp/project` and `/private/tmp/project`. Every requested path is still resolved and checked against the resolved directories, so a symlink inside a Root that points outside it is refused.
+A Root reached through a symlink is allowed in both its advertised form and its resolved form, as a command-line directory is: a Root of `file:///tmp/project` on macOS allows `/tmp/project` and `/private/tmp/project`. Every requested path is still resolved and checked against the resolved directories, so a symlink inside a Root that points outside it is refused. A path refused for leaving the allowed directories, directly or through a symlink, is answered with `Access denied - path outside allowed directories: <path> not in <directories>`, naming the path as it was requested, never where it leads.
 
 **Important**: If server starts without command-line arguments AND a 2025-era client doesn't support roots protocol, the server fails at initialization: it logs the reason to stderr, closes the connection and exits with status 1. A client that supports roots but provides none (or none that are valid) keeps the connection, with no allowed directories until it sends `roots/list_changed` with valid roots.
 
@@ -75,7 +104,6 @@ The server's directory access control follows this flow:
    - The client's first message picks the protocol era of the connection
    - A **2026-07-28** client sends `server/discover` (or any request carrying the per-request `_meta` envelope): the server uses the command-line directories, and steps 3 and 4 do not apply
    - A **2025-era** client sends `initialize` with its capabilities, and the server checks whether it supports roots (`capabilities.roots`)
-   
 3. **Roots Protocol Handling** (2025-era clients that support roots)
    - **On initialization**: Server requests roots from client via `roots/list`
    - Client responds with its configured roots
@@ -99,66 +127,6 @@ The server's directory access control follows this flow:
      Effective allowed directories (from the client's Roots, which replaced the command-line directories):
        /Users/username/project
      ```
+   - A path that leaves the allowed directories, directly or through a symlink, is refused with `Access denied - path outside allowed directories: <path> not in <directories>`. The message names the path as it was requested, never a symlink's target. A dangling symlink whose target is inside the allowed directories is reported as `Broken symlink: <path> points to a target that does not exist`
    - Server requires at least ONE allowed directory to operate
-
-**Note**: The server will only allow operations within directories specified either via `args` or, for a 2025-era client, via Roots.
-
-
-
-## API
-
-### Resources
-
-Files inside the allowed directories are also [resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources), so a client application can read one with `resources/read` and decide itself what to do with it (attach it to the model's context, show it to the user), rather than relaying it through a tool result.
-
-- **Resource template** `file://{+path}` (name `file`)
-  - Read any file by its absolute `file://` URI, for example `file:///home/user/project/README.md`. A path with spaces or other reserved characters is percent-encoded, as in any `file://` URL.
-  - Text files are returned as `text`, with a MIME type from the extension (`text/plain` for an unknown extension whose bytes are UTF-8). Images, audio, PDFs and other binary files are returned as a base64 `blob` with their MIME type (`application/octet-stream` when unknown).
-  - Confined exactly as the tools are: a URI outside the allowed directories, or a symlink whose target is outside them, is refused with an `Access denied` error (`-32602`). A missing file is "resource not found" (`-32602` with the URI in the error data), and a directory is not a resource.
-  - `resources/list` returns nothing: the server never enumerates the disk. Find files with `list_directory`, `directory_tree` or `search_files`, then read them by URI.
-  - Results carry a cache hint of `ttlMs: 0`, `cacheScope: "private"` (2026-07-28), since a file can change at any time.
-
-### Tools
-
-- **read_text_file**
-  - Read complete contents of a file as text
-  - Inputs:
-    - `path` (string)
-    - `head` (non-negative integer, optional): First N lines; `0` returns no lines
-    - `tail` (non-negative integer, optional): Last N lines; `0` returns no lines
-  - Always treats the file as UTF-8 text regardless of extension
-  - Cannot specify both `head` and `tail` simultaneously
-
-- **read_media_file**
-  - Read a file and return it as a base64-encoded content block with its MIME type
-  - Inputs:
-    - `path` (string)
-  - Streams the file and returns base64 data with the corresponding MIME type. Image and
-    audio files are returned as `image`/`audio` content; any other file type is returned as
-    an embedded `resource` (a valid MCP content block for arbitrary binary data)
-
-- **read_multiple_files**
-  - Read multiple files simultaneously
-  - Input: `paths` (string[])
-  - Failed reads won't stop the entire operation
-
-- **write_file**
-  - Create new file or overwrite existing (exercise caution with this)
-  - Inputs:
-    - `path` (string): File location
-    - `content` (string): File content
-  - An existing file is overwritten in place, so it keeps its inode, creation
-    time, hard links and permissions (`edit_file` writes the same way). The
-    overwrite is not crash-atomic: a crash mid-write can leave the file partly
-    written. A read-only file is refused rather than replaced
-  - Allowed-directory checks are path-based: they check the name you pass,
-    not every name the file has. A hard link is a real name of the same file,
-    so when a file inside an allowed directory is also hard-linked from
-    somewhere else (pnpm, for example, hard-links package files into
-    `node_modules` from its store), overwriting or editing it changes the
-    content at every name, inside the allowed directories or not.
-    `get_file_info` reports a file's `hardLinks` count; more than 1 means
-    the file has other names
-
-- **append_file**
-  - Append text
+   - A path is checked and then used, so on macOS and Linux each write, each read of a file's content or metadata, 

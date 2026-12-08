@@ -48,6 +48,14 @@ Install using the [`npx skills`](https://skills.sh) CLI:
 npx skills add https://github.com/cloudflare/skills
 ```
 
+### GitHub CLI
+
+Install using [`gh skill`](https://cli.github.com/manual/gh_skill) from the GitHub CLI:
+
+```
+gh skill install cloudflare/skills
+```
+
 ### Clone / Copy
 
 Clone this repo and copy the skill folders into the appropriate directory for your agent:
@@ -70,6 +78,8 @@ Skills are contextual and auto-loaded based on your conversation. When a request
 | basin | Building analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL; includes the Data Platform rebrand |
 | k2 | Building durable K2 Streams with HTTP or Worker producers and subscription consumers |
 | frameworks-on-cloudflare | Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, and SPAs on Workers; routes to each framework's Workers guide and agent guidance |
+| flagship | Feature flags with Flagship: the Workers binding, OpenFeature SDKs, targeting rules, percentage rollouts, and local flag stores |
+| artifacts | Git-compatible versioned storage: the Workers binding, repo-scoped tokens, and pushing commits from a Worker |
 | nextjs-on-cloudflare | Next.js on Workers with vinext; routes to vinext's upstream skills and docs |
 | agents-sdk | Building stateful AI agents with state, scheduling, RPC, MCP servers, email, and streaming chat |
 | durable-objects | Stateful coordination (chat rooms, games, booking), RPC, SQLite, alarms, WebSockets |

@@ -1,6 +1,6 @@
 # CodeRabbit Skills and Plugins
 
-![Version](https://img.shields.io/badge/version-1.2.0--unreleased-blue)
+[![Standalone release](https://img.shields.io/badge/standalone-1.2.2-blue)](https://github.com/coderabbitai/skills/releases/tag/v1.2.2)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agents](https://img.shields.io/badge/works_with-35%2B_agents-brightgreen)](#supported-agents)
 
@@ -12,11 +12,43 @@ CodeRabbit detects bugs, security issues, and quality risks before you merge.
 
 ## Quickstart
 
-Install the CodeRabbit CLI via the [CLI docs](https://docs.coderabbit.ai/cli),
-then tell your agent: **“Review my code.”** The review command starts the
-authentication flow when needed.
+**Antigravity 1.4.1 candidate:** [install the local source candidate](#antigravity-cli-plugin),
+then ask **“Set up CodeRabbit”** to connect remote tools and
+check local review readiness with the native `coderabbit-config` skill.
+Authenticate the hosted connection through Antigravity's CodeRabbit account
+settings, then ask **“Check my CodeRabbit connection and selected organization.”**
+See the [Antigravity setup guide](.antigravity-plugin/README.md).
+
+**Claude source package (1.4.0):** run `/coderabbit-config` for the same two
+readiness checks. See the [Claude MCP setup guide](docs/mcp.md). For a published
+marketplace copy, follow its [integration guide](https://docs.coderabbit.ai/cli/claude-code-integration).
+
+Both packages connect remote tools through MCP and use the standalone
+CodeRabbit CLI for local reviews. **MCP and CLI sign-ins are separate.** Reuse
+an existing CLI installation and login, then ask **“Review my uncommitted
+changes. Review only; do not edit.”** Antigravity, Claude and Codex show local
+findings in chat. On a local host with a compatible CLI, ask **“Set up inline
+CodeRabbit review cards.”** Setup can register the CLI as a local stdio server.
+In a session that confirms Apps for this connection, the agent passes only the
+finished review's card ID to the local presenter. There is no automatic review hook;
+local reviews do not reserve MCP reviews or pass review handoffs through shell
+commands. A hosted connector alone cannot collect local files.
+
+The Antigravity connection is in `mcp_config.json`; Claude's is in its own
+manifest. Other host packages retain their documented workflows. See
+[distribution status](DISTRIBUTION_CHANNELS.md) for publication: source
+availability and matching version numbers do not establish marketplace parity.
+
+**EU accounts:** change the CodeRabbit MCP server URL from `https://mcp.coderabbit.ai/` to `https://mcp.eu.coderabbit.ai/` in your host's MCP settings. For a source-installed package, edit `mcpServers.coderabbit.url` in `.claude-plugin/plugin.json` (Claude) or `mcpServers.coderabbit.serverUrl` in `mcp_config.json` (Antigravity). Reconnect through the host's browser sign-in; US connections do not transfer to EU. Local CLI login remains separate: `coderabbit auth login --region eu`.
+
+**Released CLI integration:** install the CodeRabbit CLI via the [CLI docs](https://docs.coderabbit.ai/cli),
+then tell your agent: **“Review my code.”** If sign-in is needed, the agent
+hands off the CLI's browser login to you.
 
 ## Installation
+
+The standalone integration paths below remain available. Native MCP package
+availability follows each host's release and marketplace process.
 
 ### 1. Install the CodeRabbit CLI
 
@@ -45,6 +77,33 @@ Installation options for the skills installer:
 | `-s, --skill`  | Install particular skills by name                |
 | `--all`        | Install all skills to all agents without prompts |
 
+#### OpenCode V2 skills and MCP
+
+The [OpenCode source candidate](docs/opencode.md) loads the four shared skills
+directly from this repository's HTTP catalog and connects the hosted MCP through
+OpenCode's native OAuth. Choose the US or EU configuration in that guide.
+The `main` catalog URL becomes available after the source change is merged;
+this is not an OpenCode marketplace listing.
+
+#### Kiro hosted MCP
+
+Add CodeRabbit's hosted connection to Kiro, then complete its browser sign-in:
+
+[![Add CodeRabbit to Kiro (US)](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=CodeRabbit&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.coderabbit.ai%2F%22%2C%22oauthScopes%22%3A%5B%22connection%22%2C%22account%3Aread%22%2C%22usage%3Aread%22%2C%22pull_requests%3Aread%22%2C%22review%22%2C%22repositories%3Aread%22%2C%22security%3Aread%22%2C%22security%3Awrite%22%2C%22automations%3Awrite%22%2C%22knowledge%3Awrite%22%5D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) · [![Add CodeRabbit to Kiro (EU)](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=CodeRabbit%20EU&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.eu.coderabbit.ai%2F%22%2C%22oauthScopes%22%3A%5B%22connection%22%2C%22account%3Aread%22%2C%22usage%3Aread%22%2C%22pull_requests%3Aread%22%2C%22review%22%2C%22repositories%3Aread%22%2C%22security%3Aread%22%2C%22security%3Awrite%22%2C%22automations%3Awrite%22%2C%22knowledge%3Awrite%22%5D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+These links request the same OAuth scopes as the canonical Claude plugin,
+including the required `connection` scope. Choose the US or EU endpoint for
+your organization and review the requested permissions before connecting.
+The scopes permit actions that may consume usage; no tools are auto-approved.
+This setup targets Kiro IDE and CLI; Web, Mobile, Crew and MCP Apps rendering
+are not qualified by this configuration.
+
+The hosted connection uses your connected repository data. Install the shared
+skills using the skills installer above; local CLI reviews require separate CLI
+installation and authentication. See the [MCP guide](docs/mcp.md),
+[Privacy Policy](https://www.coderabbit.ai/privacy-policy), and
+[support](mailto:support@coderabbit.ai).
+
 #### Claude Plugin
 
 In Claude Code, install the plugin from the official marketplace:
@@ -54,13 +113,14 @@ In Claude Code, install the plugin from the official marketplace:
 /plugin install coderabbit@claude-plugins-official
 ```
 
-A listing in the Claude directory is in review. Once it's published, you'll
-also be able to add CodeRabbit from **Customize > Plugins > Discover** in
+CodeRabbit is also listed in the Claude directory. Add it from
+**Customize > Plugins > Discover** in
 claude.ai or the Claude desktop app, and it will sync to Claude Code sessions
 where you're signed in with the same claude.ai account. If you install from
 both places, Claude Code loads the marketplace copy.
 
-For the full setup flow, see the
+For the MCP candidate from this source, use `/coderabbit-config` and the
+[MCP setup guide](docs/mcp.md). Published marketplace copies may still use the
 [Claude Code integration guide](https://docs.coderabbit.ai/cli/claude-code-integration).
 
 #### Cursor Plugin
@@ -77,34 +137,53 @@ After publication, Cursor marketplace installs use:
 For the current recommended setup, see the
 [Cursor integration guide](https://docs.coderabbit.ai/cli/cursor-integration).
 
-#### Gemini CLI Extension (pre-release)
+#### Gemini CLI Extension
 
-Until `v1.2.0` is published as the Latest release, Gemini CLI users can install
-the native extension from `main`:
+Gemini CLI users can install the native extension from the published
+[standalone `v1.2.2` tag](https://github.com/coderabbitai/skills/releases/tag/v1.2.2):
 
 ```bash
-gemini extensions install https://github.com/coderabbitai/skills --ref main
+gemini extensions install https://github.com/coderabbitai/skills --ref v1.2.2
 gemini extensions list
 ```
 
-After `v1.2.0` is published, the `--ref main` option can be omitted.
+For this published tag, use `/skills list`, then ask “Use code-review to review
+my changes.” It retains the earlier names and command wrappers.
+
+To test this source candidate, install from a local checkout of this branch:
+
+```bash
+gemini extensions uninstall coderabbit
+gemini extensions install /absolute/path/to/skills
+```
 
 The repository-root [`gemini-extension.json`](gemini-extension.json) packages
-the portable skills, `/coderabbit:review` command, and both subagents.
+the four portable skills and four matching delegates in the source candidate.
+Gemini discovers the extension's `skills/` and `agents/` directories natively;
+there are no packaged command wrappers. Use `/skills list` to inspect the skills,
+then ask for a task or name a skill, for example “Use coderabbit-review to review
+my changes.” See [Gemini skill activation](https://geminicli.com/docs/cli/skills/).
 This native extension is separate from the generic skills-installer path above.
 
 #### Antigravity CLI Plugin
 
-Antigravity CLI users can install the native plugin directly from this
-repository:
+Install the published plugin from **Customizations > Marketplace > CodeRabbit**
+in Antigravity, or use `agy plugin install coderabbit` in the CLI.
+To test the source candidate directly from this repository:
 
 ```bash
-agy plugin install https://github.com/coderabbitai/skills
+agy plugin install /absolute/path/to/skills
 agy plugin list
 ```
 
-The repository-root [`plugin.json`](plugin.json) manifest packages the skills,
-review command, and both subagents for Antigravity CLI's plugin discovery.
+The source candidate includes hosted MCP with native OAuth discovery through
+[`mcp_config.json`](mcp_config.json), four shared skills and four matching agents.
+Ask “Set up CodeRabbit” to use `coderabbit-config` and
+check connection and review readiness. Local reviews
+still require the separately installed and authenticated CodeRabbit CLI.
+See the [Antigravity setup guide](.antigravity-plugin/README.md).
+Google's weekly crawler publishes versioned updates from `main`; source
+readiness does not establish the version currently served by the Marketplace.
 
 #### Codex App
 
@@ -112,8 +191,9 @@ Codex users can install the official CodeRabbit plugin by following the
 [Codex app integration guide](https://docs.coderabbit.ai/cli/codex-integration#codex-app).
 
 Native Codex metadata in [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json)
-references the existing `skills/` directory. Marketplace publication remains a
-separate step; this source change does not update the live listing.
+loads the shared skills. To use Deep Scan findings in the source plugin,
+[connect CodeRabbit MCP in Codex](docs/mcp.md#coderabbit-secure).
+Marketplace publication is a separate step.
 
 For an at-a-glance inventory of active and repo-packaged distribution paths, see
 [DISTRIBUTION_CHANNELS.md](DISTRIBUTION_CHANNELS.md).
@@ -123,13 +203,15 @@ For an at-a-glance inventory of active and repo-packaged distribution paths, see
 | Path | Purpose |
 | --- | --- |
 | `skills/` | Portable CodeRabbit skills for agents that support `SKILL.md`. |
-| `.claude-plugin/` | Claude Code plugin marketplace metadata. |
-| `commands/` | Native review commands for Gemini CLI and Antigravity CLI. |
-| `agents/` | `code-reviewer` and `autofix` subagents shipped to Claude Code, Gemini CLI, and Antigravity CLI. |
+| `.claude-plugin/` | Native Claude manifest with its remote MCP connection; no review hook. |
+| `agents/` | Four thin delegates using their matching canonical skills: Review, Autofix, Config and Secure. |
 | `.cursor-plugin/` | Cursor marketplace metadata. |
 | `.codex-plugin/` | Codex metadata referencing the shared skills. |
 | `gemini-extension.json` | Gemini CLI extension manifest. |
 | `plugin.json` | Antigravity CLI plugin manifest. |
+| `mcp_config.json` | Antigravity's hosted MCP connection with native OAuth discovery. |
+| `.antigravity-plugin/README.md` | Antigravity Marketplace overview and setup guidance. |
+| `skills/coderabbit-config/` | Connection, local readiness, presenter setup, and repository configuration. |
 | `assets/` | Shared marketplace and brand assets. |
 | `DISTRIBUTION_CHANNELS.md` | Maintainer inventory of live, packaged, and in-development channels. |
 
@@ -146,7 +228,7 @@ Review my PR
 Review the directory at ../my-service
 ```
 
-The agent will automatically:
+For standalone installs, the agent will automatically:
 
 1. Check if CodeRabbit CLI is installed
 2. Run the review on your changes
@@ -162,118 +244,4 @@ tree.
 CodeRabbit supports 35+ coding agents.
 
 | Agent              | Project Path           | Global Path                            |
-| ------------------ | ---------------------- | -------------------------------------- |
-| Amp, Kimi Code CLI | `.agents/skills/`      | `~/.config/agents/skills/`             |
-| Antigravity CLI    | `.agents/skills/`      | `~/.gemini/config/skills/`              |
-| Claude Code        | `.claude/skills/`      | `~/.claude/skills/`                    |
-| Cline              | `.cline/skills/`       | `~/.cline/skills/`                     |
-| CodeBuddy          | `.codebuddy/skills/`   | `~/.codebuddy/skills/`                 |
-| Codex              | `.codex/skills/`       | `~/.codex/skills/`                     |
-| Command Code       | `.commandcode/skills/` | `~/.commandcode/skills/`               |
-| Continue           | `.continue/skills/`    | `~/.continue/skills/`                  |
-| Crush              | `.crush/skills/`       | `~/.config/crush/skills/`              |
-| Cursor             | `.cursor/skills/`      | `~/.cursor/skills/`                    |
-| Droid              | `.factory/skills/`     | `~/.factory/skills/`                   |
-| Gemini CLI         | `.gemini/skills/`      | `~/.gemini/skills/`                    |
-| GitHub Copilot     | `.github/skills/`      | `~/.copilot/skills/`                   |
-| Goose              | `.goose/skills/`       | `~/.config/goose/skills/`              |
-| Junie              | `.junie/skills/`       | `~/.junie/skills/`                     |
-| Kilo Code          | `.kilocode/skills/`    | `~/.kilocode/skills/`                  |
-| Kiro CLI           | `.kiro/skills/`        | `~/.kiro/skills/`                      |
-| Kode               | `.kode/skills/`        | `~/.kode/skills/`                      |
-| MCPJam             | `.mcpjam/skills/`      | `~/.mcpjam/skills/`                    |
-| Moltbot            | `skills/`              | `~/.moltbot/skills/`                   |
-| Mux                | `.mux/skills/`         | `~/.mux/skills/`                       |
-| Neovate            | `.neovate/skills/`     | `~/.neovate/skills/`                   |
-| OpenClaude IDE     | `.openclaude/skills/`  | `~/.openclaude/skills/`                |
-| OpenCode           | `.opencode/skills/`    | `~/.config/opencode/skills/`           |
-| OpenHands          | `.openhands/skills/`   | `~/.openhands/skills/`                 |
-| Pi                 | `.pi/skills/`          | `~/.pi/agent/skills/`                  |
-| Pochi              | `.pochi/skills/`       | `~/.pochi/skills/`                     |
-| Qoder              | `.qoder/skills/`       | `~/.qoder/skills/`                     |
-| Qwen Code          | `.qwen/skills/`        | `~/.qwen/skills/`                      |
-| Replit             | `.agent/skills/`       | N/A (project-only)                     |
-| Roo Code           | `.roo/skills/`         | `~/.roo/skills/`                       |
-| Trae               | `.trae/skills/`        | `~/.trae/skills/`                      |
-| Trae CN            | `.trae/skills/`        | `~/.trae-cn/skills/`                   |
-| Windsurf           | `.windsurf/skills/`    | `~/.codeium/windsurf/skills/`          |
-| Zencoder           | `.zencoder/skills/`    | `~/.zencoder/skills/`                  |
-
-## Available Skills
-
-### [code-review](skills/code-review/SKILL.md)
-
-AI-powered code review that finds bugs, security issues, and suggests improvements using CodeRabbit.
-
-**Use when:**
-
-- You want to review code changes before committing or merging
-- Checking for bugs, security vulnerabilities, or anti-patterns
-- Getting PR feedback or suggestions for improvements
-- Running automated code quality checks
-
-**Categories covered:** Bug detection, security analysis, code quality, performance issues, best practices
-
-**Triggers:** "review my code", "check for bugs", "security review", "PR feedback", "run coderabbit"
-
-**Capabilities:**
-
-- Analyzes code changes for bugs, security issues, and anti-patterns
-- Preserves finding severities (critical, major, minor, trivial, info, none)
-- Supports autonomous fix-review cycles
-- Reviews tracked changes by default, with committed and uncommitted scopes
-- Supports directory-scoped reviews through CodeRabbit CLI `--dir <path>`
-
-### [autofix](skills/autofix/SKILL.md)
-
-Safe fix workflow for unresolved CodeRabbit GitHub PR review threads, with per-issue review and approval.
-
-**Use when:**
-
-- You already have an open GitHub PR reviewed by CodeRabbit
-- You want to apply suggested fixes from unresolved current CodeRabbit review threads
-- You want guided fixes with explicit approval for each change
-
-**Categories covered:** Review-thread extraction, issue prioritization, guarded fixes, consolidated commit and PR summary
-
-**Triggers:** "coderabbit autofix", "fix coderabbit", "cr fix"
-
-**Capabilities:**
-
-- Fetches unresolved current CodeRabbit review threads for the current PR
-- Parses and prioritizes issues by severity
-- Applies fixes only after validating the issue and getting approval
-- Produces a single consolidated commit and posts a PR summary comment
-
-## Plugin Components
-
-### Claude Code
-
-- Skills: `code-review` and `autofix`. Run them as `/coderabbit:code-review`
-  and `/coderabbit:autofix`, or ask in plain language, such as "review my
-  changes" or "fix the CodeRabbit comments on this PR".
-- Subagents: `code-reviewer` runs a CodeRabbit review in its own context, and
-  `autofix` collects and checks unresolved CodeRabbit review threads
-  and returns a fix plan without editing anything. Mention them as
-  `@agent-coderabbit:code-reviewer` and `@agent-coderabbit:autofix`.
-- Manifest: `.claude-plugin/plugin.json`
-
-The Claude plugin has no slash commands of its own. In Claude, use
-`/coderabbit:code-review` instead of the earlier
-`/coderabbit:coderabbit-review`.
-
-The plugin runs reviews through the locally installed CodeRabbit CLI, so it
-needs a shell on a machine where the CLI is installed and logged in. Claude Code
-has full support. Cowork and Claude chat on the web, desktop, and mobile can
-load the skills, but a review runs only where the CodeRabbit CLI is available,
-and chat doesn't run subagents.
-
-### Cursor
-
-- Marketplace manifest: `.cursor-plugin/plugin.json`
-- Skills source: `skills/`
-
-### Antigravity CLI
-
-For sandboxed CLI sessions that cannot find or execute an installed CodeRabbit
-CLI, follow the [scoped executa
+| --------------

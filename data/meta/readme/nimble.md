@@ -10,7 +10,7 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-1.9.0-green)](https://github.com/Nimbleway/agent-skills)
+[![Version](https://img.shields.io/badge/version-1.11.0-green)](https://github.com/Nimbleway/agent-skills)
 [![GitHub stars](https://img.shields.io/github/stars/Nimbleway/agent-skills?style=flat)](https://github.com/Nimbleway/agent-skills/stargazers)
 
 </div>
@@ -31,6 +31,8 @@ Unlock the web for your AI agents: search, scrape, extract structured data, and 
 | -------- | ------ | ------------ |
 | **Business Research** | [competitor-intel](skills/competitor-intel/) · [company-deep-dive](skills/company-deep-dive/) · [market-finder](skills/market-finder/) | Competitor monitoring, 360° company research, and market discovery. Find all businesses of a given type in any geography with multi-source verification |
 | **Marketing** | [competitor-positioning](skills/competitor-positioning/) · [brand-mention-monitor](skills/brand-mention-monitor/) · [launch-monitor](skills/launch-monitor/) | Track how competitors position themselves: messaging shifts, pricing changes, content gaps, battlecard inputs |
+| **Web Research Kit for GTM** | [onboard-your-gtm-agent](skills/onboard-your-gtm-agent/) · [account-fast-search](skills/account-fast-search/) · [account-deep-research](skills/account-deep-research/) · [account-lists-and-enrichment](skills/account-lists-and-enrichment/) · [people-research](skills/people-research/) · [gtm-data-at-scale](skills/gtm-data-at-scale/) | Fast cited lookups, deep account and people research with bundled Web Search Agent specs, ICP lists and CRM enrichment, and GTM datasets at scale with Extract Templates. Formerly the `nimble-for-gtm-research` repo |
+| **Web Research Kit for Hedge Funds** | [onboard-your-agent](skills/onboard-your-agent/) · [company-fast-search](skills/company-fast-search/) · [company-deep-research](skills/company-deep-research/) · [filings-media-pdfs](skills/filings-media-pdfs/) · [alt-data-at-scale](skills/alt-data-at-scale/) | Company research for hedge fund and investment teams: fast cited lookups, deep research with 13 bundled hf-* agent specs, filings and PDF parsing, and alternative data at scale. Formerly the `nimble-for-company-investment-research` repo |
 | **SEO** | [seo-intel](skills/seo-intel/) | All-in-one SEO intelligence: keyword research, rank tracking, technical site audits with JS rendering, content gap analysis, competitor on-page teardowns, AI visibility across 5 platforms, and GitHub repo SEO. Single entry point with intent-based routing |
 | **Productivity** | [meeting-prep](skills/meeting-prep/) · [local-places](skills/local-places/) | Walk into any meeting fully briefed: attendee backgrounds, company context, talking points, relationship mapping. Discover and score local businesses in any neighborhood with interactive maps |
 | **Healthcare** | [healthcare-providers-extract](skills/healthcare-providers-extract/) · [enrich](skills/healthcare-providers-enrich/) · [verify](skills/healthcare-providers-verify/) | Extract structured practitioner data from practice websites, enrich provider lists with missing fields, and verify credentials against the NPI registry |
@@ -91,9 +93,9 @@ nimble search --query "AI agent frameworks" --max-results 10
 { "env": { "NIMBLE_API_KEY": "your-api-key-here" } }
 ```
 
-**Claude plugin details.** The plugin's `.mcp.json` auto-registers as a Connector pointing at the Nimble MCP server over native HTTP with OAuth, so there's no API key header to manage. On first use, run `/mcp` and authenticate `nimble` in your browser.
+**Claude plugin details.** The plugin's `.mcp.json` auto-registers as a Connector pointing at the Nimble MCP server over native HTTP with OAuth, so there's no API key header to manage. Search and Extract work right after install, without signing in; sign in for free for every other tool. Signed in before? Run `/mcp`, select `plugin:nimble:nimble`, choose Authenticate. In Codex, run `codex mcp login nimble`.
 
-In claude.ai / Cowork the connector appears under `Customize → Connectors` as **Nimble**. Click **Connect** and complete the browser login to activate it (you can create a Nimble account inline if you don't have one).
+In claude.ai / Cowork the plugin's server offers no sign-in before the daily free limit. To use Agents, Extract Templates, Map or Crawl there, add the Nimble connector at `https://mcp.nimbleway.com/mcp` under `Customize → Connectors`, click **Connect** and complete the browser login (you can create a Nimble account inline if you don't have one).
 
 **Cursor from a clone.** Clone the repo and open it in Cursor. The plugin system auto-discovers skills from `.cursor-plugin/plugin.json`.
 
@@ -164,30 +166,4 @@ this repository's root `mcp.json`.
 `mcp.json` and `.mcp.json` describe the same endpoint in different vocabularies, and no single
 file satisfies every consumer:
 
-| Consumer | Transport declared as |
-| -------- | --------------------- |
-| Root `mcp.json` (Agent Plugins) | `"type": "streamable-http"` |
-| `.mcp.json` (Claude Code) | `"type": "http"` |
-| Codex | no `type` key; HTTP is inferred from `url` |
-
-The portable schema sets `additionalProperties: false` at the root and on every server, so there
-is no room to carry a second vocabulary in one file. `.mcp.json` is the file Claude Code
-auto-registers as a Connector, so the two are kept separate deliberately rather than merged.
-`python3 scripts/check-plugin-manifests.py` validates both.
-
-Every skill directory is an immediate child of `skills/`, with its vertical recorded as
-`metadata.category` in the frontmatter. Reference documents inside a skill's `references/`
-directory are named `reference.md`, never `SKILL.md`, which would register them as skills on
-platforms that discover recursively. `bash scripts/check-plugin-structure.sh` enforces both
-rules, and `python3 scripts/check-plugin-manifests.py` validates the per-platform manifests.
-
-Grok Build is the one platform whose MCP server is declared inline in its manifest rather than by
-a path to `.mcp.json`. That keeps `.mcp.json` identical for Claude Code, whose plugin install
-auto-registers it as a Connector over native HTTP with OAuth. CI asserts the two declarations
-never drift apart.
-
-### CLI Commands
-
-| Command | Description |
-| ------- | ----------- |
-| `nimble search --query "<q
+| Consumer | Transport declared as

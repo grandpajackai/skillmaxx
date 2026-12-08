@@ -85,8 +85,8 @@ For the latest version, check the [releases page][releases].
 <summary id="antigravity">Antigravity</summary>
 
 You can use either of these two agents for Antigravity:
-- [Antigravity CLI](https://github.com/google-gemini/gemini-cli) version **v0.2.5** or higher
-- [Antigravity 2.0](https://antigravity.google/product/antigravity-2) version **v0.2.5** or higher.
+- [Antigravity CLI](https://github.com/google-gemini/gemini-cli) version **v0.3.0** or higher
+- [Antigravity 2.0](https://antigravity.google/product/antigravity-2) version **v0.3.0** or higher.
 
 <blockquote>
 💡 <strong>Tip — Migrating from Gemini CLI?</strong><br>
@@ -276,7 +276,7 @@ The hand-authored skills in `skills/` are unaffected and still ship with the plu
 ## Additional Extensions
 
 Find additional extensions to support your entire software development lifecycle at https://github.com/gemini-cli-extensions, including:
-* [BigQuery Conversational Analytics](https://github.com/gemini-cli-extensions/bigquery-conversational-analytics)
+* [BigQuery Conversational Analytics](https://github.com/GoogleCloudPlatform/bigquery-conversational-analytics-plugin)
 * and more!
 
 ## Troubleshooting
@@ -288,4 +288,4 @@ Common issues:
 * **"failed to find default credentials: google: could not find default credentials."**: Ensure [Application Default Credentials](https://cloud.google.com/docs/authentication/external/set-up-adc) are available in your environment. See [Set up Application Default Credentials](https://cloud.google.com/docs/authentication/external/set-up-adc) for more information.
 * **"✖ Error during discovery for server: MCP error -32000: Connection closed"**: The database connection has not been established. Ensure your configuration is set via environment variables.
 * **"✖ MCP ERROR: Error: spawn /Users/USER/.gemini/extensions/bigquery-data-analytics/toolbox ENOENT"**: The Toolbox binary did not download correctly. Ensure you are using Gemini CLI v0.6.0+.
-* **"cannot execut
+* **"cannot e
