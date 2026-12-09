@@ -16,8 +16,27 @@ plugins remain owned by their host.
 |---|---:|---|
 | `qodo` | Yes | setup, codebase wisdom, local review, PR review resolver |
 | `qodo-standards` | No | rules discovery and standards administration |
+| `qodo-agent-session-review` | No | interactive PR/work-package review, local notes/marks, refresh/resume and export |
+| `qodo-plan-review` | No | plan review before implementation, with a verdict recorded on each concern |
 
-Qodo Standards stays a separate opt-in package. Updating the core package never installs it.
+Qodo Standards, Agent Session Review and Plan Review are separate opt-in packages. Updating core never installs any of them.
+Agent Session Review requires Python 3.9+ and Qodo CLI2+, keeps state outside installed resources, and does
+not publish provider comments or finding dispositions. Its runtime retains Qodo commercial terms;
+core and Standards retain their MIT metadata.
+
+Agent Session Review's engine, UI and behavior tests are maintained in this repository. Change the
+component and its tests in one PR; see [component maintenance](skills/qodo-agent-session-review/references/packaging.md#maintaining-and-testing).
+No separate Agent Session Review checkout or runtime-pin update is required.
+
+Agent Session Review is an optional beta, excluded from defaults and marketplace indexes.
+With Qodo CLI 2.3.0 or newer, install it explicitly with
+`qodo skills install qodo-agent-session-review`. The CLI selects the verified public or private
+source and maintains the full package under existing update preferences. For native/portable installation, see its
+[package and host guidance](skills/qodo-agent-session-review/references/packaging.md#install-scope-and-current-managed-compatibility).
+
+Plan Review is an optional package for a closed preview, excluded from defaults and marketplace
+indexes. Install it explicitly with `qodo skills install qodo-plan-review`. It needs a Qodo CLI
+release that has the `qodo plan-review` command and the Plan Review tools enabled for the workspace.
 
 ## Contribute a skill update
 
@@ -42,6 +61,9 @@ review. Until a curated listing is provider-visible, install the generated core 
 containing `antigravity-plugins/`; Qodo Standards remains a separate opt-in plugin. See
 [Antigravity installation and acceptance](docs/antigravity.md) for Marketplace status, CLI versus
 IDE setup, release availability, and the native smoke-test gate.
+
+For GitHub Copilot, see [Qodo for Copilot](docs/copilot.md) for CLI and VS Code installation
+from the Qodo marketplace once a release includes `copilot-plugins/`.
 
 For a compatible local agent without an official Qodo listing, use skills.sh. One command can
 target multiple agents:
@@ -143,3 +165,25 @@ npm test
 ```
 
 Do not edit generated provider packages by hand.
+
+
+## Optional repository catalog
+
+The Qodo CLI can install a named skill without adding it to default setup or a
+marketplace. It uses the verified stable public source or the catalog served by the
+recorded private deployment. Explicit installation enrolls that named skill in
+normal full-package automatic updates, respecting preferences, ownership and local
+edits. Direct `npx skills` installations retain their skills.sh update owner.
+
+The normal protected `v<version>` release publishes `qodo-repository-catalog.json`
+and its checksum from the same captured source as core. This additional data asset
+contains every skill resource and component term while preserving legacy bundles,
+CLI-managed bundles, default setup and provider listings. There is no separate
+catalog publication workflow. Private adoption requires the companion QAR consumer
+and normal sync/release/deployment; source merge alone changes no installed copy.
+Retries use the normal release workflow and its immutable asset checks.
+
+Unicode resource filenames and contents retain their path spelling. Canonical
+normalization, full Unicode case folding and Windows case checks reject collisions
+and reserved names. Pinned Unicode data and its notice are in
+`scripts/unicode-casefold.json`, matching the CLI and QAR consumers.

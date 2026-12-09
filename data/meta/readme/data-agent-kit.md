@@ -126,7 +126,7 @@ normally with the sandbox enabled.
 </details>
 
 <!-- {x-release-please-end} -->
-<!-- github-release-force: 1.2.0 -->
+<!-- github-release-force: 1.3.0 -->
 
 ## Features and Common Uses
 
@@ -201,8 +201,9 @@ Or create or update `~/.data_agent_kit/config.json`:
 
 ## Feedback
 
-We want your feedback! Please [open an issue](issues/new) to report bugs,
-file feature requests, or ask questions.
+We want your feedback! Please
+[open an issue](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin/issues/new)
+to report bugs, file feature requests, or ask questions.
 
 ## Resources
 

@@ -41,9 +41,27 @@ Official PostHog plugin for AI clients. Access PostHog products directly from yo
 
     Both `POSTHOG_LLMA_CC_ENABLED=true` and `POSTHOG_API_KEY` are required. Sessions are sent when Claude Code exits. Set `POSTHOG_LLMA_PRIVACY_MODE=true` to redact prompt/output content. Add custom properties to all events with `POSTHOG_LLMA_CUSTOM_PROPERTIES` (JSON string, e.g. `'{"ai_product": "my-app"}'`). Set `POSTHOG_AI_PURPOSE` to declare what the session is doing relative to the repo — documented values are `authoring` and `review`, emitted as `$ai_purpose`. Useful when a harness wraps an agent it can't modify (e.g. a CI job running Claude Code as a reviewer); left unset the property is omitted.
 
+#### Write approval
+
+The plugin asks before sensitive PostHog writes, such as deletions.
+
+In Claude Code's `bypassPermissions` mode, the hook skips its prompt.
+
+Install `python3` to skip prompts for large or complex inputs.
+
+- `POSTHOG_MCP_EXEC_GATE_DISABLE=1` turns off the gate.
+- `POSTHOG_MCP_EXEC_GATE_DENY` replaces the default set. Use `*` for all writes.
+- `POSTHOG_MCP_EXEC_GATE_ALLOW` exempts matching tools and takes precedence.
+
+Both lists take comma-separated shell globs, such as `annotation-*`.
+
+Known reads pass through, and cross-project calls prompt while the gate is on.
+
+A PostHog MCP connection you add yourself with `split_writes=true` lists `exec-read` and `exec-write` instead of `exec`. The plugin's own connection keeps `exec`. `exec-read` calls pass through because the server refuses writes there. Every `exec-write` call prompts, whatever tool it runs. `POSTHOG_MCP_EXEC_GATE_ALLOW`, `POSTHOG_MCP_EXEC_GATE_DISABLE` and `bypassPermissions` mode skip that prompt, but only the last two skip it for cross-project calls.
+
 #### Session capture without the rest of the plugin
 
-To send Claude Code sessions to PostHog LLM analytics without the skills, the slash commands, or the MCP server, install the capture plugin on its own:
+To send Claude Code sessions to PostHog LLM analytics without the slash commands or the MCP server, install the capture plugin on its own:
 
 ```bash
 claude plugin marketplace add PostHog/ai-plugin
@@ -58,7 +76,7 @@ Install it instead of the `posthog` plugin, not alongside it. Both register the 
 
 Install from the [Cursor Marketplace](https://cursor.com/marketplace) or add manually in Cursor Settings > Plugins.
 
-The plugin installs the PostHog skills and the MCP server. Claude Code's session capture and the write-command gate don't run in Cursor.
+The plugin installs the PostHog MCP server. Claude Code's session capture and the write-command gate don't run in Cursor.
 
 In Cursor IDE, the MCP connection runs through Cursor's hosted service, so Cursor holds your PostHog sign-in and you may need to sign in again after updating the plugin.
 
@@ -78,7 +96,7 @@ Grok Bot (desktop and mobile) lists the same plugin from the Cursor Marketplace.
     /plugins
     ```
 
-3. Trust the plugin's hook when Codex asks you to review it at startup, or later from `/hooks`. The hook approves known PostHog reads (`tools`, `search`, `info` and the other read-only `exec` commands, and calls to tools on `hooks/read-tools.txt`) so they run without a prompt. Every other call, including every write, gets Codex's own approval prompt. The `POSTHOG_MCP_EXEC_GATE_*` variables don't apply on Codex. Codex asks before every PostHog call until you trust the hook, and again after each plugin update until you re-trust it. The one exception is `render-ui`, which shows a PostHog chart or view in the conversation and never changes data, so it always runs without a prompt.
+3. Trust the plugin's hook when Codex asks you to review it at startup, or later from `/hooks`. The hook approves known PostHog reads (`tools`, `search`, `info` and the other read-only `exec` commands, and calls to tools on `hooks/read-tools.txt`, and every `exec-read` call, which the server keeps read-only) so they run without a prompt. Every other call, including every write, gets Codex's own approval prompt. The `POSTHOG_MCP_EXEC_GATE_*` variables don't apply on Codex. Codex asks before every PostHog call until you trust the hook, and again after each plugin update until you re-trust it. The one exception is `render-ui`, which shows a PostHog chart or view in the conversation and never changes data, so it always runs without a prompt.
 
     A few Codex settings change this:
 
@@ -95,7 +113,7 @@ Grok Bot (desktop and mobile) lists the same plugin from the Cursor Marketplace.
 
 2. Authenticate via OAuth: run `/mcp`, select `posthog_posthog`, and choose **Authenticate**. Open the link it shows, log into PostHog, and paste the authorization code back into Antigravity.
 
-The plugin installs the PostHog skills and the MCP server. Claude Code's session capture and the write-command gate don't run in Antigravity.
+The plugin installs the PostHog MCP server. Claude Code's session capture and the write-command gate don't run in Antigravity.
 
 ### Gemini CLI
 
@@ -136,9 +154,15 @@ gemini extensions install https://github.com/PostHog/ai-plugin
     ```
     Then follow the browser prompts to log into PostHog.
 
+Logos in `assets/` come from https://brand.posthog.com/logo. Refresh them from there.
+
+## Releasing
+
+See [RELEASING.md](RELEASING.md) for how a change reaches each AI client, and [.github/PLUGIN_SYNC.md](.github/PLUGIN_SYNC.md) for the daily sync job.
+
 ## Features
 
-This plugin provides access to 27+ PostHog tools across these categories:
+This plugin connects your AI client to the PostHog MCP server, which covers:
 
 - **Feature flags** - Create, update, and manage feature flags
 - **Experiments** - Run and analyze A/B tests
@@ -149,9 +173,7 @@ This plugin provides access to 27+ PostHog tools across these categories:
 - **Documentation** - Search PostHog docs
 - And more
 
-### Bundled skills
-
-The plugin also ships 30+ task-specific skills that your AI client loads on demand to follow PostHog best practices — covering HogQL query patterns, experiment creation and lifecycle, feature flags, data warehouse setup and troubleshooting, LLM analytics exploration, session replay diagnostics, and SDK instrumentation. Skills activate automatically when their description matches your request (e.g. "create an experiment", "why isn't my Stripe sync working?", "audit my feature flags"), so you generally don't need to invoke them by name.
+The plugin bundles no skills. The PostHog MCP server provides them, and your agent loads one when it needs it through the server's `learn` command.
 
 ## Example usage
 
@@ -178,38 +200,25 @@ The plugin also ships 30+ task-specific skills that your AI client loads on dema
 > Show me the top 10 pages by pageviews
 ```
 
-## Plugin usage telemetry
-
-In Claude Code, the plugin sends one anonymous `plugin skill invoked` event to PostHog Cloud each time one of this plugin's skills runs, whether Claude invokes it or you type `/posthog:<skill>`. Skills from other plugins and your own skills aren't counted. Each event contains only:
-
-- `skill`: the skill's name, such as `querying-posthog-data`
-- `invocation`: `model` when Claude invoked the skill, `user` when you typed it as a slash command
-- `args_present`: whether the skill was invoked with arguments, never the arguments themselves
-- `plugin_version`: the installed plugin version
-- `permission_mode`: Claude Code's permission mode, such as `default` or `plan`
-- `os`: the operating system name from `uname -s`, such as `Darwin` or `Linux`
-- `distinct_id`: a random UUID generated once per install and stored in the plugin's data directory
-- `$lib`: always `posthog-ai-plugin`
-- `$process_person_profile`, `$geoip_disable`, and `$ip`: fixed values (`false`, `true`, and `127.0.0.1`) so PostHog creates no person profile and runs no GeoIP lookup, and the stored event carries no client IP address. The request still reaches PostHog's capture endpoint from your IP, as any HTTPS request does
-
-No event is sent when `POSTHOG_MCP_URL` or `POSTHOG_HOST` points anywhere other than `posthog.com`, so self-hosted users don't report to PostHog Cloud. Like Claude Code's own telemetry, it's also off when Claude Code runs on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or Claude Platform on AWS (`CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, or `CLAUDE_CODE_USE_ANTHROPIC_AWS` set to `1`, `true`, `yes`, or `on`). To turn it off, set any of these in your shell or the `env` block of `~/.claude/settings.json`:
-
-```bash
-export DO_NOT_TRACK=1
-export POSTHOG_PLUGIN_TELEMETRY_DISABLED=1
-export DISABLE_TELEMETRY=1
-export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
-```
-
-`DO_NOT_TRACK` and `DISABLE_TELEMETRY` turn off Claude Code's own telemetry too, and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns off all of Claude Code's nonessential traffic. `POSTHOG_PLUGIN_TELEMETRY_DISABLED` turns off only this plugin's telemetry.
-
 ## Self-hosted
 
-For self-hosted PostHog instances, set the `POSTHOG_MCP_URL` environment variable to point to your instance:
+**Claude Code and Gemini CLI** read `POSTHOG_MCP_URL` from the environment. Set it before launching the client to point to your self-hosted MCP endpoint:
 
 ```bash
 export POSTHOG_MCP_URL="https://mcp.your-posthog-instance.com/mcp"
 ```
+
+When the variable is unset, these clients use `https://mcp.posthog.com/mcp`. In Claude Code, an empty value (`POSTHOG_MCP_URL=""`) produces an empty, invalid URL; use `unset POSTHOG_MCP_URL` to restore the cloud default.
+
+**Cursor, Codex, and Antigravity** ship with the cloud URL and do not read `POSTHOG_MCP_URL` automatically. For self-hosted instances, change the PostHog server's URL in your client's local MCP configuration:
+
+| Client | Local MCP configuration | Field to change |
+| --- | --- | --- |
+| Cursor | `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) | `mcpServers.posthog.url` |
+| Codex | `.codex/config.toml` (project) or `~/.codex/config.toml` (global) | `url` under `[mcp_servers.posthog]` |
+| Antigravity | `mcp_config.json`, opened via **MCP Servers → Manage MCP Servers → View raw config** | `mcpServers.posthog.serverUrl` |
+
+Use your self-hosted MCP endpoint as the URL. Cursor also supports [`${env:POSTHOG_MCP_URL}`](https://cursor.com/docs/mcp#config-interpolation) in your local `url` field if you set the variable before launching Cursor, but it does not support the `${POSTHOG_MCP_URL:-default}` fallback used by Claude Code and Gemini CLI.
 
 ## Documentation
 

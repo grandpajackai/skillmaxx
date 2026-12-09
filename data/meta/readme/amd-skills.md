@@ -33,7 +33,7 @@ Install AMD Skills with the [`skills` CLI](https://github.com/vercel-labs/skills
 npx skills add amd/skills
 ```
 
-This prompts you to pick a skill and an install destination. To install a specific skill into specific agents, pass `--skill` with one or more `--agent` flags (e.g. `cursor`, `claude-code`, `codex`):
+This prompts you to pick a skill and an install destination. To install a specific skill into specific agents, pass `--skill` with one or more `--agent` flags (for example, `cursor`, `claude-code`, or `codex`):
 
 ```bash
 npx skills add amd/skills --skill local-ai-use --agent claude-code
@@ -60,7 +60,9 @@ For hands-on, step-by-step guides that show a skill in action, see the [walkthro
 
 ## The catalog
 
-The initial catalog is organized into three focus areas, spanning the full stack from client to cloud. This catalog is expected to grow significantly as more skills land.
+The catalog is organized into three focus areas that span the full stack, from client to cloud. Expect it to grow as more skills land.
+
+The **Source** column shows where each skill is maintained. Most skills are federated: the product team maintains the skill in its own repository, and `amd/skills` vendors a copy. Skills marked *in-repo* are maintained directly in `amd/skills`.
 
 ### Client-native
 
@@ -73,46 +75,32 @@ Run and optimize on Ryzen AI.
 
 ### Cross-stack
 
-Cross-stack skills, from client to cloud.
+Work across AMD hardware, from client to cloud.
 
 | Skill | What it does | Source |
 | --- | --- | --- |
 | [`rocm-doctor`](https://github.com/amd/skills/blob/main/skills/rocm-doctor/SKILL.md) | Diagnose and fix common ROCm, HIP, PyTorch, and llama.cpp failures and misconfigurations on AMD GPUs. | [rocm-cli](https://github.com/ROCm/rocm-cli) |
+| [`moat-cuda-to-rocm`](https://github.com/amd/skills/blob/main/skills/moat-cuda-to-rocm/SKILL.md) | Add a ROCm/HIP backend to a CUDA project so it runs on AMD GPUs while the CUDA build keeps working side by side. | [moat](https://github.com/AMD-Ecosystem/moat) |
 | [`lemonade-router-builder`](https://github.com/amd/skills/blob/main/skills/lemonade-router-builder/SKILL.md) | Set up a Lemonade model router that handles requests based on content, sensitivity, or required capabilities. | [Lemonade](https://github.com/lemonade-sdk/skills) |
 | [`quark-install`](https://github.com/amd/skills/blob/main/skills/quark-install/SKILL.md) | Install or verify AMD Quark with an accelerator-matched PyTorch, from PyPI, a native-wheel index, a local wheel, or source, then verify imports, kernels, and `quark-cli`. | [Quark](https://github.com/amd/Quark) |
 | [`quark-torch-llm-ptq`](https://github.com/amd/skills/blob/main/skills/quark-torch-llm-ptq/SKILL.md) | Quantize PyTorch / Hugging Face LLMs with AMD Quark post-training quantization: inspect the model, pick a scheme (FP8, INT4, and more), and produce a verified quantized model. | [Quark](https://github.com/amd/Quark) |
 
 ### Server-native
 
-Run and optimize on AMD Instinct.
+Run and optimize on AMD Instinct GPUs and EPYC CPUs.
 
 | Skill | What it does | Source |
 | --- | --- | --- |
-| [`serving-llms-on-instinct`](https://github.com/amd/skills/blob/main/skills/serving-llms-on-instinct/SKILL.md) | Deploy LLM inference on AMD Instinct GPUs end-to-end: detect hardware (or onboard via AMD Developer Cloud), validate model fit, apply the right vLLM recipe, and launch a benchmarked endpoint. SGLang and engine or backend selection in later phases. | in-repo |
+| [`serving-llms-on-instinct`](https://github.com/amd/skills/blob/main/skills/serving-llms-on-instinct/SKILL.md) | Deploy LLM inference on AMD Instinct GPUs end to end: detect hardware (or onboard via AMD Developer Cloud), validate model fit, apply the right vLLM recipe, and launch a benchmarked endpoint. SGLang and engine or backend selection in later phases. | in-repo |
 | [`serving-llms-on-epyc`](https://github.com/amd/skills/blob/main/skills/serving-llms-on-epyc/SKILL.md) | Serve LLMs on AMD EPYC CPUs with vLLM and zentorch, in a container (Docker or Podman) or conda. Handles CPU detection, runtime and env validation, vLLM model-support and RAM-fit checks, hardware-sized threads and KV, launch, and health verification. Single instance; reports and stops on failure. | [ZenDNN-pytorch-plugin](https://github.com/amd/ZenDNN-pytorch-plugin) |
+| [`eaiapps-guided-install`](https://github.com/amd/skills/blob/main/skills/eaiapps-guided-install/SKILL.md) | Install AMD AI Workbench (AIWB) on a Kubernetes cluster end to end: preflight cluster readiness, install the Helm charts in order, and verify the deployment with plain-language failure triage. | [amd-eai-apps](https://github.com/amd-enterprise-ai/amd-eai-apps) |
 | [`hyperloom-workload-optimizer`](https://github.com/amd/skills/blob/main/skills/hyperloom-workload-optimizer/SKILL.md) | Set up Hyperloom and autonomously optimize end-to-end LLM inference throughput on AMD Instinct GPUs, reporting a validated gain. | [Hyperloom](https://github.com/AMD-AGI/Hyperloom) |
 | [`magpie-kernel-evaluator`](https://github.com/amd/skills/blob/main/skills/magpie-kernel-evaluator/SKILL.md) | Evaluate GPU kernel correctness and performance, compare kernel implementations, and benchmark vLLM or SGLang inference with profiling, TraceLens, and torch-trace gap analysis. | [Magpie](https://github.com/AMD-AGI/Magpie) |
 | [`tracelens-analysis-orchestrator`](https://github.com/amd/skills/blob/main/skills/tracelens-analysis-orchestrator/SKILL.md) | Orchestrate modular PyTorch profiler trace analysis with TraceLens: generate perf reports, run system-level and compute-kernel subagents in parallel, and write a prioritized stakeholder report. | [TraceLens](https://github.com/AMD-AGI/TraceLens) |
 | [`rocprofiler-pc-sampling`](https://github.com/amd/skills/blob/main/skills/rocprofiler-pc-sampling/SKILL.md) | Profile a GPU application with rocprofv3 program counter (PC) sampling, then analyze the samples to surface hotspots and stall reasons. | [rocprofiler-sdk](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-sdk) |
-| [`rocprofiler-systems-choosing-a-profiling-preset`](https://github.com/amd/skills/blob/main/skills/rocprofiler-systems-choosing-a-profiling-preset/SKILL.md) | Pick the right rocprofiler-systems profiling preset for a workload and goal (GPU kernels, MPI, OpenMP, AI/ML training, and more), and return a ready-to-run command. | [rocprofiler-systems](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-systems) |
-| [`rocprofiler-systems-discovering-profiling-options`](https://github.com/amd/skills/blob/main/skills/rocprofiler-systems-discovering-profiling-options/SKILL.md) | Discover rocprofiler-systems settings, hardware counters, ROCm API tracing domains, and GPU metrics, and how to configure them. | [rocprofiler-systems](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-systems) |
-| [`rocprofiler-systems-instrumenting-binaries`](https://github.com/amd/skills/blob/main/skills/rocprofiler-systems-instrumenting-binaries/SKILL.md) | Instrument programs and libraries with `rocprof-sys-instrument`: choose runtime instrumentation or binary rewrite, filter functions and modules, preview with a dry run, and debug missing or noisy trace entries. | [rocprofiler-systems](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-systems) |
-| [`flydsl-kernel-authoring`](https://github.com/amd/skills/blob/main/skills/flydsl-kernel-authoring/SKILL.md) | Write, review, and understand FlyDSL GPU kernels for AMD GPUs: layout algebra, tiled copy and MMA, LDS allocation, and autotuning. | [FlyDSL](https://github.com/ROCm/FlyDSL) |
-| [`flydsl-kernel-trace-analysis`](https://github.com/amd/skills/blob/main/skills/flydsl-kernel-trace-analysis/SKILL.md) | Collect rocprofv3 instruction-level traces and counters for a GPU kernel, map the top stall hotspots back to source lines, and produce an optimization plan. | [FlyDSL](https://github.com/ROCm/FlyDSL) |
-
-## What is a skill?
-
-A skill is a self-contained folder that bundles everything an agent needs to perform a focused task: instructions, helper scripts, prompts, templates, and references. At its core is a `SKILL.md` file with YAML frontmatter, a `name`, and a short `description` that tells the agent *when* the skill should activate, followed by the guidance the agent reads while the skill is in use.
-
-```
-skills/
-  <skill-name>/
-    SKILL.md
-    skill-card.md
-    scripts/       # optional
-    references/    # optional
-```
-
-When an agent decides a skill is relevant (or you invoke it explicitly), it loads that `SKILL.md` and follows the instructions inside. Descriptions stay in context cheaply; the full body of a skill only loads when the task actually matches.
-
-Every skill also ships a `skill-card.md`: a short, human-facing governance card (Description, Owner, License) that tells a reviewer what the skill is and who stands behind it without reading the source. See [docs/skill-requirements.md](https://github.com/amd/skills/blob/main/docs/skill-requirements.md#skil
+| [`rocprof-compute-kernel-bottleneck`](https://github.com/amd/skills/blob/main/skills/rocprof-compute-kernel-bottleneck/SKILL.md) | Profile a HIP/ROCm application with rocprof-compute to find which kernel is slow and why: memory throughput, compute efficiency, occupancy, and scheduler stalls. | [rocprofiler-compute](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-compute) |
+| [`rocprof-compute-speed-of-light`](https://github.com/amd/skills/blob/main/skills/rocprof-compute-speed-of-light/SKILL.md) | Read the rocprof-compute Speed-of-Light panel to show how close a kernel runs to hardware peak compute, bandwidth, and utilization. | [rocprofiler-compute](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-compute) |
+| [`rocprof-compute-roofline`](https://github.com/amd/skills/blob/main/skills/rocprof-compute-roofline/SKILL.md) | Place a kernel on a rocprof-compute roofline to tell whether it is compute-bound or memory-bound and how much headroom is left. | [rocprofiler-compute](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-compute) |
+| [`rocprof-compute-memory`](https://github.com/amd/skills/blob/main/skills/rocprof-compute-memory/SKILL.md) | Analyze the GPU memory hierarchy with rocprof-compute: vL1D and L2 caches, LDS bank conflicts, Infinity Fabric, and HBM traffic. | [rocprofiler-compute](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-compute) |
+| [`rocprof-compute-pc-sampling`](https://github.com/amd/skills/blob/main/skills/rocprof-compute-pc-sampling/SKILL.md) | Use rocprof-compute PC sampling to find the hot instructions inside a kernel and why wavefronts stall there, with ISA and source-line attribution. | [rocprofiler-compute](https://github.com/ROCm/rocm-systems/tree/develop/projects/rocprofiler-compute) |
+| [`rocprof-compute-torch-trace`](https://github.com/amd/skills/blob/main/skills/rocprof-compute-torch-trace/SKILL.md) | Map GPU kernel counters back to the PyTorch or Triton operators that launched them, using rocprof-compute ML API tracing. | [rocprofiler-compute](https

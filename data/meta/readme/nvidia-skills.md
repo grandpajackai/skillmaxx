@@ -1,12 +1,14 @@
 <!-- SPDX-License-Identifier: Apache-2.0 AND CC-BY-4.0 -->
 <!-- Copyright (c) 2026 NVIDIA Corporation. All rights reserved. -->
 
-# NVIDIA Agent Skills
+# NVIDIA Agent Skills and Plugins
 
-**Official, NVIDIA-verified Agent Skills for Claude Code, Codex, and other coding agents.**
+**Official, NVIDIA-verified Agent Skills & Plugins for Claude Code, Codex, and other coding agents.**
 
 [![NVIDIA](https://img.shields.io/badge/NVIDIA-Verified-76B900?style=flat&logo=nvidia&logoColor=white)](https://nvidia.com)
 [![Agent Skills Spec](https://img.shields.io/badge/Agent%20Skills-Specification-blue)](https://agentskills.io)
+[![Agent Plugins Spec](https://img.shields.io/badge/Agent%20Plugins-Specification-blue)](https://agent-plugins.org)
+[![Claude Code Plugins](https://img.shields.io/badge/Claude%20Code-Plugins-D97757)](https://code.claude.com/docs/en/plugins-reference)
 [![License](https://img.shields.io/badge/License-Apache%202.0%20%2B%20CC--BY--4.0-green.svg)](#license)
 
 > 📖 **Docs:** [docs.nvidia.com/skills](https://docs.nvidia.com/skills) &nbsp;·&nbsp;
@@ -15,23 +17,34 @@
 
 ---
 
-Skills are portable instruction sets that teach AI agents how to use NVIDIA software optimally: Physical AI and robotics workflows, simulation, CUDA-X libraries, RAG and AI Blueprints, and platform tools. This repository is a catalog: skills are maintained in their respective product repos, and mirrored here daily via an automated sync pipeline. Skills are being added continuously, so check back for updates. We are building this infrastructure in the open, and contributions are welcome. See the [Roadmap](#roadmap) for what is planned next.
+Skills are portable instruction sets that teach AI agents how to use NVIDIA software optimally: Physical AI and robotics workflows, simulation, CUDA-X libraries, RAG and AI Blueprints, and platform tools. Plugins bundle a product's skills, plus a local MCP server where the product needs one, into a single install for Claude Code, Codex, Cursor, and other agents.
+
+This repository is a catalog of both. Skills are maintained in their respective product repos and mirrored here daily through an automated sync pipeline. Plugins are maintained by product teams in their own repos, mirrored here through a matching plugin sync, and published to build.nvidia.com and the major agent marketplaces. Every skill and every NVIDIA Verified Plugin is signed, scanned, and evaluated before it ships. New skills and plugins are added continuously, so check back for updates. We are building this infrastructure in the open, and contributions are welcome. See the [Roadmap](#roadmap) for what is planned next.
 
 ---
 
 ## Quickstart
 
-Install NVIDIA skills with the default [`skills` CLI](https://github.com/vercel-labs/skills) flow. The NVIDIA Skill Finder skill will search this catalog and help you discover the right skill for your use case.
+Install individual **skills** with the [`skills` CLI](https://github.com/vercel-labs/skills), or install a whole product toolset as an NVIDIA Verified **plugin**:
 
-```bash
-npx skills add nvidia/skills --skill nvidia-skill-finder --yes
-```
+<!-- TODO: run a real install test of every plugin command, and confirm the OpenClaw and Hermes skill paths, before merge. -->
 
-This installs the skill finder, which can then find and install other skills for you. To browse the full catalog instead, run `npx skills add nvidia/skills`. You do not need to clone this repo or copy skill folders by hand.
+| Agent | Skills | Plugins |
+|-------|--------|---------|
+| **Claude Code** | `npx skills add nvidia/skills --agent claude-code` | `/plugin marketplace add NVIDIA/skills`<br>`/plugin install <plugin>@nvidia-official` |
+| **Codex** | `npx skills add nvidia/skills --agent codex` | `codex plugin marketplace add NVIDIA/skills`<br>`codex plugin add <plugin>@nvidia-official` |
+| **Cursor** | `npx skills add nvidia/skills --agent cursor` | [Cursor Marketplace](https://cursor.com/marketplace), or add the `NVIDIA/skills` marketplace |
+| **OpenClaw** | [ClawHub](https://clawhub.ai) | [ClawHub](https://clawhub.ai) |
+| **Hermes** | Hermes Hub | [Hermes plugin marketplace](https://hermes-agent.nousresearch.com/docs/plugins) |
+| **Other agents** (Kiro, Snowflake CoCo, …) | `npx skills add nvidia/skills --agent <agent>` | — |
+
+- **Skills:** the CLI prompts you to choose skills and an install destination; you do not need to clone this repo. Browse the [Skill Catalog](#skill-catalog).
+- **Plugins:** replace `<plugin>` with a name from the **Plugin** column of the [Plugin Catalog](#plugin-catalog). Verified Plugins are also listed in the Anthropic, Codex, and Cursor plugin directories.
+- **Not sure what you need?** Start with the NVIDIA Skill Finder skill, which searches this catalog and installs the right skills for your use case: `npx skills add nvidia/skills --skill nvidia-skill-finder --yes`. As a plugin, install `nvidia-skills`, which also recommends Verified Plugins first.
 
 > **Requires a current `skills` CLI (v1.5.16 or newer).** Installing via `npx skills@latest add nvidia/skills` always uses the latest. On older CLIs (v1.5.15 and earlier), skills may install but not appear in Claude Code — see [Troubleshooting](docs/advanced-install.mdx#troubleshooting).
 
-The skill is available the next time your agent loads skills and encounters a relevant task. For example, ask your agent to "solve a linear programming problem with cuOpt" and the skill guides it through the cuOpt Python API. In Claude Code, run `/reload-skills` to load newly installed skills in your current session.
+A skill is available the next time your agent loads skills and encounters a relevant task. For example, ask your agent to "solve a linear programming problem with cuOpt" and the skill guides it through the cuOpt Python API. In Claude Code, run `/reload-skills` to load newly installed skills in your current session.
 
 ### Install One Skill Without Prompts
 
@@ -115,19 +128,13 @@ For non-interactive installs, global installs, agent-specific installs, updates,
 <!-- skills-table-start -->
 | Product | Description | Skills |
 |---------|-------------|--------|
+| **AISim** | Plan LLM inference serving offline with the AISim simulator, on CPU only — size how many GPUs of which type a request rate and latency SLA need, and rank serving configurations for a chosen GPU type and budget. | [`aisim-deployment-search`](skills/aisim-deployment-search), [`aisim-gpu-selection-and-sizing`](skills/aisim-gpu-selection-and-sizing) |
+| **ALCHEMI Toolkit** | GPU-accelerated atomistic simulation and machine-learned interatomic potential workflows, including batched relaxation, molecular dynamics, training and fine-tuning, and Zarr datasets. | [`nvalchemi-toolkit`](skills/nvalchemi-toolkit) |
 | **Auto Ontology** | Set up Auto Ontology, model and publish its semantic layer, and run validated text-to-SQL queries through it. | [`nvidia-ontology-setup`](skills/nvidia-ontology-setup), [`nvidia-ontology-management`](skills/nvidia-ontology-management), [`nvidia-ontology-query`](skills/nvidia-ontology-query) |
-| **BioNeMo Libraries** | Accelerate cheminformatics, genomic analysis, and equivariant model development with NVIDIA GPU libraries and tools. | [`bionemo-cuequivariance`](skills/bionemo-cuequivariance), [`bionemo-cuequivariance-jax`](skills/bionemo-cuequivariance-jax), [`bionemo-cuequivariance-torch`](skills/bionemo-cuequivariance-torch), [`bionemo-nvmolkit-usage`](skills/bionemo-nvmolkit-usage), [`bionemo-parabricks`](skills/bionemo-parabricks), [`bionemo-genomics-workflow-acceleration`](skills/bionemo-genomics-workflow-acceleration) |
+| **BioNeMo Libraries** | Accelerate cheminformatics, genomic analysis, biomolecular structure prediction, molecular dynamics, and equivariant model development with NVIDIA GPU libraries and tools. | [`bioir-bench-perf-oss`](skills/bioir-bench-perf-oss), [`bioir-make-data-pipeline`](skills/bioir-make-data-pipeline), [`bioir-model-onboard`](skills/bioir-model-onboard), [`bionemo-cuequivariance`](skills/bionemo-cuequivariance), [`bionemo-cuequivariance-jax`](skills/bionemo-cuequivariance-jax), [`bionemo-cuequivariance-torch`](skills/bionemo-cuequivariance-torch), [`bionemo-cupotential-install`](skills/bionemo-cupotential-install), [`bionemo-cupotential-openmm`](skills/bionemo-cupotential-openmm), [`bionemo-cupotential-custom-potentials`](skills/bionemo-cupotential-custom-potentials), [`bionemo-cupotential-validate`](skills/bionemo-cupotential-validate), [`bionemo-cupotential-benchmark`](skills/bionemo-cupotential-benchmark), [`bionemo-nvmolkit-usage`](skills/bionemo-nvmolkit-usage), [`bionemo-parabricks`](skills/bionemo-parabricks), [`bionemo-genomics-workflow-acceleration`](skills/bionemo-genomics-workflow-acceleration) |
 | **BioNeMo NIMs** | Run and combine BioNeMo NIM microservices for biomolecular research and drug discovery through hosted APIs or local deployments. | [`bionemo-drug-discovery-pipeline`](skills/bionemo-drug-discovery-pipeline), [`bionemo-msa-structure-prediction-pipeline`](skills/bionemo-msa-structure-prediction-pipeline), [`bionemo-openfold2-nim`](skills/bionemo-openfold2-nim), [`bionemo-molmim-nim`](skills/bionemo-molmim-nim), [`bionemo-diffdock-nim`](skills/bionemo-diffdock-nim), [`bionemo-genmol-nim`](skills/bionemo-genmol-nim), [`bionemo-evo2-nim`](skills/bionemo-evo2-nim), [`bionemo-rfdiffusion-nim`](skills/bionemo-rfdiffusion-nim), [`bionemo-rfd4-proteina-nim`](skills/bionemo-rfd4-proteina-nim), [`bionemo-openfold3-nim`](skills/bionemo-openfold3-nim), [`bionemo-proteinmpnn-nim`](skills/bionemo-proteinmpnn-nim), [`bionemo-msa-search-nim`](skills/bionemo-msa-search-nim), [`bionemo-boltz2-nim`](skills/bionemo-boltz2-nim) |
 | **BioNeMo Open Models** | Apply BioNeMo open models to molecular property prediction and generative protein design. | [`bionemo-codonfm-setup`](skills/bionemo-codonfm-setup), [`bionemo-codonfm-embed`](skills/bionemo-codonfm-embed), [`bionemo-codonfm-score`](skills/bionemo-codonfm-score), [`bionemo-codonfm-finetune`](skills/bionemo-codonfm-finetune), [`bionemo-complexa-evaluate-pdbs`](skills/bionemo-complexa-evaluate-pdbs), [`bionemo-complexa-sweep`](skills/bionemo-complexa-sweep), [`bionemo-complexa-target`](skills/bionemo-complexa-target), [`bionemo-kermt-add-cmim-pretrain`](skills/bionemo-kermt-add-cmim-pretrain), [`bionemo-kermt-continue-pretrain`](skills/bionemo-kermt-continue-pretrain), [`bionemo-kermt-embed`](skills/bionemo-kermt-embed), [`bionemo-kermt-finetune`](skills/bionemo-kermt-finetune), [`bionemo-kermt-infer`](skills/bionemo-kermt-infer), [`bionemo-kermt-monitor`](skills/bionemo-kermt-monitor), [`bionemo-kermt-pretrain-scratch`](skills/bionemo-kermt-pretrain-scratch), [`bionemo-kermt-setup`](skills/bionemo-kermt-setup) |
+| **CCCL** | Official NVIDIA guidance for CUDA C++ with CCCL (Thrust, CUB, libcu++), including replacing hand-written kernels with CCCL algorithms, porting to CCCL 3.x / CUDA 13, performance, streams, and deterministic results. | [`cccl`](skills/cccl) |
 | **CDF AnomalyGen** | Run Cosmos Data Factory AnomalyGen workflows for fine-tuning, synthetic defect generation, evaluation, refinement, and pseudo-labeling. | [`cdf-anomalygen`](skills/cdf-anomalygen) |
 | **CDF Augmentation** | Author, validate, and run Cosmos Data Factory augmentation pipelines for image and video generation and transformation. | [`cdf-augmentation`](skills/cdf-augmentation) |
-| **CDF Auto-Labeling** | Build and run Cosmos Data Factory auto-labeling pipelines for video enhancement, tracking, captioning, and question generation. | [`cdf-auto-labeling`](skills/cdf-auto-labeling) |
-| **CDF Curation and Retrieval** | Author, validate, and run Cosmos Data Factory curation and retrieval pipelines. | [`cdf-curation-and-retrieval`](skills/cdf-curation-and-retrieval) |
-| **CDF Simulation** | Build and validate Cosmos Data Factory Simulation jobs and compiled payloads for PCB-AOI workflows. | [`cdf-simulation`](skills/cdf-simulation) |
-| **Cosmos Data Factory Orchestration** | Build, run and monitor Cosmos Data Factory pipelines for image and video generation and transformation. | [`cdf-orchestration-preflight`](skills/cdf-orchestration-preflight), [`cdf-orchestration-setup`](skills/cdf-orchestration-setup), [`cdf-orchestration-write-dag`](skills/cdf-orchestration-write-dag), [`cdf-autonomous-vehicle-dataset-generation`](skills/cdf-autonomous-vehicle-dataset-generation), [`cdf-defect-image-generation`](skills/cdf-defect-image-generation), [`cdf-event-video-generation`](skills/cdf-event-video-generation), [`cdf-image-attribute-augmentation`](skills/cdf-image-attribute-augmentation), [`cdf-video-data-augmentation`](skills/cdf-video-data-augmentation) |
-| **CUDA-Q** | Use for CUDA-Q setup, simulation targets, QPU access, and @cudaq.kernel authoring guidance. | [`cudaq-guide`](skills/cudaq-guide), [`cudaq-importing`](skills/cudaq-importing) |
-| **cuDF** | Official NVIDIA-authored guidance for NVIDIA cuDF GPU DataFrames, pandas acceleration, dask-cuDF, ETL, joins, groupby, CSV/Parquet I/O, nullable semantics, and multi-GPU DataFrame workloads. | [`accelerated-computing-cudf`](skills/accelerated-computing-cudf), [`cudf-query-engine-builder`](skills/cudf-query-engine-builder) |
-| **cuML** | Official NVIDIA-authored guidance for cuML GPU machine learning, scikit-learn acceleration with cuml.accel, API compatibility, multi-GPU process execution, and model export. | [`cuml`](skills/cuml) |
-| **cuOpt** | GPU-accelerated optimization — vehicle routing, linear programming, quadratic programming, installation, server deployment, and developer tools. | [`cuopt-install`](skills/cuopt-install), [`cuopt-multi-objective-exploration`](skills/cuopt-multi-objective-exploration), [`cuopt-numerical-optimization-api`](skills/cuopt-numerical-optimization-api), [`cuopt-numerical-optimization-formulation`](skills/cuopt-numerical-optimization-formulation), [`cuopt-routing-api-python`](skills/cuopt-routing-api-python), [`cuopt-server-api-python`](skills/cuopt-server-api-python) |
-| **DALI** | GPU-accelerated data loading and processing with NVIDIA DALI. | [`dali-dynamic-mode`](skills/dali-dynamic-mode) |
-| **DeepStream** | Agentic skills for guided DeepStream development. | [`amc-run-rtsp-calibration`](skills/amc-run-rtsp-calibration), [`amc-run-sample-calibration`](skills/amc-run-sample-calibration), [`amc-run-video-calibration`](skills/amc-run-video-calibration), [`amc-setup-calibration-stack`](skills/amc-setup-calibration-stack), [`deepstream-dev`](skills/deepstream-dev), [`deepstream-generate-pipeline`](skills/deepstream-generate-pipeline), [`deepstream-import-vision-model`](skills/deepstream-import-vision-model), [`deepstream-profile-pipeline`](skills/deepstream-profile-pipeline), [`deepstream-run-mv3dt`](skills/deepstream-run-mv3dt), [`deepstream-sop`](skills/deepstream-sop), [`rtvi-cv-customize-model`](skills/rtvi-cv-customize-model), [`rtvi-cv-scaffold-vss-service`](skills/rtvi-cv-scaffold-vss-service), [`rtvi-vlm-customize-model`](skills/rtvi-vlm-customize-model
+| **CDF Auto-Labeling** | Build and run Cosmos Data Factory auto-labeling pipelines for video enhancement, tracking, captioning, and question generation. | [`cdf-

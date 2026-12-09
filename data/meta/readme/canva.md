@@ -35,7 +35,7 @@ Each host entrypoint folder has a small README with setup notes for that host.
 These skills are exposed by every supported host through the shared
 `plugins/canva/skills/` directory.
 
-### resize-for-social-media
+### canva-resize-for-social-media
 
 Resize designs for multiple social media platforms (Facebook, Instagram, LinkedIn) in one operation.
 
@@ -47,7 +47,71 @@ Resize designs for multiple social media platforms (Facebook, Instagram, LinkedI
 - Provides Canva edit links so users can download or refine each version
 - Resizes selected formats in parallel
 
-### bulk-create
+### canva-instagram-post
+
+Create one editable Instagram feed post, Story, or carousel in Canva.
+
+**Use when:** You want a new Instagram design built from your facts, photos, or brand resources, with optional resized formats and fresh variations.
+
+**Capabilities:**
+
+- Creates an editable Canva design with `create-design`, using brand kits or brand templates when requested
+- Offers Canva Resize for Facebook and Instagram Stories, fresh variations, or both, after the first design
+- Inspects every page for text fit, contrast, layering, and image proportions, and repairs defects before delivery
+- Prefixes every Canva tool `user_intent` with `[skill:canva-instagram-post]`
+- Routes coordinated requests to [canva-social-media-campaign](plugins/canva/skills/canva-social-media-campaign/SKILL.md)
+
+The Claude directory and GitHub marketplace load the shared skill from
+`plugins/canva/skills/canva-instagram-post/`.
+
+### canva-thumbnail-maker
+
+Create an editable YouTube thumbnail from the user's video or stills. It can sample recent thumbnails
+for composition ideas, select a real frame, and check that the final design reads clearly at phone size.
+
+### canva-social-media-campaign
+
+Create a coordinated Instagram campaign in Canva from your brand references, website, images, or existing designs.
+
+**Use when:** You want a set of matching campaign assets, not a single post: by default a feed post, a three-page carousel, and a short vertical video.
+
+**Capabilities:**
+
+- Confirms a short campaign plan and the formats with you before creating anything
+- Takes layout, colour, type, and imagery cues from your website or supplied designs, and checks offers and dates against the source
+- Creates an editable 1080 × 1350 post and a three-page carousel merged into one design
+- Generates a 15-second 9:16 video and stitches a logo end card onto it as one playable MP4
+- Inspects every page and the final video for layout, logo, and copy defects, and repairs them before delivery
+
+### canva-create-flyer
+
+Create a new single-page flyer in Canva from a brief, with every fact checked against what the user supplied.
+
+**Use when:** You want a printable flyer, leaflet, or handout for an event, sale, opening, class, service, job ad, or community notice.
+
+**Capabilities:**
+
+- Gathers the facts the flyer must carry (what, when, where, who, price, call to action) and never invents missing ones
+- Settles paper size and orientation, and uses a brand kit, brand template, or reference design when requested
+- Creates an editable Canva design with `create-design`
+- Verifies every date, price, and contact detail against the source, and repairs defects before delivery
+- Returns the Canva edit link, plus a PDF or PNG export on request
+
+### canva-product-ad
+
+Create an editable ecommerce product ad in Canva from your own product image, and confirm the ad shows the same product.
+
+**Use when:** You want a social or marketplace ad built around a real product photo, for one product or up to five from a catalogue.
+
+**Capabilities:**
+
+- Takes product details from a message, a CSV or spreadsheet, a product page URL, or a connected store, and never invents prices or discounts
+- Uploads the product photo and creates an editable Canva design with `create-design`, using the photo as a reference
+- Confirms the product in the ad matches the source photo, exporting at full size when the photo has a busy background
+- Swaps the original photo back in when the product or scene was altered, and repairs layout defects before delivery
+- Returns the Canva edit link with the product-match verdict for each ad
+
+### canva-bulk-create
 
 Bulk-create Canva designs from tabular data using a brand template, one design per row.
 
@@ -58,9 +122,27 @@ Bulk-create Canva designs from tabular data using a brand template, one design p
 - Accepts tabular data from uploaded files, pasted content, or URLs
 - Finds brand templates that support autofill and maps columns to template fields
 - Creates one design per row with `autofill-design` (text, image, and chart fields where supported)
-- Requires Canva Enterprise for autofill
+- Autofill is available on all paid Canva plans
 
-### implement-feedback
+### canva-autofill
+
+Populate Canva Brand Templates (or existing designs) with structured data through the Canva autofill flow.
+
+**Use when:** You have a template with data fields and want on-brand output from data — a single filled design, one design per record, or a refresh of an existing design.
+
+**Capabilities:**
+
+- Reads the template's field schema before filling and maps data to exact field names
+- Fills text, image, video, and chart fields; uploads local or remote media first and passes asset IDs
+- Creates one design per record from tabular data, titling each from a distinguishing value
+- Leaves missing data unfilled and reports placeholder fields rather than inventing content
+- Explains when a template has no data fields and offers setup or alternatives
+
+### canva-template-autofill-setup
+
+Turn a Canva design into a reusable template. The agent proposes which text, images and charts should change, asks you to approve the fields, tags a working copy and checks the saved fields and layout. Ask “Make this promo reusable so I can swap the smoothie, photo and price each week.”
+
+### canva-implement-feedback
 
 Implement reviewer feedback on a Canva design: read comment threads and apply the changes the API supports.
 
@@ -74,7 +156,7 @@ Implement reviewer feedback on a Canva design: read comment threads and apply th
 - Presents a checklist of remaining manual changes with step-by-step instructions
 - Replies to comment threads after changes are made
 
-### edit-design
+### canva-edit-design
 
 Make safe, approval-gated edits to an existing Canva design.
 
@@ -87,7 +169,7 @@ Make safe, approval-gated edits to an existing Canva design.
 - Replaces, inserts, deletes, repositions, or resizes supported media and elements
 - Clearly flags changes that the Canva API cannot perform
 
-### get-design-feedback
+### canva-design-feedback
 
 Read a Canva design and return structured, actionable design feedback.
 
@@ -100,7 +182,7 @@ Read a Canva design and return structured, actionable design feedback.
 - Prioritizes page-specific findings with concrete fixes
 - Never edits or commits changes
 
-### brand-check
+### canva-brand-check
 
 Check a Canva design against a brand kit and report where it diverges.
 
@@ -111,7 +193,7 @@ Check a Canva design against a brand kit and report where it diverges.
 - Lists available brand kits and compares against the selected kit
 - Uses design and brand-kit thumbnails when exact colors or fonts are not available from the API
 - Marks findings as on brand, off brand, or can't verify
-- Offers to hand off fixable items to `edit-design` if the user wants changes made
+- Offers to hand off fixable items to `canva-edit-design` if the user wants changes made
 
 ## Inactive Skills
 
@@ -157,15 +239,15 @@ Install from GitHub:
 /plugin install canva@canva-skills
 ```
 
-If you already added this marketplace before, refresh it instead:
+If you already installed Canva from this marketplace, update it:
 
 ```bash
 /plugin marketplace update canva-skills
+/plugin update canva@canva-skills
 ```
 
-This works in Claude Code, Claude Desktop, and other Claude clients that support
-plugin marketplaces. See [.claude-plugin/README.md](.claude-plugin/README.md)
-for details.
+See [.claude-plugin/README.md](.claude-plugin/README.md) for Claude Code
+installation and local testing.
 
 ### Cursor
 
@@ -209,78 +291,6 @@ Simply reference the skills naturally in your conversations:
 **Examples:**
 
 ```
-# Social media resize
-"Resize design DABcd1234ef for all social media platforms"
-
-# Bulk create
-"Bulk create designs from this spreadsheet using my brand template"
-
-# Implement feedback
-"Implement the feedback on my deck"
-
-# Edit design
-"Change the headline in this Canva design and make it bold"
-
-# Design feedback
-"Review this Canva design and tell me what to improve"
-
-# Brand check
-"Check this Canva design against my brand kit"
-```
-
-Works in Claude, Cursor, and Codex.
-
-## Repository Structure
-
-```
-canva-skills/
-├── LICENSE
-├── README.md
-├── .agents/plugins/                      # Codex marketplace entrypoint
-│   ├── README.md
-│   └── marketplace.json
-├── .claude-plugin/                       # Claude marketplace entrypoint
-│   ├── README.md
-│   └── marketplace.json
-├── .cursor-plugin/                       # Cursor marketplace entrypoint
-│   ├── README.md
-│   └── marketplace.json
-├── .cursor/                              # Cursor project config, not a marketplace
-│   ├── README.md
-│   ├── mcp.json
-│   └── skills -> ../plugins/canva/skills
-└── plugins/
-    └── canva/
-        ├── README.md
-        ├── .claude-plugin/plugin.json    # Claude plugin manifest
-        ├── .cursor-plugin/plugin.json    # Cursor plugin manifest
-        ├── .codex-plugin/plugin.json     # Codex plugin manifest
-        ├── .cursor/                      # Cursor project config when opening package directly
-        ├── .mcp.json                     # MCP registration for Cursor marketplace and Codex
-        ├── skills/                       # Active plugin skills exposed by all hosts
-        │   ├── brand-check/
-        │   ├── bulk-create/
-        │   ├── edit-design/
-        │   ├── get-design-feedback/
-        │   ├── implement-feedback/
-        │   └── resize-for-social-media/
-        └── inactive-skills/              # Kept in repo, not registered by plugin hosts
-            ├── branded-presentation/
-            ├── classroom-helper/
-            ├── design-translation/
-            └── presentation-time-fitting/
-```
-
-## Contributing
-
-To add a new skill:
-
-1. Create a new directory under `plugins/canva/inactive-skills/` while drafting, or under `plugins/canva/skills/` when it should be exposed by every plugin host
-2. Add a `SKILL.md` file with skill metadata and workflow
-3. Follow the existing skill patterns for consistency
-4. Register active skills in `plugins/canva/.claude-plugin/plugin.json` (Claude requires an explicit list; Cursor and Codex discover skills from `./skills/`)
-5. Update this README with the new skill
-
-## License
-
-Apache License 2.0 - see [LICENSE](LICENSE) for details.
+# Agent guide
+"Which Canva tool should I use to turn this outline into a deck?"
+"Help me write a new 

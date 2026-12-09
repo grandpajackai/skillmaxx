@@ -110,7 +110,7 @@ for tracing and observability workflows.
 Stable skills shipped from [`skills/`](./skills/):
 
 - **databricks-core** — CLI, authentication, profile selection, data exploration. Parent skill for all product skills.
-- **databricks-data-discovery** — Find, explore, and query data via Genie One (natural-language data Q&A and SQL generation); falls back to manual `information_schema` exploration.
+- **databricks-data-discovery** — Find, explore, and query data via Genie One (natural-language data Q&A and SQL generation); falls back to a catalog-scoped table search.
 - **databricks-apps** — Build full-stack TypeScript apps on Databricks using AppKit.
 - **databricks-app-design** — Design the UX of data apps: dashboards, KPI pages, reports, charts, and Genie/chat surfaces, mapped to AppKit components.
 - **databricks-dabs** — Declarative Automation Bundles (formerly Asset Bundles) for deploying and managing Databricks resources.
@@ -119,6 +119,7 @@ Stable skills shipped from [`skills/`](./skills/):
 - **databricks-model-serving** — Model Serving endpoint management, AI Gateway, traffic config.
 - **databricks-pipelines** — Lakeflow Spark Declarative Pipelines (formerly DLT) for batch and streaming.
 - **databricks-serverless-migration** — Migrate classic-compute workloads to serverless compute.
+- **databricks-serverless-migration-api** — Start, review, and approve managed job migrations through the Compute Migrations API and CLI.
 - **databricks-vector-search** — AI Search (formerly Vector Search) endpoints + indexes for RAG and semantic search.
 - **databricks-ai-functions** — Built-in AI Functions (ai_query, ai_classify, ai_extract, ai_parse_document, ai_forecast) in SQL and PySpark.
 - **databricks-ai-runtime** — AI Runtime (`air`) CLI for serverless GPU training workloads and custom Docker images.
@@ -128,7 +129,8 @@ Stable skills shipped from [`skills/`](./skills/):
 - **databricks-docs** — Databricks documentation lookup via llms.txt.
 - **databricks-execution-compute** — Execute code on Databricks compute.
 - **databricks-iceberg** — Apache Iceberg tables (Managed/Foreign), UniForm, Iceberg REST Catalog, client interoperability.
-- **databricks-lakeflow-connect** — Lakeflow Connect managed ingestion connectors.
+- **databricks-lakeflow-connect** — Lakeflow Connect managed ingestion from databases (CDC, gateway, query-based).
+- **databricks-lakeflow-connect-saas** — Lakeflow Connect managed ingestion from SaaS applications, files, Kafka and RabbitMQ.
 - **databricks-metric-views** — Unity Catalog Metric Views for governed metrics.
 - **databricks-ml-training** — ML model training on Databricks.
 - **databricks-mlflow-evaluation** — MLflow agent evaluation, scorers, and quality improvement.
@@ -144,11 +146,11 @@ Stable skills shipped from [`skills/`](./skills/):
 
 ## Experimental Skills
 
-The [`experimental/`](./experimental/) directory contains additional skills
-originally imported from
+The [`experimental/`](./experimental/) directory contains additional skills on a
+**best-effort basis**. These include skills authored here and remaining snapshot
+imports from
 [databricks-solutions/ai-dev-kit](https://github.com/databricks-solutions/ai-dev-kit)
-(now deprecated — this repo is the source of truth going forward) on a
-**best-effort basis**.
+(now deprecated — this repo is the source of truth going forward).
 
 - Experimental skills are **not officially supported** — they may be used, but
   do not follow the same review / quality bar as the stable skills under
@@ -214,20 +216,4 @@ selection also helps.
 > **Distribution parity (follow-up).** Each plugin bundle includes its provider's
 > supported components. `databricks aitools install` currently packages only
 > `skills/`, so CLI-install users don't yet get commands/hooks. Closing that gap
-> is tracked as CLI-side work.
-
-## Structure
-
-Each skill follows the [Agent Skills Specification](https://agentskills.io/specification):
-
-```
-skill-name/
-├── SKILL.md           # Main skill file with frontmatter + instructions
-└── references/        # Additional documentation loaded on demand
-```
-
-## Development
-
-### Adding New Skills
-
-For a narrower va
+> is tracked as CLI-s

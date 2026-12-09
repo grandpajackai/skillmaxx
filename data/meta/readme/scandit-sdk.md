@@ -23,9 +23,20 @@ Or install from your agent's own marketplace:
 | Cursor | [One click install](https://cursor.com/marketplace/scandit), or `/add-plugin scandit-sdk` in the editor | Automatic, on each Scandit release |
 | Codex CLI | `codex plugin marketplace add scandit/skills`<br>`codex plugin add scandit-sdk@scandit-plugins` | `codex plugin marketplace upgrade scandit-plugins` |
 | Copilot CLI | `copilot plugin marketplace add scandit/skills`<br>`copilot plugin install scandit-sdk@scandit-plugins` | `copilot plugin update scandit-sdk` |
+| Antigravity | `agy plugin install https://github.com/scandit/skills` | Re-run the install command |
 | Everyone else | `npx plugins@1.3.4 add scandit/skills` | Re-run `npx plugins@1.3.4 add scandit/skills` |
 
-**Just one skill?** Your agent only loads the skills your prompt needs, so the full bundle is the right choice — install once with `npx plugins@1.3.4 add scandit/skills`.
+**Just one skill?** A project that only uses React Native Barcode Capture can install that skill on its own. Run the command for your agent from the project root.
+
+```bash
+# Codex CLI
+npx --yes skills@1.7.0 add scandit/skills --skill barcode-capture-rn --agent codex --copy -y
+
+# Claude Code
+npx --yes skills@1.7.0 add scandit/skills --skill barcode-capture-rn --agent claude-code --copy -y
+```
+
+These commands copy the skill into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In a fresh project with no other Scandit installation, only the selected Scandit skill is available for discovery. The full bundle exposes descriptions for all its skills up front. The agent can open individual guides as it works.
 
 ## How to use it
 
@@ -89,8 +100,4 @@ The skills themselves send nothing anywhere. The bundled Scandit MCP server (`ht
 We welcome feedback that improves the quality of these skills:
 
 - **Report issues.** File bugs, outdated SDK patterns, or incorrect guidance in the [issue tracker](https://github.com/scandit/skills/issues).
-- **Request new skills.** If a Scandit product, framework, or workflow you need isn't covered, open a feature request.
-
-**Branches:** development happens on [`main`](https://github.com/scandit/skills/tree/main), so target it with pull requests. The default `dist` branch is an install-only copy (no evals or internal tooling) that CI regenerates on every push to `main`; changes pushed to it are overwritten. Because `main` is not the default branch, `Fixes #N` in a PR does not close the issue on merge: close it by hand.
-
-**Pre-push check:** in a `main` clone, run `git config core.hooksPath internal/githooks` once. Every push then runs the skill-auditor structure lint and its tests, and is refused whil
+- **Request new skills.** If a Scandit product, 

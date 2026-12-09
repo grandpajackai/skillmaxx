@@ -5,7 +5,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/42Crunch-AI/claude-plugins",
 "stars": 1,
-"updated": "2026-11-03T15:56:42.000Z",
+"updated": "2026-11-16T12:58:26.000-08:00",
 "readme": true
 },
 "4sh-ui-kit": {
@@ -247,8 +247,8 @@
 "logo": "activecampaign.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ActiveCampaign/activecampaign-plugin",
-"stars": 5,
-"updated": "2026-09-22T16:47:01.000-07:00",
+"stars": 6,
+"updated": "2026-12-04T16:49:54.000-05:00",
 "readme": true
 },
 "adobe": {
@@ -256,7 +256,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/adobe",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": false
 },
@@ -265,8 +265,8 @@
 "logo": "adobe-for-creativity.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/adobe/skills/tree/HEAD/plugins/creative-cloud/adobe-for-creativity",
-"stars": 321,
-"updated": "2026-11-06T17:35:26.000-08:00",
+"stars": 347,
+"updated": "2026-12-08T14:32:32.000-08:00",
 "readme": false
 },
 "agent-sdk-dev": {
@@ -274,7 +274,7 @@
 "logo": "agent-sdk-dev.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/agent-sdk-dev",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -293,7 +293,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Aethelgard-Systems/agent-postbox",
 "stars": 0,
-"updated": "2026-11-05T00:49:31.000+01:00",
+"updated": "2026-11-24T15:31:13.000+01:00",
 "readme": true
 },
 "agentforce-adlc": {
@@ -301,8 +301,8 @@
 "logo": "agentforce-adlc.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/SalesforceAIResearch/agentforce-adlc",
-"stars": 117,
-"updated": "2026-09-12T16:47:07.000-07:00",
+"stars": 125,
+"updated": "2026-12-08T12:06:56.000-08:00",
 "readme": true
 },
 "ai-plugins": {
@@ -311,7 +311,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/endorlabs/ai-plugins",
 "stars": 10,
-"updated": "2026-11-04T10:06:42.000-08:00",
+"updated": "2026-11-10T09:25:29.000-07:00",
 "readme": true
 },
 "aikido": {
@@ -319,8 +319,8 @@
 "logo": "aikido.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/AikidoSec/aikido-claude-plugin",
-"stars": 15,
-"updated": "2026-11-05T17:03:24.000+01:00",
+"stars": 17,
+"updated": "2026-11-20T11:28:40.000+01:00",
 "readme": true
 },
 "airtable": {
@@ -328,7 +328,7 @@
 "logo": "airtable.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/Airtable/skills",
-"stars": 53,
+"stars": 56,
 "updated": "2026-07-21T11:20:47.000-07:00",
 "readme": true
 },
@@ -338,7 +338,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/airwallex/airwallex-marketplace",
 "stars": 8,
-"updated": "2026-10-14T10:02:47.000Z",
+"updated": "2026-12-08T07:51:35.000Z",
 "readme": true
 },
 "airwallex-dev": {
@@ -347,7 +347,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/airwallex/airwallex-marketplace",
 "stars": 8,
-"updated": "2026-10-14T10:02:47.000Z",
+"updated": "2026-12-08T07:51:35.000Z",
 "readme": true
 },
 "aiterm-mcp": {
@@ -365,7 +365,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/aiven/aiven-ai-plugins",
 "stars": 1,
-"updated": "2026-07-12T19:21:18.000+09:00",
+"updated": "2026-12-02T14:59:02.000+02:00",
 "readme": true
 },
 "alloydb": {
@@ -374,7 +374,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/alloydb",
 "stars": 25,
-"updated": "2026-11-04T19:07:53.000Z",
+"updated": "2026-12-03T14:37:01.000-08:00",
 "readme": true
 },
 "alloydb-omni": {
@@ -383,7 +383,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/alloydb-omni",
 "stars": 4,
-"updated": "2026-09-23T12:56:02.000-04:00",
+"updated": "2026-11-09T14:09:34.000-08:00",
 "readme": true
 },
 "altimate-code": {
@@ -391,8 +391,8 @@
 "logo": "altimate-code.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/AltimateAI/altimate-claude-plugin",
-"stars": 4,
-"updated": "2026-11-07T15:30:27.000+05:30",
+"stars": 5,
+"updated": "2026-12-03T10:22:36.000+05:30",
 "readme": true
 },
 "amazon-location-service": {
@@ -400,8 +400,8 @@
 "logo": "amazon-location-service.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": 962,
+"updated": "2026-12-08T23:18:24.000Z",
 "readme": true
 },
 "amazon-selling-partner": {
@@ -409,8 +409,8 @@
 "logo": "amazon-selling-partner.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/amzn/selling-partner-agentic-toolkit",
-"stars": 38,
-"updated": "2026-10-12T10:01:40.000-05:00",
+"stars": 61,
+"updated": "2026-11-11T13:22:57.000-08:00",
 "readme": true
 },
 "amd-skills": {
@@ -418,8 +418,8 @@
 "logo": "amd-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/amd/skills",
-"stars": 482,
-"updated": "2026-11-06T08:43:44.000-07:00",
+"stars": 529,
+"updated": "2026-12-08T10:16:10.000-07:00",
 "readme": true
 },
 "amplitude": {
@@ -427,17 +427,26 @@
 "logo": "amplitude.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/amplitude/mcp-marketplace",
-"stars": 46,
-"updated": "2026-11-02T17:50:23.000-08:00",
+"stars": 51,
+"updated": "2026-12-08T18:06:20.000Z",
 "readme": true
+},
+"angular-testing": {
+"slug": "angular-testing",
+"logo": "angular-testing.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/marmicode/skills/tree/HEAD/skills/angular-testing",
+"stars": 36,
+"updated": "2026-11-12T18:38:43.000+01:00",
+"readme": false
 },
 "apollo": {
 "slug": "apollo",
 "logo": "apollo.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/apolloio/apollo-mcp-plugin",
-"stars": 36,
-"updated": "2026-09-16T22:15:19.000+05:30",
+"stars": 45,
+"updated": "2026-12-08T14:31:56.000+05:30",
 "readme": true
 },
 "apollo-skills": {
@@ -445,8 +454,8 @@
 "logo": "apollo-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/apollographql/skills",
-"stars": 128,
-"updated": "2026-10-30T16:03:07.000-04:00",
+"stars": 140,
+"updated": "2026-12-03T18:21:43.000-05:00",
 "readme": true
 },
 "apple-notes-mcp": {
@@ -463,8 +472,8 @@
 "logo": "appwrite.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/appwrite/claude-plugin",
-"stars": 10,
-"updated": "2026-10-21T12:52:17.000+13:00",
+"stars": 11,
+"updated": "2026-11-27T21:05:11.000+05:30",
 "readme": true
 },
 "asana": {
@@ -472,7 +481,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/asana",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-08-06T13:50:27.000-07:00",
 "readme": true
 },
@@ -481,8 +490,8 @@
 "logo": "astronomer-data-agents.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/astronomer/agents",
-"stars": 458,
-"updated": "2026-10-29T12:46:44.000-04:00",
+"stars": 466,
+"updated": "2026-11-24T11:46:24.000Z",
 "readme": true
 },
 "atlan": {
@@ -490,7 +499,7 @@
 "logo": "atlan.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/atlanhq/agent-toolkit",
-"stars": 42,
+"stars": 43,
 "updated": "2026-09-28T23:20:20.000+05:30",
 "readme": true
 },
@@ -499,8 +508,8 @@
 "logo": "atlassian.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/atlassian/atlassian-mcp-server",
-"stars": 1149,
-"updated": "2026-11-06T17:08:42.000-08:00",
+"stars": 1211,
+"updated": "2026-11-30T13:40:05.000-08:00",
 "readme": true
 },
 "atlassian-rovo": {
@@ -508,7 +517,7 @@
 "logo": "atlassian-rovo.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/atlassian-rovo",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": false
 },
@@ -517,8 +526,8 @@
 "logo": "atlassian-twg-cli.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/atlassian-labs/twg-plugins",
-"stars": 2,
-"updated": "2026-10-23T09:22:52.000+11:00",
+"stars": 5,
+"updated": "2026-11-26T14:38:13.000-08:00",
 "readme": true
 },
 "atomic-agents": {
@@ -526,8 +535,8 @@
 "logo": "atomic-agents.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/BrainBlend-AI/atomic-agents",
-"stars": 6320,
-"updated": "2026-10-29T19:57:30.000+01:00",
+"stars": 6355,
+"updated": "2026-11-22T10:45:24.000+01:00",
 "readme": true
 },
 "auth0": {
@@ -535,8 +544,8 @@
 "logo": "auth0.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/auth0/agent-skills",
-"stars": 56,
-"updated": "2026-10-30T06:31:57.000-05:00",
+"stars": 60,
+"updated": "2026-12-08T11:39:41.000+05:30",
 "readme": true
 },
 "aws-agents": {
@@ -544,8 +553,8 @@
 "logo": "aws-agents.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/aws/agent-toolkit-for-aws",
-"stars": 3431,
-"updated": "2026-11-06T20:34:09.000Z",
+"stars": 3794,
+"updated": "2026-12-08T23:50:38.000Z",
 "readme": true
 },
 "aws-agents-for-devsecops": {
@@ -553,8 +562,8 @@
 "logo": "aws-agents-for-devsecops.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/aws/agent-toolkit-for-aws",
-"stars": 3431,
-"updated": "2026-11-06T20:34:09.000Z",
+"stars": 3794,
+"updated": "2026-12-08T23:50:38.000Z",
 "readme": true
 },
 "aws-amplify": {
@@ -562,8 +571,8 @@
 "logo": "aws-amplify.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": 962,
+"updated": "2026-12-08T23:18:24.000Z",
 "readme": true
 },
 "aws-core": {
@@ -571,8 +580,8 @@
 "logo": "aws-core.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/aws/agent-toolkit-for-aws",
-"stars": 3431,
-"updated": "2026-11-06T20:34:09.000Z",
+"stars": 3794,
+"updated": "2026-12-08T23:50:38.000Z",
 "readme": true
 },
 "aws-data-analytics": {
@@ -580,8 +589,8 @@
 "logo": "aws-data-analytics.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/aws/agent-toolkit-for-aws",
-"stars": 3431,
-"updated": "2026-11-06T20:34:09.000Z",
+"stars": 3794,
+"updated": "2026-12-08T23:50:38.000Z",
 "readme": true
 },
 "aws-serverless": {
@@ -589,8 +598,8 @@
 "logo": "aws-serverless.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": 962,
+"updated": "2026-12-08T23:18:24.000Z",
 "readme": true
 },
 "aws-startup-advisor": {
@@ -598,8 +607,8 @@
 "logo": "aws-startup-advisor.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/aws/agent-toolkit-for-aws",
-"stars": 3431,
-"updated": "2026-11-06T20:34:09.000Z",
+"stars": 3794,
+"updated": "2026-12-08T23:50:38.000Z",
 "readme": true
 },
 "aws-transform": {
@@ -607,8 +616,8 @@
 "logo": "aws-transform.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": 962,
+"updated": "2026-12-08T23:18:24.000Z",
 "readme": true
 },
 "axiom": {
@@ -616,8 +625,8 @@
 "logo": "axiom.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/axiomhq/skills",
-"stars": 17,
-"updated": "2026-11-02T17:48:39.000+02:00",
+"stars": 20,
+"updated": "2026-12-08T16:26:53.000-05:00",
 "readme": true
 },
 "azure": {
@@ -625,8 +634,8 @@
 "logo": "azure.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/microsoft/azure-skills",
-"stars": 1627,
-"updated": "2026-11-06T09:55:05.000-08:00",
+"stars": 1703,
+"updated": "2026-12-08T10:02:07.000-08:00",
 "readme": true
 },
 "azure-cosmos-db-assistant": {
@@ -643,8 +652,8 @@
 "logo": "azure-sql-developer.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/microsoft/azure-sql-database-container",
-"stars": 32,
-"updated": "2026-11-02T09:56:19.000-08:00",
+"stars": 37,
+"updated": "2026-11-17T13:37:11.000-08:00",
 "readme": true
 },
 "base44": {
@@ -652,8 +661,8 @@
 "logo": "base44.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/base44/skills",
-"stars": 92,
-"updated": "2026-11-05T10:00:53.000+02:00",
+"stars": 99,
+"updated": "2026-12-07T18:01:35.000+02:00",
 "readme": true
 },
 "bigdata-com": {
@@ -662,7 +671,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Bigdata-com/bigdata-plugins-marketplace",
 "stars": 2,
-"updated": "2026-10-28T21:58:17.000-04:00",
+"updated": "2026-11-30T22:23:46.000+01:00",
 "readme": true
 },
 "bigquery-data-analytics": {
@@ -670,8 +679,8 @@
 "logo": "bigquery-data-analytics.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/bigquery-data-analytics",
-"stars": 52,
-"updated": "2026-11-05T14:38:56.000-08:00",
+"stars": 55,
+"updated": "2026-11-24T03:04:10.000Z",
 "readme": true
 },
 "blackrock-advisor-center-plugin": {
@@ -679,9 +688,18 @@
 "logo": "blackrock-advisor-center-plugin.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/blackrock/advisor-center-agent-skills",
-"stars": 2,
-"updated": "2026-09-14T06:39:33.000+08:00",
+"stars": 11,
+"updated": "2026-11-12T16:17:11.000Z",
 "readme": true
+},
+"blender-core": {
+"slug": "blender-core",
+"logo": "blender-core.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/EL4CTEO/blender-skills/tree/HEAD/skills/blender-core",
+"stars": 5336,
+"updated": "2026-12-04T23:35:19.000+01:00",
+"readme": false
 },
 "blitzstrike": {
 "slug": "blitzstrike",
@@ -706,7 +724,7 @@
 "logo": "boltz-api-cli.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/boltz-api-cli",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": false
 },
@@ -715,8 +733,8 @@
 "logo": "box.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/box/skills",
-"stars": 7,
-"updated": "2026-10-13T16:37:10.000-07:00",
+"stars": 10,
+"updated": "2026-12-04T11:26:56.000-08:00",
 "readme": true
 },
 "brightdata-plugin": {
@@ -724,7 +742,7 @@
 "logo": "brightdata-plugin.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/brightdata/skills",
-"stars": 270,
+"stars": 273,
 "updated": "2026-10-29T20:44:06.000+08:00",
 "readme": true
 },
@@ -742,7 +760,7 @@
 "logo": "browser-use.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/browser-use/plugins",
-"stars": 30,
+"stars": 37,
 "updated": "2026-10-17T10:47:17.000-07:00",
 "readme": true
 },
@@ -760,7 +778,7 @@
 "logo": "build-ios-apps.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/build-ios-apps",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": true
 },
@@ -769,7 +787,7 @@
 "logo": "build-macos-apps.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/build-macos-apps",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": true
 },
@@ -778,7 +796,7 @@
 "logo": "build-web-apps.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/build-web-apps",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": true
 },
@@ -787,7 +805,7 @@
 "logo": "build-web-data-visualization.svg",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/build-web-data-visualization",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": false
 },
@@ -796,7 +814,7 @@
 "logo": "build-with-wordpress.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Automattic/claude-code-wordpress.com",
-"stars": 53,
+"stars": 57,
 "updated": "2026-04-21T11:21:14.000+12:00",
 "readme": true
 },
@@ -805,8 +823,8 @@
 "logo": "buildkite.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/buildkite/skills",
-"stars": 19,
-"updated": "2026-10-13T18:03:09.000+10:00",
+"stars": 22,
+"updated": "2026-11-17T09:15:16.000+10:00",
 "readme": true
 },
 "calcom": {
@@ -823,8 +841,8 @@
 "logo": "canva.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/canva-sdks/canva-skills",
-"stars": 155,
-"updated": "2026-11-05T11:04:16.000-08:00",
+"stars": 192,
+"updated": "2026-12-09T17:38:05.000+11:00",
 "readme": true
 },
 "carbone-skill": {
@@ -833,7 +851,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/carboneio/carbone-skill",
 "stars": 6,
-"updated": "2026-11-06T17:54:19.000+04:00",
+"updated": "2026-12-04T20:18:46.000+04:00",
 "readme": true
 },
 "carta-cap-table": {
@@ -841,8 +859,8 @@
 "logo": "carta-cap-table.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/carta/plugins",
-"stars": 15,
-"updated": "2026-11-07T01:37:25.000Z",
+"stars": 16,
+"updated": "2026-12-09T01:18:15.000Z",
 "readme": true
 },
 "carta-crm": {
@@ -850,8 +868,8 @@
 "logo": "carta-crm.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/carta/plugins",
-"stars": 15,
-"updated": "2026-11-07T01:37:25.000Z",
+"stars": 16,
+"updated": "2026-12-09T01:18:15.000Z",
 "readme": true
 },
 "carta-investors": {
@@ -859,8 +877,8 @@
 "logo": "carta-investors.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/carta/plugins",
-"stars": 15,
-"updated": "2026-11-07T01:37:25.000Z",
+"stars": 16,
+"updated": "2026-12-09T01:18:15.000Z",
 "readme": true
 },
 "catalyst-by-zoho": {
@@ -877,8 +895,8 @@
 "logo": "cds-mcp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/cap-js/mcp-server",
-"stars": 118,
-"updated": "2026-10-26T15:38:32.000+01:00",
+"stars": 120,
+"updated": "2026-11-13T09:45:34.000+01:00",
 "readme": true
 },
 "champion-kit": {
@@ -886,7 +904,7 @@
 "logo": "champion-kit.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/champion-kit",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T18:04:05.000-08:00",
 "readme": true
 },
@@ -895,7 +913,7 @@
 "logo": "chatcut.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/chatcut",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": true
 },
@@ -904,8 +922,8 @@
 "logo": "chrome-devtools.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-"stars": 54943,
-"updated": "2026-11-06T14:23:55.000Z",
+"stars": 62445,
+"updated": "2026-12-08T07:10:42.000-08:00",
 "readme": true
 },
 "chrome-devtools-mcp": {
@@ -913,8 +931,8 @@
 "logo": "chrome-devtools-mcp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-"stars": 54943,
-"updated": "2026-11-06T14:23:55.000Z",
+"stars": 62445,
+"updated": "2026-12-08T07:10:42.000-08:00",
 "readme": true
 },
 "chronograph-gp": {
@@ -923,7 +941,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/chronograph-pe/chronograph-gp-claude-plugin",
 "stars": 0,
-"updated": null,
+"updated": "2026-09-11T19:21:45.000Z",
 "readme": true
 },
 "chronograph-lp": {
@@ -940,8 +958,8 @@
 "logo": "circle-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/circlefin/skills",
-"stars": 164,
-"updated": "2026-11-06T12:44:17.000-08:00",
+"stars": 173,
+"updated": "2026-11-18T09:23:06.000-08:00",
 "readme": true
 },
 "circleback": {
@@ -958,7 +976,7 @@
 "logo": "circleci.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/circleci",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-17T13:40:30.000-07:00",
 "readme": false
 },
@@ -968,7 +986,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ckeditor/skills",
 "stars": 4,
-"updated": "2026-11-03T12:05:43.000+01:00",
+"updated": "2026-12-08T14:30:40.000+01:00",
 "readme": true
 },
 "claimidx": {
@@ -977,7 +995,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/claimidx/claimidx",
 "stars": 3,
-"updated": "2026-10-25T09:07:47.000Z",
+"updated": "2026-12-08T15:27:48.000Z",
 "readme": true
 },
 "clangd-lsp": {
@@ -985,7 +1003,7 @@
 "logo": "clangd-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/clangd-lsp",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T22:29:08.000-08:00",
 "readme": true
 },
@@ -994,8 +1012,8 @@
 "logo": "claude-code-setup.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/claude-code-setup",
-"stars": 46390,
-"updated": "2026-05-28T07:59:33.000-05:00",
+"stars": 49473,
+"updated": "2026-12-03T13:27:59.000-05:00",
 "readme": true
 },
 "claude-md-management": {
@@ -1003,7 +1021,7 @@
 "logo": "claude-md-management.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/claude-md-management",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-02-20T01:06:49.000Z",
 "readme": true
 },
@@ -1012,8 +1030,8 @@
 "logo": "claude-security.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/claude-security",
-"stars": 46390,
-"updated": "2026-09-25T12:33:24.000-07:00",
+"stars": 49473,
+"updated": "2026-11-25T13:44:41.000-08:00",
 "readme": true
 },
 "clay": {
@@ -1021,8 +1039,8 @@
 "logo": "clay.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/clay-run/agent-plugins/tree/HEAD/clay",
-"stars": 145,
-"updated": "2026-11-04T01:40:58.000Z",
+"stars": 162,
+"updated": "2026-12-09T01:15:14.000Z",
 "readme": false
 },
 "clerk": {
@@ -1030,8 +1048,8 @@
 "logo": "clerk.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/clerk/skills",
-"stars": 93,
-"updated": "2026-11-06T12:03:45.000-06:00",
+"stars": 96,
+"updated": "2026-12-08T10:50:38.000-06:00",
 "readme": true
 },
 "clickhouse": {
@@ -1039,8 +1057,8 @@
 "logo": "clickhouse.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ClickHouse/clickhouse-claude-code-plugin",
-"stars": 7,
-"updated": "2026-10-26T06:23:07.000Z",
+"stars": 8,
+"updated": "2026-12-08T09:09:48.000-08:00",
 "readme": true
 },
 "clickhouse-best-practices": {
@@ -1048,8 +1066,8 @@
 "logo": "clickhouse-best-practices.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ClickHouse/agent-skills",
-"stars": 563,
-"updated": "2026-11-02T14:42:35.000Z",
+"stars": 582,
+"updated": "2026-11-24T15:58:11.000Z",
 "readme": true
 },
 "clickup": {
@@ -1057,7 +1075,7 @@
 "logo": "clickup.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/clickup",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": false
 },
@@ -1067,7 +1085,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/cloud-sql-mysql",
 "stars": 12,
-"updated": "2026-09-23T12:26:21.000-04:00",
+"updated": "2026-11-09T14:17:25.000-08:00",
 "readme": true
 },
 "cloud-sql-postgresql": {
@@ -1075,8 +1093,8 @@
 "logo": "cloud-sql-postgresql.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/cloud-sql-postgresql",
-"stars": 43,
-"updated": "2026-09-23T12:24:52.000-04:00",
+"stars": 42,
+"updated": "2026-11-09T14:18:41.000-08:00",
 "readme": true
 },
 "cloud-sql-sqlserver": {
@@ -1085,7 +1103,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/cloud-sql-sqlserver",
 "stars": 10,
-"updated": "2026-09-23T12:26:33.000-04:00",
+"updated": "2026-11-09T21:39:13.000-05:00",
 "readme": true
 },
 "cloudflare": {
@@ -1093,8 +1111,8 @@
 "logo": "cloudflare.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/cloudflare/skills",
-"stars": 3306,
-"updated": "2026-11-06T11:50:32.000-08:00",
+"stars": 3626,
+"updated": "2026-12-08T13:05:54.000Z",
 "readme": true
 },
 "cloudinary": {
@@ -1102,8 +1120,8 @@
 "logo": "cloudinary.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/cloudinary-devs/cloudinary-plugin",
-"stars": 0,
-"updated": "2026-08-24T12:48:27.000+03:00",
+"stars": 2,
+"updated": "2026-11-23T13:42:27.000+02:00",
 "readme": true
 },
 "cockroachdb": {
@@ -1111,8 +1129,8 @@
 "logo": "cockroachdb.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/cockroachdb/claude-plugin",
-"stars": 4,
-"updated": "2026-10-09T03:39:25.000-04:00",
+"stars": 5,
+"updated": "2026-12-09T02:40:11.000-05:00",
 "readme": true
 },
 "code-modernization": {
@@ -1120,8 +1138,8 @@
 "logo": "code-modernization.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/code-modernization",
-"stars": 46390,
-"updated": "2026-09-25T12:06:43.000-07:00",
+"stars": 49473,
+"updated": "2026-12-01T09:19:25.000Z",
 "readme": true
 },
 "code-review": {
@@ -1129,7 +1147,7 @@
 "logo": "code-review.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/code-review",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:44.000Z",
 "readme": true
 },
@@ -1138,7 +1156,7 @@
 "logo": "code-simplifier.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/code-simplifier",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-02-20T01:06:49.000Z",
 "readme": false
 },
@@ -1147,8 +1165,8 @@
 "logo": "coderabbit.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/coderabbitai/skills",
-"stars": 212,
-"updated": "2026-10-31T14:31:24.000+05:30",
+"stars": 240,
+"updated": "2026-12-08T17:32:45.000+05:30",
 "readme": true
 },
 "codex-security": {
@@ -1156,8 +1174,8 @@
 "logo": "codex-security.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/codex-security",
-"stars": 7810,
-"updated": "2026-10-08T01:21:32.000-04:00",
+"stars": 8621,
+"updated": "2026-11-17T15:54:10.000-08:00",
 "readme": false
 },
 "codspeed": {
@@ -1165,8 +1183,8 @@
 "logo": "codspeed.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/CodSpeedHQ/codspeed",
-"stars": 389,
-"updated": "2026-11-05T11:04:13.000+01:00",
+"stars": 465,
+"updated": "2026-12-04T21:45:02.000+01:00",
 "readme": true
 },
 "comfyui-mcp": {
@@ -1183,7 +1201,7 @@
 "logo": "commit-commands.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/commit-commands",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -1193,7 +1211,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/spotify/confidence-ai-plugins",
 "stars": 10,
-"updated": "2026-10-01T08:06:43.000+02:00",
+"updated": "2026-12-08T18:41:43.000+01:00",
 "readme": true
 },
 "consensus": {
@@ -1201,7 +1219,7 @@
 "logo": "consensus.webp",
 "logo_src": "site favicon",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/consensus",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": false
 },
@@ -1210,7 +1228,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/context7",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-09-30T16:11:48.000-04:00",
 "readme": true
 },
@@ -1219,16 +1237,34 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/get-convex/convex-backend-skill",
-"stars": 6,
-"updated": "2026-10-29T18:08:26.000Z",
+"stars": 15,
+"updated": "2026-12-09T02:56:47.000Z",
 "readme": true
+},
+"copy-top": {
+"slug": "copy-top",
+"logo": "copy-top.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/copydottop/mcp",
+"stars": 0,
+"updated": "2026-12-04T15:16:23.000+01:00",
+"readme": true
+},
+"copytop-signals": {
+"slug": "copytop-signals",
+"logo": "copytop-signals.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/copydottop/skills/tree/HEAD/skills/copytop-signals",
+"stars": 0,
+"updated": "2026-12-04T18:19:45.000+01:00",
+"readme": false
 },
 "creative-production": {
 "slug": "creative-production",
 "logo": "creative-production.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/creative-production",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": true
 },
@@ -1237,8 +1273,8 @@
 "logo": "crowdsec.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/crowdsecurity/crowdsec-skill",
-"stars": 28,
-"updated": "2026-10-28T09:45:53.000+01:00",
+"stars": 35,
+"updated": "2026-12-04T09:57:37.000+01:00",
 "readme": true
 },
 "crowdstrike-falcon-foundry": {
@@ -1246,8 +1282,8 @@
 "logo": "crowdstrike-falcon-foundry.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/CrowdStrike/foundry-skills",
-"stars": 37,
-"updated": "2026-11-05T10:59:19.000-08:00",
+"stars": 40,
+"updated": "2026-12-08T13:53:21.000-07:00",
 "readme": true
 },
 "crowdstrike-falcon-fusion": {
@@ -1255,8 +1291,8 @@
 "logo": "crowdstrike-falcon-fusion.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/CrowdStrike/fusion-skills",
-"stars": 29,
-"updated": "2026-11-05T10:59:14.000-08:00",
+"stars": 35,
+"updated": "2026-12-08T14:04:51.000-07:00",
 "readme": true
 },
 "csharp-lsp": {
@@ -1264,7 +1300,7 @@
 "logo": "csharp-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/csharp-lsp",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T22:29:08.000-08:00",
 "readme": true
 },
@@ -1282,8 +1318,8 @@
 "logo": "dash0.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/dash0hq/dash0-agent-plugin",
-"stars": 6,
-"updated": "2026-11-03T14:22:25.000Z",
+"stars": 7,
+"updated": "2026-12-08T15:00:03.000+01:00",
 "readme": true
 },
 "data": {
@@ -1291,8 +1327,8 @@
 "logo": "data.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/astronomer/agents",
-"stars": 458,
-"updated": "2026-10-29T12:46:44.000-04:00",
+"stars": 466,
+"updated": "2026-11-24T11:46:24.000Z",
 "readme": true
 },
 "data-agent-kit": {
@@ -1300,8 +1336,8 @@
 "logo": "data-agent-kit.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/GoogleCloudPlatform/data-agent-kit-plugin",
-"stars": 249,
-"updated": "2026-10-29T19:49:40.000-07:00",
+"stars": 261,
+"updated": "2026-11-12T17:35:45.000-08:00",
 "readme": true
 },
 "data-analytics": {
@@ -1309,7 +1345,7 @@
 "logo": "data-analytics.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/data-analytics",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": true
 },
@@ -1318,8 +1354,8 @@
 "logo": "data-engineering.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/astronomer/agents",
-"stars": 458,
-"updated": "2026-10-29T12:46:44.000-04:00",
+"stars": 466,
+"updated": "2026-11-24T11:46:24.000Z",
 "readme": true
 },
 "databases-on-aws": {
@@ -1327,8 +1363,8 @@
 "logo": "databases-on-aws.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": 962,
+"updated": "2026-12-08T23:18:24.000Z",
 "readme": true
 },
 "databricks": {
@@ -1336,8 +1372,8 @@
 "logo": "databricks.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/databricks/databricks-agent-skills",
-"stars": 387,
-"updated": "2026-11-07T04:19:16.000Z",
+"stars": 429,
+"updated": "2026-12-09T07:56:41.000Z",
 "readme": true
 },
 "datadog": {
@@ -1345,7 +1381,7 @@
 "logo": "datadog.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/datadog-labs/grok-plugin",
-"stars": 3,
+"stars": 4,
 "updated": "2026-08-28T07:02:37.000+02:00",
 "readme": true
 },
@@ -1364,7 +1400,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/dataproc",
 "stars": 1,
-"updated": "2026-11-06T13:07:33.000-08:00",
+"updated": "2026-11-09T14:20:00.000-08:00",
 "readme": true
 },
 "datarobot-agent-skills": {
@@ -1372,8 +1408,8 @@
 "logo": "datarobot-agent-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/datarobot-oss/datarobot-agent-skills",
-"stars": 32,
-"updated": "2026-11-04T16:00:04.000+02:00",
+"stars": 34,
+"updated": "2026-12-08T08:45:28.000Z",
 "readme": true
 },
 "dataverse": {
@@ -1381,8 +1417,8 @@
 "logo": "dataverse.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/microsoft/Dataverse-skills",
-"stars": 255,
-"updated": "2026-11-06T11:17:04.000-08:00",
+"stars": 270,
+"updated": "2026-12-01T11:03:51.000-08:00",
 "readme": true
 },
 "deepeval": {
@@ -1390,8 +1426,8 @@
 "logo": "deepeval.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/confident-ai/deepeval",
-"stars": 19363,
-"updated": "2026-11-07T13:30:17.000-08:00",
+"stars": 20135,
+"updated": "2026-12-04T13:34:45.000-08:00",
 "readme": true
 },
 "deploy-on-aws": {
@@ -1399,8 +1435,8 @@
 "logo": "deploy-on-aws.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": 962,
+"updated": "2026-12-08T23:18:24.000Z",
 "readme": true
 },
 "desktop-commander": {
@@ -1408,8 +1444,8 @@
 "logo": "desktop-commander.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
-"stars": 10249,
-"updated": "2026-11-07T00:55:16.000+02:00",
+"stars": 10580,
+"updated": "2026-12-03T16:52:05.000Z",
 "readme": true
 },
 "discord": {
@@ -1417,8 +1453,8 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/external_plugins/discord",
-"stars": 46390,
-"updated": "2026-08-12T15:57:07.000-07:00",
+"stars": 49473,
+"updated": "2026-11-17T17:28:25.000-08:00",
 "readme": true
 },
 "dominodatalab": {
@@ -1435,7 +1471,7 @@
 "logo": "dropbox.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/dropbox/dropbox-ai-plugins",
-"stars": 12,
+"stars": 14,
 "updated": "2026-10-23T12:49:09.000-05:00",
 "readme": true
 },
@@ -1453,8 +1489,8 @@
 "logo": "duckdb-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/duckdb/duckdb-skills",
-"stars": 616,
-"updated": "2026-04-14T10:00:34.000+02:00",
+"stars": 629,
+"updated": "2026-11-17T11:58:37.000+01:00",
 "readme": true
 },
 "duende-skills": {
@@ -1463,7 +1499,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/DuendeSoftware/duende-skills",
 "stars": 9,
-"updated": "2026-10-16T14:29:30.000+02:00",
+"updated": "2026-12-08T11:57:18.000+01:00",
 "readme": true
 },
 "dynatrace": {
@@ -1471,8 +1507,8 @@
 "logo": "dynatrace.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Dynatrace/dynatrace-for-ai",
-"stars": 176,
-"updated": "2026-11-03T16:39:41.000+01:00",
+"stars": 191,
+"updated": "2026-12-02T17:54:02.000-08:00",
 "readme": true
 },
 "exa": {
@@ -1480,8 +1516,8 @@
 "logo": "exa.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/exa-labs/exa-mcp-server",
-"stars": 5216,
-"updated": "2026-11-03T01:15:42.000Z",
+"stars": 5312,
+"updated": "2026-12-02T01:43:31.000Z",
 "readme": true
 },
 "explanatory-output-style": {
@@ -1489,7 +1525,7 @@
 "logo": "explanatory-output-style.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/explanatory-output-style",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -1498,8 +1534,8 @@
 "logo": "expo.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/expo/skills",
-"stars": 4084,
-"updated": "2026-11-01T22:54:18.000+01:00",
+"stars": 4361,
+"updated": "2026-12-08T17:09:13.000+01:00",
 "readme": true
 },
 "fakechat": {
@@ -1507,7 +1543,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/external_plugins/fakechat",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-03-19T13:59:14.000-07:00",
 "readme": true
 },
@@ -1516,8 +1552,8 @@
 "logo": "fastly-agent-toolkit.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/fastly/fastly-agent-toolkit",
-"stars": 36,
-"updated": "2026-11-05T15:22:07.000+01:00",
+"stars": 38,
+"updated": "2026-11-17T22:53:02.000+01:00",
 "readme": true
 },
 "feature-dev": {
@@ -1525,7 +1561,7 @@
 "logo": "feature-dev.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/feature-dev",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -1543,8 +1579,8 @@
 "logo": "fiftyone.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/voxel51/fiftyone-skills",
-"stars": 48,
-"updated": "2026-10-29T19:06:35.000-04:00",
+"stars": 49,
+"updated": "2026-11-22T22:15:07.000-05:00",
 "readme": true
 },
 "figma": {
@@ -1552,8 +1588,8 @@
 "logo": "figma.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/figma/mcp-server-guide",
-"stars": 2161,
-"updated": "2026-11-02T22:28:44.000-08:00",
+"stars": 2505,
+"updated": "2026-12-03T14:28:25.000Z",
 "readme": true
 },
 "firebase": {
@@ -1561,7 +1597,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/firebase",
-"stars": 46390,
+"stars": 49473,
 "updated": "2025-12-01T16:03:02.000-08:00",
 "readme": false
 },
@@ -1570,8 +1606,8 @@
 "logo": "firecrawl.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/firecrawl/firecrawl-claude-plugin",
-"stars": 255,
-"updated": "2026-11-06T18:08:41.000Z",
+"stars": 280,
+"updated": "2026-12-06T23:36:20.000Z",
 "readme": true
 },
 "firestore-native": {
@@ -1579,8 +1615,8 @@
 "logo": "firestore-native.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/firestore-native",
-"stars": 30,
-"updated": "2026-09-23T12:25:36.000-04:00",
+"stars": 31,
+"updated": "2026-11-18T08:00:58.000-08:00",
 "readme": true
 },
 "forge-skills": {
@@ -1588,8 +1624,8 @@
 "logo": "forge-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/atlassian/forge-skills",
-"stars": 30,
-"updated": "2026-10-21T06:59:54.000+08:00",
+"stars": 39,
+"updated": "2026-12-03T09:45:51.000-08:00",
 "readme": true
 },
 "frontend-design": {
@@ -1597,7 +1633,7 @@
 "logo": "frontend-design.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/frontend-design",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -1607,7 +1643,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/fullstorydev/fullstory-skills",
 "stars": 11,
-"updated": "2026-10-29T12:01:36.000-05:00",
+"updated": "2026-12-08T21:03:00.000-05:00",
 "readme": true
 },
 "game-studio": {
@@ -1615,7 +1651,7 @@
 "logo": "game-studio.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/game-studio",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": false
 },
@@ -1642,7 +1678,7 @@
 "logo": "github.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/github",
-"stars": 46390,
+"stars": 49473,
 "updated": "2025-12-01T16:03:02.000-08:00",
 "readme": false
 },
@@ -1660,7 +1696,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/gitlab",
-"stars": 46390,
+"stars": 49473,
 "updated": "2025-12-01T16:03:02.000-08:00",
 "readme": false
 },
@@ -1669,7 +1705,7 @@
 "logo": "gmail.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/gmail",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": true
 },
@@ -1678,7 +1714,7 @@
 "logo": "google-calendar.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/google-calendar",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": false
 },
@@ -1687,8 +1723,8 @@
 "logo": "google-cloud-storage.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/google-cloud-storage",
-"stars": 34,
-"updated": "2026-10-20T21:29:01.000Z",
+"stars": 36,
+"updated": "2026-11-23T21:59:45.000Z",
 "readme": true
 },
 "google-drive": {
@@ -1696,7 +1732,7 @@
 "logo": "google-drive.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/google-drive",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T10:01:29.000-07:00",
 "readme": false
 },
@@ -1705,9 +1741,252 @@
 "logo": "gopls-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/gopls-lsp",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T22:29:08.000-08:00",
 "readme": true
+},
+"govisit": {
+"slug": "govisit",
+"logo": "govisit.svg",
+"logo_src": "site favicon",
+"repo": null,
+"stars": null,
+"updated": null,
+"readme": false
+},
+"govisit-get-blog-post": {
+"slug": "govisit-get-blog-post",
+"logo": "govisit-get-blog-post.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-blog-post",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-category-overview": {
+"slug": "govisit-get-category-overview",
+"logo": "govisit-get-category-overview.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-category-overview",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-category-section": {
+"slug": "govisit-get-category-section",
+"logo": "govisit-get-category-section.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-category-section",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-collection-overview": {
+"slug": "govisit-get-collection-overview",
+"logo": "govisit-get-collection-overview.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-collection-overview",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-collection-section": {
+"slug": "govisit-get-collection-section",
+"logo": "govisit-get-collection-section.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-collection-section",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-destination-overview": {
+"slug": "govisit-get-destination-overview",
+"logo": "govisit-get-destination-overview.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-destination-overview",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-destination-section": {
+"slug": "govisit-get-destination-section",
+"logo": "govisit-get-destination-section.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-destination-section",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-documentation-page": {
+"slug": "govisit-get-documentation-page",
+"logo": "govisit-get-documentation-page.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-documentation-page",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-page-faq": {
+"slug": "govisit-get-page-faq",
+"logo": "govisit-get-page-faq.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-page-faq",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-place-overview": {
+"slug": "govisit-get-place-overview",
+"logo": "govisit-get-place-overview.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-place-overview",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-place-section": {
+"slug": "govisit-get-place-section",
+"logo": "govisit-get-place-section.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-place-section",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-place-visit-facts": {
+"slug": "govisit-get-place-visit-facts",
+"logo": "govisit-get-place-visit-facts.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-place-visit-facts",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-policies": {
+"slug": "govisit-get-policies",
+"logo": "govisit-get-policies.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-policies",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-get-statistics": {
+"slug": "govisit-get-statistics",
+"logo": "govisit-get-statistics.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-get-statistics",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-category-places": {
+"slug": "govisit-list-category-places",
+"logo": "govisit-list-category-places.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-category-places",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-collection-places": {
+"slug": "govisit-list-collection-places",
+"logo": "govisit-list-collection-places.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-collection-places",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-destination-activities": {
+"slug": "govisit-list-destination-activities",
+"logo": "govisit-list-destination-activities.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-destination-activities",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-destination-categories": {
+"slug": "govisit-list-destination-categories",
+"logo": "govisit-list-destination-categories.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-destination-categories",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-destination-highlights": {
+"slug": "govisit-list-destination-highlights",
+"logo": "govisit-list-destination-highlights.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-destination-highlights",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-destination-places": {
+"slug": "govisit-list-destination-places",
+"logo": "govisit-list-destination-places.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-destination-places",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-list-related-places": {
+"slug": "govisit-list-related-places",
+"logo": "govisit-list-related-places.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-list-related-places",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-search-availability": {
+"slug": "govisit-search-availability",
+"logo": "govisit-search-availability.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-search-availability",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-search-blog-posts": {
+"slug": "govisit-search-blog-posts",
+"logo": "govisit-search-blog-posts.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-search-blog-posts",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-search-destinations": {
+"slug": "govisit-search-destinations",
+"logo": "govisit-search-destinations.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-search-destinations",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-search-documentation": {
+"slug": "govisit-search-documentation",
+"logo": "govisit-search-documentation.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-search-documentation",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
+},
+"govisit-search-places": {
+"slug": "govisit-search-places",
+"logo": "govisit-search-places.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/inhotel-io/govisit-toolkit/tree/HEAD/skills/govisit-search-places",
+"stars": 9,
+"updated": "2026-11-29T22:11:36.000+01:00",
+"readme": false
 },
 "govtribe": {
 "slug": "govtribe",
@@ -1715,7 +1994,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/GovTribe/claude-plugin",
 "stars": 0,
-"updated": "2026-10-06T13:11:11.000-06:00",
+"updated": "2026-12-02T17:47:43.000-05:00",
 "readme": true
 },
 "grafana-assistant": {
@@ -1723,8 +2002,8 @@
 "logo": "grafana-assistant.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/grafana/ai-marketplace",
-"stars": 19,
-"updated": "2026-10-28T16:14:17.000Z",
+"stars": 21,
+"updated": "2026-11-27T21:16:57.000Z",
 "readme": true
 },
 "grafana-cloud-mcp": {
@@ -1732,8 +2011,8 @@
 "logo": "grafana-cloud-mcp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/grafana/ai-marketplace",
-"stars": 19,
-"updated": "2026-10-28T16:14:17.000Z",
+"stars": 21,
+"updated": "2026-11-27T21:16:57.000Z",
 "readme": true
 },
 "grafana-mcp": {
@@ -1741,8 +2020,8 @@
 "logo": "grafana-mcp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/grafana/ai-marketplace",
-"stars": 19,
-"updated": "2026-10-28T16:14:17.000Z",
+"stars": 21,
+"updated": "2026-11-27T21:16:57.000Z",
 "readme": true
 },
 "granola": {
@@ -1750,7 +2029,7 @@
 "logo": "granola.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/granola",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": false
 },
@@ -1759,8 +2038,8 @@
 "logo": "greptile.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/greptileai/skills",
-"stars": 433,
-"updated": "2026-11-03T21:35:56.000Z",
+"stars": 450,
+"updated": "2026-12-03T19:10:06.000-08:00",
 "readme": true
 },
 "growthbook": {
@@ -1768,8 +2047,8 @@
 "logo": "growthbook.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/growthbook/skills",
-"stars": 26,
-"updated": "2026-09-30T09:12:12.000-04:00",
+"stars": 31,
+"updated": "2026-12-03T16:23:58.000-07:00",
 "readme": true
 },
 "helena": {
@@ -1786,7 +2065,7 @@
 "logo": "higgsfield.webp",
 "logo_src": "site favicon",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/higgsfield",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T13:29:11.000-07:00",
 "readme": false
 },
@@ -1796,7 +2075,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/honeycombio/agent-skill",
 "stars": 28,
-"updated": "2026-10-09T18:47:47.000-04:00",
+"updated": "2026-11-20T09:27:23.000Z",
 "readme": true
 },
 "hookify": {
@@ -1804,7 +2083,7 @@
 "logo": "hookify.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/hookify",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -1813,8 +2092,8 @@
 "logo": "hostinger.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/hostinger/claude-plugin",
-"stars": 8,
-"updated": "2026-11-05T11:23:53.000+02:00",
+"stars": 14,
+"updated": "2026-12-09T06:14:38.000Z",
 "readme": true
 },
 "html-css-to-image": {
@@ -1822,8 +2101,8 @@
 "logo": "html-css-to-image.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/htmlcsstoimage/agent-plugins",
-"stars": 7,
-"updated": "2026-11-03T12:07:53.000-05:00",
+"stars": 8,
+"updated": "2026-12-05T15:35:35.000-05:00",
 "readme": true
 },
 "hubspot-sales": {
@@ -1831,7 +2110,7 @@
 "logo": "hubspot-sales.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/HubSpot/hubspot-mcp-plugins",
-"stars": 4,
+"stars": 5,
 "updated": "2026-10-12T14:46:54.000+02:00",
 "readme": true
 },
@@ -1840,8 +2119,8 @@
 "logo": "huggingface-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/huggingface/skills",
-"stars": 11296,
-"updated": "2026-10-29T16:32:11.000+01:00",
+"stars": 11490,
+"updated": "2026-12-07T12:28:55.000Z",
 "readme": true
 },
 "hunter": {
@@ -1849,8 +2128,8 @@
 "logo": "hunter.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/hunter-io/claude-plugin",
-"stars": 9,
-"updated": "2026-11-07T20:39:21.000Z",
+"stars": 10,
+"updated": "2026-12-08T14:38:26.000Z",
 "readme": true
 },
 "hyperframes": {
@@ -1858,8 +2137,8 @@
 "logo": "hyperframes.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/heygen-com/hyperframes",
-"stars": 80696,
-"updated": "2026-11-08T06:39:39.000Z",
+"stars": 97689,
+"updated": "2026-12-09T07:02:25.000Z",
 "readme": true
 },
 "idmp-plugin": {
@@ -1876,7 +2155,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/external_plugins/imessage",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-09-30T15:34:53.000-04:00",
 "readme": true
 },
@@ -1886,7 +2165,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/incident-io/skills",
 "stars": 3,
-"updated": "2026-11-05T11:41:37.000Z",
+"updated": "2026-12-08T11:23:24.000Z",
 "readme": true
 },
 "informatica-for-claude-platform": {
@@ -1912,8 +2191,8 @@
 "logo": "intuit-quickbooks.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/intuit/quickbooks-claude-plugin",
-"stars": 1,
-"updated": "2026-09-16T12:26:05.000-07:00",
+"stars": 2,
+"updated": "2026-12-04T20:03:19.000-08:00",
 "readme": true
 },
 "jdtls-lsp": {
@@ -1921,7 +2200,7 @@
 "logo": "jdtls-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/jdtls-lsp",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T22:29:08.000-08:00",
 "readme": true
 },
@@ -1931,7 +2210,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/jfrog/claude-plugin",
 "stars": 6,
-"updated": "2026-11-05T09:30:08.000+02:00",
+"updated": "2026-12-08T09:52:18.000+02:00",
 "readme": true
 },
 "knowledge-catalog": {
@@ -1939,8 +2218,8 @@
 "logo": "knowledge-catalog.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/knowledge-catalog",
-"stars": 35,
-"updated": "2026-09-22T13:40:03.000+02:00",
+"stars": 36,
+"updated": "2026-11-09T14:21:30.000-08:00",
 "readme": true
 },
 "kordoc": {
@@ -1966,7 +2245,7 @@
 "logo": "kotlin-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/kotlin-lsp",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T22:29:08.000-08:00",
 "readme": true
 },
@@ -1975,8 +2254,8 @@
 "logo": "langfuse.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/langfuse/skills",
-"stars": 334,
-"updated": "2026-11-07T01:25:09.000+01:00",
+"stars": 356,
+"updated": "2026-12-04T14:53:05.000+01:00",
 "readme": true
 },
 "langfuse-observability": {
@@ -1984,7 +2263,7 @@
 "logo": "langfuse-observability.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/langfuse/claude-observability-plugin",
-"stars": 30,
+"stars": 35,
 "updated": "2026-10-26T17:54:47.000+01:00",
 "readme": true
 },
@@ -1993,7 +2272,7 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/laravel-boost",
-"stars": 46390,
+"stars": 49473,
 "updated": "2025-12-01T16:03:02.000-08:00",
 "readme": false
 },
@@ -2003,7 +2282,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Leadfeeder/leadfeeder-mcp-plugin",
 "stars": 0,
-"updated": "2026-11-05T13:06:07.000Z",
+"updated": "2026-11-16T08:39:07.000Z",
 "readme": true
 },
 "learn-with-coursera": {
@@ -2011,7 +2290,7 @@
 "logo": "learn-with-coursera.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/coursera/skills",
-"stars": 1,
+"stars": 3,
 "updated": "2026-05-18T15:13:50.000-07:00",
 "readme": true
 },
@@ -2020,7 +2299,7 @@
 "logo": "learning-output-style.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/learning-output-style",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-10-26T22:42:29.000Z",
 "readme": true
 },
@@ -2029,7 +2308,7 @@
 "logo": "legalzoom.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/legalzoom/claude-plugins",
-"stars": 0,
+"stars": 1,
 "updated": "2026-02-20T22:56:04.000Z",
 "readme": true
 },
@@ -2038,7 +2317,7 @@
 "logo": "life-science-research.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/life-science-research",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-16T11:34:13.000-04:00",
 "readme": true
 },
@@ -2047,7 +2326,7 @@
 "logo": "ngs-analysis.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/ngs-analysis",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": true
 },
@@ -2056,7 +2335,7 @@
 "logo": "linear.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/linear",
-"stars": 46390,
+"stars": 49473,
 "updated": "2025-12-16T15:13:40.000-08:00",
 "readme": false
 },
@@ -2066,7 +2345,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/linq-lab/linq-alpha-plugin",
 "stars": 0,
-"updated": "2026-09-29T15:25:05.000Z",
+"updated": "2026-12-09T06:38:11.000Z",
 "readme": true
 },
 "liquid-lsp": {
@@ -2074,7 +2353,7 @@
 "logo": "liquid-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Shopify/liquid-skills/tree/HEAD/plugins/liquid-lsp",
-"stars": 36,
+"stars": 39,
 "updated": "2026-03-16T18:00:06.000-07:00",
 "readme": true
 },
@@ -2083,7 +2362,7 @@
 "logo": "liquid-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Shopify/liquid-skills/tree/HEAD/plugins/liquid-skills",
-"stars": 36,
+"stars": 39,
 "updated": "2026-03-17T16:43:04.000-07:00",
 "readme": false
 },
@@ -2092,8 +2371,8 @@
 "logo": "logfire.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/pydantic/skills/tree/HEAD/plugins/logfire",
-"stars": 151,
-"updated": "2026-10-16T18:01:58.000-05:00",
+"stars": 164,
+"updated": "2026-11-24T10:35:16.000-06:00",
 "readme": true
 },
 "logrocket": {
@@ -2110,8 +2389,8 @@
 "logo": "looker.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/gemini-cli-extensions/looker",
-"stars": 58,
-"updated": "2026-09-23T12:25:47.000-04:00",
+"stars": 59,
+"updated": "2026-11-22T14:35:54.000-05:00",
 "readme": true
 },
 "lovable": {
@@ -2119,8 +2398,8 @@
 "logo": "lovable.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/lovablelabs/mcp",
-"stars": 9,
-"updated": "2026-07-13T08:26:00.000+02:00",
+"stars": 16,
+"updated": "2026-11-16T05:13:02.000-05:00",
 "readme": true
 },
 "lua-lsp": {
@@ -2128,7 +2407,7 @@
 "logo": "lua-lsp.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/lua-lsp",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-11-05T22:29:08.000-08:00",
 "readme": true
 },
@@ -2137,7 +2416,7 @@
 "logo": "lumen.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/ory/lumen",
-"stars": 317,
+"stars": 321,
 "updated": "2026-08-11T18:14:17.000+02:00",
 "readme": true
 },
@@ -2155,7 +2434,7 @@
 "logo": "magicpath.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/magicpath",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": true
 },
@@ -2164,8 +2443,8 @@
 "logo": "mapbox.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mapbox/mapbox-agent-skills",
-"stars": 85,
-"updated": "2026-10-01T10:57:43.000-04:00",
+"stars": 92,
+"updated": "2026-12-02T09:20:37.000-05:00",
 "readme": true
 },
 "math-olympiad": {
@@ -2173,7 +2452,7 @@
 "logo": "math-olympiad.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/math-olympiad",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-03-30T20:56:21.000+01:00",
 "readme": true
 },
@@ -2182,7 +2461,7 @@
 "logo": "math-proof.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/math-proof",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-09-30T11:31:58.000-07:00",
 "readme": true
 },
@@ -2191,8 +2470,8 @@
 "logo": "mattpocock-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mattpocock/skills",
-"stars": 317971,
-"updated": "2026-10-31T14:23:30.000Z",
+"stars": 343147,
+"updated": "2026-12-08T09:19:44.000Z",
 "readme": true
 },
 "mbox-mcp": {
@@ -2209,8 +2488,8 @@
 "logo": "mcp-apps.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/ext-apps",
-"stars": 3059,
-"updated": "2026-11-04T20:07:49.000+02:00",
+"stars": 3221,
+"updated": "2026-11-25T23:29:26.000+02:00",
 "readme": true
 },
 "mcp-everything": {
@@ -2218,8 +2497,8 @@
 "logo": "mcp-everything.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/everything",
-"stars": 91859,
-"updated": "2026-11-04T18:28:05.000Z",
+"stars": 92673,
+"updated": "2026-12-05T07:53:28.000Z",
 "readme": true
 },
 "mcp-fetch": {
@@ -2227,8 +2506,8 @@
 "logo": "mcp-fetch.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/fetch",
-"stars": 91859,
-"updated": "2026-11-04T15:50:59.000Z",
+"stars": 92673,
+"updated": "2026-12-05T08:07:50.000Z",
 "readme": true
 },
 "mcp-filesystem": {
@@ -2236,8 +2515,8 @@
 "logo": "mcp-filesystem.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/filesystem",
-"stars": 91859,
-"updated": "2026-11-04T15:45:38.000Z",
+"stars": 92673,
+"updated": "2026-12-05T07:53:28.000Z",
 "readme": true
 },
 "mcp-git": {
@@ -2245,8 +2524,8 @@
 "logo": "mcp-git.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/git",
-"stars": 91859,
-"updated": "2026-11-04T15:50:59.000Z",
+"stars": 92673,
+"updated": "2026-12-05T08:07:50.000Z",
 "readme": true
 },
 "mcp-memory": {
@@ -2254,8 +2533,8 @@
 "logo": "mcp-memory.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/memory",
-"stars": 91859,
-"updated": "2026-11-04T15:45:38.000Z",
+"stars": 92673,
+"updated": "2026-12-05T07:53:28.000Z",
 "readme": true
 },
 "mcp-sequential-thinking": {
@@ -2263,8 +2542,8 @@
 "logo": "mcp-sequential-thinking.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/sequentialthinking",
-"stars": 91859,
-"updated": "2026-11-04T18:28:05.000Z",
+"stars": 92673,
+"updated": "2026-12-05T07:53:28.000Z",
 "readme": true
 },
 "mcp-server-dev": {
@@ -2272,7 +2551,7 @@
 "logo": "mcp-server-dev.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/mcp-server-dev",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-04-28T04:46:23.000+01:00",
 "readme": true
 },
@@ -2281,8 +2560,8 @@
 "logo": "mcp-time.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/modelcontextprotocol/servers/tree/HEAD/src/time",
-"stars": 91859,
-"updated": "2026-11-04T15:50:59.000Z",
+"stars": 92673,
+"updated": "2026-12-05T08:07:50.000Z",
 "readme": true
 },
 "mcp-tunnels": {
@@ -2290,7 +2569,7 @@
 "logo": "mcp-tunnels.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/mcp-tunnels",
-"stars": 46390,
+"stars": 49473,
 "updated": "2026-05-21T06:06:15.000Z",
 "readme": true
 },
@@ -2317,8 +2596,8 @@
 "logo": "mercadopago.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mercadopago/mercadopago-claude-marketplace/tree/HEAD/plugins/mercadopago",
-"stars": 32,
-"updated": "2026-08-27T08:45:46.000-03:00",
+"stars": 35,
+"updated": "2026-11-27T17:21:27.000-03:00",
 "readme": true
 },
 "mergify": {
@@ -2327,7 +2606,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mergifyio/mergify-cli",
 "stars": 32,
-"updated": "2026-11-06T13:48:58.000Z",
+"updated": "2026-12-07T09:50:00.000Z",
 "readme": true
 },
 "microsoft-docs": {
@@ -2335,7 +2614,7 @@
 "logo": "microsoft-docs.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/microsoftdocs/mcp",
-"stars": 1977,
+"stars": 2037,
 "updated": "2026-10-30T12:02:36.000+08:00",
 "readme": true
 },
@@ -2344,8 +2623,8 @@
 "logo": "migration-to-aws.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/awslabs/startups",
-"stars": 25,
-"updated": "2026-10-26T13:33:12.000-07:00",
+"stars": 33,
+"updated": "2026-12-07T16:50:20.000-08:00",
 "readme": true
 },
 "mintlify": {
@@ -2354,7 +2633,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mintlify/mintlify-claude-plugin",
 "stars": 7,
-"updated": "2026-11-07T10:07:21.000-08:00",
+"updated": "2026-12-02T10:26:22.000-08:00",
 "readme": true
 },
 "miro": {
@@ -2362,7 +2641,7 @@
 "logo": "miro.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/miroapp/miro-ai",
-"stars": 167,
+"stars": 176,
 "updated": "2026-09-17T16:36:56.000+02:00",
 "readme": true
 },
@@ -2371,7 +2650,7 @@
 "logo": "mixpanel-headless.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/mixpanel-headless",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": true
 },
@@ -2380,8 +2659,8 @@
 "logo": "mlflow.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mlflow/skills",
-"stars": 89,
-"updated": "2026-11-04T04:43:14.000Z",
+"stars": 93,
+"updated": "2026-12-03T23:23:37.000Z",
 "readme": true
 },
 "modern-web-guidance": {
@@ -2389,8 +2668,8 @@
 "logo": "modern-web-guidance.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/GoogleChrome/modern-web-guidance",
-"stars": 2639,
-"updated": "2026-11-02T14:56:14.000Z",
+"stars": 29819,
+"updated": "2026-12-07T14:53:33.000Z",
 "readme": true
 },
 "monday-com": {
@@ -2398,7 +2677,7 @@
 "logo": "monday-com.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/monday-com",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-27T10:01:29.000-07:00",
 "readme": false
 },
@@ -2407,8 +2686,8 @@
 "logo": "monday-crm.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mondaycom/mcp",
-"stars": 437,
-"updated": "2026-11-05T10:33:15.000+02:00",
+"stars": 440,
+"updated": "2026-12-08T11:10:21.000Z",
 "readme": true
 },
 "mongodb": {
@@ -2416,8 +2695,8 @@
 "logo": "mongodb.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mongodb/agent-skills",
-"stars": 196,
-"updated": "2026-10-19T23:01:33.000+02:00",
+"stars": 215,
+"updated": "2026-11-25T10:22:13.000-05:00",
 "readme": true
 },
 "mongodb-atlas": {
@@ -2425,8 +2704,8 @@
 "logo": "mongodb-atlas.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/mongodb/agent-skills",
-"stars": 196,
-"updated": "2026-10-19T23:01:33.000+02:00",
+"stars": 215,
+"updated": "2026-11-25T10:22:13.000-05:00",
 "readme": true
 },
 "neon": {
@@ -2434,8 +2713,17 @@
 "logo": "neon.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/neondatabase/agent-skills/tree/HEAD/plugins/neon-postgres",
-"stars": 111,
-"updated": "2026-11-06T20:17:17.000-08:00",
+"stars": 122,
+"updated": "2026-12-07T08:47:09.000-08:00",
+"readme": false
+},
+"nestjs": {
+"slug": "nestjs",
+"logo": "nestjs.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/nestjs/agent-skills/tree/HEAD/skills/nestjs",
+"stars": 181,
+"updated": null,
 "readme": false
 },
 "netlify": {
@@ -2443,8 +2731,8 @@
 "logo": "netlify.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/netlify/context-and-tools",
-"stars": 51,
-"updated": "2026-11-05T09:59:08.000-05:00",
+"stars": 61,
+"updated": "2026-12-08T12:23:46.000-05:00",
 "readme": true
 },
 "netlify-skills": {
@@ -2452,8 +2740,8 @@
 "logo": "netlify-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/netlify/context-and-tools",
-"stars": 51,
-"updated": "2026-11-05T09:59:08.000-05:00",
+"stars": 61,
+"updated": "2026-12-08T12:23:46.000-05:00",
 "readme": true
 },
 "netsuite-ai-companion": {
@@ -2461,7 +2749,7 @@
 "logo": "netsuite-ai-companion.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/oracle/netsuite-suitecloud-sdk/tree/HEAD/anthropic/netsuite-ai-companion",
-"stars": 373,
+"stars": 391,
 "updated": null,
 "readme": false
 },
@@ -2470,7 +2758,7 @@
 "logo": "netsuite-finance-analyst.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/oracle/netsuite-suitecloud-sdk/tree/HEAD/anthropic/netsuite-finance-analyst",
-"stars": 373,
+"stars": 391,
 "updated": null,
 "readme": false
 },
@@ -2479,7 +2767,7 @@
 "logo": "netsuite-suitecloud.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/oracle/netsuite-suitecloud-sdk/tree/HEAD/anthropic/netsuite-suitecloud",
-"stars": 373,
+"stars": 391,
 "updated": null,
 "readme": false
 },
@@ -2488,8 +2776,8 @@
 "logo": "newrelic.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/newrelic/claude-code-plugin",
-"stars": 4,
-"updated": "2026-06-17T03:11:00.000+05:30",
+"stars": 7,
+"updated": "2026-11-18T20:17:32.000+05:30",
 "readme": true
 },
 "nightvision": {
@@ -2498,7 +2786,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/nvsecurity/nightvision-skills",
 "stars": 3,
-"updated": "2026-11-02T10:03:52.000-05:00",
+"updated": null,
 "readme": true
 },
 "nimble": {
@@ -2506,8 +2794,8 @@
 "logo": "nimble.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Nimbleway/agent-skills",
-"stars": 61,
-"updated": "2026-10-26T17:37:12.000+01:00",
+"stars": 78,
+"updated": "2026-11-26T09:16:38.000+02:00",
 "readme": true
 },
 "noibu": {
@@ -2516,7 +2804,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Noibu/ai-plugin",
 "stars": 5,
-"updated": "2026-10-29T11:00:23.000-04:00",
+"updated": "2026-12-04T09:40:53.000-05:00",
 "readme": true
 },
 "notion": {
@@ -2524,8 +2812,8 @@
 "logo": "notion.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/makenotion/claude-code-notion-plugin",
-"stars": 503,
-"updated": "2026-11-04T17:55:02.000-05:00",
+"stars": 519,
+"updated": "2026-12-01T15:17:50.000-05:00",
 "readme": true
 },
 "notion-mcp-server": {
@@ -2542,7 +2830,7 @@
 "logo": "nvidia.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/nvidia",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": true
 },
@@ -2551,8 +2839,8 @@
 "logo": "nvidia-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/NVIDIA/skills",
-"stars": 3890,
-"updated": "2026-11-06T16:04:05.000-06:00",
+"stars": 4403,
+"updated": null,
 "readme": true
 },
 "obsidian-mcp-server": {
@@ -2570,7 +2858,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Octen-Team/octen-grok-plugin",
 "stars": 0,
-"updated": "2026-10-29T16:29:46.000+08:00",
+"updated": null,
 "readme": true
 },
 "omneky": {
@@ -2587,8 +2875,8 @@
 "logo": "openai-ads-conversions.svg",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/openai-ads-conversions",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "openai-developers": {
@@ -2596,44 +2884,53 @@
 "logo": "openai-developers.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/openai-developers",
-"stars": 7810,
-"updated": "2026-11-03T15:23:35.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
+},
+"openany": {
+"slug": "openany",
+"logo": "openany.webp",
+"logo_src": "site favicon",
+"repo": null,
+"stars": null,
+"updated": null,
+"readme": false
 },
 "oracle-ai-data-platform-workbench-databricks-migrator": {
 "slug": "oracle-ai-data-platform-workbench-databricks-migrator",
 "logo": "oracle-ai-data-platform-workbench-databricks-migrator.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/oracle-samples/oracle-aidp-samples",
-"stars": 59,
-"updated": "2026-10-29T23:53:15.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "oracle-ai-data-platform-workbench-engineer-agent": {
 "slug": "oracle-ai-data-platform-workbench-engineer-agent",
 "logo": "oracle-ai-data-platform-workbench-engineer-agent.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/oracle-samples/oracle-aidp-samples",
-"stars": 59,
-"updated": "2026-10-29T23:53:15.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "oracle-ai-data-platform-workbench-spark-connectors": {
 "slug": "oracle-ai-data-platform-workbench-spark-connectors",
 "logo": "oracle-ai-data-platform-workbench-spark-connectors.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/oracle-samples/oracle-aidp-samples",
-"stars": 59,
-"updated": "2026-10-29T23:53:15.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "oracledb": {
 "slug": "oracledb",
-"logo": "oracledb.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/gemini-cli-extensions/oracledb",
-"stars": 12,
-"updated": "2026-09-23T12:25:59.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "outlook-calendar": {
@@ -2641,8 +2938,8 @@
 "logo": "outlook-calendar.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/outlook-calendar",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "outlook-email": {
@@ -2650,125 +2947,125 @@
 "logo": "outlook-email.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/outlook-email",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "outputai": {
 "slug": "outputai",
 "logo": "outputai.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/growthxai/output",
-"stars": 444,
-"updated": "2026-11-02T23:08:54.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pagerduty": {
 "slug": "pagerduty",
-"logo": "pagerduty.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/PagerDuty/claude-code-plugins",
-"stars": 7,
-"updated": "2026-10-30T15:47:51.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "paypal": {
 "slug": "paypal",
 "logo": "paypal.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/paypal/AI-Toolkit",
-"stars": 46,
-"updated": "2026-11-03T15:04:17.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pendo-analytics": {
 "slug": "pendo-analytics",
-"logo": "pendo-analytics.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pendo-io/claude-pendo-plugin/tree/HEAD/plugins/pendo-analytics",
-"stars": 2,
-"updated": "2026-09-28T15:31:47.000-04:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "pendo-guides": {
 "slug": "pendo-guides",
-"logo": "pendo-guides.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pendo-io/claude-pendo-plugin/tree/HEAD/plugins/pendo-guides",
-"stars": 2,
-"updated": "2026-10-21T16:25:31.000-04:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "pendo-orchestrate": {
 "slug": "pendo-orchestrate",
-"logo": "pendo-orchestrate.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pendo-io/claude-pendo-plugin/tree/HEAD/plugins/pendo-orchestrate",
-"stars": 2,
-"updated": "2026-11-05T13:13:59.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "php-lsp": {
 "slug": "php-lsp",
-"logo": "php-lsp.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/php-lsp",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pi-security": {
 "slug": "pi-security",
 "logo": "pi-security.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/pi-sloane/grok-plugin",
-"stars": 6,
-"updated": "2026-08-26T12:28:18.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pigment": {
 "slug": "pigment",
 "logo": "pigment.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/gopigment/ai-plugins",
-"stars": 23,
-"updated": "2026-11-06T14:56:06.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pinecone": {
 "slug": "pinecone",
-"logo": "pinecone.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pinecone-io/pinecone-claude-code-plugin",
-"stars": 68,
-"updated": "2026-09-09T17:28:38.000-05:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pixeltable": {
 "slug": "pixeltable",
 "logo": "pixeltable.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/pixeltable/pixeltable-skill",
-"stars": 6,
-"updated": "2026-11-04T14:31:00.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "planetscale": {
 "slug": "planetscale",
 "logo": "planetscale.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/planetscale/claude-plugin",
-"stars": 5,
-"updated": "2026-08-24T16:38:00.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "playground": {
 "slug": "playground",
-"logo": "playground.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/playground",
-"stars": 46390,
-"updated": "2026-02-20T01:06:49.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "playwright": {
@@ -2776,17 +3073,17 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/playwright",
-"stars": 46390,
-"updated": "2025-12-01T16:03:02.000-08:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "plugin-dev": {
 "slug": "plugin-dev",
-"logo": "plugin-dev.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/plugin-dev",
-"stars": 46390,
-"updated": "2026-10-26T22:42:29.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "plugin-eval": {
@@ -2794,8 +3091,8 @@
 "logo": "plugin-eval.svg",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/plugin-eval",
-"stars": 7810,
-"updated": "2026-06-08T14:01:52.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "posthog": {
@@ -2803,53 +3100,53 @@
 "logo": "posthog.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/PostHog/ai-plugin",
-"stars": 100,
-"updated": "2026-11-07T12:04:43.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "postiz": {
 "slug": "postiz",
 "logo": "postiz.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/gitroomhq/postiz-agent",
-"stars": 565,
-"updated": "2026-10-30T09:47:38.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "postman": {
 "slug": "postman",
-"logo": "postman.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/postmanlabs/postman-plugin",
-"stars": 32,
-"updated": "2026-11-06T16:25:12.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pr-review-toolkit": {
 "slug": "pr-review-toolkit",
-"logo": "pr-review-toolkit.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/pr-review-toolkit",
-"stars": 46390,
-"updated": "2026-10-26T22:42:29.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "preset-cli-skills": {
 "slug": "preset-cli-skills",
 "logo": "preset-cli-skills.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/preset-io/agent-skills",
-"stars": 13,
-"updated": "2026-10-09T16:02:14.000+10:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "prisma": {
 "slug": "prisma",
 "logo": "prisma.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/prisma/claude-plugin",
-"stars": 0,
-"updated": "2026-10-27T01:43:47.000+11:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "product-design": {
@@ -2857,26 +3154,26 @@
 "logo": "product-design.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/product-design",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "project-artifact": {
 "slug": "project-artifact",
-"logo": "project-artifact.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/project-artifact",
-"stars": 46390,
-"updated": "2026-08-12T20:15:43.000-05:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pstack": {
 "slug": "pstack",
-"logo": "pstack.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/cursor/plugins/tree/HEAD/pstack",
-"stars": 15683,
-"updated": "2026-10-27T16:12:40.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "public-equity-investing": {
@@ -2884,53 +3181,53 @@
 "logo": "public-equity-investing.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/public-equity-investing",
-"stars": 7810,
-"updated": "2026-08-27T13:29:11.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pydantic-ai": {
 "slug": "pydantic-ai",
-"logo": "pydantic-ai.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pydantic/skills/tree/HEAD/plugins/ai",
-"stars": 151,
-"updated": "2026-10-16T11:16:45.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "pyright-lsp": {
 "slug": "pyright-lsp",
-"logo": "pyright-lsp.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/pyright-lsp",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "qdrant-skills": {
 "slug": "qdrant-skills",
-"logo": "qdrant-skills.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/qdrant/skills",
-"stars": 267,
-"updated": "2026-11-05T11:51:10.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "qodo": {
 "slug": "qodo",
-"logo": "qodo.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/qodo-ai/qodo-skills",
-"stars": 60,
-"updated": "2026-11-05T17:15:55.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "qodo-standards": {
 "slug": "qodo-standards",
-"logo": "qodo-standards.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/qodo-ai/qodo-skills",
-"stars": 60,
-"updated": "2026-11-05T17:15:55.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "qovia": {
@@ -2945,55 +3242,55 @@
 "qt-development-skills": {
 "slug": "qt-development-skills",
 "logo": "qt-development-skills.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/TheQtCompanyRnD/agent-skills",
-"stars": 526,
-"updated": "2026-10-20T13:29:45.000+03:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "quarkus-agent": {
 "slug": "quarkus-agent",
 "logo": "quarkus-agent.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/quarkusio/quarkus-agent-mcp",
-"stars": 56,
-"updated": "2026-11-06T04:24:05.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "quo": {
 "slug": "quo",
-"logo": "quo.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/OpenPhone/quo-grok-plugin",
-"stars": 2,
-"updated": "2026-10-20T14:11:25.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "railway": {
 "slug": "railway",
 "logo": "railway.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/railwayapp/railway-skills",
-"stars": 341,
-"updated": "2026-10-13T16:17:41.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "ralph-loop": {
 "slug": "ralph-loop",
-"logo": "ralph-loop.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/plugins/ralph-loop",
-"stars": 46390,
-"updated": "2026-10-26T22:42:29.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "rc": {
 "slug": "rc",
 "logo": "rc.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/RevenueCat/rc-claude-code-plugin",
-"stars": 79,
-"updated": "2026-11-05T09:46:11.000+09:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "rea-agents": {
@@ -3007,29 +3304,29 @@
 },
 "receipts": {
 "slug": "receipts",
-"logo": "receipts.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/receipts",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "redis-development": {
 "slug": "redis-development",
 "logo": "redis-development.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/redis/agent-skills",
-"stars": 174,
-"updated": "2026-11-05T17:01:14.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "remember": {
 "slug": "remember",
-"logo": "remember.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/Digital-Process-Tools/claude-remember",
-"stars": 209,
-"updated": "2026-11-07T15:23:32.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "remotion": {
@@ -3037,80 +3334,80 @@
 "logo": "remotion.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/remotion",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "render": {
 "slug": "render",
-"logo": "render.webp",
-"logo_src": "GitHub org avatar",
+"logo": "render.svg",
+"logo_src": "site favicon",
 "repo": "https://github.com/render-oss/render-plugin-claude-code",
-"stars": 1,
-"updated": "2026-10-27T21:47:50.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "resend": {
 "slug": "resend",
 "logo": "resend.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/resend/resend-skills",
-"stars": 211,
-"updated": "2026-11-06T11:09:16.000-03:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "revenuecat": {
 "slug": "revenuecat",
 "logo": "revenuecat.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/RevenueCat/rc-claude-code-plugin",
-"stars": 79,
-"updated": "2026-11-05T09:46:11.000+09:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "rill": {
 "slug": "rill",
 "logo": "rill.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/rilldata/agent-skills",
-"stars": 0,
-"updated": "2026-11-04T08:01:15.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "rootly": {
 "slug": "rootly",
-"logo": "rootly.webp",
-"logo_src": "GitHub org avatar",
+"logo": "rootly.svg",
+"logo_src": "site favicon",
 "repo": "https://github.com/Rootly-AI-Labs/rootly-claude-plugin",
-"stars": 1,
-"updated": "2026-05-20T12:08:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "ruby-lsp": {
 "slug": "ruby-lsp",
-"logo": "ruby-lsp.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/ruby-lsp",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "runway-api": {
 "slug": "runway-api",
 "logo": "runway-api.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/runwayml/skills",
-"stars": 74,
-"updated": "2026-10-30T13:52:07.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "rust-analyzer-lsp": {
 "slug": "rust-analyzer-lsp",
-"logo": "rust-analyzer-lsp.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/rust-analyzer-lsp",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "safari-mcp": {
@@ -3124,101 +3421,101 @@
 },
 "sagemaker-ai": {
 "slug": "sagemaker-ai",
-"logo": "sagemaker-ai.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/awslabs/agent-plugins",
-"stars": 937,
-"updated": "2026-10-09T20:59:12.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "salesforce-development": {
 "slug": "salesforce-development",
-"logo": "salesforce-development.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/forcedotcom/sf-skills/tree/HEAD/plugins/builder/salesforce-development",
-"stars": 1151,
-"updated": "2026-11-06T21:23:32.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sanity": {
 "slug": "sanity",
 "logo": "sanity.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/sanity-io/agent-toolkit",
-"stars": 197,
-"updated": "2026-10-27T16:59:10.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sap-cds-mcp": {
 "slug": "sap-cds-mcp",
 "logo": "sap-cds-mcp.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/cap-js/mcp-server",
-"stars": 118,
-"updated": "2026-10-26T15:38:32.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sap-fiori-mcp-server": {
 "slug": "sap-fiori-mcp-server",
-"logo": "sap-fiori-mcp-server.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/SAP/open-ux-tools/tree/HEAD/packages/fiori-mcp-server",
-"stars": 162,
-"updated": "2026-11-06T11:33:51.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sap-hana-cli": {
 "slug": "sap-hana-cli",
-"logo": "sap-hana-cli.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/SAP-samples/hana-cli-claude-plugin",
-"stars": 6,
-"updated": "2026-06-01T09:37:15.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sap-mdk-server": {
 "slug": "sap-mdk-server",
 "logo": "sap-mdk-server.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/SAP/mdk-mcp-server",
-"stars": 38,
-"updated": "2026-11-02T13:24:54.000+08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "save-to-spotify": {
 "slug": "save-to-spotify",
-"logo": "save-to-spotify.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/spotify/save-to-spotify",
-"stars": 407,
-"updated": "2026-11-02T16:58:07.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "scandit-sdk": {
 "slug": "scandit-sdk",
 "logo": "scandit-sdk.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/Scandit/skills",
-"stars": 20,
-"updated": "2026-11-05T10:03:57.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "security-guidance": {
 "slug": "security-guidance",
-"logo": "security-guidance.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/security-guidance",
-"stars": 46390,
-"updated": "2026-11-06T11:43:07.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "semgrep": {
 "slug": "semgrep",
-"logo": "semgrep.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/semgrep/mcp-marketplace",
-"stars": 19,
-"updated": "2026-11-05T13:45:16.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sentry": {
@@ -3226,17 +3523,17 @@
 "logo": "sentry.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/getsentry/plugin-claude",
-"stars": 4,
-"updated": "2026-10-22T22:19:03.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sentry-cli": {
 "slug": "sentry-cli",
 "logo": "sentry-cli.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/getsentry/cli",
-"stars": 124,
-"updated": "2026-10-09T15:21:01.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "serena": {
@@ -3244,44 +3541,44 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/serena",
-"stars": 46390,
-"updated": "2025-12-01T16:03:02.000-08:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "servicenow-sdk": {
 "slug": "servicenow-sdk",
-"logo": "servicenow-sdk.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/ServiceNow/sdk",
-"stars": 142,
-"updated": "2026-11-04T13:15:23.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "session-report": {
 "slug": "session-report",
-"logo": "session-report.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/session-report",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "setup-agent-analytics": {
 "slug": "setup-agent-analytics",
-"logo": "setup-agent-analytics.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pendo-io/claude-pendo-plugin/tree/HEAD/plugins/setup-agent-analytics",
-"stars": 2,
-"updated": "2026-09-10T10:35:09.000-04:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "setup-mcp-agent-analytics": {
 "slug": "setup-mcp-agent-analytics",
-"logo": "setup-mcp-agent-analytics.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/pendo-io/claude-pendo-plugin/tree/HEAD/plugins/setup-mcp-agent-analytics",
-"stars": 2,
-"updated": "2026-10-29T15:24:00.000-04:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "sharepoint": {
@@ -3289,17 +3586,17 @@
 "logo": "sharepoint.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/sharepoint",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "shippo": {
 "slug": "shippo",
 "logo": "shippo.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/goshippo/ai",
-"stars": 3,
-"updated": "2026-07-23T22:05:59.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "shopify": {
@@ -3307,35 +3604,35 @@
 "logo": "shopify.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/shopify",
-"stars": 7810,
-"updated": "2026-08-27T10:01:29.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "shopify-ai-toolkit": {
 "slug": "shopify-ai-toolkit",
 "logo": "shopify-ai-toolkit.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/Shopify/Shopify-AI-Toolkit",
-"stars": 633,
-"updated": "2026-10-27T12:13:29.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "skill-creator": {
 "slug": "skill-creator",
-"logo": "skill-creator.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/skill-creator",
-"stars": 46390,
-"updated": "2026-04-23T12:02:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "skyvern": {
 "slug": "skyvern",
 "logo": "skyvern.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/Skyvern-AI/skyvern-grok-plugin",
-"stars": 0,
-"updated": "2026-10-08T23:29:02.000+03:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "slack": {
@@ -3343,89 +3640,98 @@
 "logo": "slack.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/slackapi/slack-mcp-plugin",
-"stars": 165,
-"updated": "2026-11-06T13:53:16.000-06:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "snowflake-cortex-code": {
 "slug": "snowflake-cortex-code",
-"logo": "snowflake-cortex-code.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/Snowflake-Labs/snowflake-ai-kit",
-"stars": 42,
-"updated": "2026-10-23T12:04:59.000-07:00",
+"stars": null,
+"updated": null,
+"readme": true
+},
+"snyk": {
+"slug": "snyk",
+"logo": null,
+"logo_src": null,
+"repo": "https://github.com/snyk/studio-mcp",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sonarqube": {
 "slug": "sonarqube",
 "logo": "sonarqube.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/SonarSource/sonarqube-agent-plugins",
-"stars": 114,
-"updated": "2026-11-05T10:59:19.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sonatype-guide": {
 "slug": "sonatype-guide",
-"logo": "sonatype-guide.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/sonatype/sonatype-guide-claude-plugin",
-"stars": 4,
-"updated": "2026-04-02T16:52:32.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sourcegraph": {
 "slug": "sourcegraph",
 "logo": "sourcegraph.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/sourcegraph-community/sourcegraph-claudecode-plugin",
-"stars": 4,
-"updated": "2026-09-14T14:42:01.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "spanner": {
 "slug": "spanner",
-"logo": "spanner.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/gemini-cli-extensions/spanner",
-"stars": 19,
-"updated": "2026-09-30T16:10:09.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "spotify-ads-api": {
 "slug": "spotify-ads-api",
-"logo": "spotify-ads-api.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/spotify/ads-claude-plugin",
-"stars": 20,
-"updated": "2026-11-02T12:19:04.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "stackhawk-api": {
 "slug": "stackhawk-api",
 "logo": "stackhawk-api.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/stackhawk/agent-skills",
-"stars": 16,
-"updated": "2026-11-06T09:09:00.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "stackhawk-hawkscan": {
 "slug": "stackhawk-hawkscan",
 "logo": "stackhawk-hawkscan.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/stackhawk/agent-skills",
-"stars": 16,
-"updated": "2026-11-06T09:09:00.000-07:00",
+"stars": null,
+"updated": "2026-12-08T17:36:58.000-06:00",
 "readme": true
 },
 "streaming-skills-plugin": {
 "slug": "streaming-skills-plugin",
 "logo": "streaming-skills-plugin.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/confluentinc/agent-skills",
-"stars": 61,
-"updated": "2026-10-27T10:38:13.000+05:30",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "stripe": {
@@ -3433,35 +3739,44 @@
 "logo": "stripe.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/stripe/ai/tree/HEAD/providers/claude/plugin",
-"stars": 2050,
-"updated": "2026-11-08T00:32:55.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "sumup": {
 "slug": "sumup",
 "logo": "sumup.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/sumup/sumup-skills",
-"stars": 6,
-"updated": "2026-11-04T11:49:57.000+01:00",
-"readme": true
+"stars": null,
+"updated": null,
+"readme": false
 },
 "supabase": {
 "slug": "supabase",
 "logo": "supabase.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/supabase-community/supabase-plugin",
-"stars": 46,
-"updated": "2026-10-16T11:17:19.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
+},
+"superagnt": {
+"slug": "superagnt",
+"logo": "superagnt.webp",
+"logo_src": "site favicon",
+"repo": null,
+"stars": null,
+"updated": null,
+"readme": false
 },
 "superdesign": {
 "slug": "superdesign",
 "logo": "superdesign.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/superdesigndev/superdesign-skill",
-"stars": 961,
-"updated": "2026-08-21T11:23:23.000+06:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "superpowers": {
@@ -3469,44 +3784,44 @@
 "logo": "superpowers.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/obra/superpowers",
-"stars": 314246,
-"updated": "2026-11-03T14:17:07.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "swift-lsp": {
 "slug": "swift-lsp",
-"logo": "swift-lsp.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/swift-lsp",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "synthflow": {
 "slug": "synthflow",
-"logo": "synthflow.webp",
-"logo_src": "GitHub org avatar",
+"logo": "synthflow.svg",
+"logo_src": "site favicon",
 "repo": "https://github.com/SynthFlowAI/AnthropicPlugin",
-"stars": 0,
-"updated": "2026-07-30T08:56:33.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "tavily": {
 "slug": "tavily",
 "logo": "tavily.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/tavily-ai/skills",
-"stars": 490,
-"updated": "2026-11-06T16:50:10.000-05:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "teamcity-cli": {
 "slug": "teamcity-cli",
 "logo": "teamcity-cli.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/JetBrains/teamcity-cli",
-"stars": 130,
-"updated": "2026-11-06T14:39:02.000+01:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "teams": {
@@ -3514,8 +3829,8 @@
 "logo": "teams.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/teams",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "telegram": {
@@ -3523,8 +3838,8 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/external_plugins/telegram",
-"stars": 46390,
-"updated": "2026-08-12T20:03:09.000-05:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "temporal": {
@@ -3532,8 +3847,8 @@
 "logo": "temporal.svg",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/temporal",
-"stars": 7810,
-"updated": "2026-08-26T13:49:26.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "terraform": {
@@ -3541,8 +3856,8 @@
 "logo": null,
 "logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-public/tree/HEAD/external_plugins/terraform",
-"stars": 46390,
-"updated": "2026-03-26T12:33:36.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "test-android-apps": {
@@ -3550,26 +3865,26 @@
 "logo": "test-android-apps.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/test-android-apps",
-"stars": 7810,
-"updated": "2026-06-08T14:01:52.000-07:00",
+"stars": null,
+"updated": null,
 "readme": false
 },
 "tinyfish": {
 "slug": "tinyfish",
 "logo": "tinyfish.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/tinyfish-io/tinyfish-web-agent-integrations",
-"stars": 50,
-"updated": "2026-11-04T19:12:36.000-05:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "togetherai-skills": {
 "slug": "togetherai-skills",
 "logo": "togetherai-skills.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/togethercomputer/skills",
-"stars": 40,
-"updated": "2026-10-29T11:41:57.000-04:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "twilio-developer-kit": {
@@ -3577,86 +3892,86 @@
 "logo": "twilio-developer-kit.svg",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/twilio/ai",
-"stars": 40,
-"updated": "2026-10-22T15:50:54.000-07:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "typescript-lsp": {
 "slug": "typescript-lsp",
-"logo": "typescript-lsp.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/typescript-lsp",
-"stars": 46390,
-"updated": "2026-11-05T22:29:08.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "ui-theme-designer": {
 "slug": "ui-theme-designer",
-"logo": "ui-theme-designer.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents",
-"stars": 8,
-"updated": "2026-11-02T19:18:55.000Z",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "ui5": {
 "slug": "ui5",
-"logo": "ui5.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/UI5/plugins-coding-agents",
-"stars": 46,
-"updated": "2026-10-20T13:27:00.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "ui5-modernization": {
 "slug": "ui5-modernization",
-"logo": "ui5-modernization.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/UI5/plugins-coding-agents",
-"stars": 46,
-"updated": "2026-10-20T13:27:00.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "ui5-typescript-conversion": {
 "slug": "ui5-typescript-conversion",
-"logo": "ui5-typescript-conversion.webp",
-"logo_src": "GitHub org avatar",
+"logo": null,
+"logo_src": null,
 "repo": "https://github.com/UI5/plugins-coding-agents",
-"stars": 46,
-"updated": "2026-10-20T13:27:00.000+02:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "unity": {
 "slug": "unity",
 "logo": "unity.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/Unity-Technologies/unity-agent-plugin",
-"stars": 619,
-"updated": "2026-11-06T11:35:28.000-05:00",
+"stars": 719,
+"updated": "2026-12-03T16:52:27.000-05:00",
 "readme": true
 },
 "unreal-engine-skills-for-claude-code": {
 "slug": "unreal-engine-skills-for-claude-code",
 "logo": "unreal-engine-skills-for-claude-code.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
-"stars": 1923,
+"stars": 2127,
 "updated": "2026-10-23T13:54:46.000-04:00",
 "readme": true
 },
 "valtown": {
 "slug": "valtown",
 "logo": "valtown.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/val-town/plugins",
-"stars": 10,
+"stars": 11,
 "updated": "2026-09-24T13:00:36.000-04:00",
 "readme": true
 },
 "vanguard-advisor-tools": {
 "slug": "vanguard-advisor-tools",
 "logo": "vanguard-advisor-tools.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/Vanguard-oss/vanguard-advisor-tools",
 "stars": 0,
 "updated": "2026-09-16T10:01:25.000-04:00",
@@ -3665,18 +3980,18 @@
 "vanta": {
 "slug": "vanta",
 "logo": "vanta.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/VantaInc/vanta-mcp-plugin",
-"stars": 5,
+"stars": 6,
 "updated": "2026-05-13T10:06:22.000-04:00",
 "readme": true
 },
 "vanta-mcp-plugin": {
 "slug": "vanta-mcp-plugin",
 "logo": "vanta-mcp-plugin.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/VantaInc/vanta-mcp-plugin",
-"stars": 5,
+"stars": 6,
 "updated": "2026-05-13T10:06:22.000-04:00",
 "readme": true
 },
@@ -3685,16 +4000,16 @@
 "logo": "vercel.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/vercel/vercel-plugin",
-"stars": 328,
-"updated": "2026-11-05T10:49:12.000-08:00",
+"stars": null,
+"updated": null,
 "readme": true
 },
 "vibe-prospecting": {
 "slug": "vibe-prospecting",
 "logo": "vibe-prospecting.webp",
-"logo_src": "GitHub org avatar",
+"logo_src": "site favicon",
 "repo": "https://github.com/explorium-ai/vibeprospecting-plugin",
-"stars": 298,
+"stars": 303,
 "updated": "2026-11-01T16:35:19.000+02:00",
 "readme": true
 },
@@ -3713,7 +4028,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/villagesql/villagesql-skills",
 "stars": 5,
-"updated": "2026-11-06T09:39:06.000-08:00",
+"updated": "2026-12-07T13:40:51.000-08:00",
 "readme": true
 },
 "windsor-ai": {
@@ -3721,8 +4036,8 @@
 "logo": "windsor-ai.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/windsor-ai/claude-windsor-ai-plugin",
-"stars": 1,
-"updated": "2026-10-09T15:55:32.000+08:00",
+"stars": 2,
+"updated": "2026-12-08T22:11:43.000+08:00",
 "readme": true
 },
 "wingspan": {
@@ -3731,7 +4046,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/wingspanHQ/mcp-claude-plugin",
 "stars": 0,
-"updated": "2026-09-23T11:29:08.000+02:00",
+"updated": "2026-11-19T14:39:23.000-08:00",
 "readme": true
 },
 "wix": {
@@ -3739,8 +4054,8 @@
 "logo": "wix.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/wix/skills",
-"stars": 38,
-"updated": "2026-11-06T12:53:59.000Z",
+"stars": 40,
+"updated": "2026-12-08T15:01:41.000Z",
 "readme": true
 },
 "workos": {
@@ -3748,8 +4063,17 @@
 "logo": "workos.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/workos/skills",
-"stars": 46,
+"stars": 48,
 "updated": "2026-11-02T08:43:53.000-08:00",
+"readme": true
+},
+"xainvault": {
+"slug": "xainvault",
+"logo": "xainvault.webp",
+"logo_src": "GitHub org avatar",
+"repo": "https://github.com/xainvault/xainvault-mcp",
+"stars": 0,
+"updated": "2026-11-21T04:46:44.000+01:00",
 "readme": true
 },
 "xcode": {
@@ -3766,8 +4090,8 @@
 "logo": "youdotcom-agent-skills.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/youdotcom-oss/agent-skills",
-"stars": 100,
-"updated": "2026-11-07T00:00:44.000Z",
+"stars": 113,
+"updated": "2026-12-07T18:48:44.000-08:00",
 "readme": true
 },
 "zapier": {
@@ -3775,8 +4099,8 @@
 "logo": "zapier.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/zapier/zapier-mcp/tree/HEAD/plugins/zapier",
-"stars": 454,
-"updated": "2026-10-22T16:28:17.000-07:00",
+"stars": 469,
+"updated": "2026-12-02T07:54:26.000-08:00",
 "readme": true
 },
 "zilliz": {
@@ -3785,7 +4109,7 @@
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/zilliztech/zilliz-plugin",
 "stars": 3,
-"updated": "2026-10-23T16:29:58.000+08:00",
+"updated": "2026-11-27T16:14:17.000+08:00",
 "readme": true
 },
 "zocks-advisor": {
@@ -3802,7 +4126,7 @@
 "logo": "zoom.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/zoom",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-08-26T13:49:26.000-07:00",
 "readme": true
 },
@@ -3811,8 +4135,8 @@
 "logo": "zoom-plugin.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/zoom/zoom-plugin",
-"stars": 8,
-"updated": "2026-09-29T07:45:09.000Z",
+"stars": 9,
+"updated": "2026-11-27T09:16:58.000Z",
 "readme": true
 },
 "zoominfo": {
@@ -3820,8 +4144,8 @@
 "logo": "zoominfo.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/Zoominfo/zoominfo-mcp-plugin",
-"stars": 9,
-"updated": "2026-09-30T08:47:31.000+01:00",
+"stars": 10,
+"updated": "2026-11-19T14:16:42.000Z",
 "readme": true
 },
 "zotero": {
@@ -3829,7 +4153,7 @@
 "logo": "zotero.webp",
 "logo_src": "Codex marketplace manifest",
 "repo": "https://github.com/openai/plugins/tree/HEAD/plugins/zotero",
-"stars": 7810,
+"stars": 8621,
 "updated": "2026-06-08T14:01:52.000-07:00",
 "readme": false
 },
@@ -3838,7 +4162,7 @@
 "logo": "zscaler.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/zscaler/zscaler-mcp-server",
-"stars": 55,
+"stars": 56,
 "updated": "2026-08-19T15:03:45.000Z",
 "readme": true
 },
@@ -3847,7 +4171,7 @@
 "logo": "zyte-web-data.webp",
 "logo_src": "GitHub org avatar",
 "repo": "https://github.com/zytedata/claude-skills",
-"stars": 33,
+"stars": 34,
 "updated": "2026-10-26T14:30:44.000Z",
 "readme": true
 }
