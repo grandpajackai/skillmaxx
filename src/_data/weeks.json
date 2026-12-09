@@ -4,8 +4,8 @@
   "start": "2026-12-07",
   "end": "2026-12-13",
   "first": "2026-12-07",
-  "last": "2026-12-08",
-  "runs": 2,
+  "last": "2026-12-09",
+  "runs": 3,
   "trend": [
    {
     "date": "2026-12-07",
@@ -22,53 +22,61 @@
     "total": 1243,
     "needs_key": 28,
     "rate": 88.3
+   },
+   {
+    "date": "2026-12-09",
+    "pass": 1071,
+    "tested": 1215,
+    "total": 1243,
+    "needs_key": 28,
+    "rate": 88.1
    }
   ],
   "ranking": [
    {
     "agent": "claude_code",
     "name": "Claude Code",
-    "pass": 753,
-    "tested": 804,
-    "rate": 93.7,
-    "flaky": 5,
-    "needs_key": 12
+    "pass": 1128,
+    "tested": 1206,
+    "rate": 93.5,
+    "flaky": 7,
+    "needs_key": 18
    },
    {
     "agent": "grok_build",
     "name": "Grok Build",
-    "pass": 768,
-    "tested": 824,
+    "pass": 1152,
+    "tested": 1236,
     "rate": 93.2,
-    "flaky": 3,
-    "needs_key": 10
+    "flaky": 7,
+    "needs_key": 15
    },
    {
     "agent": "codex",
     "name": "Codex",
-    "pass": 256,
-    "tested": 300,
+    "pass": 384,
+    "tested": 450,
     "rate": 85.3,
-    "flaky": 1,
-    "needs_key": 12
+    "flaky": 2,
+    "needs_key": 18
    },
    {
     "agent": "cursor",
     "name": "Cursor",
-    "pass": 132,
-    "tested": 170,
+    "pass": 198,
+    "tested": 255,
     "rate": 77.6,
-    "flaky": 3,
-    "needs_key": 12
+    "flaky": 4,
+    "needs_key": 18
    },
    {
     "agent": "pi",
     "name": "Pi",
-    "pass": 236,
-    "tested": 332,
+    "pass": 354,
+    "tested": 498,
     "rate": 71.1,
-    "flaky": 3,
-    "needs_key": 10
+    "flaky": 4,
+    "needs_key": 15
    }
   ],
   "fixed": [],
@@ -86,34 +94,34 @@
   ],
   "flaky": [
    {
+    "slug": "comfyui-mcp",
+    "name": "comfyui-mcp",
+    "n": 7
+   },
+   {
     "slug": "dangahagan-weather-mcp",
     "name": "@dangahagan/weather-mcp",
     "n": 5
    },
    {
-    "slug": "comfyui-mcp",
-    "name": "comfyui-mcp",
-    "n": 4
-   },
-   {
     "slug": "mcp-local-rag",
     "name": "mcp-local-rag",
-    "n": 2
+    "n": 3
    },
    {
     "slug": "hyperframes",
     "name": "Hyperframes",
-    "n": 1
+    "n": 2
    },
    {
-    "slug": "rill",
-    "name": "Rill",
-    "n": 1
+    "slug": "runway-api",
+    "name": "Runway Dev",
+    "n": 2
    }
   ],
   "fixed_n": 0,
   "broke_n": 3,
-  "flaky_n": 7,
+  "flaky_n": 10,
   "needs_key": 28,
   "standout": {
    "slug": "mcp-time",
@@ -130,7 +138,7 @@
    "stars": 91859
   },
   "version_changes": [],
-  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-07 88.2%, 2026-12-08 88.3%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,67.1 L526.0,65.5\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"67.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"58.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-07</text><circle cx=\"526.0\" cy=\"65.5\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"56.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.3%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-08</text></svg>",
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-07 88.2%, 2026-12-08 88.3%, 2026-12-09 88.1%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,66.7 L280.0,65.1 L526.0,68.2\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"66.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"57.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-07</text><circle cx=\"280.0\" cy=\"65.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"56.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.3%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-08</text><circle cx=\"526.0\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-09</text></svg>",
   "baseline_start": null,
   "no_valid_run": []
  },

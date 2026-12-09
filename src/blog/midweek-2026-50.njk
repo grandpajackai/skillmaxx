@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: "Best agent add-on categories by pass rate (Dec 9 check): 1,071 of 1,243 passed"
+permalink: /blog/midweek-2026-50/
+tags: blog
+issueDate: "2026-12-09"
+ogType: article
+desc: "As of Dec 9, 2026, 1,071 of 1,243 installs passed (88.1%). Pass rates across Development, Database, Security and MCP Servers."
+jsonld: {"@context":"https://schema.org","@type":"BlogPosting","headline":"Best agent add-on categories by pass rate (Dec 9 check): 1,071 of 1,243 passed","datePublished":"2026-12-09","description":"As of Dec 9, 2026, 1,071 of 1,243 installs passed (88.1%). Pass rates across Development, Database, Security and MCP Servers.","author":{"@type":"Organization","name":"SkillMaxx"},"publisher":{"@type":"Organization","name":"SkillMaxx"}}
+---
+<div class="wrap prose"><p class="muted">Dec 9, 2026 · Data from the Dec 9 nightly run, compared with Dec 2 · refreshed from nightly reports</p>
+<h1 class="ph">Which categories of agent add-ons install most reliably? (Dec 9 check)</h1>
+<p class="answer">As of Dec 9, 2026, 1,071 of 1,243 sandboxed installs passed across all five agents (88.1% of the 1,215 judgeable installs). A week earlier (Dec 2) it was 1,022 of 1,194 (87.7%). Categories dominated by marketplace plugins (Development, Productivity, Security, Monitoring) consistently clear high install rates, while standalone MCP server categories run lower because npm MCP packages often require credentials.</p>
+
+<h2>Which categories of agent add-ons have the highest install pass rates?</h2>
+<p class="answer">Development, Productivity, Database and Monitoring add-ons install cleanly most often because most of them ship as official marketplace plugins with self-contained configs.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Category</th><th>Add-ons</th><th>Installs</th><th>Passed</th><th>Rate</th></tr></thead><tbody><tr><th scope="row"><a href="/best/development/">Development</a></th><td>179</td><td>460</td><td>438</td><td>95.2%</td></tr><tr><th scope="row"><a href="/best/mcp-servers/">MCP Servers</a></th><td>47</td><td>231</td><td>111</td><td>48.1%</td></tr><tr><th scope="row"><a href="/best/productivity/">Productivity</a></th><td>82</td><td>173</td><td>171</td><td>98.8%</td></tr><tr><th scope="row"><a href="/best/database/">Database</a></th><td>41</td><td>101</td><td>88</td><td>87.1%</td></tr><tr><th scope="row"><a href="/best/monitoring/">Monitoring</a></th><td>23</td><td>52</td><td>50</td><td>96.2%</td></tr><tr><th scope="row"><a href="/best/security/">Security</a></th><td>21</td><td>50</td><td>44</td><td>88.0%</td></tr><tr><th scope="row">Utilities</th><td>9</td><td>45</td><td>43</td><td>95.6%</td></tr><tr><th scope="row"><a href="/best/design/">Design</a></th><td>15</td><td>32</td><td>30</td><td>93.8%</td></tr><tr><th scope="row"><a href="/best/deployment/">Deployment</a></th><td>10</td><td>26</td><td>25</td><td>96.2%</td></tr><tr><th scope="row">Education &amp; Research</th><td>8</td><td>12</td><td>11</td><td>91.7%</td></tr></tbody></table></div>
+<p>You can browse tested tools sorted by how many agents they pass in on <a href="/best/development/">Development</a>, <a href="/best/database/">Database</a>, <a href="/best/monitoring/">Monitoring</a>, <a href="/best/security/">Security</a>, and <a href="/best/mcp-servers/">MCP Servers</a>.</p>
+
+<h2>How did each agent perform mid-week?</h2>
+<p class="answer">Each agent's pass rate reflects the mix of plugins, standalone skills and MCP servers supported by its CLI.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Passed (Dec 9)</th><th>Rate</th><th>Dec 2</th><th>Change (points)</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code</a></th><td>375 / 402</td><td>93.3%</td><td>93.9%</td><td>-0.6</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build</a></th><td>384 / 412</td><td>93.2%</td><td>93.1%</td><td>+0.1</td></tr><tr><th scope="row"><a href="/works-in/codex/">Codex</a></th><td>128 / 150</td><td>85.3%</td><td>84.9%</td><td>+0.4</td></tr><tr><th scope="row"><a href="/works-in/cursor/">Cursor</a></th><td>66 / 85</td><td>77.6%</td><td>74.3%</td><td>+3.3</td></tr><tr><th scope="row"><a href="/works-in/pi/">Pi</a></th><td>118 / 166</td><td>71.1%</td><td>67.1%</td><td>+4.0</td></tr></tbody></table></div>
+
+<h2>How do add-on types compare on install reliability?</h2>
+<p class="answer">Marketplace plugins and official reference MCP servers continue to outperform community npm MCP packages in clean sandboxes.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Type</th><th>Add-ons</th><th>Installs</th><th>Passed</th><th>Rate</th></tr></thead><tbody><tr><th scope="row">Plugins</th><td>373</td><td>800</td><td>759</td><td>94.9%</td></tr><tr><th scope="row">MCP servers (npm)</th><td>45</td><td>225</td><td>108</td><td>48.0%</td></tr><tr><th scope="row">Agent Skills</th><td>30</td><td>150</td><td>150</td><td>100.0%</td></tr><tr><th scope="row">MCP servers</th><td>16</td><td>68</td><td>54</td><td>79.4%</td></tr></tbody></table></div>
+
+<h2>What broke and what got fixed since Dec 2?</h2>
+<p class="answer">Every confirmed break failed two nights in a row after an automatic retry.</p>
+<h3>Broke since Dec 2</h3>
+<ul><li><a href="/skills/deepeval/">Deepeval</a> in <a href="/works-in/pi/">Pi</a> (Dec 7)</li><li><a href="/skills/sumup/">Sumup</a> in <a href="/works-in/claude-code/">Claude Code</a>, <a href="/works-in/grok-build/">Grok Build</a> (Dec 7)</li><li><a href="/skills/comfyui-mcp/">comfyui-mcp</a> in <a href="/works-in/codex/">Codex</a>, <a href="/works-in/cursor/">Cursor</a> (Dec 5)</li></ul>
+<h3>Fixed since Dec 2</h3>
+<ul><li><a href="/skills/chrome-devtools/">Chrome DevTools</a> in <a href="/works-in/pi/">Pi</a> (Dec 4)</li><li><a href="/skills/chrome-devtools-mcp/">Chrome DevTools MCP</a> in <a href="/works-in/pi/">Pi</a> (Dec 4)</li><li><a href="/skills/ironbee-ai-devtools/">@ironbee-ai/devtools</a> in <a href="/works-in/cursor/">Cursor</a>, <a href="/works-in/pi/">Pi</a> (Dec 6)</li><li><a href="/skills/next-ai-drawio-mcp-server/">@next-ai-drawio/mcp-server</a> in <a href="/works-in/claude-code/">Claude Code</a> (Dec 3)</li><li><a href="/skills/rigour-labs-mcp/">@rigour-labs/mcp</a> in <a href="/works-in/grok-build/">Grok Build</a> (Dec 3)</li></ul>
+
+
+{% set faqs = [
+  {q:"What are the best Claude Code plugins for developers?", a:"The highest-reliability developer add-ons are listed on /best/development/ and /works-in/claude-code/, ranked by how many agents they passed in on Dec 9, 2026 and GitHub stars."},
+  {q:"Why do Database and Security categories score differently from MCP Servers?", a:"Categories like Development and Security include many marketplace plugins (such as Supabase and Pinecone), which pass over 95% of clean installs, whereas the MCP Servers category is weighted toward npm packages that often need API keys."},
+  {q:"How many add-ons does SkillMaxx test nightly?", a:"As of Dec 9, 2026, SkillMaxx lists 464 add-ons and ran 1,243 sandboxed install tests in the latest nightly run."}
+] %}{% set art = {headline: "Best agent add-on categories by pass rate (" + "Dec 9 check)", description: desc} %}
+{% include "faq.njk" %}
+<p class="related-links"><a href="/best/development/">Best Development add-ons →</a><a href="/best/database/">Best Database add-ons →</a><a href="/best/security/">Best Security add-ons →</a><a href="/best/monitoring/">Best Monitoring add-ons →</a><a href="/reports/2026-12-09/">Dec 9 report →</a><a href="/how-we-test/">How we test →</a> · <a href="/blog/week-2026-49/">last Sunday’s weekly write-up</a></p>
+</div>
+{% include "nlembed.njk" %}
