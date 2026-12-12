@@ -194,6 +194,46 @@
       "images": [],
       "source": "grok-weekly-topup",
       "week": "2026-49"
+    },
+    {
+      "id": "weekly-2026-50-mon",
+      "text": "Dec 11 SkillMaxx run: 1,070 of 1,243 installs passed (86.1%) across 464 skills, plugins and MCP servers in 5 coding agents, in a clean keyless sandbox. Which agent should we dig into next? https://skillmaxx.gilventures.ai/reports/2026-12-11/",
+      "due_at": "2026-12-14T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-50-tue",
+      "text": "Claude Code tip: after `claude plugin install <name>@claude-plugins-official`, run `claude plugin list` and look for the plugin followed by \"enabled\". That is the check SkillMaxx uses. Which plugin should we test next? https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-15T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-50-wed",
+      "text": "Codex tip: `codex mcp list` shows a server as enabled even when the server fails to start, and Codex has no MCP health check. Dec 11: 54 Codex MCP installs listed enabled, 30 answered tools/list. Do you test yours? https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-16T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-50-thu",
+      "text": "Grok Build tip: it can install plugins from the Claude marketplace. `grok plugin install <name>@claude-plugins-official --trust`, then `grok plugin list` to confirm it registered. 383 of 417 installs passed on Dec 11. What should we test next? https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-17T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-50-fri",
+      "text": "Cursor tip: after `cursor-agent mcp enable <name>`, `cursor-agent mcp list` should show \"<name>: ready\", and `cursor-agent mcp list-tools <name>` shows its tools. 66 of 91 Cursor installs passed on Dec 11. Which server should we test? https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-18T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
     }
   ]
 }
