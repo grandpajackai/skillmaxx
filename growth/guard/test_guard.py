@@ -330,6 +330,154 @@ class AuditorTests(unittest.TestCase):
         self.assertFalse(guardlib.email_gate().pause.is_paused())
 
 
+class ManualReplyAuditTests(unittest.TestCase):
+    """Dec 10 2026: Brandon's manual Re: to Joel Griffith (no sent_ledger/purposes row) tripped the pause as a
+    cold outreach_first (duplicate_send, outside_window, quoted_text). Unlogged threaded replies are human."""
+    JOEL = "joel@example.com"
+    SUBJ = "browser automation for agents, in front of people installing agent tools"
+    COLD = MON_10                                        # Mon Nov 30 10:00 ET, the logged cold email
+    EARLY = dt.datetime(2026, 12, 1, 8, 18, tzinfo=ET)    # Tue 8:18 AM ET, outside 9-5
+    LATE = dt.datetime(2026, 12, 1, 20, 5, tzinfo=ET)     # Tue 8:05 PM ET, outside 9-5
+    QUOTE = "\nOn Mon, Nov 30, 2026 at 10:00 AM Brandon at SkillMaxx <skillmaxx@gilventures.ai> wrote:\n> Hi Joel,"
+
+    def setUp(self):
+        fresh_state()
+        self.cfg = guardlib.email_config(inject_postal=False)
+        self.sd = self.cfg.state_dir
+
+    def _msg(self, mid, when, subject, body, to=None, **extra):
+        m = {"messageId": mid, "folderId": "f", "toAddress": to or self.JOEL, "subject": subject,
+             "sentDateInGMT": str(int(when.timestamp() * 1000)), "receivedTime": str(int(when.timestamp() * 1000)),
+             "_body": body}
+        m.update(extra)
+        return m
+
+    def _log(self, mid, when, purpose, subject=None, to=None, ledger=True, purposes_row=True):
+        """What zoho_mail.send + the gate write for an automated send: a purposes.jsonl row and a ledger row."""
+        from sendguard.ledger import Ledger
+        from sendguard.rules import addr_of, norm_subject, sha
+        to = to or self.JOEL
+        subject = subject or self.SUBJ
+        self.sd.mkdir(parents=True, exist_ok=True)
+        if purposes_row:
+            with open(self.sd / "purposes.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps({"mid": mid, "to": sha(addr_of(to)), "subj": sha(norm_subject(subject)),
+                                    "purpose": purpose, "approved": False}) + "\n")
+        if ledger:
+            Ledger(self.sd).record({"to": to, "subject": subject, "purpose": purpose}, now=when)
+
+    def _audit(self, sent, now=None):
+        bodies = {m["messageId"]: m["_body"] for m in sent}
+        with mock.patch.object(z, "list_folder", lambda name, limit=200: list(sent) if name == "Sent" else []), \
+                mock.patch.object(z, "content", lambda fid, mid: bodies.get(mid, "")):
+            rep = run_audit(self.cfg, run_day.make_fetch_sent(self.cfg), run_day.make_fetch_events(self.cfg),
+                            now or self.LATE + dt.timedelta(hours=1))
+        os.environ.pop("SENDGUARD_READONLY", None)
+        return rep
+
+    def _cold(self):
+        self._log("cold1", self.COLD, "outreach_first")
+        return self._msg("cold1", self.COLD, self.SUBJ, pitch("Joel").replace("\n", "<br>"))
+
+    def test_unlogged_manual_reply_outside_window_with_quote_is_not_a_violation(self):
+        reply = self._msg("manual1", self.EARLY, "Re: " + self.SUBJ, ("Love it, thanks!" + self.QUOTE).replace("\n", "<br>"))
+        rep = self._audit([self._cold(), reply])
+        self.assertEqual(rep["checked"], 2)
+        self.assertEqual(rep["manual_replies_skipped"], 1)
+        self.assertEqual(rep["violations"], [], rep)
+        self.assertFalse(rep["tripped"], rep)
+        self.assertFalse(guardlib.email_gate().pause.is_paused())
+
+    def test_manual_reply_markers_are_case_insensitive_and_include_fwd_and_headers(self):
+        for i, subj in enumerate(["RE: " + self.SUBJ, "re: " + self.SUBJ, "Fwd: " + self.SUBJ, "FW: " + self.SUBJ]):
+            fresh_state()
+            reply = self._msg(f"m{i}", self.EARLY, subj, ("ok" + self.QUOTE).replace("\n", "<br>"))
+            rep = self._audit([self._cold(), reply])
+            self.assertFalse(rep["tripped"], (subj, rep))
+        fresh_state()
+        hdr = self._msg("mh", self.EARLY, self.SUBJ, ("ok" + self.QUOTE).replace("\n", "<br>"), inReplyTo="<abc@zoho>")
+        rep = self._audit([self._cold(), hdr])
+        self.assertFalse(rep["tripped"], rep)
+        self.assertEqual(rep["manual_replies_skipped"], 1)
+
+    def test_manual_reply_does_not_count_toward_cap_or_never_twice_keys(self):
+        reply = self._msg("manual1", self.EARLY, "Re: " + self.SUBJ, "ok".replace("\n", "<br>"))
+        self._audit([self._cold(), reply])
+        st = json.loads((self.sd / "auditor_state.json").read_text())
+        self.assertNotIn("2026-12-01", st["day_counts"])
+        self.assertIn("manual1", st["audited_ids"])
+
+    def test_unlogged_non_reply_cold_email_still_violates(self):
+        rogue = self._msg("rogue1", self.EARLY, self.SUBJ, pitch("Joel").replace("\n", "<br>"))
+        rep = self._audit([self._cold(), rogue])
+        self.assertEqual(rep["manual_replies_skipped"], 0)
+        self.assertTrue(rep["tripped"], rep)
+        codes = {c for v in rep["violations"] for c in v["problems"]}
+        self.assertTrue({"outside_window", "duplicate_send"} <= codes, codes)
+        self.assertTrue(guardlib.email_gate().pause.is_paused())
+
+    def test_unlogged_non_reply_with_quoted_text_still_violates(self):
+        rogue = self._msg("rogue2", self.EARLY, "A founding sponsor slot", (pitch("Joel") + self.QUOTE).replace("\n", "<br>"),
+                          to="other@example.com")
+        rep = self._audit([rogue])
+        self.assertTrue(rep["tripped"], rep)
+        # run_day infers a follow-up from the quote, so quoted_text is allowed; the window rule is not
+        self.assertIn("outside_window", {c for v in rep["violations"] for c in v["problems"]})
+
+    def test_logged_automated_cold_email_is_still_audited(self):
+        self._log("auto1", self.LATE, "outreach_first", to="adam@example.com", subject="A founding sponsor slot")
+        m = self._msg("auto1", self.LATE, "A founding sponsor slot", pitch("Adam").replace("\n", "<br>"), to="adam@example.com")
+        rep = self._audit([m])
+        self.assertEqual(rep["manual_replies_skipped"], 0)
+        self.assertTrue(rep["tripped"], rep)
+        self.assertIn("outside_window", rep["violations"][0]["problems"])
+
+    def test_logged_automated_reply_is_still_audited_not_skipped(self):
+        """An automated in-thread follow-up (has a Re: subject) with a purposes row is audited, never skipped."""
+        self._log("fu1", self.LATE, "outreach_followup", subject="Re: " + self.SUBJ)
+        m = self._msg("fu1", self.LATE, "Re: " + self.SUBJ, (pitch("Joel") + self.QUOTE).replace("\n", "<br>"))
+        rep = self._audit([self._cold(), m])
+        self.assertEqual(rep["manual_replies_skipped"], 0)
+        self.assertTrue(rep["tripped"], rep)
+        codes = {c for v in rep["violations"] for c in v["problems"]}
+        self.assertIn("outside_window", codes)
+        self.assertNotIn("quoted_text", codes)  # outreach_followup may carry thread quotes
+
+    def test_reply_recorded_only_in_the_ledger_is_still_audited(self):
+        """mid mismatch (no purposes row) but the gate's sent_ledger row is there: it is ours, so audit it."""
+        self._log("zz", self.LATE, "outreach_followup", subject="Re: " + self.SUBJ, purposes_row=False)
+        m = self._msg("different-mid", self.LATE, "Re: " + self.SUBJ, pitch("Joel").replace("\n", "<br>"))
+        rep = self._audit([self._cold(), m])
+        self.assertEqual(rep["manual_replies_skipped"], 0)
+        self.assertIn("outside_window", {c for v in rep["violations"] for c in v["problems"]})
+
+    def test_bounces_still_trip_when_a_manual_reply_is_present(self):
+        reply = self._msg("manual1", self.EARLY, "Re: " + self.SUBJ, "ok")
+
+        def bounce(k):
+            t = self.LATE + dt.timedelta(minutes=k)
+            return {"fromAddress": "mailer-daemon@zoho.com", "subject": "Undelivered Mail Returned to Sender",
+                    "receivedTime": str(int(t.timestamp() * 1000))}
+
+        def lf(name, limit=200):
+            return [reply] if name == "Sent" else [bounce(1), bounce(2), bounce(3)]
+        with mock.patch.object(z, "list_folder", lf), mock.patch.object(z, "content", lambda fid, mid: ""):
+            rep = run_audit(self.cfg, run_day.make_fetch_sent(self.cfg), run_day.make_fetch_events(self.cfg),
+                            self.LATE + dt.timedelta(hours=1))
+        os.environ.pop("SENDGUARD_READONLY", None)
+        self.assertTrue(rep["tripped"], rep)
+
+    def test_callers_without_logged_flag_are_unchanged(self):
+        """Direct run_audit callers (no logged key) keep the old behaviour: nothing is skipped."""
+        def fs(since):
+            return [{"id": "x1", "sent_at": self.EARLY.isoformat(), "purpose": "outreach_first", "to": "adam@example.com",
+                     "subject": "Re: hi", "body": pitch("Adam") + self.QUOTE}]
+        rep = run_audit(self.cfg, fs, None, self.LATE)
+        os.environ.pop("SENDGUARD_READONLY", None)
+        self.assertEqual(rep["manual_replies_skipped"], 0)
+        self.assertTrue(rep["tripped"], rep)
+
+
 class PacingAndLockTests(unittest.TestCase):
     def setUp(self):
         fresh_state()
