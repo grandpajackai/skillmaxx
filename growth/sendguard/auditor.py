@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from datetime import datetime, timedelta
 from typing import Callable, Iterable
 from zoneinfo import ZoneInfo
@@ -21,6 +22,27 @@ from .rules import check_copy, check_recipient, in_window, redact, send_key, to_
 from . import status as status_mod
 
 ET = ZoneInfo("America/New_York")
+REPLY_SUBJECT_RE = re.compile(r"^\s*(?:re|fwd?)\s*:", re.I)
+REPLY_HEADER_KEYS = ("in_reply_to", "inReplyTo", "references", "References", "In-Reply-To")
+
+
+def is_human_reply(m: dict) -> bool:
+    """True when a Sent message is clearly part of an existing thread: a Re:/Fwd:/Fw: subject
+    (case-insensitive) or a reply header (inReplyTo / references) in the message dict."""
+    if REPLY_SUBJECT_RE.match(m.get("subject") or ""):
+        return True
+    return any(m.get(k) for k in REPLY_HEADER_KEYS)
+
+
+def skip_as_manual_reply(m: dict) -> bool:
+    """A message the guard has no record of sending (fetch_sent sets logged=False) that is a threaded
+    reply was written by a person in Zoho, not sent by the automation, so cold-email rules
+    (duplicate_send, outside_window, quoted_text, caps) do not apply. Anything logged, any unlogged
+    non-reply, and any caller that does not say (no "logged" key) is audited normally.
+    Dec 10 2026: Brandon's manual Re: to Joel Griffith tripped the pause as a cold outreach_first."""
+    return m.get("logged") is False and is_human_reply(m)
+
+
 # Caps and duplicates are counted across what actually went out (state below), not from the ledger.
 
 
@@ -60,11 +82,16 @@ def run_audit(cfg: GuardConfig, fetch_sent: Callable[[datetime | None], Iterable
         since = to_et(st["last_run_et"]) if st.get("last_run_et") else None
         violations: list[dict] = []
         checked = 0
+        manual_replies = 0
         for m in fetch_sent(since) or []:
             mid = str(m.get("id") or "")
             if not mid or mid in seen:
                 continue
             checked += 1
+            if skip_as_manual_reply(m):
+                manual_replies += 1
+                seen.add(mid)
+                continue
             purpose = m.get("purpose") or "outreach_first"
             pc = cfg.purposes.get(purpose, {})
             probs = set(check_copy(cfg, m, pc)) | set(check_recipient(cfg, m, purpose, {}))
@@ -107,7 +134,7 @@ def run_audit(cfg: GuardConfig, fetch_sent: Callable[[datetime | None], Iterable
         st["keys"] = {k: v for k, v in st["keys"].items() if v >= (days[0] if days else "")}
         st["last_run_et"] = now.isoformat()
         _atomic_write(sp, json.dumps(st) + "\n")
-    report = {"time_et": now.strftime("%Y-%m-%d %H:%M:%S"), "checked": checked, "violations": violations,
+    report = {"time_et": now.strftime("%Y-%m-%d %H:%M:%S"), "checked": checked, "manual_replies_skipped": manual_replies, "violations": violations,
               "bounces_24h": bounces, "errors_24h": errors, "tripped": bool(tripped_reason),
               "reason": redact(tripped_reason), "warnings": warnings}
     _atomic_write(cfg.state_dir / "auditor_last.json", json.dumps(report, indent=2) + "\n")

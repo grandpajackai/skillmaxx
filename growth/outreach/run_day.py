@@ -612,8 +612,22 @@ def _purpose_index(state_dir: Path) -> tuple[dict, dict]:
     return by_mid, by_key
 
 
+def _ledger_keys_near(cfg, t, minutes: int = 30) -> set:
+    """Keys of sent_ledger.jsonl rows written within 'minutes' of t (the guard's own record of a send)."""
+    from sendguard.ledger import Ledger
+    keys = set()
+    for r in Ledger(cfg.state_dir).rows():
+        try:
+            rt = dt.datetime.strptime(r.get("time_et", ""), "%Y-%m-%d %H:%M:%S").replace(tzinfo=ET)
+        except Exception:
+            continue
+        if r.get("key") and abs((rt - t).total_seconds()) <= minutes * 60:
+            keys.add(r["key"])
+    return keys
+
+
 def make_fetch_sent(cfg):
-    from sendguard.rules import addr_of, norm_subject, sha
+    from sendguard.rules import addr_of, norm_subject, send_key, sha
     cutoff = _parse_sent_at(cfg.auditor.get("audit_from_et") or "")
 
     def fetch_sent(since):
@@ -626,7 +640,8 @@ def make_fetch_sent(cfg):
                 continue
             to = html.unescape(m.get("toAddress") or "")
             subj = html.unescape(m.get("subject") or "")
-            rec = by_mid.get(str(m.get("messageId"))) or by_key.get((sha(addr_of(to)), sha(norm_subject(subj))))
+            by_id = by_mid.get(str(m.get("messageId")))
+            rec = by_id or by_key.get((sha(addr_of(to)), sha(norm_subject(subj))))
             try:
                 body = _html_text(z.content(m["folderId"], m["messageId"]))
             except BaseException:
@@ -634,6 +649,14 @@ def make_fetch_sent(cfg):
             purpose = purpose_for_sent(rec, subj, body)
             msg = {"id": str(m.get("messageId")), "sent_at": t.isoformat(), "purpose": purpose, "to": to,
                    "subject": subj, "body": body}
+            # Did this guard send it? A purposes.jsonl row for this exact message id, or a sent_ledger.jsonl
+            # row for the same recipient and purpose written at the time. The (to, subject) fallback above
+            # is NOT proof: a manual Re: reply shares it with the cold email it answers (Dec 10 Joel pause).
+            near = _ledger_keys_near(cfg, t)
+            msg["logged"] = bool(by_id) or any(send_key(msg, p) in near for p in (cfg.purposes or {}))
+            for k in ("inReplyTo", "references", "in_reply_to"):
+                if m.get(k):
+                    msg[k] = m[k]
             if rec and rec.get("approved") and purpose == "approved_oneoff":
                 msg["approval"] = "recorded at send time"
             out.append(msg)
