@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: "Week 2026-50 scorecard: Grok Build (98.2%) vs Claude Code (98.4%) plugins"
+permalink: /blog/week-2026-50/
+tags: blog
+issueDate: "2026-12-13"
+ogType: article
+desc: "Week 2026-50 (Dec 7, 2026 to Dec 13, 2026): 1,072 of 1,220 passed (87.9%). Grok Build passed 326 of 332 plugins."
+jsonld: {"@context":"https://schema.org","@type":"BlogPosting","headline":"Week 2026-50 scorecard: Grok Build (98.2%) vs Claude Code (98.4%) plugins","datePublished":"2026-12-13","description":"Week 2026-50 (Dec 7, 2026 to Dec 13, 2026): 1,072 of 1,220 passed (87.9%). Grok Build passed 326 of 332 plugins.","author":{"@type":"Organization","name":"SkillMaxx"},"publisher":{"@type":"Organization","name":"SkillMaxx"}}
+---
+<div class="wrap prose"><p class="muted">Dec 13, 2026 · Data from 7 nightly runs, Dec 7, 2026 to Dec 13, 2026 · generated from the weekly scorecard</p>
+<h1 class="ph">Week 2026-50 scorecard: Grok Build vs Claude Code plugin compatibility</h1>
+<p class="answer">From Dec 7, 2026 to Dec 13, 2026, 1,072 of 1,220 judgeable installs passed on Dec 13, 2026 (87.9%). On plugins specifically, Grok Build passed 326 of 332 (98.2%) and Claude Code passed 312 of 317 (98.4%), showing near-parity on shared marketplace plugins aside from two known edge cases.</p>
+
+<h2>How did all five agents perform in week 2026-50?</h2>
+<p class="answer">Below are the aggregated 7-night pass rates and daily trend for week 2026-50.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Tested</th><th>Passed</th><th>Rate</th><th>Needs a key</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code</a></th><td>2816</td><td>2631</td><td>93.4%</td><td>40</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build</a></th><td>2886</td><td>2685</td><td>93.0%</td><td>33</td></tr><tr><th scope="row"><a href="/works-in/codex/">Codex</a></th><td>1052</td><td>898</td><td>85.4%</td><td>40</td></tr><tr><th scope="row"><a href="/works-in/cursor/">Cursor</a></th><td>597</td><td>463</td><td>77.6%</td><td>40</td></tr><tr><th scope="row"><a href="/works-in/pi/">Pi</a></th><td>1164</td><td>825</td><td>70.9%</td><td>33</td></tr></tbody></table></div>
+<div class="tw"><table class="matrix"><thead><tr><th>Night</th><th>Passed</th><th>Tested</th><th>Rate</th><th>Needs a key</th></tr></thead><tbody><tr><th scope="row"><a href="/reports/2026-12-07/">Dec 7</a></th><td>1,072</td><td>1,215</td><td>88.2%</td><td>28</td></tr><tr><th scope="row"><a href="/reports/2026-12-08/">Dec 8</a></th><td>1,073</td><td>1,215</td><td>88.3%</td><td>28</td></tr><tr><th scope="row"><a href="/reports/2026-12-09/">Dec 9</a></th><td>1,071</td><td>1,215</td><td>88.1%</td><td>28</td></tr><tr><th scope="row"><a href="/reports/2026-12-10/">Dec 10</a></th><td>1,070</td><td>1,215</td><td>88.1%</td><td>28</td></tr><tr><th scope="row"><a href="/reports/2026-12-11/">Dec 11</a></th><td>1,070</td><td>1,215</td><td>88.1%</td><td>28</td></tr><tr><th scope="row"><a href="/reports/2026-12-12/">Dec 12</a></th><td>1,074</td><td>1,220</td><td>88.0%</td><td>23</td></tr><tr><th scope="row"><a href="/reports/2026-12-13/">Dec 13</a></th><td>1,072</td><td>1,220</td><td>87.9%</td><td>23</td></tr></tbody></table></div>
+
+
+<h2>Do Claude Code plugins install in Grok Build?</h2>
+<p class="answer">Yes: Grok Build supports Claude Code marketplaces alongside xAI's own marketplace, so most Claude Code plugins install there with two documented exceptions: Claude Code LSP plugins and ambiguous names that exist in multiple marketplaces.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Comparison</th><th>Passed</th><th>Tested</th><th>Rate</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code plugins</a></th><td>312</td><td>317</td><td>98.4%</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build plugins</a></th><td>326</td><td>332</td><td>98.2%</td></tr></tbody></table></div><p>Across plugins tested in both agents on Dec 13: 311 passed in both, 1 passed only in Claude Code, and 0 passed only in Grok Build (Grok Build also tests xAI marketplace plugins alongside Claude Code marketplace plugins).</p>
+<p>When the same plugin name appears in both xAI's marketplace and Claude Code's marketplace (examples documented in our <a href="/guides/what-installs-in-grok-build/">What installs in Grok Build</a> guide include <code>auth0</code>, <code>grafana-mcp</code>, <code>postman</code> and <code>pr-review-toolkit</code>), Grok Build asks you to disambiguate with <code>name@marketplace</code>. Meanwhile, Claude Code LSP plugins (such as language-server plugins) only target Claude Code.</p>
+
+<h2>What got fixed, broke or turned flaky in week 2026-50?</h2>
+<p class="answer">Week 2026-50 recorded 1 fixed add-ons, 7 broken add-ons and 19 flaky add-ons.</p>
+<h3>Fixed this week</h3><ul><li><a href="/skills/hyperframes/">Hyperframes</a> (1 agent/night results)</li></ul>
+<h3>Broke this week</h3><ul><li><a href="/skills/sumup/">Sumup</a> (2 agent/night results)</li><li><a href="/skills/mcp-local-rag/">mcp-local-rag</a> (2 agent/night results)</li><li><a href="/skills/deepeval/">Deepeval</a> (1 agent/night results)</li><li><a href="/skills/hyperframes/">Hyperframes</a> (1 agent/night results)</li><li><a href="/skills/comfyui-mcp/">comfyui-mcp</a> (1 agent/night results)</li></ul>
+<h3>Flaky (passed some nights, failed others)</h3><ul><li><a href="/skills/comfyui-mcp/">comfyui-mcp</a> (17 agent/night results)</li><li><a href="/skills/mcp-local-rag/">mcp-local-rag</a> (11 agent/night results)</li><li><a href="/skills/dangahagan-weather-mcp/">@dangahagan/weather-mcp</a> (5 agent/night results)</li><li><a href="/skills/hyperframes/">Hyperframes</a> (4 agent/night results)</li><li><a href="/skills/runway-api/">Runway Dev</a> (2 agent/night results)</li></ul>
+
+<h2>Standout add-on of week 2026-50</h2>
+<p><a href="/skills/mcp-time/">MCP time (reference)</a> installed cleanly in 5 agents this week. Time and timezone conversion</p>
+
+
+{% set faqs = [
+  {q:"Can Grok Build install Claude Code plugins?", a:"Yes. Grok Build documents Claude marketplace support, and on Dec 13, 2026 326 of 332 plugins (98.2%) installed cleanly in Grok Build. The main exceptions are Claude Code LSP plugins."},
+  {q:"How do I fix an ambiguous plugin install in Grok Build?", a:"Append the marketplace name using name@marketplace so Grok Build knows whether to pull from the xAI or Claude Code marketplace."},
+  {q:"Where can I compare every plugin between Claude Code and Grok Build?", a:"Check /matrix/ for the full side-by-side compatibility grid, or /works-in/grok-build/ and /works-in/claude-code/ for each agent's verified list."}
+] %}{% set art = {headline: "Week " + "2026-50 scorecard: Grok Build vs Claude Code plugins", description: desc} %}
+{% include "faq.njk" %}
+<p class="related-links"><a href="/works-in/grok-build/">What works in Grok Build →</a><a href="/works-in/claude-code/">What works in Claude Code →</a><a href="/guides/what-installs-in-grok-build/">Grok Build plugin guide →</a><a href="/reports/week/2026-50/">Scorecard 2026-50 →</a><a href="/matrix/">Compatibility matrix →</a><a href="/how-we-test/">How we test →</a></p>
+</div>
+{% include "nlembed.njk" %}
