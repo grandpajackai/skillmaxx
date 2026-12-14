@@ -327,6 +327,26 @@ def latest_sent_to(messages: list, to: str):
     return max(mine, key=_ts)
 
 
+
+def inbound_match_key(to: str) -> str:
+    """Key for the Sent / inbound-from-domain checks: the exact address on free-mail domains
+    (gmail.com etc. are shared by strangers), otherwise the recipient's domain."""
+    to = (to or "").strip().lower()
+    dom = to.split("@", 1)[1] if "@" in to else ""
+    return to if dom in FREEMAIL_DOMAINS else dom
+
+
+def inbound_from_recipient(inbox: list, to: str) -> list:
+    """Inbox/Spam messages from the recipient (free-mail: exact address) or its company domain."""
+    key = inbound_match_key(to)
+    return [
+        m for m in inbox
+        if key and key in (m.get("fromAddress") or "").lower()
+        and "mailer-daemon" not in (m.get("fromAddress") or "").lower()
+        and "postmaster" not in (m.get("fromAddress") or "").lower()
+    ]
+
+
 def addrs(m):
     return (m.get("toAddress") or "").lower()
 
@@ -985,13 +1005,10 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         if S is None:
             S = z.list_folder("Sent", 400)
             inbox = z.list_folder("Inbox", 300) + z.list_folder("Spam", 100)
-        mine = [m for m in S if dom in addrs(m)]
-        others = [
-            m for m in inbox
-            if dom in (m.get("fromAddress") or "").lower()
-            and "mailer-daemon" not in (m.get("fromAddress") or "").lower()
-            and "postmaster" not in (m.get("fromAddress") or "").lower()
-        ]
+        # Free-mail domains (gmail.com etc.) are shared by strangers: match the exact address, not the domain.
+        mkey = inbound_match_key(to)
+        mine = [m for m in S if mkey in addrs(m)]
+        others = inbound_from_recipient(inbox, to)
         opted = False
         for m in others:
             try:
