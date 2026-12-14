@@ -234,6 +234,22 @@
       "images": [],
       "source": "grok-weekly-topup",
       "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-50-sat",
+      "text": "23 installs in the Dec 13 run failed only because they asked for an API key. We list those separately so a missing token never counts as broken. Why the sandbox has no keys: https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-19T17:00:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-50-sun",
+      "text": "Week of Dec 7 to 13: 1 add-on went from failing to passing and 7 went the other way. The Dec 13 run: 1,072 of 1,220 installs passed (87.9%) in 5 coding agents. Is the night-by-night history useful to you? https://skillmaxx.gilventures.ai/reports/latest/",
+      "due_at": "2026-12-20T18:15:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-50"
     }
   ]
 }
