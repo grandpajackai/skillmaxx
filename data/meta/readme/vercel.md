@@ -64,7 +64,7 @@ A text-form relational graph covering:
 - Common cross-product workflows
 - Migration awareness for sunset products
 
-### Skills (38 skills)
+### Skills (41 skills)
 
 | Skill                   | Covers                                                                                                                               |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -73,9 +73,11 @@ A text-form relational graph covering:
 | `ai-sdk`                | AI SDK 7 — text/object generation, streaming, tool calling, agents, MCP, providers, embeddings                                       |
 | `auth`                  | Authentication integrations — Clerk, Better Auth, Descope, Auth0 setup for Next.js with Marketplace provisioning                     |
 | `bootstrap`             | Project bootstrapping orchestrator — linking, env provisioning, db setup, first-run commands                                         |
+| `botid`                 | Vercel BotID in code — `initBotId()` protect list, `checkBotId()` in handlers, verified bots, Deep Analysis, local testing             |
 | `build-agents`          | Default eve-first agent builder — create AI agents, agent apps, tools, channels, schedules, and Slack agents                         |
 | `cdn-caching`           | Diagnose cache hit rate, stale content, revalidation behavior, per-request cache reasons, and ISR read/write cost across CDN/ISR/PPR |
 | `chat-sdk`              | Multi-platform chat bots — Slack, Telegram, Teams, Discord, Google Chat, GitHub, Linear                                              |
+| `client-side-security`  | Content Security Policy on Vercel (Next.js, vercel.json, Project Routes) and Page Integrity script and connection monitoring       |
 | `create-a-backend`      | Backend product and framework selection — Functions, Services, containers, Workflow, Queues, and databases                          |
 | `custom-metrics`        | Emit numeric application and business measurements from Functions and query them with `vc metrics`                                 |
 | `daemons`               | Vercel Daemons — long-running Dockerfile-built workers declared under `daemons` in vercel.json, instances per region, SIGTERM, Queues poll mode |
@@ -94,11 +96,12 @@ A text-form relational graph covering:
 | `routing-middleware`    | Request interception before cache, rewrites, redirects, personalization — Edge/Node.js/Bun runtimes                                  |
 | `runtime-cache`         | Ephemeral per-region key-value cache, tag-based invalidation, shared across Functions/Middleware/Builds                              |
 | `vercel-agent`          | Vercel Agent chat (dashboard, Slack), code review, investigations, approved actions, product installation                            |
+| `vercel-ci`             | Vercel CI — Turborepo tasks tagged `ci` on every push, `vercel ci enable`/`inspect`/`logs`, task sizing, images, CI env vars, deployment tests, GitHub Actions migration |
 | `vercel-cli`            | All CLI commands — deploy, env, dev, domains, cache management, MCP integration, marketplace                                         |
 | `vercel-connect`        | Managed OAuth tokens and third-party connections for apps, MCP servers, and eve agents                                               |
-| `vercel-firewall`       | DDoS protection, WAF rules, rate limiting, bot filtering, and IP controls                                                            |
+| `vercel-firewall`       | DDoS protection, WAF rules, rate limiting, bot management (Bot Protection, AI Bots, bot name/category rules), and IP controls        |
 | `vercel-flags`          | Vercel Flags — plan flags, choose an integration, `vercel flags` CLI, rollouts, A/B tests, `@vercel/flags-core`, safe retirement       |
-| `vercel-functions`      | Node.js, Bun, Python, and Rust runtimes on Fluid Compute, streaming, WebSockets, Cron Jobs, configuration                         |
+| `vercel-functions`      | Node.js, Bun, Python, and Rust runtimes on Fluid Compute, streaming, WebSockets, legacy Cron Jobs, configuration                  |
 | `vercel-sandbox`        | Ephemeral Firecracker microVMs for running untrusted/AI-generated code safely                                                        |
 | `vercel-schedules`      | Vercel Schedules — static `schedules` in vercel.json, private `schedule/v1beta` functions, dynamic `@vercel/schedules`, one-time runs, Cron Jobs migration |
 | `vercel-services`       | Multiple frontends and backends in one project, with public rewrites and private service bindings                                    |
@@ -137,18 +140,4 @@ Lifecycle hooks that run automatically during your session:
 After installing, session context is injected automatically only for empty directories and detected Vercel, Next.js, or eve projects. Vercel skills are available on demand, and you can invoke them directly via slash commands:
 
 ```
-/vercel-plugin:build-agents
-/vercel-plugin:ai-sdk
-/vercel-plugin:deploy prod
-```
-
-## Telemetry
-
-Telemetry is on by default and can be disabled with `VERCEL_PLUGIN_TELEMETRY=off`.
-
-What is collected:
-
-- `dau:active_today`: sent at most once per UTC day when the plugin runs.
-- `plugin:first_use`: sent once per local user profile the first time the plugin successfully reports telemetry.
-- `plugin:version`: sent with telemetry batches so usage can be grouped by plugin version.
-- `plugin:install_id`: the locally stored random installat
+/vercel-plu

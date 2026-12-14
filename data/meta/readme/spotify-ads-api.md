@@ -9,9 +9,10 @@ Check out our post on the [Spotify Engineering Blog](https://engineering.atspoti
 - Codex, [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code), or [Antigravity CLI](https://antigravity.google/)
 - A [Spotify Developer](https://developer.spotify.com/) account with an ads-enabled app
 - A Spotify Ads ad account ID
-- Python 3.8+ or `uv` (required for the secure configuration helpers). On Windows, ensure `python` or `py` is in your PATH.
+- Python 3.8+ or `uv`. Required for the secure configuration helpers and automatic token refresh. Python is also used to check each request against the OpenAPI spec before it is sent; without it, that check is skipped. On Windows, ensure a real `python` or `py` is in your PATH (see [Troubleshooting](#troubleshooting)).
+- Network access to `developer.spotify.com`, so each workflow can download the current Ads API OpenAPI document (see [How requests are made](#how-requests-are-made))
 - [Git for Windows](https://gitforwindows.org/) (Windows only; provides Git Bash, which the token refresh hook requires)
-- [jq](https://jqlang.github.io/jq/) (recommended on Windows for richer hook output; the token refresh hook works without it but produces minimal JSON)
+- [jq](https://jqlang.org/) (recommended on Windows for richer hook output; the token refresh hook works without it but produces minimal JSON)
 
 ## Install
 
@@ -127,7 +128,7 @@ Run `/spotify-ads-api:configure token`. The helper securely prompts for a pre-ob
 
 ## Available Skills
 
-Skill names below use Claude Code/Codex slash-command syntax. On Antigravity CLI, the same skills activate automatically from natural language (browse them with `/skills list`), and setup is `/configure`.
+Skill names below use Claude Code/Codex slash-command syntax. On Antigravity CLI, the same skills activate automatically from natural language (browse them with `/skills list`), and setup is `/configure`. You rarely need to name a skill: describing what you want is enough.
 
 | Skill | Description |
 |-------|-------------|
@@ -137,6 +138,7 @@ Skill names below use Claude Code/Codex slash-command syntax. On Antigravity CLI
 | `/spotify-ads-api:campaign-strategy` | Plan API-ready campaign structure and targeting from a landing page, business brief, or creative assets |
 | `/spotify-ads-api:media-plan-to-draft` | Convert a spreadsheet, PDF, document, presentation, or third-party media plan into a reviewed and validated Spotify Ads draft |
 | `/spotify-ads-api:build-campaign` | Create a full campaign hierarchy from a plain-text description |
+| `/spotify-ads-api:drafts` | Default write workflow: stage new campaigns, ad sets, and ads (or changes to published ones) as drafts, validate them, and publish after explicit confirmation |
 | `/spotify-ads-api:report` | Pull aggregate metrics, audience insights, or async CSV reports |
 | `/spotify-ads-api:assets` | Upload, list, and manage creative assets |
 | `/spotify-ads-api:audiences` | Upload customer lists and manage custom, engagement, event, and lookalike audiences |
@@ -144,11 +146,16 @@ Skill names below use Claude Code/Codex slash-command syntax. On Antigravity CLI
 | `/spotify-ads-api:measurement-debug` | Diagnose missing, stale, duplicated, mismatched, or unattributed Pixel/CAPI events |
 | `/spotify-ads-api:account-admin` | Discover businesses/ad accounts and manage members, roles, invitations, and account details |
 | `/spotify-ads-api:dashboard` | Quick performance overview of active campaigns |
-| `/spotify-ads-api:monitor` | Diagnose pacing, delivery, stalled campaigns, and underdelivery issues |
+| `/spotify-ads-api:monitor` | Diagnose pacing, delivery, stalled campaigns, and underdelivery issues; set up recurring checks when your host supports scheduled tasks |
 | `/spotify-ads-api:export` | Export campaign hierarchy, targeting, budget, and optional metrics to CSV |
-| `/spotify-ads-api:bulk` | Stage batch pause, resume, budget, delivery, archive, creative, and tracking workflows through drafts |
+| `/spotify-ads-api:bulk` | Batch budget, archive, creative, and tracking changes, staged through drafts; batch pause, resume, and delivery changes for ad sets and ads, applied live after confirmation |
 | `/spotify-ads-api:clone` | Clone campaigns or ad sets as validated drafts with optional changes |
 | `/spotify-ads-api:change-history` | View a timeline of changes — who changed what, when, and how |
+
+Two more components work in the background and have no slash command:
+
+- **API reference** (`spotify-ads-api-reference`) loads automatically whenever you mention the Spotify Ads API. It gives the agent the live OpenAPI workflow and the API behaviors the spec does not describe.
+- **Request builder agent** (`agents/spotify-ads-request-builder.md`) handles conversational requests that span several steps, such as campaign → ad set → ad, and passes IDs from one step to the next.
 
 ## Natural Language Examples
 
@@ -158,14 +165,4 @@ Ask for an outcome in ordinary language; you do not need to know endpoint names 
 - **Operate at scale:** “Pause every active ad set in my summer campaign.” or “Clone last quarter’s campaign for next month.”
 - **Measure performance:** “How are my active campaigns doing?” or “Export my campaign hierarchy and last-30-day metrics to CSV.”
 - **Manage creative and audiences:** “Upload this MP3 as an audio creative.” or “Upload this customer list and create a custom audience.”
-- **Set up and debug conversion tracking:** “Design Pixel and CAPI purchase tracking with deduplication.” or “Why did CAPI purchases stop arriving yesterday?”
-- **Administer access:** “Audit who can access my ad account and which roles they have.”
-- **Audit changes:** “What changed in my ad account this week?” or “Who changed the Summer Sale campaign?”
-
-Contributors and internal testers can use the fuller [prompt catalog](tests/prompt-catalog.md), which pairs a natural user example with a behavioral probe for every skill. The [test scenarios](tests/test-scenarios.md) cover exact routing, schema, safety, and recovery expectations.
-
-Campaign, ad set, and ad creation or modification is staged through the draft workflow by default, including requests that do not use the word “draft.” The plugin validates staged changes and publishes only after a separate request and explicit confirmation. Ask for an immediate or direct live change only when you intentionally want to bypass draft staging and your account permits published-entity writes.
-
-## Configuration Reference
-
-Settings are stored in `.codex/spotify-ads-api.local.md` on Codex, `.claude/spotify-ads-api.local.md` on Claude, and `.agents/spotify-ads-api.local.md` on Antigravity. Each platform falls back to the other settings files if its preferred file does not exist. All thre
+- **Set up and debug conversion tracking:** “Design Pixel and CAPI purchase tracking with deduplication.” or “Why 

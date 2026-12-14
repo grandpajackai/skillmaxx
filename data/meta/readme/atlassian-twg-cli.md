@@ -4,6 +4,8 @@ A skills-only plugin repository with thin adapters for coding agents that suppor
 
 ## Install
 
+The CLI installer reports to Atlassian where installation started and how each step went. For example, it can report that a download started from your coding agent on macOS and succeeded, or that a checksum check failed (`checksum_failed`). Reports include the CLI version and, when available, a hashed machine identifier. To disable these analytics, run `export DO_NOT_TRACK=1` (Bash) or `$env:DO_NOT_TRACK = "1"` (PowerShell) in the same terminal before running the installer.
+
 ### Claude Code
 
 ```text

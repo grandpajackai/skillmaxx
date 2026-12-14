@@ -1,8 +1,8 @@
 # Slack MCP and Skills Plugin
 
-A [Claude Code][claude-code], [Cursor][cursor], and [Codex][codex-cli] plugin that brings Slack into your AI tools with a [Slack MCP Server][slack-mcp-docs] and set of Slack skills for both users and developers.
+A [Claude Code][claude-code], [Antigravity][antigravity], [Cursor][cursor], and [Codex][codex-cli] plugin that brings Slack into your AI tools with a [Slack MCP Server][slack-mcp-docs] and set of Slack skills for both users and developers.
 
-[![CI Build](https://github.com/slackapi/slack-skills-plugin/actions/workflows/ci-build.yml/badge.svg)](https://github.com/slackapi/slack-skills-plugin/actions/workflows/ci-build.yml)
+[![CI Build](https://github.com/slackapi/slack-skills-plugin/actions/workflows/ci-build.yml/badge.svg)](https://github.com/slackapi/slack-skills-plugin/actions/workflows/ci-build.yml?query=branch%3Amain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Installation
@@ -32,7 +32,7 @@ claude plugin marketplace update slack
 claude plugin update slack@slack
 ```
 
-The plugin is also published on the [official Claude marketplace](https://claude.com/plugins/slack), but its updates are experiencing large delays. We recommend the marketplace above until this is resolved:
+The plugin is also published on the [official Claude marketplace](https://claude.com/plugins/slack), where each release arrives about a week later. We recommend the marketplace above to get updates as soon as they ship:
 
 ```text
 /plugin install slack@claude-plugins-official
@@ -49,6 +49,20 @@ claude plugin uninstall slack@claude-plugins-official
 ```
 
 Then follow the [install steps](#claude-code) above. Run `claude plugin list` to confirm that `slack@slack` is the only Slack plugin listed.
+
+### Antigravity
+
+The plugin installs into the [Antigravity CLI][antigravity] straight from this repository:
+
+```sh
+agy plugin install https://github.com/slackapi/slack-skills-plugin
+```
+
+Run the same command again to update to the latest version. It replaces the installed copy. To remove the plugin, run `agy plugin uninstall slack`.
+
+Start a new Antigravity session to pick up the skills.
+
+Antigravity support currently ships the skills only: the commands and the MCP server don't load in Antigravity yet.
 
 ### Cursor
 
@@ -106,8 +120,10 @@ This path carries the skills only: no commands, and no MCP server.
 The plugin connects your AI tool to Slack's hosted [MCP server][slack-mcp-docs]:
 
 - **Search** - find messages, files, users, and channels (public and private)
-- **Messaging** - send and schedule messages, read channels, follow threads, add reactions
+- **Messaging** - send, draft, and schedule messages, create channels and DMs, read channels, follow threads, add and read reactions
 - **Canvas** - create, read, and update canvas documents
+- **Files** - upload files and images and share them in a channel or thread
+- **Lists** - create, read, and update lists and their records
 - **Users** - read profiles and list channel members
 
 ### Skills
@@ -120,8 +136,8 @@ Nine skills load on demand to handle messaging tasks and developer workflows:
 - [`slack-docs`](skills/slack-docs/SKILL.md) - finding and reading the right Slack developer docs page
 - [`slack-cli`](skills/slack-cli/SKILL.md) - using the [Slack CLI][slack-cli] to create, run, and manage apps
 - [`create-slack-app`](skills/create-slack-app/SKILL.md) - building a Slack app or agent with the CLI and [Bolt][bolt]
-- [`test-slack-app`](skills/test-slack-app/SKILL.md) - running an app somewhere safe and confirming it works in Slack
-- [`deploy-slack-app`](skills/deploy-slack-app/SKILL.md) - deploying a Socket Mode app to Railway or Heroku as a separate, always-on Slack app
+- [`test-slack-app`](skills/test-slack-app/SKILL.md) - running an app somewhere safe and confirming it works in Slack, including a Deno Slack SDK app's workflows and triggers
+- [`deploy-slack-app`](skills/deploy-slack-app/SKILL.md) - deploying a Socket Mode app to Railway or Heroku as a separate, always-on Slack app, or a Deno Slack SDK app to Slack with `slack deploy`
 - [`block-kit`](skills/block-kit/SKILL.md) - building and validating [Block Kit][block-kit] layouts
 
 ### Commands
@@ -163,6 +179,7 @@ We welcome contributions from everyone! Please check out our [contributor's guid
 Working on the plugin itself? See the [maintainer's guide](.github/maintainers_guide.md) for local development setup.
 
 [claude-code]: https://claude.com/claude-code
+[antigravity]: https://antigravity.google/docs/cli/using/
 [cursor]: https://cursor.com
 [codex-cli]: https://developers.openai.com/codex/cli
 [slack-mcp-docs]: https://docs.slack.dev/ai/mcp-server/
