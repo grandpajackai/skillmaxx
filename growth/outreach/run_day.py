@@ -327,6 +327,9 @@ def latest_sent_to(messages: list, to: str):
     return max(mine, key=_ts)
 
 
+FREEMAIL_DOMAINS = {"gmail.com", "googlemail.com", "icloud.com", "me.com", "outlook.com", "hotmail.com", "yahoo.com", "proton.me", "protonmail.com", "live.com"}
+
+
 def addrs(m):
     return (m.get("toAddress") or "").lower()
 
@@ -985,10 +988,12 @@ def _one_send(args, res, save, rows, cap, new_jobs, fu_jobs, replies, qdir, now)
         if S is None:
             S = z.list_folder("Sent", 400)
             inbox = z.list_folder("Inbox", 300) + z.list_folder("Spam", 100)
-        mine = [m for m in S if dom in addrs(m)]
+        # Free-mail domains (gmail.com etc.) are shared by strangers: match the exact address, not the domain.
+        mkey = to.lower() if dom in FREEMAIL_DOMAINS else dom
+        mine = [m for m in S if mkey in addrs(m)]
         others = [
             m for m in inbox
-            if dom in (m.get("fromAddress") or "").lower()
+            if mkey in (m.get("fromAddress") or "").lower()
             and "mailer-daemon" not in (m.get("fromAddress") or "").lower()
             and "postmaster" not in (m.get("fromAddress") or "").lower()
         ]

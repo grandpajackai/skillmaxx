@@ -1,0 +1,130 @@
+[
+ {
+  "company": "Superdesign",
+  "to": "jason.zhou.design@gmail.com",
+  "subject": "founding sponsor of our Design page?",
+  "body": "Hi Jason,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.\n\nSuperdesign installed clean in Claude Code and Grok Build last night, and it has passed in every agent we test it in across all 36 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/superdesign/\n\nWould you be the founding sponsor of our Design page for $15 for a month? Your logo and link at the top, one sponsor per category, labeled Sponsored. https://skillmaxx.gilventures.ai/best/design/\n\nWe're new and the audience is small, which is exactly why it's $15. Money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIf design isn't the right page, tell me which one is.",
+  "purpose": "outreach_first",
+  "source": "https://chromewebstore.google.com/detail/superdesign/obpjaonipoaomjnokbimppohbpjibflm",
+  "contact_name": "Jason Zhou",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Jason Zhou (founder, per https://superdesign.dev/llms.txt): public GitHub commit author email in https://github.com/superdesigndev/superdesign (74 commits, latest 2026-06-29)",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "Lovable",
+  "to": "anton.osika@gmail.com",
+  "subject": "we install Lovable every night (it behaves)",
+  "body": "Hi Anton,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers every night across 5 coding agents.\n\nThe Lovable plugin installed clean in Claude Code, Codex and Grok Build last night, and it has passed in every agent we test it in across all 39 nightly runs since Oct 16. https://skillmaxx.gilventures.ai/skills/lovable/\n\nHonest ask: would you try our founding bundle for $49? One newsletter sponsor line, the homepage Featured card and a category page for a month, all labeled Sponsored. We're small and early, which is why it's priced like a lunch, and every sponsor gets a monthly report with real numbers.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nToo small for you right now? A one-line \"come back later\" is fine.",
+  "purpose": "outreach_first",
+  "source": "https://lovable.dev",
+  "contact_name": "Anton Osika",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Anton Osika (founder of Lovable): public email on his GitHub profile https://github.com/AntonOsika (bio 'Founder Lovable.dev'), also his commit author email in https://github.com/AntonOsika/gpt-engineer. MX gmail.com ok. Never emailed.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "CrewAI",
+  "to": "joaomdmoura@gmail.com",
+  "subject": "multi-agent crews, in front of people choosing agent tools",
+  "body": "Hi João,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,075 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-14/\n\nOur readers are developers picking the frameworks and add-ons they wire into their agents, and they like receipts. So do we.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nCurious either way: which install problem do CrewAI users hit most?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/crewAIInc/crewAI",
+  "contact_name": "João Moura",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "João Moura (founder, CrewAI): public GitHub commit author email by login joaomdmoura in https://github.com/crewAIInc/crewAI (2026); profile bio 'Founder of crewAI'. MX gmail.com ok. Not in PIPELINE.csv.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "Mastra",
+  "to": "calcsam@gmail.com",
+  "subject": "TypeScript agents, in front of people choosing agent tools",
+  "body": "Hi Sam,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,075 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-14/\n\nOur readers are developers deciding what to bolt onto their coding agent, and TypeScript agent frameworks are a big part of that menu.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/mastra-ai/mastra",
+  "contact_name": "Sam Bhagwat",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Sam Bhagwat (founder & CEO, Mastra; https://mastra.ai/about): public email on his GitHub profile https://github.com/calcsam and commit author email in https://github.com/mastra-ai/mastra (2026). MX gmail.com ok. Not in PIPELINE.csv.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "Restate",
+  "to": "till@restate.dev",
+  "subject": "durable execution, in front of agent builders",
+  "body": "Hi Till,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,075 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-14/\n\nDurable workflows come up whenever our readers build long-running agents, and they're choosing which pieces to trust.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs this useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/restatedev/sdk-ruby",
+  "contact_name": "Till Rohrmann",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Till Rohrmann (co-founder, Restate; https://restate.dev/about): public GitHub commit author email by login tillrohrmann in https://github.com/restatedev/sdk-ruby (Nov 2026). MX restate.dev = Google. PIPELINE.csv Target row was info@ (held, generic); never emailed.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "mcp-use",
+  "to": "pietro.zullo@gmail.com",
+  "subject": "MCP servers, in front of people installing them",
+  "body": "Hi Pietro,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,075 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-14/\n\nmcp-use makes it easy to build MCP servers; we check which servers actually install in Claude Code, Codex, Grok Build, Cursor and Pi. Feels like two halves of the same problem.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nWant us to add an mcp-use server to the nightly tests? Send the install command.",
+  "purpose": "outreach_first",
+  "source": "https://github.com/mcp-use/manufact-leaderboard",
+  "contact_name": "Pietro Zullo",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Pietro Zullo (co-founder & CEO, Manufact, formerly mcp-use; https://www.ycombinator.com/companies/manufact): public GitHub commit author email by login pietrozullo in https://github.com/mcp-use/manufact-leaderboard (Nov 20, 2026). MX gmail.com ok. Not in PIPELINE.csv.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "BMad Method",
+  "to": "bmadcode@gmail.com",
+  "contact_name": "Brian \"BMad\" Madison",
+  "subject": "agent workflows, in front of people installing agent skills",
+  "body": "Hi Brian,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,075 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-14/\n\nThe BMad Method gives developers structured agent workflows, and our readers are developers choosing which skills and agent add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Brian \"BMad\" Madison (creator/founder of the BMad Method; https://blog.bmadcode.com/about/ 'Founder ... Creator of the BMad Method'): his GitHub commit author email by login bmadcode in https://github.com/bmad-code-org/BMAD-METHOD (Dec 7, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ },
+ {
+  "company": "AnythingLLM",
+  "to": "rambat1010@gmail.com",
+  "subject": "local AI apps, in front of people choosing agent tools",
+  "body": "Hi Timothy,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 464 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,075 of 1,243 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-14/\n\nOur readers are developers deciding which skills, plugins and MCP servers to add to their agents, and local-first tools like AnythingLLM come up a lot.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?",
+  "purpose": "outreach_first",
+  "source": "https://github.com/Mintplex-Labs/anything-llm",
+  "contact_name": "Timothy Carambat",
+  "hygiene": {
+   "checked_et": "2026-12-07",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named founder, published",
+   "source": "Timothy Carambat (founder, Mintplex Labs / AnythingLLM): public GitHub commit author email by login timothycarambat in https://github.com/Mintplex-Labs/anything-llm (May 2026); profile bio 'Founder of @Mintplex-Labs (AnythingLLM)'. MX gmail.com ok. Not in PIPELINE.csv.",
+   "rechecked_et": "2026-12-14: no bounces since Dec 7 pause; not in Mac sent; gmail-domain skip was a runner bug (fixed)"
+  }
+ }
+]
