@@ -1,5 +1,5 @@
 {
-  "_readme": "Paid newsletter sponsor slots, one per issue. growth/scripts/newsletter_auto.py replaces the 'This spot is open' sponsor line with the matching slot when it publishes that week's issue (Sunday, Monday catch-up). Match by issue number, ISO week key, or a date in the issue's Mon-Sun week or the Monday after it. url must be the sponsor's approved https link. Nothing here sends email; Beehiiv sends stay held (growth/routines/NEWSLETTER-SEND.md).",
+  "_readme": "Paid newsletter sponsor slots, one per issue. growth/scripts/newsletter_auto.py replaces the 'This spot is open' sponsor line with the matching slot when it publishes that week's issue (Sunday, Monday catch-up). A slot matches when its issue equals the issue number, its week equals the issue's ISO week key, or one of its dates equals the issue date or the next day (the Sunday issue goes out Monday). url must be the sponsor's approved https link. Nothing here sends email; Beehiiv sends stay held (growth/routines/NEWSLETTER-SEND.md).",
   "slots": [
     {
       "sponsor": "Browserless",
