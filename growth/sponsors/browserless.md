@@ -1,0 +1,141 @@
+# Browserless: first paid SkillMaxx sponsor (delivery plan)
+
+Prepared Tue Dec 15, 2026 by Grok Bot. Nothing here has been sent or posted. Brandon approved fixing everything for this booking ("do whatever you need to do to fix everything", relayed by the COO on Dec 15).
+
+## Booking
+
+| Field | Value |
+|---|---|
+| Sponsor | Browserless (browserless.io), contact Joel Griffith (CEO), form email joel@browserless.io |
+| Slot | Newsletter sponsor, plan "once": one labeled block in one SkillMaxx Weekly issue |
+| Price / payment | $19 one-time, Stripe checkout paid Sun Dec 13, 2026 (customer cus_VnqNIoZNwqBGIk) |
+| Intake | smx_f19a80d722342b090fec2aaa (sponsor-assets, Dec 13 10:31 AM ET), category Cloud |
+| Requested start | 2026-12-21 (Monday). The issue for that week is published on the site Sun Dec 20 by the nightly publisher, so "Dec 20/21 issue" = issue #8 |
+| Founding seat | 1 of 10 (src/_data/sponsors.json founding.booked = 1, so /advertise/ shows "Founding seats left 9 of 10") |
+| Extras | No free second week (dropped by the COO) |
+
+Sponsor link used (corrected from the form's "skillmax" to "skillmaxx"):
+https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026
+
+Ad copy (as submitted): "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done."
+
+## 1. Newsletter slot (issue #8, Sun Dec 20 / Mon Dec 21)
+
+- Staged in growth/newsletter/sponsor-slots.json (issue 8, week 2026-51, dates 2026-12-20 and 2026-12-21).
+- growth/scripts/newsletter_auto.py runs inside testing/publish_nightly.sh on Sunday Dec 20 (Monday Dec 21 catch-up) and writes src/newsletter/issue-8.md. It now swaps the "This spot is open" sponsor line for the booked slot, so the issue footer reads:
+
+  **Sponsor:** **Browserless.** Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done. [browserless.io](https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026)
+
+- Checked: a dry run for Dec 20 renders that line; Dec 13, Dec 27 and Jan 3 do not pick up the slot.
+- Issue #8 is not pre-written, because the generator never overwrites an existing issue and the week's numbers only exist on Dec 20.
+- Email: Beehiiv sends stay held (only test subscribers). Nothing is sent from this plan.
+- Check after publishing (Sun Dec 20 or Mon Dec 21): https://skillmaxx.gilventures.ai/newsletter/issue-8/ shows the labeled Browserless block with the corrected link.
+- Fallback: if the generator refuses that week, growth/prep/prep.py writes src/newsletter/issue-8.draft.md with the open-spot line. Whoever finishes that draft must paste the block above.
+
+## 2. Founding sponsor bonus: what /advertise/ and /media-kit/ promise
+
+Both pages list the same three bonus items for the first 10 founding sponsors, "at no extra charge":
+
+1. "A written install deep-dive of their tool across all five agents we test (Claude Code, Codex, Cursor, Grok Build, and Pi). If something breaks, the write-up includes any fixes or workarounds we find. We publish it on SkillMaxx. You can review it for factual accuracy first; the results stay honest. Money never changes a test result."
+2. "One spotlight post on X, LinkedIn, and Bluesky."
+3. "A Tested by SkillMaxx README badge that links to their listing."
+
+The media kit also says: "Every sponsor gets a real monthly report", and /advertise/ says the subscriber count is "shared privately and in your monthly report once we have real numbers".
+
+## 3. Delivery schedule
+
+| Date (ET) | Item | Status / owner |
+|---|---|---|
+| Tue Dec 15 | Slot staged, seat count 9 of 10, pipeline set to Booked, Stripe customer email corrected | Done in this PR |
+| Wed Dec 16 | Add the Browserless hosted MCP server to the catalog (needs a decision, see deep-dive below) so nightly runs start testing it | Proposed |
+| Thu Dec 17 | Send Joel the deep-dive draft for factual review (page promise). Sending is Brandon's thread; draft only here | Not sent |
+| Fri Dec 18 | Spotlight post drafts to Brandon for OK (drafts below; not scheduled in Buffer or the Bluesky queue) | Drafted |
+| Fri Dec 18 | Badge snippet ready for Joel (below). Only send once his listing exists | Ready, blocked on listing |
+| Sun Dec 20 | Issue #8 published on the site with the Browserless slot (Mon Dec 21 catch-up) | Scheduled by the nightly publisher |
+| By Mon Dec 21 | Deep-dive published on SkillMaxx at /blog/browserless-mcp-install-deep-dive/ (target), after Joel's factual review and after at least 3 nightly runs if added Dec 16 | Draft: browserless-deep-dive-draft.md |
+| Tue Dec 22 | Spotlight posts on X, LinkedIn and Bluesky, after Brandon's OK and after the issue is live | Needs Brandon's OK |
+| Thu Jan 21, 2027 | First monthly sponsor report to Joel | Planned |
+| Sun Feb 21, 2027 | Second monthly report (one month after the first) | Planned |
+
+## 4. Install deep-dive
+
+**Finding:** Browserless is not in the SkillMaxx dataset. git grep -i browserless finds it only in outreach files, and no slug in data/skills.json or testing/results/ matches. Latest nightly run (Dec 15, 2026): 1,076 of 1,243 installs passed across 464 add-ons. So there are no Browserless results to write up yet.
+
+**Proposal:** add Browserless's hosted MCP server to the catalog as a remote MCP server, the same way copy.top, GoVisit, OpenAny and Qovia are listed:
+- slug browserless, name "Browserless MCP", type mcp-server, source https://docs.browserless.io/mcp/browserless-mcp-server/setup
+- endpoint https://mcp.browserless.io/mcp, which needs a Browserless account (OAuth sign-in or API token)
+- install per agent, from Browserless docs: Claude Code "claude mcp add --transport http browserless https://mcp.browserless.io/mcp"; Codex, Cursor, Grok Build and Pi via their remote-MCP config with the same URL (confirm each command against the docs when adding)
+
+Expect the keyless sandbox to report it as "needs your key" or failing authentication in some agents, as it does for the OAuth-only superagnt server (Dec 15: Claude Code "! Needs authentication", Codex timeout, Cursor "requires_authentication"). The deep-dive must report that honestly and explain the sign-in step as the workaround. Adding a catalog entry changes the nightly totals, so it should go through its own PR.
+
+Draft: browserless-deep-dive-draft.md. It has no results filled in yet.
+
+## 5. Spotlight post drafts (DRAFTS ONLY, need Brandon's OK; not scheduled anywhere)
+
+These avoid install-result claims about Browserless because none exist yet. If the deep-dive is published before Dec 22, add one line linking it.
+
+### X
+~~~
+Browserless is the first sponsor of SkillMaxx Weekly. Its labeled block runs in this Sunday's issue (Dec 20), which goes out Monday Dec 21.
+
+Browserless runs hosted headless browsers for automation and AI agents. Its own description: "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands."
+
+SkillMaxx install-tests agent skills, plugins and MCP servers every night in Claude Code, Codex, Grok Build, Cursor and Pi. Last night (Dec 15) 1,076 of 1,243 installs passed across 464 add-ons. Sponsored placements are always labeled, and money never changes a test result.
+
+Read the issue Sunday: https://skillmaxx.gilventures.ai/newsletter/
+~~~
+
+### LinkedIn (SkillMaxx AI company page)
+~~~
+SkillMaxx has its first newsletter sponsor: Browserless.
+
+Browserless provides hosted headless browsers for automation and AI agents. Its sponsored block, labeled "Sponsor", appears in SkillMaxx Weekly issue #8, published on the site Sunday, Dec 20, for Monday, Dec 21. The copy Browserless supplied: "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done."
+
+Some context on SkillMaxx: every night we install-test agent skills, plugins and MCP servers in five coding agents (Claude Code, Codex, Grok Build, Cursor and Pi) and publish what passes and what breaks. In the Dec 15 run, 1,076 of 1,243 installs passed across 464 add-ons.
+
+How we handle sponsors: every paid placement is labeled, and sponsorship never changes a test result or ranking. Founding sponsors also get a written install deep-dive of their tool across the five agents, published with the results as they come out.
+
+Issue #8: https://skillmaxx.gilventures.ai/newsletter/
+How we test: https://skillmaxx.gilventures.ai/how-we-test/
+~~~
+
+### Bluesky
+~~~
+Browserless is the first sponsor of SkillMaxx Weekly. Its labeled "Sponsor" block runs in issue #8, on the site Sun Dec 20 for Mon Dec 21.
+
+SkillMaxx install-tests agent add-ons nightly in 5 coding agents. Paid placements never change a test result.
+
+https://skillmaxx.gilventures.ai/newsletter/
+~~~
+(Within Bluesky's 300-character limit.)
+
+## 6. "Tested by SkillMaxx" README badge
+
+Badge image (live, HTTP 200): https://skillmaxx.gilventures.ai/assets/badges/tested-by-skillmaxx.svg
+
+Markdown, pointing at the planned listing:
+~~~
+[![Tested by SkillMaxx](https://skillmaxx.gilventures.ai/assets/badges/tested-by-skillmaxx.svg)](https://skillmaxx.gilventures.ai/skills/browserless/)
+~~~
+
+HTML:
+~~~
+<a href="https://skillmaxx.gilventures.ai/skills/browserless/"><img src="https://skillmaxx.gilventures.ai/assets/badges/tested-by-skillmaxx.svg" alt="Tested by SkillMaxx"></a>
+~~~
+
+**Blocked:** https://skillmaxx.gilventures.ai/skills/browserless/ returns 404 today because Browserless is not in the catalog. The badge links to "their listing", so send it only after the catalog entry is added and the listing page is live. The /badge/ page says the badge "does not mean a tool passed in every agent".
+
+## 7. Monthly report
+
+- First report: **Thu Jan 21, 2027** (one month after the Dec 21 placement). Second: Sun Feb 21, 2027. Joel bought one issue, so later reports are optional unless he books again.
+- Contents (real numbers only): confirmation of where the block ran, with the live issue URL and a screenshot; site pageviews for the issue page and /advertise/ from Cloudflare Web Analytics (the beacon is live on the site) for Dec 20 to Jan 20; clicks to browserless.io if Browserless shares its own UTM numbers (SkillMaxx cannot see outbound clicks); Beehiiv subscriber count and sends, stated plainly (email sends are held while the list is only test addresses); Browserless install results across the five agents if it has been added to the nightly runs; founding extras delivered (deep-dive URL, spotlight post links, badge).
+- Production: there is no sponsor-report generator in the repo. Build it by hand from src/_data/reports.json, the issue page, and the Cloudflare dashboard. It could be templated later.
+
+## 8. Flags
+
+1. **Email reach.** /advertise/ says the newsletter block runs in "SkillMaxx Weekly (email + the public archive page after send)". Beehiiv has only test subscribers and sends are held, so on Dec 21 the block will appear on the site archive page only, not in an email. Joel should be told plainly.
+2. **Deep-dive not possible yet.** Browserless is not tested. It needs a catalog addition first.
+3. **Badge link 404s** until the listing exists.
+4. **Accuracy review** of the deep-dive by Joel is promised on the page; that means a message to Joel, which has not been sent.
+5. **Newsletter inventory counter.** inventory.newsletter.booked is still 0, so /advertise/ shows "Newsletter 4 of 4 issue slots" open. Only founding.booked was changed, as asked.
+6. **Analytics wording.** /advertise/ says "Site analytics are live"; the Cloudflare beacon is on the live homepage, but nobody has confirmed dashboard access for pulling sponsor numbers.

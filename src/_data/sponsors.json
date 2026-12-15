@@ -6,5 +6,5 @@
     "newsletter": { "capacity": 4, "booked": 0, "unit": "issues this month" },
     "category": { "capacity": 14, "booked": 0, "unit": "categories" }
   },
-  "founding": { "cap": 10, "booked": 0 }
+  "founding": { "cap": 10, "booked": 1 }
 }

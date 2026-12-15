@@ -1,0 +1,20 @@
+{
+  "_readme": "Paid newsletter sponsor slots, one per issue. growth/scripts/newsletter_auto.py replaces the 'This spot is open' sponsor line with the matching slot when it publishes that week's issue (Sunday, Monday catch-up). Match by issue number, ISO week key, or a date in the issue's Mon-Sun week or the Monday after it. url must be the sponsor's approved https link. Nothing here sends email; Beehiiv sends stay held (growth/routines/NEWSLETTER-SEND.md).",
+  "slots": [
+    {
+      "sponsor": "Browserless",
+      "label": "Sponsor",
+      "issue": 8,
+      "week": "2026-51",
+      "dates": ["2026-12-20", "2026-12-21"],
+      "copy": "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.",
+      "url": "https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026",
+      "link_text": "browserless.io",
+      "intake_id": "smx_f19a80d722342b090fec2aaa",
+      "plan": "once",
+      "amount_usd": 19,
+      "paid": "2026-12-13",
+      "note": "First paid SkillMaxx sponsor. Link corrected from the intake form's 'skillmax' to 'skillmaxx' in utm_source and utm_campaign (COO, Dec 15)."
+    }
+  ]
+}
