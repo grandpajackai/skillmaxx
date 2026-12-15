@@ -157,3 +157,10 @@ Internal notes only. Since Dec 15, none of this section may be copied into anyth
 - Logs: browserless-assets/manual-checks/grok.txt and pi.txt.
 - Result for the deep-dive: in both agents the Browserless server is added correctly and waits at the documented sign-in step. The walkthrough for readers: run the add command, then sign in to Browserless (Grok Build opens a browser on first use; Pi: pi mcp login browserless), or use an API token as Browserless documents.
 - Claude Code, Codex and Cursor results come from the nightly starting Wed Dec 16.
+
+## 10. Design revision Tue Dec 15 (COO review)
+
+- Browserless logo: official mark SVG from https://www.browserless.io/favicon.svg, saved as src/assets/sponsors/browserless-mark.svg (fill set to the brand color) with the unmodified original at browserless-assets/browserless-logo-original.svg.
+- Brand color #818CF8, sampled from the official logo https://www.browserless.io/browserless_logo.webp, used alongside SkillMaxx lime on the issue Sponsor card and both share graphics.
+- Card and graphics now show "Sponsor" plus "Founding Sponsor #1".
+- Issue #8 stays unpublished until Sun Dec 20.

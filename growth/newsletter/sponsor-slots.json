@@ -14,7 +14,11 @@
       "plan": "once",
       "amount_usd": 19,
       "paid": "2026-12-13",
-      "note": "First paid SkillMaxx sponsor. Link corrected from the intake form's 'skillmax' to 'skillmaxx' in utm_source and utm_campaign (COO, Dec 15)."
+      "note": "First paid SkillMaxx sponsor. Link corrected from the intake form's 'skillmax' to 'skillmaxx' in utm_source and utm_campaign (COO, Dec 15).",
+      "badge": "Founding Sponsor #1",
+      "logo": "/assets/sponsors/browserless-mark.svg",
+      "brand_color": "#818CF8",
+      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp."
     }
   ]
 }

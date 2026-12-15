@@ -184,12 +184,29 @@ def sponsor_slot_for_issue(n, d):
             continue
         label = clean(it.get("label") or "Sponsor")
         cta = clean(it.get("cta") or f"Visit {clean(it.get('link_text') or name)}")
+        badge = clean(it.get("badge") or "")
+        logo = str(it.get("logo") or "").strip()
+        brand = str(it.get("brand_color") or "").strip()
         e = html.escape
-        return ('<aside class="nlsponsor" aria-label="' + e(label) + '">' + chr(10)
-                + '<p class="nlsponsor-kicker">' + e(label) + ' · SkillMaxx Weekly partner</p>' + chr(10)
+        if logo and not re.match(r"^/assets/[A-Za-z0-9_./-]+\.(svg|png|webp)$", logo):
+            logo = ""
+        if brand and not re.match(r"^#[0-9A-Fa-f]{6}$", brand):
+            brand = ""
+        cls = "nlsponsor" + (" nlsponsor-branded" if (logo or brand) else "")
+        style = f' style="--sb:{brand}"' if brand else ""
+        badges = '<span class="nlsponsor-kicker">' + e(label) + '</span>'
+        if badge:
+            badges += '<span class="nlsponsor-badge">' + e(badge) + '</span>'
+        head = '<div class="nlsponsor-top">'
+        if logo:
+            head += '<span class="nlsponsor-logo"><img src="' + e(logo) + '" alt="' + e(name) + ' logo" width="44" height="44" loading="lazy"></span>'
+        head += '<span class="nlsponsor-badges">' + badges + '</span></div>'
+        return ('<aside class="' + cls + '" aria-label="' + e(label) + '"' + style + '>' + chr(10)
+                + head + chr(10)
                 + '<p class="nlsponsor-name">' + e(name) + '</p>' + chr(10)
                 + '<p class="nlsponsor-copy">' + e(copy) + '</p>' + chr(10)
-                + '<p class="nlsponsor-cta"><a href="' + e(url) + '" rel="noopener sponsored">' + e(cta) + ' <span aria-hidden="true">&#8594;</span></a></p>' + chr(10)
+                + '<div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="' + e(url) + '" rel="noopener sponsored">' + e(cta) + ' <span aria-hidden="true">&#8594;</span></a></p>'
+                + '<span class="nlsponsor-domain">' + e(clean(it.get("link_text") or name)) + '</span></div>' + chr(10)
                 + '</aside>')
     return None
 
