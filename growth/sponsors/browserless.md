@@ -46,27 +46,28 @@ The media kit also says: "Every sponsor gets a real monthly report", and /advert
 
 | Date (ET) | Item | Status / owner |
 |---|---|---|
-| Tue Dec 15 | Slot staged, seat count 9 of 10, pipeline set to Booked, Stripe customer email corrected | Done in this PR |
-| Wed Dec 16 | Add the Browserless hosted MCP server to the catalog (needs a decision, see deep-dive below) so nightly runs start testing it | Proposed |
-| Thu Dec 17 | Send Joel the deep-dive draft for factual review (page promise). Sending is Brandon's thread; draft only here | Not sent |
+| Tue Dec 15 | Slot staged, seat count 9 of 10, pipeline set to Booked, Stripe customer email corrected | Done (PR #250) |
+| Tue Dec 15 | Newsletter inventory booked 1, so /advertise/ shows Newsletter 3 of 4 issue slots open | Done (PR #251) |
+| Tue Dec 15 | Browserless MCP added to the catalog (slug browserless); /skills/browserless/ goes live with the deploy | Done (PR #252), ahead of the Dec 16 proposal |
+| Wed Dec 16 (morning) | First nightly results for Browserless MCP, from the run early Wed Dec 16 (about 2 AM ET) | Check testing/results/ |
+| Thu Dec 17 | Draft the deep-dive from the Dec 16 and Dec 17 nightly results | Not started |
+| Fri Dec 18 | Send Joel the deep-dive draft for factual review (page promise), after the third nightly result (Dec 18 morning). Sending is Brandon's thread; draft only here | Not sent |
 | Fri Dec 18 | Spotlight post drafts to Brandon for OK (drafts below; not scheduled in Buffer or the Bluesky queue) | Drafted |
-| Fri Dec 18 | Badge snippet ready for Joel (below). Only send once his listing exists | Ready, blocked on listing |
+| Tue Dec 15 | Badge snippet ready for Joel (below). The listing /skills/browserless/ is live (PR #252 deployed) | Ready |
 | Sun Dec 20 | Issue #8 published on the site with the Browserless slot (Mon Dec 21 catch-up) | Scheduled by the nightly publisher |
-| By Mon Dec 21 | Deep-dive published on SkillMaxx at /blog/browserless-mcp-install-deep-dive/ (target), after Joel's factual review and after at least 3 nightly runs if added Dec 16 | Draft: browserless-deep-dive-draft.md |
+| By Mon Dec 21 | Deep-dive published on SkillMaxx at /blog/browserless-mcp-install-deep-dive/ (target), after Joel's factual review; three nightly runs (Dec 16, 17, 18) are in before then | Draft: browserless-deep-dive-draft.md |
 | Tue Dec 22 | Spotlight posts on X, LinkedIn and Bluesky, after Brandon's OK and after the issue is live | Needs Brandon's OK |
 | Thu Jan 21, 2027 | First monthly sponsor report to Joel | Planned |
 | Sun Feb 21, 2027 | Second monthly report (one month after the first) | Planned |
 
 ## 4. Install deep-dive
 
-**Finding:** Browserless is not in the SkillMaxx dataset. git grep -i browserless finds it only in outreach files, and no slug in data/skills.json or testing/results/ matches. Latest nightly run (Dec 15, 2026): 1,076 of 1,243 installs passed across 464 add-ons. So there are no Browserless results to write up yet.
+**Update Tue Dec 15:** Browserless MCP was added to the catalog the same day (PR #252), slug browserless, name "Browserless MCP", type mcp-server, listing https://skillmaxx.gilventures.ai/skills/browserless/. Before that it was not in the dataset (latest run Dec 15: 1,076 of 1,243 installs passed across 464 add-ons).
 
-**Proposal:** add Browserless's hosted MCP server to the catalog as a remote MCP server, the same way copy.top, GoVisit, OpenAny and Qovia are listed:
-- slug browserless, name "Browserless MCP", type mcp-server, source https://docs.browserless.io/mcp/browserless-mcp-server/setup
 - endpoint https://mcp.browserless.io/mcp, which needs a Browserless account (OAuth sign-in or API token)
-- install per agent, from Browserless docs: Claude Code "claude mcp add --transport http browserless https://mcp.browserless.io/mcp"; Codex, Cursor, Grok Build and Pi via their remote-MCP config with the same URL (confirm each command against the docs when adding)
-
-Expect the keyless sandbox to report it as "needs your key" or failing authentication in some agents, as it does for the OAuth-only superagnt server (Dec 15: Claude Code "! Needs authentication", Codex timeout, Cursor "requires_authentication"). The deep-dive must report that honestly and explain the sign-in step as the workaround. Adding a catalog entry changes the nightly totals, so it should go through its own PR.
+- install lines from Browserless's client docs, OAuth path: Claude Code "claude mcp add --transport http browserless https://mcp.browserless.io/mcp"; Codex "codex mcp add browserless --url https://mcp.browserless.io/mcp"; Grok Build "grok mcp add --transport http browserless https://mcp.browserless.io/mcp"; Cursor mcp.json entry with the URL; Pi is not documented by Browserless and uses the remote HTTP pattern
+- An unauthenticated MCP initialize request returned HTTP 401 on Dec 15, so expect "needs your key" or needs-auth results, as with the OAuth-only superagnt server.
+- The nightly harness tests remote HTTP MCP servers in Claude Code, Codex and Cursor only. Grok Build and Pi are not tested for this type, so the deep-dive covers three agents with test results and says the other two are not tested for remote MCP servers. That is a gap against the "across all five agents" promise; closing it needs harness work.
 
 Draft: browserless-deep-dive-draft.md. It has no results filled in yet.
 
@@ -113,7 +114,7 @@ https://skillmaxx.gilventures.ai/newsletter/
 
 Badge image (live, HTTP 200): https://skillmaxx.gilventures.ai/assets/badges/tested-by-skillmaxx.svg
 
-Markdown, pointing at the planned listing:
+Markdown, pointing at his listing:
 ~~~
 [![Tested by SkillMaxx](https://skillmaxx.gilventures.ai/assets/badges/tested-by-skillmaxx.svg)](https://skillmaxx.gilventures.ai/skills/browserless/)
 ~~~
@@ -123,7 +124,7 @@ HTML:
 <a href="https://skillmaxx.gilventures.ai/skills/browserless/"><img src="https://skillmaxx.gilventures.ai/assets/badges/tested-by-skillmaxx.svg" alt="Tested by SkillMaxx"></a>
 ~~~
 
-**Blocked:** https://skillmaxx.gilventures.ai/skills/browserless/ returns 404 today because Browserless is not in the catalog. The badge links to "their listing", so send it only after the catalog entry is added and the listing page is live. The /badge/ page says the badge "does not mean a tool passed in every agent".
+**Status Dec 15:** Browserless MCP is in the catalog (PR #252). Send the badge once https://skillmaxx.gilventures.ai/skills/browserless/ is confirmed live after the deploy. The badge links to "their listing". The /badge/ page says the badge "does not mean a tool passed in every agent".
 
 ## 7. Monthly report
 
@@ -134,8 +135,8 @@ HTML:
 ## 8. Flags
 
 1. **Email reach.** /advertise/ says the newsletter block runs in "SkillMaxx Weekly (email + the public archive page after send)". Beehiiv has only test subscribers and sends are held, so on Dec 21 the block will appear on the site archive page only, not in an email. Joel should be told plainly.
-2. **Deep-dive not possible yet.** Browserless is not tested. It needs a catalog addition first.
-3. **Badge link 404s** until the listing exists.
+2. **Deep-dive coverage.** Browserless MCP is now in the catalog (PR #252), but remote HTTP MCP servers are only tested in Claude Code, Codex and Cursor, not Grok Build or Pi. Results start with the Dec 16 run.
+3. **Badge link:** resolved once /skills/browserless/ is deployed (PR #252).
 4. **Accuracy review** of the deep-dive by Joel is promised on the page; that means a message to Joel, which has not been sent.
-5. **Newsletter inventory counter.** inventory.newsletter.booked is still 0, so /advertise/ shows "Newsletter 4 of 4 issue slots" open. Only founding.booked was changed, as asked.
+5. **Newsletter inventory counter:** fixed in PR #251; inventory.newsletter.booked is 1 and /advertise/ shows Newsletter 3 of 4 issue slots open.
 6. **Analytics wording.** /advertise/ says "Site analytics are live"; the Cloudflare beacon is on the live homepage, but nobody has confirmed dashboard access for pulling sponsor numbers.
