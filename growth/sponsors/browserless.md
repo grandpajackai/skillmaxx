@@ -78,22 +78,22 @@ These avoid install-result claims about Browserless because none exist yet. If t
 
 ### X
 ~~~
-Browserless is the first sponsor of SkillMaxx Weekly. Its labeled block runs in this Sunday's issue (Dec 20), which goes out Monday Dec 21.
+Browserless is a founding sponsor of SkillMaxx Weekly. Its labeled Sponsor card runs in this Sunday's issue (Dec 20), which goes out Monday Dec 21.
 
 Browserless runs hosted headless browsers for automation and AI agents. Its own description: "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands."
 
-SkillMaxx install-tests agent skills, plugins and MCP servers every night in Claude Code, Codex, Grok Build, Cursor and Pi. Last night (Dec 15) 1,076 of 1,243 installs passed across 464 add-ons. Sponsored placements are always labeled, and money never changes a test result.
+SkillMaxx install-tests agent skills, plugins and MCP servers every night in Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the results. Sponsored placements are always labeled, and money never changes a test result.
 
 Read the issue Sunday: https://skillmaxx.gilventures.ai/newsletter/
 ~~~
 
 ### LinkedIn (SkillMaxx AI company page)
 ~~~
-SkillMaxx has its first newsletter sponsor: Browserless.
+SkillMaxx Weekly has a founding sponsor: Browserless.
 
-Browserless provides hosted headless browsers for automation and AI agents. Its sponsored block, labeled "Sponsor", appears in SkillMaxx Weekly issue #8, published on the site Sunday, Dec 20, for Monday, Dec 21. The copy Browserless supplied: "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done."
+Browserless provides hosted headless browsers for automation and AI agents. Its sponsored card, labeled "Sponsor", appears in SkillMaxx Weekly issue #8, published on the site Sunday, Dec 20, for Monday, Dec 21. The copy Browserless supplied: "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done."
 
-Some context on SkillMaxx: every night we install-test agent skills, plugins and MCP servers in five coding agents (Claude Code, Codex, Grok Build, Cursor and Pi) and publish what passes and what breaks. In the Dec 15 run, 1,076 of 1,243 installs passed across 464 add-ons.
+Some context on SkillMaxx: every night we install-test agent skills, plugins and MCP servers in five coding agents (Claude Code, Codex, Grok Build, Cursor and Pi) and publish what passes and what breaks.
 
 How we handle sponsors: every paid placement is labeled, and sponsorship never changes a test result or ranking. Founding sponsors also get a written install deep-dive of their tool across the five agents, published with the results as they come out.
 
@@ -103,7 +103,7 @@ How we test: https://skillmaxx.gilventures.ai/how-we-test/
 
 ### Bluesky
 ~~~
-Browserless is the first sponsor of SkillMaxx Weekly. Its labeled "Sponsor" block runs in issue #8, on the site Sun Dec 20 for Mon Dec 21.
+Browserless is a founding sponsor of SkillMaxx Weekly. Its labeled "Sponsor" card runs in issue #8, on the site Sun Dec 20 for Mon Dec 21.
 
 SkillMaxx install-tests agent add-ons nightly in 5 coding agents. Paid placements never change a test result.
 
@@ -165,3 +165,10 @@ Internal notes only. Since Dec 15, none of this section may be copied into anyth
 - Brand color #818CF8, sampled from the official logo https://www.browserless.io/browserless_logo.webp, used alongside SkillMaxx lime on the issue Sponsor card and both share graphics.
 - Card and graphics now show "Sponsor" plus "Founding Sponsor #1".
 - Issue #8 stays unpublished until Sun Dec 20.
+
+## 11. Update Tue Dec 15, 3:12 PM ET: "Founding Sponsor" with no number
+- Brandon's direction (emailed Joel 3:12 PM ET): drop "#1" everywhere Joel or the public can see it and use "Founding Sponsor" with no number.
+- Changed the badge on the issue #8 and issue #9 sponsor slots to "Founding Sponsor", and replaced the share graphics in browserless-assets with the v2 exports (1200x675 and 1080x1080, copies in /workspace/joel-sponsor/previews/ as *-v2.png).
+- Section 5 spotlight drafts reworded to "founding sponsor" and the "1,076 of 1,243 installs passed" line removed. Full spotlight set for Dec 22 to Dec 31: /workspace/joel-sponsor/spotlight-posts-dec22-31.md.
+- Calls with Joel: happen on Brandon's own phone or WhatsApp. There is no step to ask Joel for his phone number.
+- Promised to Joel: Browserless keeps being featured on our social channels through Dec 31, and his feature also runs in issue #9 on Dec 28 (complimentary slot booked).
