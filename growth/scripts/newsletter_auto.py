@@ -148,6 +148,52 @@ def mentions_for_issue(n):
 
 
 
+def _https_url_ok(url):
+    """True for a plain https URL with no whitespace, quotes, angle brackets or closing parenthesis."""
+    bad = set(" \t\r\n)" + chr(34) + "<>")
+    return url.startswith("https://") and len(url) > 8 and not (set(url) & bad)
+
+
+def sponsor_slot_for_issue(n, d):
+    """Paid, labeled newsletter sponsor slot booked for this issue (growth/newsletter/sponsor-slots.json), else None.
+    A slot matches when its "issue" equals n, or its "week" equals the ISO week key of d, or its "dates"
+    equals d or d + 1 day (the issue is dated Sunday and goes out the next day)."""
+    doc = rd_json("growth/newsletter/sponsor-slots.json", {})
+    slots = doc.get("slots") if isinstance(doc, dict) else doc
+    mon, sun = week_bounds(d)
+    key = f"{d.isocalendar()[0]}-{d.isocalendar()[1]:02d}"
+    for it in slots or []:
+        if not isinstance(it, dict):
+            continue
+        hit = str(it.get("issue", "")) == str(n) or it.get("week") == key
+        for ds in it.get("dates") or []:
+            try:
+                dd = date.fromisoformat(str(ds)[:10])
+            except ValueError:
+                continue
+            if dd in (d, d + timedelta(days=1)):
+                hit = True
+        if not hit:
+            continue
+        name = clean(it.get("sponsor") or "")
+        copy = str(it.get("copy") or "").strip()
+        url = str(it.get("url") or "").strip()
+        if not name or not copy or not _https_url_ok(url):
+            continue
+        if PLACEHOLDER.search(copy) or PLACEHOLDER.search(name):
+            continue
+        label = clean(it.get("label") or "Sponsor")
+        return f"**{label}:** **{name}.** {copy} [{clean(it.get('link_text') or name)}]({url})"
+    return None
+
+
+def _sponsor_line(skel, slot=None):
+    if slot:
+        return slot
+    sponsor_extra = str(skel.get("sponsor_note") or "").strip()
+    return "**Sponsor:** This spot is open. Founding rate: **$19 for 1 issue** (or **$59/mo for 4 issues**, about $15 each). Placements are always labeled; see [skillmaxx.gilventures.ai/advertise/](/advertise/)" + (f" {sponsor_extra}" if sponsor_extra else "")
+
+
 def skeleton_for_issue(n):
     """Optional planned issue skeleton (growth/newsletter/skeletons/issue-N.json)."""
     doc = rd_json(f"growth/newsletter/skeletons/issue-{n}.json", None)
@@ -187,10 +233,10 @@ def _live_spotlight_stats(lastd, skel):
     return ""
 
 
-def _render_footer(skel):
+def _render_footer(skel, slot=None):
     prompts = [str(x).strip() for x in (skel.get("tell_us_prompts") or []) if str(x).strip()]
     sponsor_extra = str(skel.get("sponsor_note") or "").strip()
-    if not prompts and not sponsor_extra:
+    if not prompts and not sponsor_extra and not slot:
         return FOOTER
     if not prompts:
         prompts = [
@@ -206,7 +252,7 @@ def _render_footer(skel):
         "",
         "---",
         "",
-        "**Sponsor:** This spot is open. Founding rate: **$19 for 1 issue** (or **$59/mo for 4 issues**, about $15 each). Placements are always labeled; see [skillmaxx.gilventures.ai/advertise/](/advertise/)" + (f" {sponsor_extra}" if sponsor_extra else ""),
+        _sponsor_line(skel, slot),
         "",
         "Built a skill? We'll run it through all five agents: [skillmaxx.gilventures.ai/submit/](/submit/)",
         "",
@@ -375,7 +421,7 @@ def build(d, root=None, radar=None):
         eh, eb = str(ev["heading"]).strip(), str(ev["body"]).strip()
         if not PLACEHOLDER.search(eh) and not PLACEHOLDER.search(eb):
             L += [eh, "", eb, ""]
-    L += ["## 🔧 Tip of the week", "", tip(wk, rep), "", _render_footer(skel)]
+    L += ["## 🔧 Tip of the week", "", tip(wk, rep), "", _render_footer(skel, sponsor_slot_for_issue(n, d))]
     return n, "\n".join(L), key
 
 

@@ -9,7 +9,7 @@ Stages: **Target → Contacted → Replied → Booked → Live → Renewed / Los
 
 **Standing gate (updated 2026-10-27):** Brandon approved starting outreach today. Newsletter #2 still first-sends **Tue Nov 3**. Email ramp ~10/day week 1 (verified public addresses only). Contact forms can go faster. Day-1: **10 Contacted** by email. Day-2 (Oct 28): 9 email + 6 form.
 
-Founding sponsors booked: **0 / 10**. Payment: 8 live Stripe Payment Links (`src/_data/sponsorLinks.json`). Live view: owner dashboard → Sponsors / Sales pipeline.
+Founding sponsors booked: **1 / 10** (Browserless, $19 newsletter issue, paid Dec 13 2026; plan: [browserless.md](browserless.md)). Payment: 8 live Stripe Payment Links (`src/_data/sponsorLinks.json`). Live view: owner dashboard → Sponsors / Sales pipeline.
 
 ## Rate locks and promo commitments
 Every booking gets a row here. Default founding lock = 6 months from first payment (Category / Newsletter / Bundle). **Featured = month-to-month, no long lock.**  
@@ -17,6 +17,7 @@ Every booking gets a row here. Default founding lock = 6 months from first payme
 
 | Sponsor | Stripe customer | Slot | First paid | Rate | Locked until | Promo | Dec shoutout issue | Notes |
 |---|---|---|---|---|---|---|---|---|
+| Browserless (Joel Griffith, CEO; joel@browserless.io) | cus_VnqNIoZNwqBGIk | Newsletter sponsor, 1 issue ($19 one-time), issue of Sun Dec 20 / Mon Dec 21 | 2026-12-13 | $19 founding | 2027-06-13 | none | n/a | Booked/paid. Intake smx_f19a80d722342b090fec2aaa. Delivery plan: [browserless.md](browserless.md). |
 | 2026-11-12 | PickAPlugin | Aaron, hello@pickaplugin.com | n/a (link swap, not a paid slot) | Inbound email | Replied (swap accepted 2026-11-13) | Confirmation email not yet sent; proposed /how-we-test/ Related directories link. They link /reports/latest/. | | |
 
 ## Lead log columns + routing (Brandon, 2026-10-27)
