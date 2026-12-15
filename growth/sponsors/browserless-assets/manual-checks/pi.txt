@@ -1,0 +1,6 @@
+Added global MCP server "browserless" in /home/sbx/.pi/agent/mcp.json.
+Check it with: pi mcp list. If it requires sign-in: pi mcp login browserless
+---LIST
+browserless: needs sign-in (codemode, global)
+  https://mcp.browserless.io/mcp
+  sign in with: pi mcp login browserless

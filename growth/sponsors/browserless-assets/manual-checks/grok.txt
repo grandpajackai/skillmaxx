@@ -1,0 +1,22 @@
+Added HTTP MCP server 'browserless' with URL: https://mcp.browserless.io/mcp to user config
+File modified: ~/.grok/config.toml
+---LIST
+  browserless: https://mcp.browserless.io/mcp
+---DOCTOR
+2026-12-15T13:59:57.880442Z ERROR worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.browserless.io/.well-known/oauth-protected-resource/mcp\", error=\"invalid_token\", error_description=\"No Browserless API token provided. Pass it as Authorization: Bearer <token> header, ?token= query parameter, or authenticate via OAuth.\"" })
+2026-12-15T13:59:57.957222Z ERROR worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.browserless.io/.well-known/oauth-protected-resource/mcp\", error=\"invalid_token\", error_description=\"No Browserless API token provided. Pass it as Authorization: Bearer <token> header, ?token= query parameter, or authenticate via OAuth.\"" })
+
+MCP Doctor
+
+  Config sources
+    ~/.grok/config.toml                      1 server
+    ~/.claude.json                           not found
+    .mcp.json                                not found
+
+  browserless (http: https://mcp.browserless.io/mcp)
+    ✓ server started (0.5s)
+    ✗ handshake failed (Send message error Transport [rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<xai_grok_mcp::mcp_http_client::McpHttpClient<rmcp::transport::auth::AuthClient<reqwest::async_impl::client::Client>>>>] error: Auth required, when send initialize request)
+    → check server logs
+
+Found 0 healthy, 1 failing. Run `grok mcp doctor --json` for full diagnostics.
+
