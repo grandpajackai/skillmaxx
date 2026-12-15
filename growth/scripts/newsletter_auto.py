@@ -183,7 +183,14 @@ def sponsor_slot_for_issue(n, d):
         if PLACEHOLDER.search(copy) or PLACEHOLDER.search(name):
             continue
         label = clean(it.get("label") or "Sponsor")
-        return f"**{label}:** **{name}.** {copy} [{clean(it.get('link_text') or name)}]({url})"
+        cta = clean(it.get("cta") or f"Visit {clean(it.get('link_text') or name)}")
+        e = html.escape
+        return ('<aside class="nlsponsor" aria-label="' + e(label) + '">' + chr(10)
+                + '<p class="nlsponsor-kicker">' + e(label) + ' · SkillMaxx Weekly partner</p>' + chr(10)
+                + '<p class="nlsponsor-name">' + e(name) + '</p>' + chr(10)
+                + '<p class="nlsponsor-copy">' + e(copy) + '</p>' + chr(10)
+                + '<p class="nlsponsor-cta"><a href="' + e(url) + '" rel="noopener sponsored">' + e(cta) + ' <span aria-hidden="true">&#8594;</span></a></p>' + chr(10)
+                + '</aside>')
     return None
 
 

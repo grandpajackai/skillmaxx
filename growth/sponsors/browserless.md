@@ -134,9 +134,26 @@ HTML:
 
 ## 8. Flags
 
+Internal notes only. Since Dec 15, none of this section may be copied into anything sent to Joel or shown to him (Brandon's wording rule, section 9).
+
 1. **Email reach.** /advertise/ says the newsletter block runs in "SkillMaxx Weekly (email + the public archive page after send)". Beehiiv has only test subscribers and sends are held, so on Dec 21 the block will appear on the site archive page only, not in an email. Joel should be told plainly.
 2. **Deep-dive coverage.** Browserless MCP is now in the catalog (PR #252), but remote HTTP MCP servers are only tested in Claude Code, Codex and Cursor, not Grok Build or Pi. Results start with the Dec 16 run.
 3. **Badge link:** resolved once /skills/browserless/ is deployed (PR #252).
 4. **Accuracy review** of the deep-dive by Joel is promised on the page; that means a message to Joel, which has not been sent.
 5. **Newsletter inventory counter:** fixed in PR #251; inventory.newsletter.booked is 1 and /advertise/ shows Newsletter 3 of 4 issue slots open.
 6. **Analytics wording.** /advertise/ says "Site analytics are live"; the Cloudflare beacon is on the live homepage, but nobody has confirmed dashboard access for pulling sponsor numbers.
+
+## 9. Update Tue Dec 15 (later): design, phone, five-agent checks
+
+**Wording rule (Brandon, Dec 15):** nothing that goes to Joel or that he can see mentions audience size, list size, reach or analytics caveats. Lead with the value delivered.
+
+**Sponsor block design.** Booked slots now render as a premium card (.nlsponsor in src/assets/style.css): a "Sponsor · SkillMaxx Weekly partner" label, the sponsor name, his copy, and a lime "Visit browserless.io" button that uses the corrected link https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026. The issue pages also get a refreshed layout (larger headline, section dividers, cleaner tables). Issue #8 stays unpublished until Sun Dec 20.
+
+**Share graphics for Joel** (labeled Sponsor, his copy): browserless-assets/browserless-sponsor-share-1200x675.png and browserless-assets/browserless-sponsor-share-1080x1080.png.
+
+**Manual install checks, Grok Build and Pi (Tue Dec 15, box, keyless sandbox, fresh HOME):**
+- Grok Build 1.0.77: "grok mcp add --transport http browserless https://mcp.browserless.io/mcp" added the server to ~/.grok/config.toml and "grok mcp list" showed it. "grok mcp doctor browserless" reported "server started", then "handshake failed ... Auth required", which is the server asking for a Browserless sign-in or token.
+- Pi 1.5.0: "pi mcp add browserless --url https://mcp.browserless.io/mcp" added it, and "pi mcp list" reported "browserless: needs sign-in" with "sign in with: pi mcp login browserless". Pi 1.5.0 supports remote MCP servers and OAuth sign-in.
+- Logs: browserless-assets/manual-checks/grok.txt and pi.txt.
+- Result for the deep-dive: in both agents the Browserless server is added correctly and waits at the documented sign-in step. The walkthrough for readers: run the add command, then sign in to Browserless (Grok Build opens a browser on first use; Pi: pi mcp login browserless), or use an API token as Browserless documents.
+- Claude Code, Codex and Cursor results come from the nightly starting Wed Dec 16.
