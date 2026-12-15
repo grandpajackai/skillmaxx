@@ -55,6 +55,7 @@ The media kit also says: "Every sponsor gets a real monthly report", and /advert
 | Fri Dec 18 | Spotlight post drafts to Brandon for OK (drafts below; not scheduled in Buffer or the Bluesky queue) | Drafted |
 | Tue Dec 15 | Badge snippet ready for Joel (below). The listing /skills/browserless/ is live (PR #252 deployed) | Ready |
 | Sun Dec 20 | Issue #8 published on the site with the Browserless slot (Mon Dec 21 catch-up) | Scheduled by the nightly publisher |
+| Dec 27/28 | issue #9 bonus placement (complimentary) | Scheduled by the nightly publisher |
 | By Mon Dec 21 | Deep-dive published on SkillMaxx at /blog/browserless-mcp-install-deep-dive/ (target), after Joel's factual review; three nightly runs (Dec 16, 17, 18) are in before then | Draft: browserless-deep-dive-draft.md |
 | Tue Dec 22 | Spotlight posts on X, LinkedIn and Bluesky, after Brandon's OK and after the issue is live | Needs Brandon's OK |
 | Thu Jan 21, 2027 | First monthly sponsor report to Joel | Planned |
