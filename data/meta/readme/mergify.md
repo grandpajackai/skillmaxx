@@ -19,10 +19,12 @@ mergify ci junit-process report.xml   # upload test results to Test Engine
   laptop or a CI runner and go.
 - **One command to sign in.** `mergify auth login` approves the CLI in your
   browser and keeps the credential in your OS keychain; `MERGIFY_TOKEN` or
-  `--token` for scripting.
+  `--token` for scripting. In a GitHub Actions job granted `id-token: write`,
+  a command needs neither: it exchanges the job's ID token.
 - **Built for pipelines.** Logs to stderr, structured `--json` output on read
   commands, and stable [exit codes](#exit-codes) for scripts and runbooks.
-- **Cross-platform.** Linux, macOS (x86_64 + aarch64), and Windows.
+- **Cross-platform.** Linux (x86_64 + aarch64, glibc 2.28 or newer), macOS
+  (aarch64; x86_64 as best effort, not tested before a release), and Windows.
 
 ## Installation
 
@@ -37,7 +39,7 @@ The fully-qualified name taps and installs in one step. Upgrade with
 Homebrew-managed binary. See the [tap](https://github.com/Mergifyio/homebrew-tap)
 for tap-trust and short-name details.
 
-### Install script (recommended for Linux; also macOS — x86_64 and aarch64)
+### Install script (recommended for Linux; also macOS)
 
 ```shell
 curl -fsSL https://raw.githubusercontent.com/Mergifyio/mergify-cli/main/install.sh | sh
@@ -88,15 +90,38 @@ order:
 | 1 | `--token` / `-t` | |
 | 2 | `MERGIFY_TOKEN` | |
 | 3 | the credential stored by `mergify auth login` | keyed by API URL |
+| 4 | the token the CI job's ID token is exchanged for | GitHub Actions with `id-token: write` |
+
+In a GitHub Actions job granted `id-token: write`, step 4 exchanges the job's
+ID token for a short-lived Mergify OIDC CI token, once a trust policy of the
+organization allows the job (`mergify oidc`, below). It holds what the policies
+allowing the job grant, on the job's repository only: `mergify queue pause`
+needs a policy granting `merge_queue_pause=write`, and a command whose request
+the token does not grant gets Mergify's `403`. A token given in steps 1 to 3
+still wins.
+
+`mergify auth token` prints the credential of steps 2 and 3, alone on standard
+output, for a script that calls the Mergify API itself. With neither, it prints
+nothing there and exits 8. It exchanges no ID token.
+
+```shell
+token=$(mergify auth token) || exit
+curl -H @- "${MERGIFY_API_URL:-https://api.mergify.com}/v1/repos/owner/repo/merge-queue/status" <<EOF
+Authorization: Bearer $token
+EOF
+```
 
 A GitHub token (`GITHUB_TOKEN`, `gh auth token`) is no longer a fallback: the
 Mergify API is dropping GitHub tokens, and a command with none of the credentials
 above fails and says how to get one. Run `mergify auth login`, or set
 `MERGIFY_TOKEN` in CI.
 
-`mergify ci` skips step 3. Those endpoints require an organization
-application key, which is what `MERGIFY_TOKEN` holds in a CI job; the
-per-user credential `mergify auth login` mints is refused there by design.
+`mergify ci` skips step 3: its endpoints take a CI credential, and refuse the
+per-user one `mergify auth login` mints by design. On GitHub Actions it goes on
+to step 4; on any other CI, `MERGIFY_TOKEN` holds a Mergify CI key.
+With an application key in `MERGIFY_TOKEN`, `mergify auth status` names the
+key, its permissions and when it expires: a refused request never says which
+permission it lacked.
 
 `mergify stack` also calls the **GitHub API** directly, and resolves that
 token separately (`--token`, `MERGIFY_TOKEN`, `GITHUB_TOKEN`, `gh auth
@@ -117,16 +142,16 @@ The repository and API URL resolve as before:
 Credentials are stored per API URL, so one machine can hold a credential for
 the hosted service and one for an on-premise install.
 
-Mergify application keys come in two classes, each reaching its own set of
-endpoints rather than one being a subset of the other. A `ci` key is scoped
-to what a CI job does — trace upload, `ci scopes-send`, quarantine evaluation
-and the quarantine list. Trace upload and `ci scopes-send` take a `ci` key
-only, and answer an `admin` key or a user credential with `403 Forbidden`.
-Reading test health (`mergify tests show`) and changing the quarantine
-(`mergify tests quarantines add` / `remove`) need an `admin` key or a user
-credential — the one `mergify auth login` stores — and answer a `ci` key with
-`403 Forbidden`. `GITHUB_TOKEN` is not a Mergify credential and does not reach
-the Mergify API.
+A Mergify application key holds the [permissions it was
+granted](https://docs.mergify.com/api/application-keys/), resource by
+resource. A CI key holds CI Reporting, what a CI job does: trace upload,
+`ci scopes-send`, quarantine evaluation and the quarantine list. Trace upload
+and `ci scopes-send` need CI Reporting, and answer a key without it or a user
+credential with `403 Forbidden`. The `mergify tests` commands that read test
+health, change the quarantine or set test retry answer a CI key with
+`403 Forbidden`: they take a key with the permission their `--help` names, or
+a user credential, the one `mergify auth login` stores.
+`GITHUB_TOKEN` is not a Mergify credential and does not reach the Mergify API.
 
 See the [authentication guide](https://docs.mergify.com/cli/usage) for details.
 
@@ -169,12 +194,20 @@ Every command group maps to a section of the
   repository or one pull request, as a timeline or JSON.
 - **`mergify ci`** — Send JUnit results and pull request scopes from any CI
   provider. [Docs](https://docs.mergify.com/test-engine/)
-- **`mergify tests`** — Look up test health and manage the flaky-test
-  quarantine. [Docs](https://docs.mergify.com/test-engine/)
+- **`mergify tests`** — Look up test health, manage the flaky-test
+  quarantine, and turn test retry on or off.
+  [Docs](https://docs.mergify.com/test-engine/)
+- **`mergify oidc`** — Write the trust policies that let GitHub Actions jobs
+  reach Mergify with their ID token instead of a stored key, and read why a
+  job's exchange was refused. Takes the organization with `--org`, else the
+  owner of the repository.
+  [Docs](https://docs.mergify.com/integrations/gha/oidc/)
 - **`mergify freeze`** — Schedule merge freezes for release windows and
   maintenance. [Docs](https://docs.mergify.com/merge-protections/freeze/)
 - **`mergify config`** — Validate your configuration and simulate actions
   before you merge. [Docs](https://docs.mergify.com/configuration/file-format/#validating-with-the-cli)
+- **`mergify products`** — List the Mergify products enabled on a
+  repository, and enable or disable them.
 - **`mergify self-update`** — Update the CLI to the latest release.
 - **`mergify completions <shell>`** — Print a shell completion script
   ([see below](#shell-completions)).
@@ -211,7 +244,7 @@ These are accepted on every command:
 
 | Variable | Effect |
 | --- | --- |
-| `MERGIFY_TOKEN` | API token. Takes precedence over a stored `mergify auth login` credential. |
+| `MERGIFY_TOKEN` | API token. Takes precedence over a stored `mergify auth login` credential. Unset in a GitHub Actions job granted `id-token: write`, a command exchanges the job's ID token instead. |
 | `GITHUB_TOKEN` | Not a Mergify API credential. Still the GitHub token `mergify stack` uses. |
 | `GITHUB_REPOSITORY` | Default `owner/repo` when `--repository` is omitted. |
 | `MERGIFY_API_URL` | API base URL (default `https://api.mergify.com`). |
@@ -222,53 +255,4 @@ These are accepted on every command:
 
 ## Exit codes
 
-Commands return stable exit codes so scripts and runbooks can branch on them:
-
-| Code | Meaning |
-| --- | --- |
-| `0` | Success. |
-| `1` | Unclassified runtime failure (I/O error, bug, or captured panic). |
-| `2` | Argument parsing / usage error. |
-| `3` | Stack, branch, or commit not found. |
-| `4` | Rebase or merge conflict. |
-| `5` | GitHub API request failed. |
-| `6` | Mergify API request failed. |
-| `7` | CLI invariant violated (e.g. run outside a valid context). |
-| `8` | Configuration or credentials missing, unparseable, or failing validation (including "not logged in"). |
-
-## AI Agent Skills
-
-Mergify CLI provides AI skills for managing stacked PRs and Git workflows,
-compatible with [Claude Code](https://docs.anthropic.com/en/docs/claude-code),
-[Cursor](https://cursor.sh), and [many other AI agents](https://skills.sh).
-
-Install via npx (all agents):
-
-```shell
-npx skills add Mergifyio/mergify-cli
-```
-
-Install as a Claude Code plugin:
-
-```shell
-/plugin install mergify@claude-plugins-official
-```
-
-## Documentation
-
-Full reference and guides live at
-**[docs.mergify.com/cli](https://docs.mergify.com/cli/)**.
-
-## Contributing
-
-Bug reports and feature requests are welcome: open an
-[issue](https://github.com/Mergifyio/mergify-cli/issues). The CLI is developed
-by Mergify; this repository publishes it: the releases, the installer, the
-agent skills and this README, all updated with each release. Suggestions to
-`install.sh`, `skills/` or the documentation are welcome as issues too. See
-[AGENTS.md](AGENTS.md) for what lives where.
-
-## License
-
-Proprietary — see [LICENSE](LICENSE). Use is governed by the
-[Mergify Terms of Service](https://mergify.com/tos).
+Commands return stable exit codes so scripts and runbooks ca

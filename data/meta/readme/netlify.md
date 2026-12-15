@@ -21,6 +21,7 @@ Public Netlify skills for AI coding agents. Each skill is a focused, factual ref
 | [netlify-access-control](skills/netlify-access-control/SKILL.md) | Protecting sites and previews — password protection, team-only access, visibility defaults, SSO |
 | [netlify-agent-runner](skills/netlify-agent-runner/SKILL.md) | Running Claude, Codex, or Gemini agent tasks remotely against a site's repo |
 | [netlify-mcp-servers](skills/netlify-mcp-servers/SKILL.md) | MCP servers on Netlify Functions — transport, authentication, connecting clients |
+| [netlify-server](skills/netlify-server/SKILL.md) | Long-lived Node.js backends (Early Access) — Express/Hono apps, WebSockets/SSE, background work, region/scale config |
 
 ### References
 
@@ -131,7 +132,7 @@ Install from the [Cursor plugin marketplace](https://cursor.com/marketplace):
 
 Or install via the command palette: `Cmd+Shift+P` → **Plugins: Install Plugin** → search **netlify-skills**.
 
-This installs 21 `.mdc` rule files covering all Netlify platform primitives. A router rule (`netlify-skills-router.mdc`) is always active and directs the agent to the right skill for the task.
+This installs `.mdc` rule files covering all Netlify platform primitives, plus the [Netlify MCP server](#netlify-mcp-server). A router rule (`netlify-skills-router.mdc`) is always active and directs the agent to the right skill for the task.
 
 <details>
 <summary>Manual installation (without the plugin marketplace)</summary>
@@ -167,9 +168,9 @@ agy plugin install ./context-and-tools
 
 #### Netlify MCP server
 
-The Claude Code, VS Code, Antigravity, and Grok Build plugins (and the Gemini CLI extension) also register the [official Netlify MCP server](https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/), giving the agent tools to create and manage Netlify projects, deploys, and environment variables — not just the reference skills.
+The Claude Code, Cursor, VS Code, Antigravity, and Grok Build plugins (and the Gemini CLI extension) also register the [official Netlify MCP server](https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/), giving the agent tools to create and manage Netlify projects, deploys, and environment variables — not just the reference skills.
 
-It connects to Netlify's hosted server over HTTP (`https://mcp.netlify.com/mcp`) and authorizes via OAuth on first use — no token or local install required. The rules-based integrations (Cursor, Codex, Copilot) don't bundle the MCP server — add it to those clients manually using the [Netlify MCP docs](https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/).
+It connects to Netlify's hosted server over HTTP (`https://mcp.netlify.com/mcp`) and authorizes via OAuth on first use — no token or local install required. The Codex and Copilot integrations, and the manual Cursor install that copies rule files, don't bundle the MCP server — add it to those clients manually using the [Netlify MCP docs](https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/).
 
 If you added the Netlify MCP server before it moved to `mcp.netlify.com`, remove it and add it again: the old host does not redirect to the new one.
 
@@ -184,6 +185,4 @@ Every release publishes the skills to two places you can consume without cloning
 - **Hosted:** `https://netlify-agent-skills.netlify.app` — `manifest.json` and `skills/<name>/<file>` for the latest release, `versions.json` listing every published version, and immutable copies at `v/<version>/…`.
 - **npm:** [`@netlify/skills`](https://www.npmjs.com/package/@netlify/skills) — every skill plus `manifest.json` and the `netlify-skills` command, which installs single skills out of the package.
 
-Skill files under `v/<version>/` are exact `git archive` bytes of the tag and never change. Each `v/<version>/manifest.json` is regenerated on publish, but its `tree_hash` formula is frozen for `schema_version: 1`, so a pinned hash stays valid.
-
-The manifest is the contract every client syncs against. It lists each skill's name, status (`active` or `deprecated`), its own `version
+Skill files under `v/<version>/` are exact `git archive` bytes of the tag and never change. Each `v/<version>/manifes

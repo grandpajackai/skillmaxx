@@ -37,8 +37,9 @@ The server speaks both eras of the Model Context Protocol over stdio, with nothi
 
 The server is built on the SDK's high-level `MCPServer`. Each tool declares an `outputSchema` and returns its result twice: as `structuredContent`, and as the same object in indented JSON in a text block, for a client that does not read structured output.
 
-- **A tool failure is an `isError` result** whose text the model can read and act on, prefixed `Error executing tool <name>: `. That covers an unknown or non-exact timezone (`Invalid timezone: ...`), an empty timezone (`Missing required argument: <argument>`), a time not in `HH:MM` 24-hour form, a wall-clock time skipped by a clock change, and an argument missing or of the wrong type (the SDK's validation message).
+- **A tool failure is an `isError` result** whose text the model can read and act on, prefixed `Error executing tool <name>: `. That covers an unknown or non-exact timezone (`Invalid timezone: '<name>' is not a known IANA timezone name`, a fixed message that names only the input and never the host's tz database path), an empty timezone (`Missing required argument: <argument>`), a time not in `HH:MM` 24-hour form, a wall-clock time skipped by a clock change, and an argument missing or of the wrong type (the SDK's validation message).
 - **An ambiguous time is reported, not guessed.** On the day a clock change repeats a wall-clock time (a DST fall-back, such as 01:30 on 2024-11-03 in `America/New_York`), `convert_time` returns its first occurrence in `source` and `target`, and the second in `later_occurrence`: a `note` saying the time occurs twice, with that occurrence's own `source`, `target` and `time_difference`. For any other time `later_occurrence` is `null`.
+- **`is_dst` means summer time**: the ahead half of a zone's seasonal pair of offsets. It is the same whichever tz database the host has. Ireland's IST (+01:00) and Morocco's +01:00 outside Ramadan are DST and their +00:00 is not, even though the tz database's main format (Debian, so the Docker image, and the PyPI `tzdata` package) writes the +00:00 half as a negative DST. A zone whose standard offset changed once, such as `Asia/Pyongyang` in 2018, is not DST, and nor is one that kept its summer offset for good once no winter follows (`Africa/Windhoek` from late 2017).
 - **An unknown tool name is a JSON-RPC `-32602` error** (`Unknown tool: <name>`), not an `isError` result, as both protocol versions specify.
 - The server registers no prompts or resources. Their list methods answer with empty lists.
 
@@ -126,12 +127,14 @@ Add to your Zed settings.json:
 <summary>Using uvx</summary>
 
 ```json
-"context_servers": [
-  "mcp-server-time": {
-    "command": "uvx",
-    "args": ["mcp-server-time"]
+{
+  "context_servers": {
+    "mcp-server-time": {
+      "command": "uvx",
+      "args": ["mcp-server-time"]
+    }
   }
-],
+}
 ```
 </details>
 
@@ -139,12 +142,14 @@ Add to your Zed settings.json:
 <summary>Using pip installation</summary>
 
 ```json
-"context_servers": {
-  "mcp-server-time": {
-    "command": "python",
-    "args": ["-m", "mcp_server_time"]
+{
+  "context_servers": {
+    "mcp-server-time": {
+      "command": "python",
+      "args": ["-m", "mcp_server_time"]
+    }
   }
-},
+}
 ```
 </details>
 
@@ -228,6 +233,31 @@ Example:
 
 The Docker image cannot see the host's timezone, so it reads the `LOCAL_TIMEZONE` environment variable when the container starts, and uses `UTC` when it is unset or empty. Pass it with `-e`: `"-e", "LOCAL_TIMEZONE"` forwards the client's own value, as in the Docker configuration above, and `"-e", "LOCAL_TIMEZONE=America/New_York"` sets one. A `--local-timezone` given after the image name takes precedence.
 
+## Streamable HTTP
+
+The server talks over stdio by default. With `--transport streamable-http` it
+runs on its own as an HTTP service instead, serving one MCP endpoint, `/mcp`,
+to any number of clients of either protocol era:
+
+```sh
+uvx mcp-server-time --transport streamable-http
+```
+
+It listens on `127.0.0.1:3001` unless `HOST` and `PORT` say otherwise (for
+example `PORT=8080`); `HOST=0.0.0.0` exposes it to every machine that can reach
+this one, so set it deliberately. Point a client at the URL, such as
+`http://127.0.0.1:3001/mcp`, instead of giving it a command:
+
+```json
+{
+  "mcpServers": {
+    "time": { "type": "http", "url": "http://127.0.0.1:3001/mcp" }
+  }
+}
+```
+
+Every other option works as it does over stdio. A browser page from any origin but localhost is refused with `403`, whatever `HOST` is, to guard against DNS rebinding; on loopback the SDK also checks each request's `Host` header.
+
 ## Example Interactions
 
 1. Get current time:
@@ -306,59 +336,4 @@ Response (`structuredContent`, and the same JSON as text):
 You can use the MCP inspector to debug the server. For uvx installations:
 
 ```bash
-npx @modelcontextprotocol/inspector uvx mcp-server-time
-```
-
-Or if you've installed the package in a specific directory or are developing on it:
-
-```bash
-cd path/to/servers/src/time
-npx @modelcontextprotocol/inspector uv run mcp-server-time
-```
-
-## Examples of Questions for Claude
-
-1. "What time is it now?" (the timezone can be omitted: the server uses its local timezone)
-2. "What time is it in Tokyo?"
-3. "When it's 4 PM in New York, what time is it in London?"
-4. "Convert 9:30 AM Tokyo time to New York time"
-5. "What time was it two and a half hours ago?"
-
-## Development
-
-Run the tests from `src/time`. They live in `tests/`: `test_protocol.py` drives
-the server through an MCP `ClientSession` in-process, `test_eras.py` runs a
-`Client` against it as a 2026-07-28 and as a 2025-11-25 client, `test_entrypoints.py`
-covers `main()`, `python -m mcp_server_time` and the console script, and
-`test_server.py` unit-tests the time helpers.
-
-```bash
-cd src/time
-uv run pytest
-```
-
-Coverage is a separate command. It measures line and branch coverage of
-`src/mcp_server_time`, prints the missing lines, and writes `coverage.json`
-(ignored by git):
-
-```bash
-cd src/time
-uv run --frozen pytest --cov --cov-report=term-missing --cov-report=json
-```
-
-Every file must reach 90% of its lines and 90% of its branches. Code that
-cannot be reached is marked `# pragma: no cover  # <reason>`, always with the
-reason, rather than lowering the bar.
-
-## Build
-
-Docker build:
-
-```bash
-cd src/time
-docker build -t mcp/time .
-```
-
-## Contributing
-
-We encourage contributions to help improve mcp-server-time. Bug reports, ideas for new time-related tools, enhancements to exis
+npx @modelcontextprotoco

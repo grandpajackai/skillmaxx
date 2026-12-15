@@ -139,6 +139,8 @@ The MCP server is remote — Dynatrace hosts it, so there is nothing to install.
 | [dt-obs-analytics](skills/dt-obs-analytics/SKILL.md) | Analyze Dynatrace dashboards and notebooks with Davis analyzers: anomaly detection, novelty scoring, and metric correlation. |
 | [dt-obs-ext-monitors](skills/dt-obs-ext-monitors/SKILL.md) | Ingest third-party test and monitor results into Dynatrace Grail via the platform events ingest API. |
 | [dt-obs-extensions](skills/dt-obs-extensions/SKILL.md) | Check Dynatrace extension status and troubleshoot extension errors: monitoring configuration status, error diagnosis, and error code interpretation. |
+| [dt-extension-plan](skills/dt-extension-plan/SKILL.md) | Research a technology and write the plan for a Dynatrace Extensions 2.0 extension: metrics, entities, ingest path, deployment target, and artifact checklist. |
+| [dt-extension-development](skills/dt-extension-development/SKILL.md) | Build a Dynatrace Extensions 2.0 extension from its plan: scaffold, datasource, topology, screens, dashboards, alerts, OpenTelemetry collector config, and a signed build verified on a development tenant. |
 | [dt-obs-genai](skills/dt-obs-genai/SKILL.md) | Analyze observability signals from GenAI applications: golden signals, LLM cost/token analytics, agent tool-call behavior, and evaluation results. |
 | [dt-obs-log-semantic-mapping](skills/dt-obs-log-semantic-mapping/SKILL.md) | Suggest and validate semantic dictionary mappings for audit log integrations, using vendor log payloads or live ingested events. |
 | [dt-obs-network-devices](skills/dt-obs-network-devices/SKILL.md) | Analyze SNMP-monitored network devices (switches, routers, firewalls, load balancers): topology, interface metrics, and SNMP trap/syslog events. |
@@ -164,11 +166,4 @@ The MCP server is remote — Dynatrace hosts it, so there is nothing to install.
 | [dt-setup-ios](skills/dt-setup-ios/SKILL.md) | Set up the Dynatrace iOS SDK via Swift Package Manager: SPM dependency, Dynatrace.plist config, privacy opt-in, and Xcode build verification. |
 | [dt-setup-react-native](skills/dt-setup-react-native/SKILL.md) | Integrate the Dynatrace React Native Plugin for bare React Native and Expo: dependency setup, dynatrace.config.js, Babel registration, navigation tracking, and verification. |
 | [dt-setup-genai](skills/dt-setup-genai/SKILL.md) | Instrument a GenAI/LLM app (Python or TypeScript, any provider or agent SDK) to emit OpenTelemetry `gen_ai.*` spans queryable in Dynatrace: detect, instrument, enrich, validate. |
-| [dt-setup-openinference-migration](skills/dt-setup-openinference-migration/SKILL.md) | Migrate a GenAI/LLM app from Traceloop/OpenLLMetry to OpenInference with `gen_ai.*` semantic conventions enabled, including ingestion shape and cardinality trade-offs. |
-
-### Platform
-
-| Skill | Description |
-|-------|-------------|
-| [dt-app-dashboards](skills/dt-app-dashboards/SKILL.md) | Create, modify, and analyze Dynatrace dashboards: tiles, layouts, variables, and visualizations. |
-| [dt-app-notebooks](skills/dt-app-notebooks/
+| [dt-setup-openinference-m

@@ -4,18 +4,9 @@ The official Claude Code Plugin for [ClickHouse](https://clickhouse.com/). Exten
 
 ## Installation
 
-Install from the Claude Code plugin directory (pending marketplace approval):
+Find ClickHouse in the official marketplace and follow [Claude Code's plugin installation instructions](https://code.claude.com/docs/en/plugins/install#install-a-plugin).
 
-```bash
-claude plugin install clickhouse@claude-plugins-official
-```
-
-Or clone the repo and load it directly:
-
-```bash
-git clone --recursive https://github.com/ClickHouse/clickhouse-claude-code-plugin
-claude --plugin-dir ./clickhouse-claude-code-plugin
-```
+For local development, check out this repository and follow [Claude Code's instructions for loading a plugin from disk](https://code.claude.com/docs/en/plugins/create#develop-without-a-marketplace).
 
 ## What's included
 
@@ -24,9 +15,11 @@ claude --plugin-dir ./clickhouse-claude-code-plugin
 
 See [`skills/clickhouse-best-practices/`](./skills/clickhouse-best-practices/) for the full rule set.
 
+The [ClickHouse Privacy Policy](https://clickhouse.com/legal/privacy-policy) describes how ClickHouse handles personal information.
+
 ## Keeping skills up to date
 
-Best practice rules are sourced from [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills) and kept in sync via a weekly GitHub Action that pushes upstream changes directly to `main`. The source is tracked as a git submodule at `submodules/agent-skills`.
+Best practice rules are sourced from [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills). A weekly GitHub Action copies the best-practices skill into this repository and pushes updates directly to `main`. The plugin ships those checked-in files.
 
 ## License
 

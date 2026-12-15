@@ -2,7 +2,7 @@
 
 # Falcon Foundry Skills
 
-[![Version](https://img.shields.io/badge/version-1.7.0-blue)](https://github.com/CrowdStrike/foundry-skills/releases/tag/v1.7.0)
+[![Version](https://img.shields.io/badge/version-1.7.1-blue)](https://github.com/CrowdStrike/foundry-skills/releases/tag/v1.7.1)
 [![CI](https://github.com/CrowdStrike/foundry-skills/actions/workflows/main.yml/badge.svg)](https://github.com/CrowdStrike/foundry-skills/actions/workflows/main.yml)
 
 AI coding assistant skills for building [CrowdStrike Falcon Foundry](https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-foundry/) apps. Build Foundry apps from a natural language prompt — API integrations, workflows, UI pages, functions, collections, AI agents, and knowledge bases — all scaffolded with the Foundry CLI and deployed to the Falcon console.
@@ -15,6 +15,7 @@ AI coding assistant skills for building [CrowdStrike Falcon Foundry](https://www
 - **CrowdStrike Account**: With Falcon Foundry access
 - **Authentication**: Run `foundry login` to authenticate
 - **AI Coding Assistant**: Claude Code, Codex, Copilot CLI, Cursor, Antigravity CLI, or any tool that supports loading reference documentation
+- **Python 3.11+**: The plugin installs its Python dependencies (FalconPy, PyYAML) into a venv at `~/.cache/claude-code-foundry/venv` on first use. Behind a package mirror, set `PIP_INDEX_URL` and run `scripts/setup-python-venv.sh`.
 
 ### Install
 
@@ -79,6 +80,13 @@ Repository-backed installs in Claude Code, Codex, Copilot CLI, and Cursor includ
 3. **`PreToolUse` hook (CLI guard)** — Checks shell commands and flags Foundry CLI commands missing the `--no-prompt` flag (prevents `Error: EOF` failures) and manual directory creation for app structure (prevents invalid `manifest.yml`). It's advisory: it adds guidance to the tool call rather than blocking it, and you'll only see it when it catches a problem. Cursor's shell tool is `Shell`; the guard treats that the same as Claude's `Bash`.
 
 Hooks observe prompts and tool I/O to keyword-match Foundry-specific actions; no data leaves the session.
+
+> [!IMPORTANT]
+> **Cursor** doesn't always run plugin hooks, and it reports no error when it skips them ([#182](https://github.com/CrowdStrike/foundry-skills/issues/182)):
+>
+> - The IDE loads a plugin's hooks only when **Include Third-Party Plugins, Skills, and Other Configs** is on, including for Marketplace installs. Turn it on, or copy the entries from `hooks/hooks-cursor.json` into `~/.cursor/hooks.json` and change each `./hooks/...` command to an absolute path in the plugin's install folder. Refresh that copy when the plugin updates.
+> - The CLI (`agent`) never runs the routing hook (`beforeSubmitPrompt`) in `-p` mode, even when your project `hooks.json` defines it too. In an interactive session, it runs only when your user or project `hooks.json` also defines `beforeSubmitPrompt`.
+> - Over ACP, only the CLI guard runs. The session-start and routing hooks don't fire.
 
 Local Codex installs made with skill symlinks, and other assistants that do not load bundled hooks, must apply the documented `--no-prompt` guardrails and run the OpenAPI adaptation helper explicitly. Skill-specific helpers live beside their `SKILL.md` files so Agent Skills and plugin installations remain self-contained; this packaging is separate from Falcon Foundry CLI connectivity, which is covered by the sandbox diagnostics in the debugging skill.
 
@@ -170,27 +178,4 @@ foundry ui pages create --name "X" --from-template React --no-prompt          # 
 foundry ui extensions create --name "X" --from-template React --sockets "activity.detections.details" --no-prompt  # Add UI extension
 foundry functions create --name "X" --language python --no-prompt              # Add function
 foundry collections create --name "X" --schema /tmp/schema.json --no-prompt   # Add collection
-foundry workflows create --name "X" --spec /tmp/workflow.yaml --no-prompt     # Add workflow
-foundry knowledge-bases create --name "X" --description "desc" --files /tmp/doc.md --no-prompt  # Add knowledge base
-foundry agents create --name "X" --description "desc" --system-prompt /tmp/prompt.md --expose-charlotte-chat --no-prompt  # Add AI agent
-foundry apps deploy --change-type Patch --change-log "msg" --no-prompt  # Deploy to cloud
-foundry apps release                                             # Release to catalog
-```
-
-## Troubleshooting
-
-### Skills not invoked
-
-If Claude doesn't use Foundry skills automatically, phrase your prompt with a clear action verb and Foundry noun (e.g., "create a foundry app", "fix the foundry function"). You can also say "Use Foundry skills" at any point to redirect.
-
-### CLI authentication
-
-```bash
-foundry profile active    # Check current profile
-foundry login             # Re-authenticate
-foundry profile list      # List all profiles
-```
-
-### Deployment failures
-
-1. Validate immediately after `foundry api-integrations create` (`foundry apps validate --no-prompt`) — Foundry's server-side OpenAPI parser is
+foundry workflows create --name "X" 
