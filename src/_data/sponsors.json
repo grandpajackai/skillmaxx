@@ -3,7 +3,7 @@
   "live": [],
   "inventory": {
     "featured": { "capacity": 1, "booked": 0, "unit": "month" },
-    "newsletter": { "capacity": 4, "booked": 0, "unit": "issues this month" },
+    "newsletter": { "capacity": 4, "booked": 1, "unit": "issues this month" },
     "category": { "capacity": 14, "booked": 0, "unit": "categories" }
   },
   "founding": { "cap": 10, "booked": 1 }
