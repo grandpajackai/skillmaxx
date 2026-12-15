@@ -19,6 +19,29 @@
       "logo": "/assets/sponsors/browserless-mark.svg",
       "brand_color": "#818CF8",
       "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp."
+    },
+    {
+      "sponsor": "Browserless",
+      "label": "Sponsor",
+      "issue": 9,
+      "week": "2026-52",
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "copy": "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.",
+      "url": "https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026",
+      "link_text": "browserless.io",
+      "intake_id": "smx_f19a80d722342b090fec2aaa",
+      "plan": "once",
+      "amount_usd": 0,
+      "paid": null,
+      "note": "Internal: complimentary founding bonus, second newsletter issue, approved by Brandon Dec 15 2026. Same card, copy, logo and corrected link as issue #8.",
+      "badge": "Founding Sponsor #1",
+      "logo": "/assets/sponsors/browserless-mark.svg",
+      "brand_color": "#818CF8",
+      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp.",
+      "complimentary": true
     }
   ]
 }
