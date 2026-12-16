@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: "Skills vs plugins vs MCP servers (Dec 16 check): 1,076 of 1,246 passed"
+permalink: /blog/midweek-2026-51/
+tags: blog
+issueDate: "2026-12-16"
+ogType: article
+desc: "On Dec 16, 2026, 1,076 of 1,246 installs passed (88.0%). How Agent Skills, marketplace plugins and MCP servers differ."
+jsonld: {"@context":"https://schema.org","@type":"BlogPosting","headline":"Skills vs plugins vs MCP servers (Dec 16 check): 1,076 of 1,246 passed","datePublished":"2026-12-16","description":"On Dec 16, 2026, 1,076 of 1,246 installs passed (88.0%). How Agent Skills, marketplace plugins and MCP servers differ.","author":{"@type":"Organization","name":"SkillMaxx"},"publisher":{"@type":"Organization","name":"SkillMaxx"}}
+---
+<div class="wrap prose"><p class="muted">Dec 16, 2026 · Data from the Dec 16 nightly run, compared with Dec 9 · refreshed from nightly reports</p>
+<h1 class="ph">Skills vs plugins vs MCP servers: install commands and pass rates (Dec 16 check)</h1>
+<p class="answer">As of Dec 16, 2026, 1,076 of 1,246 sandboxed installs passed across Claude Code, Codex, Grok Build, Cursor and Pi (88.0% of 1,223 judgeable installs). A week earlier (Dec 9) it was 1,071 of 1,243 (88.1%). Skills (<code>SKILL.md</code> folders), marketplace plugins and MCP servers solve different jobs and show distinct pass rates because they rely on completely different install paths.</p>
+
+<h2>What is the difference between an agent skill, a plugin and an MCP server?</h2>
+<p class="answer">An Agent Skill is a portable Markdown instruction folder (<code>SKILL.md</code>), a plugin is an agent-packaged bundle (often shipping skills, hooks and commands together), and an MCP server is a live tool process speaking Model Context Protocol.</p>
+<ul>
+<li><b>Standalone Agent Skills:</b> Installed from GitHub via <code>npx skills add &lt;repo&gt; --skill &lt;name&gt; -g -a &lt;agent&gt;</code> and checked in each agent's skill loader (Claude Code startup list, Codex <code>prompt-input</code>, Grok <code>inspect</code>, Pi RPC <code>get_commands</code>, or Cursor's <code>~/.agents/skills</code> folder).</li>
+<li><b>Plugins:</b> Installed from official agent marketplaces (Claude Code, Codex, Grok Build) or as GitHub packages in Pi. Cursor's CLI does not ship a plugin installer, so plugins are tested in four agents.</li>
+<li><b>MCP servers:</b> Registered via <code>claude mcp add</code>, <code>~/.cursor/mcp.json</code> or the agent's MCP config, then verified with a live protocol handshake across all five agents.</li>
+</ul>
+
+<h2>Which format installs most reliably across agents?</h2>
+<p class="answer">Marketplace plugins and reference MCP servers install cleanly at the highest rates, while community npm MCP packages fail more often due to missing credentials or startup flags.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Type</th><th>Add-ons</th><th>Installs</th><th>Passed</th><th>Rate</th></tr></thead><tbody><tr><th scope="row">Plugins</th><td>373</td><td>800</td><td>760</td><td>95.0%</td></tr><tr><th scope="row">MCP servers (npm)</th><td>45</td><td>225</td><td>112</td><td>49.8%</td></tr><tr><th scope="row">Agent Skills</th><td>30</td><td>150</td><td>150</td><td>100.0%</td></tr><tr><th scope="row">MCP servers</th><td>17</td><td>71</td><td>54</td><td>76.1%</td></tr></tbody></table></div>
+
+<h2>How did each agent score this week?</h2>
+<p class="answer">Each agent's pass rate reflects the subset of skills, plugins and MCP servers its CLI supports.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Passed (Dec 16)</th><th>Rate</th><th>Dec 9</th><th>Change (points)</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code</a></th><td>377 / 404</td><td>93.3%</td><td>93.3%</td><td>0.0</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build</a></th><td>384 / 413</td><td>93.0%</td><td>93.2%</td><td>-0.2</td></tr><tr><th scope="row"><a href="/works-in/codex/">Codex</a></th><td>129 / 152</td><td>84.9%</td><td>85.3%</td><td>-0.4</td></tr><tr><th scope="row"><a href="/works-in/cursor/">Cursor</a></th><td>67 / 87</td><td>77.0%</td><td>77.6%</td><td>-0.6</td></tr><tr><th scope="row"><a href="/works-in/pi/">Pi</a></th><td>119 / 167</td><td>71.3%</td><td>71.1%</td><td>+0.2</td></tr></tbody></table></div>
+
+<h2>What changed since Dec 9?</h2>
+<p class="answer">Movers below reflect verified two-night breaks and recoveries rather than single-night noise.</p>
+<h3>Broke since Dec 9</h3>
+<ul><li><a href="/skills/comfyui-mcp/">comfyui-mcp</a> in <a href="/works-in/pi/">Pi</a> (Dec 13)</li><li><a href="/skills/mcp-local-rag/">mcp-local-rag</a> in <a href="/works-in/claude-code/">Claude Code</a>, <a href="/works-in/grok-build/">Grok Build</a> (Dec 11)</li></ul>
+<h3>Fixed since Dec 9</h3>
+<ul><li><a href="/skills/hyperframes/">Hyperframes</a> in <a href="/works-in/claude-code/">Claude Code</a> (Dec 11)</li></ul>
+
+
+{% set faqs = [
+  {q:"What is the difference between Claude skills, plugins and MCP servers?", a:"A skill is a SKILL.md instruction folder loaded into the agent's prompt, a plugin is a marketplace bundle that can include skills, commands and hooks, and an MCP server is a separate process that exposes live tools and resources over Model Context Protocol."},
+  {q:"Which format works across the most coding agents?", a:"Standalone Agent Skills (via npx skills add) and standard MCP servers both run across all five agents we test (Claude Code, Codex, Grok Build, Cursor and Pi), whereas marketplace plugins are agent-specific."},
+  {q:"How do I install an MCP server in Claude Code vs Cursor?", a:"In Claude Code you run claude mcp add and check status with claude mcp list. In Cursor you add an entry under mcpServers in ~/.cursor/mcp.json. Exact commands for each server appear on its SkillMaxx page."}
+] %}{% set art = {headline: "Skills vs plugins vs MCP servers (" + "Dec 16 check)", description: desc} %}
+{% include "faq.njk" %}
+<p class="related-links"><a href="/how-we-test/">How we test →</a><a href="/best/">Best by category →</a><a href="/works-in/claude-code/">Claude Code →</a><a href="/works-in/cursor/">Cursor →</a><a href="/reports/2026-12-16/">Dec 16 report →</a><a href="/reports/latest/">Latest report →</a> · <a href="/blog/week-2026-50/">last Sunday’s weekly write-up</a></p>
+</div>
+{% include "nlembed.njk" %}
