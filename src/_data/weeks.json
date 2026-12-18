@@ -4,8 +4,8 @@
   "start": "2026-12-14",
   "end": "2026-12-20",
   "first": "2026-12-14",
-  "last": "2026-12-17",
-  "runs": 4,
+  "last": "2026-12-18",
+  "runs": 5,
   "trend": [
    {
     "date": "2026-12-14",
@@ -38,53 +38,61 @@
     "total": 1246,
     "needs_key": 23,
     "rate": 88.0
+   },
+   {
+    "date": "2026-12-18",
+    "pass": 1077,
+    "tested": 1223,
+    "total": 1246,
+    "needs_key": 23,
+    "rate": 88.1
    }
   ],
   "ranking": [
    {
     "agent": "claude_code",
     "name": "Claude Code",
-    "pass": 1507,
-    "tested": 1614,
+    "pass": 1884,
+    "tested": 2018,
     "rate": 93.4,
-    "flaky": 10,
-    "needs_key": 20
+    "flaky": 14,
+    "needs_key": 25
    },
    {
     "agent": "grok_build",
     "name": "Grok Build",
-    "pass": 1536,
-    "tested": 1652,
+    "pass": 1921,
+    "tested": 2065,
     "rate": 93.0,
-    "flaky": 12,
-    "needs_key": 16
+    "flaky": 13,
+    "needs_key": 20
    },
    {
     "agent": "codex",
     "name": "Codex",
-    "pass": 516,
-    "tested": 606,
+    "pass": 645,
+    "tested": 758,
     "rate": 85.1,
     "flaky": 3,
-    "needs_key": 20
+    "needs_key": 25
    },
    {
     "agent": "cursor",
     "name": "Cursor",
-    "pass": 268,
-    "tested": 346,
-    "rate": 77.5,
-    "flaky": 8,
-    "needs_key": 20
+    "pass": 335,
+    "tested": 433,
+    "rate": 77.4,
+    "flaky": 9,
+    "needs_key": 25
    },
    {
     "agent": "pi",
     "name": "Pi",
-    "pass": 476,
-    "tested": 668,
+    "pass": 595,
+    "tested": 835,
     "rate": 71.3,
-    "flaky": 10,
-    "needs_key": 16
+    "flaky": 11,
+    "needs_key": 20
    }
   ],
   "fixed": [],
@@ -93,7 +101,12 @@
    {
     "slug": "comfyui-mcp",
     "name": "comfyui-mcp",
-    "n": 11
+    "n": 13
+   },
+   {
+    "slug": "rigour-labs-mcp",
+    "name": "@rigour-labs/mcp",
+    "n": 5
    },
    {
     "slug": "hyperframes",
@@ -101,14 +114,9 @@
     "n": 5
    },
    {
-    "slug": "rigour-labs-mcp",
-    "name": "@rigour-labs/mcp",
-    "n": 4
-   },
-   {
     "slug": "mcp-local-rag",
     "name": "mcp-local-rag",
-    "n": 3
+    "n": 5
    },
    {
     "slug": "agent-postbox",
@@ -118,7 +126,7 @@
   ],
   "fixed_n": 0,
   "broke_n": 0,
-  "flaky_n": 19,
+  "flaky_n": 21,
   "needs_key": 23,
   "standout": {
    "slug": "mcp-time",
@@ -135,7 +143,7 @@
    "stars": 91859
   },
   "version_changes": [],
-  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-14 88.1%, 2026-12-15 88.2%, 2026-12-16 88.0%, 2026-12-17 88.0%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,66.7 L198.0,65.1 L362.0,68.2 L526.0,68.2\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"66.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"57.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-14</text><circle cx=\"198.0\" cy=\"65.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"198.0\" y=\"56.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"198.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-15</text><circle cx=\"362.0\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"362.0\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"362.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-16</text><circle cx=\"526.0\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-17</text></svg>",
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-14 88.1%, 2026-12-15 88.2%, 2026-12-16 88.0%, 2026-12-17 88.0%, 2026-12-18 88.1%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,66.7 L157.0,65.1 L280.0,68.2 L403.0,68.2 L526.0,66.7\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"66.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"57.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-14</text><circle cx=\"157.0\" cy=\"65.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"157.0\" y=\"56.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"157.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-15</text><circle cx=\"280.0\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-16</text><circle cx=\"403.0\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"403.0\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"403.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-17</text><circle cx=\"526.0\" cy=\"66.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"57.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-18</text></svg>",
   "baseline_start": null,
   "no_valid_run": []
  },
