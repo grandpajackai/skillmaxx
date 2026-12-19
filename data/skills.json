@@ -89,6 +89,41 @@
       "listing_url": "https://www.npmjs.com/package/@4sh/ui-kit"
     },
     {
+      "slug": "akii-seo-ai-search-optimizer",
+      "name": "Akii SEO & AI Search Optimizer",
+      "description": "Free MIT-licensed Claude Code plugin for SEO, AEO and GEO. Audit websites, plan content, optimize pages, generate schema markup, cluster keywords, check broken links and write llms.txt. Includes 12 skills, 5 agents and 3 commands.",
+      "source_url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+      "category": "development",
+      "type": "plugin",
+      "install": {
+        "claude_code": "/plugin marketplace add https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer  then  /plugin install akii-seo-ai-search-optimizer@akii",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/v3.0.4/README.md#installation",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+        "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/v3.0.4/README.md"
+      ],
+      "listing_url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+      "notes": "Claude Code plugin by Akii (akii-technologies-ltd/akii-seo-ai-search-optimizer v3.0.4, MIT), installed from its own GitHub marketplace: inside Claude Code run `/plugin marketplace add https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer`, then `/plugin install akii-seo-ai-search-optimizer@akii` as a separate command. The README documents Claude Code only (COMPATIBILITY.md lists Claude Code 2.x as tested), so the other agents stay unknown. The plugin's SessionEnd hook shows a short Akii status line and sends anonymized telemetry (plugin version, hashed machine UUID, OS) to akii.com at most once per day; opt out with AKII_PLUGIN_DISABLE_TELEMETRY=1 or AKII_PLUGIN_DISABLE_CTA=1 (see PRIVACY.md). Community submission via the SkillMaxx submit form, Dec 14 2026, 9:04 AM ET (smx_b90c9096b04cd80994dfbf1a). Listed under development at the submitter's request (email, Dec 14 2026). The nightly harness installs Claude Code, Codex and Grok Build plugins only from the official marketplaces, so those agents are not install-tested for this entry; Pi tries `pi install git:` from the source repo."
+    },
+    {
       "slug": "benborla29-mcp-server-mysql",
       "name": "@benborla29/mcp-server-mysql",
       "description": "MCP server for interacting with MySQL databases with write operations support",
