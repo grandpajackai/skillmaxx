@@ -4,8 +4,8 @@
   "start": "2026-12-14",
   "end": "2026-12-20",
   "first": "2026-12-14",
-  "last": "2026-12-19",
-  "runs": 6,
+  "last": "2026-12-20",
+  "runs": 7,
   "trend": [
    {
     "date": "2026-12-14",
@@ -54,53 +54,61 @@
     "total": 1247,
     "needs_key": 23,
     "rate": 88.0
+   },
+   {
+    "date": "2026-12-20",
+    "pass": 1076,
+    "tested": 1224,
+    "total": 1247,
+    "needs_key": 23,
+    "rate": 87.9
    }
   ],
   "ranking": [
    {
     "agent": "claude_code",
     "name": "Claude Code",
-    "pass": 2260,
-    "tested": 2422,
+    "pass": 2636,
+    "tested": 2826,
     "rate": 93.3,
-    "flaky": 16,
-    "needs_key": 30
+    "flaky": 17,
+    "needs_key": 35
    },
    {
     "agent": "grok_build",
     "name": "Grok Build",
-    "pass": 2306,
-    "tested": 2478,
-    "rate": 93.1,
-    "flaky": 16,
-    "needs_key": 24
+    "pass": 2690,
+    "tested": 2891,
+    "rate": 93.0,
+    "flaky": 17,
+    "needs_key": 28
    },
    {
     "agent": "codex",
     "name": "Codex",
-    "pass": 774,
-    "tested": 910,
-    "rate": 85.1,
+    "pass": 903,
+    "tested": 1062,
+    "rate": 85.0,
     "flaky": 4,
-    "needs_key": 30
+    "needs_key": 35
    },
    {
     "agent": "cursor",
     "name": "Cursor",
-    "pass": 402,
-    "tested": 520,
+    "pass": 469,
+    "tested": 607,
     "rate": 77.3,
-    "flaky": 10,
-    "needs_key": 30
+    "flaky": 12,
+    "needs_key": 35
    },
    {
     "agent": "pi",
     "name": "Pi",
-    "pass": 715,
-    "tested": 1003,
+    "pass": 835,
+    "tested": 1171,
     "rate": 71.3,
-    "flaky": 12,
-    "needs_key": 24
+    "flaky": 13,
+    "needs_key": 28
    }
   ],
   "fixed": [],
@@ -109,28 +117,33 @@
     "slug": "hyperframes",
     "name": "Hyperframes",
     "n": 1
+   },
+   {
+    "slug": "mcp-local-rag",
+    "name": "mcp-local-rag",
+    "n": 1
    }
   ],
   "flaky": [
    {
     "slug": "comfyui-mcp",
     "name": "comfyui-mcp",
-    "n": 16
+    "n": 18
    },
    {
     "slug": "mcp-local-rag",
     "name": "mcp-local-rag",
-    "n": 7
+    "n": 8
+   },
+   {
+    "slug": "rigour-labs-mcp",
+    "name": "@rigour-labs/mcp",
+    "n": 6
    },
    {
     "slug": "hyperframes",
     "name": "Hyperframes",
     "n": 6
-   },
-   {
-    "slug": "rigour-labs-mcp",
-    "name": "@rigour-labs/mcp",
-    "n": 5
    },
    {
     "slug": "agent-postbox",
@@ -139,8 +152,8 @@
    }
   ],
   "fixed_n": 0,
-  "broke_n": 1,
-  "flaky_n": 22,
+  "broke_n": 2,
+  "flaky_n": 23,
   "needs_key": 23,
   "standout": {
    "slug": "mcp-time",
@@ -157,7 +170,7 @@
    "stars": 91859
   },
   "version_changes": [],
-  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-14 88.1%, 2026-12-15 88.2%, 2026-12-16 88.0%, 2026-12-17 88.0%, 2026-12-18 88.1%, 2026-12-19 88.0%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,66.7 L132.4,65.1 L230.8,68.2 L329.2,68.2 L427.6,66.7 L526.0,68.2\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"66.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"57.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-14</text><circle cx=\"132.4\" cy=\"65.1\" r=\"4\" fill=\"#22c55e\"/><text x=\"132.4\" y=\"56.1\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"132.4\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-15</text><circle cx=\"230.8\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"230.8\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"230.8\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-16</text><circle cx=\"329.2\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"329.2\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"329.2\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-17</text><circle cx=\"427.6\" cy=\"66.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"427.6\" y=\"57.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"427.6\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-18</text><circle cx=\"526.0\" cy=\"68.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"59.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-19</text></svg>",
+  "svg": "<svg viewBox=\"0 0 560 180\" width=\"100%\" role=\"img\" aria-labelledby=\"ct\" class=\"chart\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"ct\">Install pass rate by night: 2026-12-14 88.1%, 2026-12-15 88.2%, 2026-12-16 88.0%, 2026-12-17 88.0%, 2026-12-18 88.1%, 2026-12-19 88.0%, 2026-12-20 87.9%</title><line x1=\"34\" y1=\"146\" x2=\"526\" y2=\"146\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"4\" y=\"38\" font-size=\"11\" fill=\"currentColor\">90%</text><text x=\"4\" y=\"150\" font-size=\"11\" fill=\"currentColor\">83%</text><path d=\"M34.0,66.2 L116.0,64.7 L198.0,67.8 L280.0,67.8 L362.0,66.2 L444.0,67.8 L526.0,69.3\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"66.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"34.0\" y=\"57.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"34.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-14</text><circle cx=\"116.0\" cy=\"64.7\" r=\"4\" fill=\"#22c55e\"/><text x=\"116.0\" y=\"55.7\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.2%</text><text x=\"116.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-15</text><circle cx=\"198.0\" cy=\"67.8\" r=\"4\" fill=\"#22c55e\"/><text x=\"198.0\" y=\"58.8\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"198.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-16</text><circle cx=\"280.0\" cy=\"67.8\" r=\"4\" fill=\"#22c55e\"/><text x=\"280.0\" y=\"58.8\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"280.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-17</text><circle cx=\"362.0\" cy=\"66.2\" r=\"4\" fill=\"#22c55e\"/><text x=\"362.0\" y=\"57.2\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.1%</text><text x=\"362.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-18</text><circle cx=\"444.0\" cy=\"67.8\" r=\"4\" fill=\"#22c55e\"/><text x=\"444.0\" y=\"58.8\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">88.0%</text><text x=\"444.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-19</text><circle cx=\"526.0\" cy=\"69.3\" r=\"4\" fill=\"#22c55e\"/><text x=\"526.0\" y=\"60.3\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">87.9%</text><text x=\"526.0\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">12-20</text></svg>",
   "baseline_start": null,
   "no_valid_run": []
  },
