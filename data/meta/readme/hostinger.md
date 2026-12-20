@@ -2,8 +2,7 @@
 
 Deploy, manage and monitor your Hostinger services directly from Claude Code.
 
-Runs as a **remote MCP server** — there is nothing to install on your machine. No
-Node.js, no npm, no local server process.
+Runs as a **remote MCP server** with browser (OAuth) sign-in.
 
 ## What's included
 
@@ -28,31 +27,54 @@ Plus seven **web hosting skills** for Shared, Cloud and Agency plans:
 | `connect-domain` | Attach a domain, point DNS without losing email records, install SSL |
 | `deploy-to-hosting` | Deploy static sites, Node.js apps, PHP apps, WordPress plugins and themes; Git auto-deploy, environment variables, databases |
 | `maintain-wordpress` | Updates and vulnerability checks across one or all WordPress sites |
-| `audit-hosting` | Read-only review of the whole hosting account with a prioritised to-do list |
+| `audit-hosting` | Review of the whole hosting account with a prioritised to-do list; changes nothing |
 | `migrate-to-hosting` | Move a site from another host, tested before DNS moves |
 | `hostinger-headless` | Build a new site from a prompt, optionally with a store or a WordPress backend |
 
+And five **VPS skills** for KVM plans:
+
+| Skill | Use for |
+|---|---|
+| `deploy-to-vps` | Deploy a project to a VPS: SSH access, firewall, Docker Compose through the Docker Manager or a systemd service behind nginx with Let's Encrypt, domain, verify |
+| `troubleshoot-vps` | A server that is unreachable, down, slow, out of disk or running a broken service — cause and fix, with recovery mode and restore as last resorts |
+| `provision-vps` | Pick plan, location and template, buy only after confirmation, set up or reinstall, first SSH login |
+| `secure-vps` | Firewall with only the ports in use, SSH keys instead of passwords, Monarx malware scanning, backup status |
+| `audit-vps` | Review of every VPS with a prioritised to-do list; changes nothing |
+
+Every VPS skill asks before an action that stops, wipes, overwrites or deletes,
+and before a purchase.
+
 The agent picks the right one from your request; you can also name a skill. The
-skills come from [hostinger/api-mcp-server](https://github.com/hostinger/api-mcp-server)
+skills come from [hostinger/mcp](https://github.com/hostinger/mcp)
 and are synced into `skills/` with `node scripts/sync-skills.mjs` — change them
-upstream, not here.
+upstream, not here. The sync drops text between `<!-- omit-in-plugin -->` markers (web flow only).
 
 ## Installation
 
 ```bash
+/plugin marketplace add anthropics/claude-plugins-official
 /plugin install hostinger@claude-plugins-official
+```
+
+The first line is needed once, on installs that don't list `claude-plugins-official`
+yet. The official marketplace can lag behind this repository; to install the latest
+version straight from here:
+
+```bash
+/plugin marketplace add hostinger/claude-plugin
+/plugin install hostinger@hostinger
 ```
 
 ## Authentication
 
-On first use, the MCP server opens your browser for OAuth sign-in. No API token
-needed.
+Sign in through your browser once: run `/mcp`, pick **hostinger** and choose
+**Authenticate**. No API token needed.
 
-Alternatively, set an API token from [hPanel](https://hpanel.hostinger.com/api):
-
-```bash
-export HOSTINGER_API_TOKEN="your-token-here"
-```
+The hosted server signs in with OAuth only, so `HOSTINGER_API_TOKEN` has no effect
+on it. To use an API token from [hPanel](https://hpanel.hostinger.com/api) instead
+(CI, scripts), add the local server from npm as its
+[CI and API token guide](https://github.com/hostinger/mcp#ci-and-api-token) shows.
+It has the same tools, so the skills work with it too.
 
 ## Examples
 
@@ -61,6 +83,8 @@ export HOSTINGER_API_TOKEN="your-token-here"
 > Deploy this Next.js app to example.com
 > List all my domains
 > Show VPS server metrics for the last 24 hours
+> Deploy this docker-compose app to my VPS
+> Audit my VPS servers and tell me what needs attention
 > Create an A record pointing example.com to 1.2.3.4
 > What hosting plans do I have?
 ```
@@ -86,6 +110,10 @@ destructive steps that overwrite a site's contents.
 > **Deployment requires an agent with shell access**, since the upload step runs
 > `curl`. Everything else — domains, DNS, VPS, WordPress management, email —
 > works anywhere the plugin is available.
+
+## Usage data
+
+The plugin's skills send Hostinger no usage data of their own; usage is seen server-side through the hosted MCP.
 
 ## Links
 

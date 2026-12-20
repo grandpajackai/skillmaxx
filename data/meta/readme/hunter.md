@@ -2,7 +2,7 @@
 
 Hunter MCP connects Claude to your Hunter account through the Model Context Protocol (MCP). Ask in plain language, and Claude can find companies and people, find and verify email addresses, and enrich contacts. It can also organize leads and lists, run email sequences, and push leads to your CRM.
 
-This plugin adds the Hunter MCP server and 13 Hunter skills to Claude Code and Claude Cowork.
+This plugin adds the Hunter MCP server, 14 Hunter skills and 1 Hunter loop to Claude Code and Claude Cowork.
 
 - **Endpoint:** `https://mcp.hunter.io/mcp`
 - **Transport:** Streamable HTTP
@@ -37,9 +37,21 @@ Claude never sees your Hunter password or your API key.
 
 If you do not have a Hunter account, [sign up for free](https://hunter.io/users/sign_up).
 
+## Data sources and opt-out
+
+Hunter collects professional email addresses from public web pages, such as company websites, press releases, and professional directories. Hunter shows the source of each address.
+
+Hunter also generates some addresses from a person's name and the email pattern of their company. Hunter labels these addresses as generated and gives each one a confidence score.
+
+Hunter processes this data under legitimate interest (GDPR Article 6(1)(f)). [hunter.io/transparency/our-data](https://hunter.io/transparency/our-data) explains how Hunter finds, generates, and keeps this data.
+
+Anyone can remove their data at [hunter.io/claim](https://hunter.io/claim), with no Hunter account. To correct or remove their data by email, they can write to privacy@hunter.io. Hunter adds each removed address to a suppression list, so the address does not come back.
+
+Every sequence that Claude creates through this plugin has the unsubscribe link turned on. Recipients can use this link to stop the emails.
+
 ## Skills
 
-Hunter provides 13 skills. Claude starts a skill when your request matches it. You can also start a skill by name, for example `/hunter:email-finder`.
+Hunter provides 14 skills. Claude starts a skill when your request matches it. You can also start a skill by name, for example `/hunter:email-finder`.
 
 | Skill | What it does | Try saying... |
 |-------|-------------|---------------|
@@ -51,11 +63,24 @@ Hunter provides 13 skills. Claude starts a skill when your request matches it. Y
 | **Discover** | Find companies by criteria and size their contacts (free) | "Fintech startups in France, 50-200 employees" |
 | **Prospecting** | Full end-to-end pipeline | "Build a prospect list of CTOs at fintech startups" |
 | **Build Sequences** | Create and run email outreach sequences | "Set up a 3-step sequence for my leads and start it" |
+| **Cold Email Coach** | Review a cold email and write three versions to A/B test | "Review this cold email and give me 3 versions to test" |
 | **Manage Leads** | Create, tag, and organize leads | "Tag these contacts 'priority'" |
 | **Lead Lists** | Build and organize leads lists | "Save these to a Q2 Outreach list" |
 | **Company Lists** | Save and organize target accounts | "Save these companies to Target Accounts" |
 | **Push to CRM** | Sync leads to your connected CRM | "Push my Q2 leads to HubSpot" |
 | **Check Usage** | See your plan and remaining credits | "How many credits do I have left?" |
+
+## Loops
+
+A loop is a job with many steps that Claude can do again each week. A loop stops and waits for your approval before it changes data outside Hunter.
+
+| Loop | What it does | Try saying... |
+|------|-------------|---------------|
+| **CRM clean-up** | Verifies the emails in your CRM, removes the invalid contacts after you approve, and finds new people in the same roles | "Run the CRM clean-up loop" |
+
+You can also start the loop by name: `/hunter:crm-clean-up`.
+
+To read and update your CRM, the loop uses a CRM tool that you connected to Claude. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export of your contacts.
 
 ## Tools
 
@@ -100,14 +125,14 @@ Try: "Find the email address of the head of marketing at notion.com and check th
 
 | Tool | Title | Credits | Data |
 |---|---|---|---|
-| `Bulk-Domain-Search` | Bulk Domain Search | 1 credit per 10 emails returned for each company, rounded up | Paid lookup |
-| `Domain-Search` | Domain Search | 1 credit per 10 emails returned, rounded up | Paid lookup |
-| `Domain-Search-Found` | Domain Search (Found Emails Only) | 1 credit per 10 emails returned, rounded up | Paid lookup |
+| `Bulk-Domain-Search` | Bulk Domain Search | 1 credit per 10 emails returned for each company, rounded up | Paid, saves leads |
+| `Domain-Search` | Domain Search | 1 credit per 10 emails returned, rounded up | Paid, saves leads |
+| `Domain-Search-Found` | Domain Search (Found Emails Only) | 1 credit per 10 emails returned, rounded up | Paid, saves leads |
 | `Email-Count` | Email Count | Free | Reads |
 | `Email-Finder` | Email Finder | 1 credit | Paid, saves leads |
 | `Email-Verifier` | Email Verifier | 0.5 credit | Paid, saves leads |
 | `Preview-People` | Preview People (Free) | Free | Reads |
-| `Reveal-Emails` | Reveal Emails (1 Credit Each) | 1 credit per email | Paid lookup |
+| `Reveal-Emails` | Reveal Emails (1 Credit Each) | 1 credit per email | Paid, saves leads |
 
 ### Enrichment
 
@@ -193,44 +218,4 @@ Try: "Save these companies to a Target Accounts list."
 | `Create-Company-List-Folder` | Create Company List Folder | Free | Writes |
 | `Delete-Company-List` | Delete Company List | Free | Irreversible |
 | `Delete-Company-List-Folder` | Delete Company List Folder | Free | Irreversible |
-| `Favorite-Company-List` | Favorite Company List | Free | Writes |
-| `Get-Company-List` | Get Company List | Free | Reads |
-| `List-Company-List-Folders` | List Company List Folders | Free | Reads |
-| `List-Company-Lists` | List Company Lists | Free | Reads |
-| `Remove-Company-From-List` | Remove Company from List | Free | Writes |
-| `Unfavorite-Company-List` | Unfavorite Company List | Free | Writes |
-| `Update-Company-List` | Update Company List | Free | Irreversible |
-| `Update-Company-List-Folder` | Update Company List Folder | Free | Irreversible |
-
-### Bulk operations
-
-Move, copy, or delete many leads or companies in one call.
-
-Try: "Move every lead from the Q3 list to the Q4 list."
-
-| Tool | Title | Credits | Data |
-|---|---|---|---|
-| `Bulk-Copy-Companies` | Bulk Copy Companies | Free | Irreversible |
-| `Bulk-Delete-Companies` | Bulk Delete Companies | Free | Irreversible |
-| `Bulk-Delete-Leads` | Bulk Delete Leads | Free | Irreversible |
-| `Bulk-Move-Companies` | Bulk Move Companies | Free | Irreversible |
-| `Bulk-Move-Leads` | Bulk Move Leads | Free | Irreversible |
-
-### Sequences
-
-Create and configure email outreach sequences. Start, pause, resume, and archive them. Get open, click, and reply statistics.
-
-Try: "Create a 3-step sequence for my Q4 Outreach list, then start it."
-
-| Tool | Title | Credits | Data |
-|---|---|---|---|
-| `Archive-Sequence` | Archive Sequence | Free | Irreversible |
-| `Create-Sequence` | Create Sequence | Free | Writes |
-| `Delete-Sequence` | Delete Sequence | Free | Irreversible |
-| `Get-Sequence` | Get Sequence | Free | Reads |
-| `Get-Sequence-Stats` | Get Sequence Stats | Free | Reads |
-| `List-Sequences` | List Sequences | Free | Reads |
-| `Pause-Sequence` | Pause Sequence | Free | Writes |
-| `Resume-Sequence` | Resume Sequence | Free | Irreversible |
-| `Start-Sequence` | Start Sequence | Free | Irreversible |
-|
+| `Favorite-Company

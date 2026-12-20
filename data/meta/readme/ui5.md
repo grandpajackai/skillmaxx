@@ -9,7 +9,7 @@
 [![REUSE status](https://api.reuse.software/badge/github.com/UI5/plugins-coding-agents)](https://api.reuse.software/info/github.com/UI5/plugins-coding-agents)
 
 - [UI5 plugins for Coding Agents](#ui5-plugins-for-coding-agents)
-	- [Features](#features)
+	- [Key Features](#key-features)
 	- [Plugin Overview](#plugin-overview)
 	- [Further Information](#further-information)
 	- [Support, Feedback, Contributing](#support-feedback-contributing)
@@ -34,6 +34,7 @@
 ## Further Information
 
 - [Claude Code Docs](https://code.claude.com/docs/)
+- [OpenAI Codex Plugins Docs](https://developers.openai.com/plugins/build/plugins)
 
 ## Support, Feedback, Contributing
 

@@ -65,6 +65,25 @@ Skills reference Lusha tools by their bare logical name (e.g. `contacts_search`)
 
 - A Lusha account with API access
 
+## Data sources, legal basis and opt-out
+
+The skills read Lusha's B2B contact and company data through the Lusha MCP server. The
+plugin itself stores no personal data.
+
+- **Where the data comes from.** Lusha is the owner of a business intelligence platform.
+  The database is proprietary data of Lusha, based on several sources, including the Lusha
+  Community Program and licensed third-party data vendors.
+- **Legal basis.** Lusha holds business contact data on the basis of legitimate interest,
+  not consent. Before a contact in the EU or UK is added, Lusha sends them a notice and
+  gives them 14 days to opt out.
+- **How a listed person opts out.** Anyone can have their details deleted, free, through
+  the [Removal Form](https://www.lusha.com/privacy-center/request-removal/) in the Lusha
+  Privacy Center, or by emailing privacy@lusha.com. Removed contacts go on a permanent
+  suppression list: they are not added back and no longer appear in search or enrichment
+  results, including through this plugin.
+
+Full details are in the [Lusha Privacy Notice](https://www.lusha.com/legal/privacy-notice/).
+
 ## Install
 
 ### Codex
@@ -146,11 +165,4 @@ Automated mode never relaxes the data rules: the brief and audience stay hard-re
 ### What the drafts follow
 
 - **Email 1** is five short parts (why now, pain, what the product does, one proof point, one question), 50–90 words, with a 3–5-word subject. It asks about interest, never for a meeting, unless you ask for one.
-- **A signal is the reason for writing** only when it is relevant to the persona's pain, dated within 90 days, and stated as the source states it: the month, never "last week"; no percentages or estimated figures. Website visits and intent topics set the timing but never appear in a message. When no signal qualifies, Email 1 leads with the persona's pain and names one real detail about the contact or their company.
-- **Email 2** brings one new reason (a second signal, a proof point, or a question about the pain); **Email 3** closes the thread by naming Email 1's topic. Both reuse Email 1's subject so your sending tool threads them.
-- **LinkedIn** copy is the message for once they accept; send the connection request blank unless you ask for notes (at most 200 characters).
-- **No placeholders.** A part that needs a fact the brief lacks is left out, and one line under the table says what to add to the brief. A personal touch comes only from a Lusha enrich result that shows a prior employer: the prior title and employer, nothing more.
-
-### Output columns (0.1.3)
-
-`linkedin_message` (the message for once they accept) and `linkedin_connection_note` replace `linkedin_message_1`–`linkedin_message_3`, and every drafted row gains `hook_source` and `personal_touch_source`. Update any Braze, Outreach or Salesloft template that used the old LinkedI
+- **A signal is the reason for writing** only when it is relevant to the persona's pain, dated within 90 days, and stated as the source states it: the month, never "last week"; no percentages or estimated figures. Website visits and intent topics 

@@ -27,7 +27,7 @@ This repo packages ZoomInfo's hosted MCP server with client-specific plugin meta
 
 ## MCP Server
 
-The plugin registers ZoomInfo's hosted MCP server (`https://mcp.zoominfo.com/mcp`). Authentication is handled through your ZoomInfo account via OAuth — no API keys are stored in this repo. Clients connect over HTTP and complete the OAuth flow natively. All clients share the registration defined in `.mcp.json`:
+The plugin registers ZoomInfo's hosted MCP server (`https://mcp.zoominfo.com/mcp`). Authentication is handled through your ZoomInfo account via OAuth — no API keys are stored in this repo. Clients connect over HTTP and complete the OAuth flow natively. Clients share the registration defined in `.mcp.json`:
 
 ```json
 {
@@ -40,18 +40,23 @@ The plugin registers ZoomInfo's hosted MCP server (`https://mcp.zoominfo.com/mcp
 }
 ```
 
+Antigravity reads its MCP servers from `mcp_config.json`, which registers the same endpoint.
+
 ## Client Support
 
 This repository includes metadata for multiple plugin-capable client environments:
 
 | Path | Purpose |
 |---|---|
-| `.mcp.json` | MCP server registration (all clients) |
+| `.mcp.json` | MCP server registration (shared) |
 | `.codex-plugin/plugin.json` | Codex/OpenAI plugin metadata |
 | `.claude-plugin/plugin.json` | Claude plugin metadata |
 | `.claude-plugin/marketplace.json` | Claude marketplace metadata |
 | `.cursor-plugin/plugin.json` | Cursor plugin metadata |
 | `.cursor-plugin/marketplace.json` | Cursor marketplace metadata |
+| `.gemini-plugin/plugin.json` | Gemini and Gemini Agent plugin metadata |
+| `.antigravity-plugin/plugin.json` | Antigravity plugin metadata |
+| `mcp_config.json` | MCP server registration (Antigravity) |
 | `skills/` | Task-specific workflows usable by clients that support skills |
 
 Install or register the plugin according to your client's plugin or MCP workflow. For local development, clone this repository and point your client at the repo root or relevant manifest path.
@@ -84,6 +89,8 @@ Skills are task-focused playbooks the agent follows to return structured outputs
 ## Project Structure
 
 ```text
+.antigravity-plugin/
+  plugin.json        # manifest only; skills/ and mcp_config.json stay at the root
 .claude-plugin/
   plugin.json
   marketplace.json
@@ -92,15 +99,21 @@ Skills are task-focused playbooks the agent follows to return structured outputs
 .cursor-plugin/
   plugin.json
   marketplace.json
-.mcp.json            # MCP server registration (all clients)
+.gemini-plugin/
+  plugin.json        # manifest only; skills/ and .mcp.json stay at the root
+.mcp.json            # MCP server registration (shared)
+mcp_config.json      # MCP server registration (Antigravity)
 assets/
   zoominfo-logo.svg
   zoominfo-logo-dark.svg
   zoominfo-logomark-red.svg
 skills/
   */SKILL.md
+CHANGELOG.md
 LICENSE
 ```
+
+When adding or removing a skill, also update the explicit `skills` list in `.gemini-plugin/plugin.json`. `node scripts/validate-skills.mjs` fails if the two drift apart.
 
 ## License
 
