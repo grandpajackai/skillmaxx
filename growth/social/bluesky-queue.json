@@ -250,6 +250,46 @@
       "images": [],
       "source": "grok-weekly-topup",
       "week": "2026-50"
+    },
+    {
+      "id": "weekly-2026-51-mon",
+      "text": "Last week we ran real installs of agent skills, plugins and MCP servers in 5 coding agents. Latest night: 1,076 of 1,224 passed (87.9%). 0 fixed, 2 broke. Scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-51/",
+      "due_at": "2026-12-21T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-51"
+    },
+    {
+      "id": "weekly-2026-51-wed",
+      "text": "Install pass rate by agent last week: Claude Code 93.3%, Grok Build 93.0%, Codex 85.0%, Cursor 77.3%, Pi 71.3%. Each agent gets the add-ons it supports, so it's add-on readiness, not an agent ranking. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-23T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-51"
+    },
+    {
+      "id": "weekly-2026-51-thu",
+      "text": "Pi tip: for an MCP server, SkillMaxx counts the install only if pi mcp list says connected. In the Dec 20 run, 120 of 172 Pi installs passed. Which Pi add-on should we test next? https://skillmaxx.gilventures.ai/how-we-test/",
+      "due_at": "2026-12-24T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-51"
+    },
+    {
+      "id": "weekly-2026-51-fri",
+      "text": "23 agent add-ons passed some nights and failed others last week. One bad install isn't proof it's broken. Check the night-by-night history before you give up on one: https://skillmaxx.gilventures.ai/reports/",
+      "due_at": "2026-12-25T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-51"
+    },
+    {
+      "id": "weekly-2026-51-sun",
+      "text": "Week of Dec 14 to 20: 0 add-ons went from failing to passing and 2 broke (Hyperframes and mcp-local-rag). The Dec 20 run: 1,076 of 1,224 installs passed (87.9%) in 5 coding agents. Is the night-by-night history useful to you? https://skillmaxx.gilventures.ai/reports/latest/",
+      "due_at": "2026-12-27T18:15:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-51"
     }
   ]
 }
