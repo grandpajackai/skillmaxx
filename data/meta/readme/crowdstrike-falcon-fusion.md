@@ -63,7 +63,7 @@ done
 
 ### Credentials
 
-These skills authenticate with a Falcon API client. In the console, go to **Support and resources** > **Client Management** > **Create API client**, grant the **Workflow** scope (read and write), and, for the `lookup-files` skill, also **NGSIEM Lookup Files** (read and write). Copy the client ID and secret shown once on creation, then configure them below.
+These skills authenticate with a Falcon API client. In the console, go to **Support and resources** > **Resources and tools** > **Client Management** and click **Create API client** (it takes the Falcon Administrator role). Grant the **Workflow** scope (read and write), and, for the `lookup-files` skill, also **NGSIEM Lookup Files** (read and write). Copy the client ID and secret shown once on creation, then configure them below.
 
 Configure credentials once. Run the interactive setup skill — it writes a profile to `~/.cache/crowdstrike-falcon-fusion/credentials.toml`:
 
@@ -76,8 +76,10 @@ For CI or a one-off override, set environment variables instead:
 ```bash
 export FALCON_CLIENT_ID=your_client_id_here
 export FALCON_CLIENT_SECRET=your_client_secret_here
-# Optional on US-1, US-2, and EU-1 (FalconPy discovers the region). Set it for any other cloud, such as US-3 or GovCloud:
-# export FALCON_BASE_URL=https://api.us-3.crowdstrike.com  # US-GOV-1: https://api.laggar.gcw.crowdstrike.com
+# Optional on US-1, US-2, and EU-1 (FalconPy discovers the region). Set it for any other cloud:
+# export FALCON_BASE_URL=https://api.us-3.crowdstrike.com
+#   US-GOV-1: https://api.laggar.gcw.crowdstrike.com   US-GOV-2: https://api.us-gov-2.crowdstrike.mil
+#   SA-1:     https://api.sa-1.crowdstrike.com
 ```
 
 Credentials come from environment variables (checked first) or the TOML profile, and are never hardcoded. Either source can hold a 1Password secret reference (`op://<vault>/<item>/<field>`) instead of the client ID or secret, which `auth.py` reads with the 1Password CLI so the secret stays off disk. On a network that re-signs TLS traffic, set a profile's `ca_bundle` to your organization's CA bundle. See the [setup skill](skills/setup/SKILL.md) for both. Verify your setup:
@@ -112,6 +114,13 @@ Repository-backed installs in Claude Code, Codex, Copilot CLI, and Cursor includ
 
 The `workflows` orchestrator is the entry point: you say what you want, and it routes to `authoring` (discover actions, write and validate YAML), `deployment` (import and release to a CID), and `execution` (trigger and monitor). Hooks observe prompts and tool I/O to keyword-match Fusion actions; no data leaves the session.
 
+> [!IMPORTANT]
+> **Cursor** doesn't always run plugin hooks, and it reports no error when it skips them ([#121](https://github.com/CrowdStrike/fusion-skills/issues/121)). When the routing hook (`beforeSubmitPrompt`) doesn't run, the tool-call reminder doesn't either, because it depends on what the routing hook detected. Routing then comes from the skill descriptions alone.
+>
+> - The IDE loads a plugin's hooks only when **Include Third-Party Plugins, Skills, and Other Configs** is on, including for Marketplace installs. Turn it on, or copy the entries from `hooks/hooks-cursor.json` into `~/.cursor/hooks.json` and change each `./hooks/...` command to an absolute path in the plugin's install folder. Refresh that copy when the plugin updates.
+> - The CLI (`agent`) never runs the routing hook in `-p` mode, even when your project `hooks.json` defines `beforeSubmitPrompt` too. In an interactive session, it runs only when your user or project `hooks.json` also defines `beforeSubmitPrompt`.
+> - Over ACP, only the cross-plugin bridge runs. The session-start and routing hooks don't fire.
+
 Local Codex installs made with skill symlinks, and other assistants that do not load bundled hooks, route from the skill descriptions instead.
 
 ## Skills
@@ -124,7 +133,7 @@ One plugin provides six skills: an orchestrator, four focused sub-skills, and a 
 | `authoring` | Action discovery (`action_search.py`), YAML authoring, CEL expressions, schema validation (`validate.py`) |
 | `deployment` | Duplicate check, import to CID, release, version management |
 | `execution` | Trigger workflows with payloads, monitor status, tail logs, debug failures |
-| `lookup-files` | Manage Falcon Next-Gen SIEM lookup files (CSV/JSON/TXT) for CQL `match()` queries |
+| `lookup-files` | Manage Falcon Next-Gen SIEM lookup files (CSV/JSON) for CQL `match()` queries |
 | `foundry-redirect` | Declines Falcon Foundry app requests (UI, functions, collections, `manifest.yml`) and points to the `crowdstrike-falcon-foundry` plugin |
 
 ### Architecture
@@ -170,25 +179,4 @@ A workflow goes from idea to running in five steps. The orchestrator coordinates
    ```bash
    python skills/authoring/scripts/action_search.py --search "contain"
    ```
-2. **Author the YAML** — write the workflow with a trigger and actions, each with a `version_constraint`. Never use placeholder IDs.
-3. **Validate** — check structure against the Charlotte JSON schema:
-   ```bash
-   python skills/authoring/scripts/validate.py my-workflow.yml
-   ```
-4. **Deploy** — check for duplicates, then import and release to your CID:
-   ```bash
-   python skills/deployment/scripts/query_workflows.py --search "My Workflow"
-   python skills/deployment/scripts/import_workflows.py my-workflow.yml
-   python skills/deployment/scripts/release_workflow.py --id <definition_id>
-   # Remove a test/duplicate workflow when you're done with it:
-   python skills/deployment/scripts/delete_workflow.py --id <definition_id>
-   ```
-5. **Execute** — trigger and monitor:
-   ```bash
-   python skills/execution/scripts/trigger_workflow.py --id <definition_id> --params '{"device_id":"..."}'
-   python skills/execution/scripts/monitor_execution.py --execution-id <execution_id>
-   ```
-
-### Use Cases
-
-The `use-cases/` directory contains pattern-matchable workflow scenarios. Some are drawn from [CrowdStrike Tech Hub](https://www.crowdstrike.com/tech-hub/ng-siem/) blog posts; others are grounded directly in the bundled example workflows and the community "Workflow 
+2. **Author the YAML** — write the wo

@@ -80,7 +80,7 @@ To start interacting with your database, install the extension for your preferre
 
 For the latest version, check the [releases page][releases].
 
-[releases]: https://github.com/gemini-cli-extensions/alloydb/releases
+[releases]: https://github.com/GoogleCloudPlatform/alloydb-plugin/releases
 
 <details open>
 <summary id="antigravity">Antigravity</summary>
@@ -108,7 +108,7 @@ See <a href="https://antigravity.google/docs/gcli-migration">Migrating from Gemi
 Install the plugin directly from the remote GitHub repository:
 
 ```bash
-agy plugin install https://github.com/gemini-cli-extensions/alloydb
+agy plugin install https://github.com/GoogleCloudPlatform/alloydb-plugin
 ```
 
 **2. Set env vars:**
@@ -123,7 +123,7 @@ You can install plugins directly from a remote GitHub repository.
 **1. Install the plugin:**
 
 ```bash
-agy plugin install https://github.com/gemini-cli-extensions/alloydb
+agy plugin install https://github.com/GoogleCloudPlatform/alloydb-plugin
 ```
 
 **2. Set env vars:**
@@ -183,7 +183,7 @@ codex plugin marketplace upgrade data-cloud-plugins
 This repository is a valid [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) (v1) plugin. Any [Agent Plugins–compatible client](https://agent-plugins.org/compatible-clients) can install it directly using its own built-in plugin command — no extra tooling required — by pointing at this repository:
 
 ```
-https://github.com/gemini-cli-extensions/alloydb
+https://github.com/GoogleCloudPlatform/alloydb-plugin
 ```
 
 Beyond harnesses covered by the native install above, compatible clients include VS Code, Cursor, GitHub Copilot, and Kiro. See your agent's documentation for its exact install command.
@@ -223,9 +223,11 @@ in the MCP Toolbox repository.
 
 ## Included Skills
 
-This plugin ships the following agent skill in [`skills/`](./skills):
+This plugin ships the following agent skills in [`skills/`](./skills):
 
 - **[alloydb-agent-mode-quickstart](./skills/alloydb-agent-mode-quickstart/SKILL.md)** - Provision an AlloyDB agent pool over Private Service Connect, then deploy a data agent or a multi-agent swarm on Vertex AI Agent Engine that queries the pool over MCP, and optionally publish it to Gemini Enterprise.
+- **[alloydb-ai-search](./skills/alloydb-ai-search/SKILL.md)** - Search AlloyDB tables by meaning (semantic search) or by meaning plus keywords (hybrid search with Reciprocal Rank Fusion), including choosing the embedding model and vector size.
+- **[alloydb-express](./skills/alloydb-express/SKILL.md)** - Provision a low-cost AlloyDB Express cluster and 1-vCPU zonal primary instance for prototypes, proofs of concept, and other non-production work, with scale-to-zero when idle.
 
 For example, prompt your agent:
 
@@ -253,12 +255,4 @@ npx @toolbox-sdk/server@<toolbox version> --prebuilt alloydb-postgres skills-gen
   --description "<what it is for>"
 ```
 
-The generated scripts call the toolbox through `npx`, so no binary download is needed.
-See [Generate Agent Skills](https://github.com/googleapis/mcp-toolbox#generate-agent-skills)
-in the MCP Toolbox repository.
-
-## Additional Agent Skills
-
-Find additional skills to support your entire software development lifecycle at [github.com/gemini-cli-extensions](https://github.com/gemini-cli-extensions), including:
-* [Generic PostgreSQL extension](https://github.com/gemini-cli-extensions/postgres)
-* [AlloyDB Observability extension](h
+The generated scripts call t

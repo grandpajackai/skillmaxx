@@ -1,6 +1,6 @@
 # agents
 
-AI agent tooling for data engineering workflows. Includes an [MCP server](./astro-airflow-mcp/) for Airflow, a [CLI tool (`af`)](./astro-airflow-mcp/README.md#airflow-cli-tool) for interacting with Airflow from your terminal, and [skills](#skills) that extend AI coding agents with specialized capabilities for working with Airflow and data warehouses. Works with [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Cursor](https://cursor.com), and other agentic coding tools.
+AI agent tooling for data engineering workflows. Includes an [MCP server](./astro-airflow-mcp/) for Airflow, setup for the hosted [Astro MCP](#astro-mcp), a [CLI tool (`af`)](./astro-airflow-mcp/README.md#airflow-cli-tool) for interacting with Airflow from your terminal, and [skills](#skills) that extend AI coding agents with specialized capabilities for working with Airflow and data warehouses. Works with [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Cursor](https://cursor.com), and other agentic coding tools.
 
 Built by [Astronomer](https://www.astronomer.io/). [Apache 2.0 licensed](https://github.com/astronomer/agents/blob/main/LICENSE) and compatible with open-source Apache Airflow.
 
@@ -15,8 +15,9 @@ Built by [Astronomer](https://www.astronomer.io/). [Apache 2.0 licensed](https:/
   - [Claude Code](#claude-code)
   - [Cursor](#cursor)
   - [Other MCP Clients](#other-mcp-clients)
+  - [Astro MCP](#astro-mcp)
 - [Features](#features)
-  - [MCP Server](#mcp-server)
+  - [MCP Servers](#mcp-servers)
   - [Skills](#skills)
 - [Why Astro?](#why-astro)
   - [User Journeys](#user-journeys)
@@ -48,7 +49,7 @@ npx skills add astronomer/agents --skill '*'
 This installs all Astronomer skills into your project via [skills.sh](https://skills.sh). You'll be prompted to select which agents to install to. To also select skills individually, omit the `--skill` flag.
 
 > [!IMPORTANT]
-> **Claude Code users:** We recommend using the plugin instead (see [Claude Code](#claude-code) section below) for better integration with MCP servers and hooks.
+> **Claude Code users:** We recommend using the plugin instead (see [Claude Code](#claude-code) section below) for better integration with hooks and the bundled Astro MCP.
 
 ### Compatibility
 
@@ -70,15 +71,23 @@ claude plugin install astronomer-data@astronomer
 # claude plugin uninstall data@astronomer && claude plugin marketplace update && claude plugin install astronomer-data@astronomer
 ```
 
-The plugin includes the Airflow MCP server that runs via `uvx` from PyPI. Data warehouse queries are handled by the `analyzing-data` skill using a background Jupyter kernel.
+The plugin bundles the hosted [Astro MCP](#astro-mcp). Claude Code lists it in `/mcp` as `plugin:astronomer-data:astro`, needing authentication, and it adds no tools until you sign in there. If you don't use Astro, leave it signed out or turn it off in `/mcp`; the skills use the `af` CLI for Airflow either way. Data warehouse queries are handled by the `analyzing-data` skill using a background Jupyter kernel.
+
+The Airflow MCP is optional. To add it (any Airflow 2.x/3.x REST API, runs locally via uvx):
+
+```bash
+claude mcp add airflow -- uvx astro-airflow-mcp --transport stdio
+```
 
 ### Cursor
 
 Cursor supports both MCP servers and skills.
 
-**MCP Server** - Click to install:
+**MCP Servers** (optional) - Click to install:
 
-<a href="https://cursor.com/en-US/install-mcp?name=astro-airflow-mcp&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJhc3Ryby1haXJmbG93LW1jcCIsIi0tdHJhbnNwb3J0Iiwic3RkaW8iXX0"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Airflow MCP to Cursor" height="32"></a>
+<a href="https://cursor.com/en-US/install-mcp?name=airflow&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJhc3Ryby1haXJmbG93LW1jcCIsIi0tdHJhbnNwb3J0Iiwic3RkaW8iXX0"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Airflow MCP to Cursor" height="32"></a>
+
+For Airflow on Astro, see [Astro MCP](#astro-mcp).
 
 **Skills** - Install to your project:
 
@@ -145,15 +154,56 @@ AIRFLOW_PASSWORD=admin \
 uvx astro-airflow-mcp --transport stdio
 ```
 
+### Astro MCP
+
+The Astro MCP is a hosted MCP server for [Astro](https://www.astronomer.io/product/). It reads your Astro organization: workspaces, deployments, clusters, deploy history and deployment logs. It also works with each deployment's Airflow: it reads DAGs, runs, task logs and the rest of the Airflow REST API, and can trigger, clear and delete runs and pause DAGs, with your Astro role's permissions. It can start an AI root-cause investigation of a failed run. It can't change Astro itself, such as deployment settings or environment variables, and it can't read or change Airflow connections, variables or config.
+
+**When to use which:** use the Astro MCP when your Airflow runs on Astro. You sign in once and can reach every deployment you have access to, without creating per-deployment API tokens. Use the [Airflow MCP](#other-mcp-clients) or `af` for local or self-hosted Airflow. The skills use the Astro MCP when it's connected and fall back to `af` and the `astro` CLI when it isn't.
+
+> [!NOTE]
+> The Astro MCP is a Labs endpoint: `https://api.astronomer.io/labs/v1/astro/mcp`. If you belong to more than one Astro organization, add `?organizationId=<your-org-id>` to the URL.
+
+**Claude Code:** the [`astronomer-data` plugin](#claude-code) already includes it. Run `/mcp`, select `plugin:astronomer-data:astro` and sign in to Astro.
+
+Without the plugin, add it yourself and then sign in the same way. Do the same if you need an `organizationId` URL, and turn off the plugin's copy in `/mcp` so only one Astro MCP is connected:
+
+```bash
+claude mcp add --transport http astro https://api.astronomer.io/labs/v1/astro/mcp
+```
+
+**Cursor** - Click to install:
+
+<a href="https://cursor.com/en-US/install-mcp?name=astro&config=eyJ1cmwiOiJodHRwczovL2FwaS5hc3Ryb25vbWVyLmlvL2xhYnMvdjEvYXN0cm8vbWNwIn0"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Astro MCP to Cursor" height="32"></a>
+
+<details>
+<summary>Manual MCP configuration</summary>
+
+Add to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "astro": {
+      "url": "https://api.astronomer.io/labs/v1/astro/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+**Other MCP clients:** any client that supports remote (streamable HTTP) MCP servers with OAuth can connect to `https://api.astronomer.io/labs/v1/astro/mcp`. You'll be asked to sign in to Astro on first use.
+
 ## Features
 
-The `astronomer-data` plugin bundles an MCP server and skills into a single installable package.
+The `astronomer-data` plugin packages skills, hooks and the hosted Astro MCP into a single installable package. The Airflow MCP is installed separately (see [Installation](#installation)).
 
-### MCP Server
+### MCP Servers
 
 | Server | Description |
 |--------|-------------|
-| **[Airflow](https://github.com/astronomer/agents/tree/main/astro-airflow-mcp)** | Full Airflow REST API integration via [astro-airflow-mcp](https://github.com/astronomer/agents/tree/main/astro-airflow-mcp): DAG management, triggering, task logs, system health |
+| **[Airflow](https://github.com/astronomer/agents/tree/main/astro-airflow-mcp)** (optional install) | Full Airflow REST API integration via [astro-airflow-mcp](https://github.com/astronomer/agents/tree/main/astro-airflow-mcp): DAG management, triggering, task logs, system health |
+| **[Astro](#astro-mcp)** (bundled with the Claude Code plugin) | Hosted access to Astro: workspaces, deployments, deploys, deployment logs, and each deployment's Airflow (DAGs, runs, task logs, REST API reads and writes), plus AI root-cause investigations of failed runs |
 
 ### Skills
 
@@ -217,73 +267,4 @@ flowchart LR
     analyzing --> freshness["/astronomer-data:checking-freshness"]
 ```
 
-1. **Initialize** (`/astronomer-data:warehouse-init`) - One-time setup to generate `warehouse.md` with schema metadata
-2. **Analyze** (`/astronomer-data:analyzing-data`) - Answer business questions with SQL
-3. **Profile** (`/astronomer-data:profiling-tables`) - Deep dive into specific tables for statistics and quality
-4. **Check freshness** (`/astronomer-data:checking-freshness`) - Verify data is up to date before using
-
-#### DAG Development Flow
-
-For open-source Airflow, use Docker Compose for local dev and the Helm chart for production (see `deploying-airflow`) instead of Astro setup skills.
-
-```mermaid
-flowchart LR
-    setup["/astronomer-data:setting-up-astro-project"] --> authoring["/astronomer-data:authoring-dags"]
-    setup --> env["/astronomer-data:managing-astro-local-env"]
-    authoring --> testing["/astronomer-data:testing-dags"]
-    testing --> debugging["/astronomer-data:debugging-dags"]
-```
-
-1. **Setup** (`/astronomer-data:setting-up-astro-project`) - Initialize project structure and dependencies
-2. **Environment** (`/astronomer-data:managing-astro-local-env`) - Start/stop local Airflow for development
-3. **Author** (`/astronomer-data:authoring-dags`) - Write DAG code following best practices
-4. **Test** (`/astronomer-data:testing-dags`) - Run DAGs and fix issues iteratively
-5. **Debug** (`/astronomer-data:debugging-dags`) - Deep investigation for complex failures
-
-### Airflow CLI (`af`)
-
-The `af` command-line tool lets you interact with Airflow directly from your terminal. Install it with:
-
-```bash
-uvx --from astro-airflow-mcp af --help
-```
-
-For frequent use, add an alias to your shell config (`~/.bashrc` or `~/.zshrc`):
-
-```bash
-alias af='uvx --from astro-airflow-mcp af'
-```
-
-Then use it for quick operations like `af health`, `af dags list`, or `af runs trigger <dag_id>`.
-
-See the [full CLI documentation](./astro-airflow-mcp/README.md#airflow-cli-tool) for all commands and instance management.
-
-> **Telemetry:** The `af` CLI collects anonymous usage telemetry to help improve the tool. Only the command name is collected (e.g., `dags list`), never the arguments or their values. Opt out with `af telemetry disable`.
-
-## Configuration
-
-### Warehouse Connections
-
-Configure data warehouse connections at `~/.astro/agents/warehouse.yml`:
-
-```yaml
-my_warehouse:
-  type: snowflake
-  account: ${SNOWFLAKE_ACCOUNT}
-  user: ${SNOWFLAKE_USER}
-  auth_type: private_key
-  private_key_path: ~/.ssh/snowflake_key.p8
-  private_key_passphrase: ${SNOWFLAKE_PRIVATE_KEY_PASSPHRASE}
-  warehouse: COMPUTE_WH
-  role: ANALYST
-  query_tag: claude-code
-  databases:
-    - ANALYTICS
-    - RAW
-```
-
-> [!IMPORTANT]
-> **How the `databases` list works:**
-> - **Optional for most connectors** (`snowflake`, `postgres`, `bigquery`) but **required for `sqlalchemy`**
-> - **For schema discovery** (`/astronomer-data:warehouse-init`): Determines which databases are scanned and included in the generated `.astro/warehouse.md`. Only databases listed here will be discovered. If omitted, no schema discovery will occur.
-> - **For query execution** (`/astronomer-data:analyzing-data`): The **first database** in the list becomes the default database context for the connection, but does NOT restrict which databases you can query. You can still access any database you have permissions for using fully-qualified table names (
+1. **Initialize** (`/astronomer-data:warehouse-init`) 

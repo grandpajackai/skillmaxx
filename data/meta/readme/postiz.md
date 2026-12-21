@@ -197,6 +197,10 @@ postiz integrations:trigger linkedin-789 getCompanies
 
 # Find a LinkedIn company page to tag, by its exact vanity name
 postiz integrations:trigger linkedin-789 mention -d '{"query":"microsoft"}'
+
+# Find an Instagram Business or Creator account to tag, by its exact username
+# (Instagram Facebook Business channels only)
+postiz integrations:trigger instagram-123 mention -d '{"query":"natgeo"}'
 ```
 
 ---
@@ -285,6 +289,15 @@ postiz posts:status <post-id> --status schedule
 
 Move a scheduled post back to a draft, or promote a draft into the publishing queue. Switching to `draft` also terminates any workflow that's already running for the post, so it won't publish. Switching to `schedule` queues the post for publishing at its stored date.
 
+**Replace a post's attachments**
+```bash
+postiz posts:attachments <post-id> -m "https://uploads.postiz.com/a.png,https://uploads.postiz.com/b.png"
+postiz posts:attachments <post-id> -m "https://uploads.postiz.com/a.png" --alt "A red bicycle"
+postiz posts:attachments <post-id> -m ""
+```
+
+Replaces the attachments of the main post server-side. The list you pass **replaces** all the existing attachments, so pass the full list the post should have; `-m ""` removes them all. The content, settings and publish date stay as they are. Only **DRAFT/QUEUE** (unpublished) posts can be updated; published posts are rejected. Pass the **main post id**, not a comment id; the attachments of comments are not changed. Removing all the attachments is refused when it would leave the post invalid: a post with no text, or a scheduled post on a platform that requires media.
+
 **Update a post's provider-specific settings**
 ```bash
 postiz posts:settings <post-id> --settings '{"content_posting_method":"DIRECT_POST"}'
@@ -303,38 +316,4 @@ postiz analytics:platform <integration-id>
 postiz analytics:platform <integration-id> -d 30
 ```
 
-Returns metrics like followers, impressions, and engagement over time for a specific integration/channel. The `-d` flag specifies the number of days to look back (default: 7).
-
-**Get post analytics**
-```bash
-postiz analytics:post <post-id>
-postiz analytics:post <post-id> -d 30
-```
-
-Returns metrics like likes, comments, shares, and impressions for a specific published post.
-
-**⚠️ If `analytics:post` returns `{"missing": true}`**, the post was published but the platform didn't return a usable post ID. You must resolve this before analytics will work:
-
-```bash
-# 1. List available content from the provider
-postiz posts:missing <post-id>
-
-# 2. Connect the correct content to the post
-postiz posts:connect <post-id> --release-id "7321456789012345678"
-
-# 3. Analytics will now work
-postiz analytics:post <post-id>
-```
-
----
-
-### Connecting Missing Posts
-
-Some platforms (e.g. TikTok) don't return a post ID immediately after publishing. The post's `releaseId` is set to `"missing"` and analytics won't work until resolved.
-
-**List available content from the provider**
-```bash
-postiz posts:missing <post-id>
-```
-
-Returns an array of `{id, url
+Returns metrics like followers, impressions, and engagement over time for a spec

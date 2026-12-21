@@ -21,6 +21,27 @@ Use the ClickHouse CLI [`clickhousectl`](https://github.com/ClickHouse/clickhous
 clickhousectl skills
 ```
 
+### Google Antigravity
+
+Install all ClickHouse skills with the [Antigravity CLI](https://antigravity.google/download/):
+
+```bash
+agy plugin install https://github.com/ClickHouse/agent-skills
+agy plugin list
+```
+
+To install a specific release, download `clickhouse-antigravity.zip` from
+[GitHub Releases](https://github.com/ClickHouse/agent-skills/releases), then run:
+
+```bash
+agy plugin validate --strict clickhouse-antigravity.zip
+unzip clickhouse-antigravity.zip -d clickhouse-antigravity
+agy plugin install ./clickhouse-antigravity
+```
+
+Try asking “What ordering key should I use for a ClickHouse events table filtered by tenant and time?”
+The plugin provides skills only. It does not configure database access or install an MCP server.
+
 ## What is this?
 
 Agent Skills are packaged instructions that extend AI coding agents (Claude Code, Cursor, Copilot, etc.) with domain-specific expertise. This repository provides skills for ClickHouse databases and chdb — covering schema design, query optimization, data ingestion patterns, and in-process analytics with Python.
@@ -33,7 +54,7 @@ Skills follow the open specification at [agentskills.io](https://agentskills.io)
 
 ### ClickHouse Best Practices
 
-**28 rules** covering schema design, query optimization, and data ingestion—prioritized by impact.
+**36 rules** covering schema design, query optimization, native full-text search, and data ingestion—prioritized by impact.
 
 | Category | Rules | Impact |
 |----------|-------|--------|
@@ -43,11 +64,12 @@ Skills follow the open specification at [agentskills.io](https://agentskills.io)
 | Insert Batching | 1 | CRITICAL |
 | Mutation Avoidance | 2 | CRITICAL |
 | Partitioning Strategy | 4 | HIGH |
-| Skipping Indices | 1 | HIGH |
+| Secondary and Text Indices | 6 | HIGH |
 | Materialized Views | 2 | HIGH |
 | Async Inserts | 2 | HIGH |
 | OPTIMIZE Avoidance | 1 | HIGH |
 | JSON Usage | 1 | MEDIUM |
+| Agent Connectivity, Discovery, and Safety | 3 | CRITICAL / HIGH |
 
 **Location:** [`skills/clickhouse-best-practices/`](./skills/clickhouse-best-practices/)
 
@@ -170,11 +192,22 @@ Skills are **agent-agnostic**—the same skill works across all supported AI cod
 | [Goose](https://github.com/block/goose) | `.goose/skills/` |
 | [Roo Code](https://roo.ai) | `.roo/skills/` |
 | [OpenHands](https://github.com/All-Hands-AI/OpenHands) | `.openhands/skills/` |
+| [Google Antigravity](https://antigravity.google) | Installed as a plugin with `agy plugin install` (see [Installation](#google-antigravity)) |
 
 And 13 more including Amp, Kiro CLI, Trae, Zencoder, and others.
 
 The installer detects which agents you have by checking for their configuration directories. If an agent isn't listed, either install it first or create its config directory manually (e.g., `mkdir -p ~/.cursor`).
 
-## License
+## Building the Antigravity plugin
 
-Apache 2.0 — see [LICENSE](./LICENSE) for details.
+From a clean checkout with Python 3.9+ and `agy` installed, run:
+
+```bash
+python3 scripts/package-antigravity.py
+agy plugin validate --strict dist/clickhouse-antigravity.zip
+```
+
+The ZIP includes the manifest, logo, license, notice, README and all non-ignored skill files.
+Validate the ZIP because the root `AGENTS.md` contains contributor guidance and triggers a
+warning when validating the checkout. CI checks skill discovery and attaches the validated
+ZIP t

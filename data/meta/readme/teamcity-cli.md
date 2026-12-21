@@ -88,6 +88,8 @@ teamcity auth login
 
 Scripts and desktop apps can sign in through the browser without a terminal: `teamcity auth login --server <url> --web --json` never prompts and prints the authorization URL as a JSON line.
 
+Long-running commands and prompts report their status with [OSC 7501](https://www.superlogical.com/rex/docs/build/program-status), so supporting terminals such as Rex show when work finishes or needs input. Reports are suppressed for JSON output and CI.
+
 Then:
 
 ```bash
@@ -120,6 +122,8 @@ For a queued run, `teamcity run view <id>` reports agent and cloud-image compati
 
 `teamcity run download` writes only inside `--output`, and a failed or incomplete transfer leaves existing files untouched.
 
+`agent exec` reports remote command failures and incomplete execution. Run commands that exit their shell inside a child shell, for example `teamcity agent exec 1 "sh -c 'exit 0'"`.
+
 ## Commands
 
 | Group        | Commands                                                                                                                                                                                                                                                                                                        |
@@ -138,7 +142,7 @@ For a queued run, `teamcity run view <id>` reports agent and cloud-image compati
 | **config**   | `list`, `get`, `set`                                                                                                                                                                                                                                                                                            |
 | **alias**    | `set`, `list`, `delete`                                                                                                                                                                                                                                                                                         |
 | **skill**    | `list`, `install`, `remove`, `update`, `guide`                                                                                                                                                                                                                                                                  |
-| **update**   | Check for and install CLI updates (`--check`/`--json` for status only, `--yes` for non-interactive installation) |
+| **update**   | Check for and install CLI updates (`--check`/`--json` for status only, `--yes` to skip confirmation; Windows WinGet updates continue in a separate window with a 15-second limit for CLI exit) |
 
 Run `teamcity <command> --help` for usage, or see the [command reference](https://www.jetbrains.com/help/teamcity/teamcity-cli-commands.html).
 
@@ -156,6 +160,10 @@ teamcity skill guide             # print the guide that installed skills point t
 
 Installed skills are short stubs that tell the agent to run `teamcity skill guide`, so after a CLI upgrade agents read the instructions for the new version without reinstalling.
 
+After a green onboarding pipeline, the agent can offer to migrate remaining
+GitHub Actions jobs. Hook instructions load through `teamcity skill guide`
+after explicit consent; installation is optional.
+
 For **Claude Code**, you can install the `teamcity` plugin instead, which
 bundles these skills from
 [JetBrains/teamcity-skills](https://github.com/JetBrains/teamcity-skills):
@@ -169,13 +177,4 @@ The plugin contains only the skills, so install the `teamcity` CLI itself as des
 
 See [AI agent integration](https://www.jetbrains.com/help/teamcity/teamcity-cli-ai-agent-integration.html) for details.
 
-## Learn more
-
-- [Getting started](https://www.jetbrains.com/help/teamcity/teamcity-cli-get-started.html): install, authenticate, and run your first commands
-- [Configuration](https://www.jetbrains.com/help/teamcity/teamcity-cli-configuration.html): config file, environment variables, multi-server setup, shell completion
-- [Scripting and automation](https://www.jetbrains.com/help/teamcity/teamcity-cli-scripting.html): JSON output, plain text mode, CI/CD integration
-- [Aliases](https://www.jetbrains.com/help/teamcity/teamcity-cli-aliases.html): create custom command shortcuts
-
-## Contributing
-
-TeamCity CLI is open source under the Apache-2.0 license. Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIB
+## Learn

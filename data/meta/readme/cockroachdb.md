@@ -54,14 +54,15 @@ Restart Claude after changing your `PATH`, then confirm the install with `toolbo
 
 ### Self-hosted clusters (MCP Toolbox)
 
-The `cockroachdb-toolbox` server reads its connection settings from environment variables. Each one is optional, and an unset variable falls back to its default:
+If your SQL user requires a password, enter it in the CockroachDB plugin’s **Toolbox SQL password** setting in Claude Code. If you previously exported `COCKROACHDB_PASSWORD`, enter that password in the plugin setting when you upgrade. Leave it blank for passwordless SQL connections or if you only use the managed Cloud MCP server.
+
+Toolbox reads the remaining settings from the environment:
 
 | Variable               | Default     | Notes                                                                        |
 |------------------------|-------------|------------------------------------------------------------------------------|
 | `COCKROACHDB_HOST`     | `localhost` |                                                                              |
 | `COCKROACHDB_PORT`     | `26257`     |                                                                              |
 | `COCKROACHDB_USER`     | `root`      |                                                                              |
-| `COCKROACHDB_PASSWORD` | (empty)     |                                                                              |
 | `COCKROACHDB_DATABASE` | `defaultdb` |                                                                              |
 | `COCKROACHDB_SSLMODE`  | `require`   | Use `disable` for a local `--insecure` cluster, `verify-full` for production |
 
@@ -71,7 +72,6 @@ Set them in the environment Claude starts from. On macOS or Linux, add them to y
 export COCKROACHDB_HOST="your-cluster-host"
 export COCKROACHDB_PORT="26257"
 export COCKROACHDB_USER="your-user"
-export COCKROACHDB_PASSWORD="your-password"
 export COCKROACHDB_DATABASE="your-database"
 export COCKROACHDB_SSLMODE="verify-full"
 ```
@@ -236,4 +236,4 @@ The official [managed MCP server](https://www.cockroachlabs.com/blog/cockroachdb
 }
 ```
 
-Without an `mcp-cluster-id` header, a connection can reach every cluster your user or service account can access. To limit it to one cluster, add `"mcp-cluster-id": "{your-cluster-id}"` to `he
+Without an `mcp-cluster-id` header, a connection can reach every cluster your user or service account can access. To limit it 

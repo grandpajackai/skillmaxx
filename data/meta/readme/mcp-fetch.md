@@ -11,7 +11,7 @@ Requires MCP Python SDK 2.x (`mcp>=2.3,<3`).
 > [!CAUTION]
 > This server can access local/internal IP addresses and may represent a security risk. Exercise caution when using this MCP server to ensure this does not expose any sensitive data.
 >
-> By default the server refuses to fetch private, loopback, link-local and other non-public addresses, including cloud metadata endpoints such as `169.254.169.254`, and checks every redirect hop the same way. The `--allow-private-ips` argument turns this guard off; see [Customization - Private addresses](#customization---private-addresses). The guard checks the addresses a hostname resolves to before each request, so it does not protect against DNS rebinding between that check and the connection, and a hostname the server cannot resolve itself (one only a proxy can resolve) is not checked.
+> By default the server refuses to fetch private, loopback, link-local and other non-public addresses, including cloud metadata endpoints such as `169.254.169.254`, and checks every redirect hop the same way. The `--allow-private-ips` argument turns this guard off; see [Customization - Private addresses](#customization---private-addresses). The server connects only to an address the guard checked, so a hostname cannot pass the check with one address and be fetched from another (DNS rebinding). A request sent through a proxy is the exception: the proxy resolves the hostname and makes the connection, so the address it reaches is not the server's to check, and a hostname the server cannot resolve itself (one only a proxy can resolve) is not checked at all.
 
 The fetch tool will truncate the response, but by using the `start_index` argument, you can specify where to start the content extraction. This lets models read a webpage in chunks, until they find the information they need.
 
@@ -23,7 +23,7 @@ The markdown of an HTML page opens with the page's title as a `#` heading (its `
     - `url` (string, required): URL to fetch
     - `max_length` (integer, optional): Maximum number of characters to return (default: 5000)
     - `start_index` (integer, optional): Start content from this character index (default: 0)
-    - `raw` (boolean, optional): Get raw content without markdown conversion (default: false)
+    - `raw` (boolean, optional): Return the HTTP response body without HTML simplification (default: false). Fetch does not run page JavaScript, with or without `raw`: if a script adds the text you need after page load, use a browser tool
     - `timeout_ms` (integer, optional): HTTP request timeout for this call, in milliseconds, from 100 to 600000 (default: the server's timeout, 30000 unless configured; see [Customization - Timeout](#customization---timeout))
     - Annotations: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true` (it only reads, and it reaches arbitrary hosts on the internet)
 
@@ -36,11 +36,15 @@ The markdown of an HTML page opens with the page's title as a `#` heading (its `
 
 ### Errors
 
-- A failed fetch (a robots.txt refusal, an unreachable page, an HTTP error status, a refused private address, an unusable proxy setting) and arguments that do not match the tool's schema are returned as a tool result with `isError: true`, whose text starts `Error executing tool fetch:` and says what went wrong, so the model can read it and decide what to do.
+- A failed fetch (a robots.txt refusal, an unreachable page, an HTTP error status, a refused private address, an unusable proxy setting, a response body over the [size limit](#response-size)) and arguments that do not match the tool's schema are returned as a tool result with `isError: true`, whose text starts `Error executing tool fetch:` and says what went wrong, so the model can read it and decide what to do.
 - Calling a tool the server does not have is a JSON-RPC protocol error, `-32602` (`Unknown tool: <name>`), as the specification requires. So is getting a prompt it does not have (`Unknown prompt: <name>`), or the `fetch` prompt without its `url` (`URL is required`) or with a `url` that is not a valid URL (`Invalid URL '<url>': <reason>`).
 - When the `fetch` prompt's fetch fails, the prompt still returns: its message holds the reason the fetch failed.
 
 The server is built on the MCP Python SDK's high-level `MCPServer`: the tool and the prompt are decorated functions, and their type hints and field descriptions are the input schema and the prompt's arguments.
+
+### Response size
+
+The server reads at most 5 MiB (5,242,880 bytes) of a response body, so a very large or endless response cannot exhaust its memory. The limit is fixed and counts the body after its content encoding is decoded, and decoding itself stops at the limit, so a small compressed body that expands enormously is stopped without being expanded. The encoded body bytes read (before `gzip` or `deflate` decoding) are limited as well, to 64 KiB past the limit (room for the framing of a body sent without compression), so a compressed body that decodes to little or nothing is stopped too. HTTP framing is not counted against the limit: the header of each chunk in a chunked response can carry extensions that the HTTP library reads and discards, so a server can make the fetch read far more bytes than the limit before the body reaches it, without the server's memory growing. The request timeout does not stop this, since it applies to each read rather than the whole transfer, and the same holds for a body sent very slowly; a client that needs to bound a whole fetch should cancel a tool call that runs too long. The server asks for, and decodes, only `gzip` and `deflate` (`Accept-Encoding: gzip, deflate`); a response in any other content encoding (`br`, `zstd`, or more than one encoding applied in turn) is refused with an error. A page whose `Content-Length` is over it is refused before any of the body is read; a page that streams past it is refused once it does. Either way the tool returns an error saying so (and the `fetch` prompt returns that message), rather than part of the page. A robots.txt over the limit is not refused: its rules are read from the first 5 MiB. Each redirect is followed without reading the redirect response's own body. `max_length` and `start_index` page through what was read, so they are not affected by this limit and do not raise it.
 
 ### Content negotiation
 
@@ -51,6 +55,9 @@ The tool and the prompt ask for markdown first, with the request header `Accept:
 The server speaks both eras of the Model Context Protocol over stdio, with nothing to configure: a **2026-07-28** client (discovered with `server/discover`, no session) and a **2025-11-25** client (the `initialize` handshake). The client's first request decides which. Tools and prompts behave the same in both. Methods the 2026-07-28 specification removes, such as `ping`, are answered only on a 2025-11-25 connection.
 
 ## Installation
+
+Requires **Python 3.11.5 or newer**. `uvx` fetches a suitable interpreter on its own; with pip, install into an
+environment on 3.11.5 or later.
 
 Optionally: Install node.js, this will cause the fetch server to use a different HTML simplifier that is more robust.
 Its JavaScript dependencies are then installed with npm on first use, which contacts the npm registry.
@@ -178,56 +185,12 @@ Optionally, you can add it to a file called `.vscode/mcp.json` in your workspace
 
 By default, the server will obey a websites robots.txt file if the request came from the model (via a tool), but not if
 the request was user initiated (via a prompt). Every redirect hop of a tool fetch is checked against the robots.txt of
-the host it leads to, the same way as the requested URL. If the robots.txt request fails to connect, or is answered
+the host it leads to, the same way as the requested URL. A path is matched against the rules as it is spelled, as an
+origin typically resolves it (`%2F` and `%2E` decoded, repeated slashes merged, `.` and `..` segments removed), as an
+origin with Windows path semantics resolves it (the same, with a backslash or `%5C` also read as a separator), and as a
+servlet container resolves it (the same, with a `;` parameter dropped from each segment). The fetch is refused if any
+of these is disallowed, so
+`//private`, `/x/../private`, `/x%5C..%5Cprivate` or `/x/..;/private` cannot get past `Disallow: /private`.
+Matching stays case-sensitive, as RFC 9309 specifies. If the robots.txt request fails to connect, or is answered
 with 401, 403 or a server error (5xx), the tool refuses the fetch rather than reading the response as rules (RFC 9309
-treats a 5xx robots.txt as complete disallow); any other 4xx is treated as no rules. This can be disabled by adding the
-argument `--ignore-robots-txt` to the `args` list in the configuration.
-
-### Customization - Private addresses
-
-By default, the server refuses any request, including a redirect hop or a robots.txt fetch, whose host resolves to an
-address that is not globally routable: loopback (`127.0.0.0/8`, `::1`), private (`10.0.0.0/8`, `172.16.0.0/12`,
-`192.168.0.0/16`, `fc00::/7`), link-local (`169.254.0.0/16`, `fe80::/10`), shared address space (`100.64.0.0/10`),
-multicast, unspecified, documentation and the other IANA special-purpose ranges. An IPv4-mapped (`::ffff:0:0/96`) or
-well-known NAT64 (`64:ff9b::/96`) address is judged by the IPv4 address it carries; a deprecated IPv4-compatible
-address (`::/96`, such as `::127.0.0.1`) is refused whatever IPv4 it carries. A hostname is refused if any one of its addresses is in those ranges.
-The client receives an error naming the refused address.
-
-To fetch from local or internal hosts (a development server, an intranet page), add the argument
-`--allow-private-ips` to the `args` list in the configuration.
-
-### Customization - Allowed hosts
-
-By default the server may fetch from any host (subject to the private-address guard above). To restrict it to the
-hosts you name, add `--allowed-hosts` followed by one or more entries to the `args` list (the argument can also be
-repeated). Each entry is one of:
-
-- an exact host name, such as `docs.python.org`, which matches that host only, not its subdomains;
-- `*.` followed by a domain, such as `*.github.com`, which matches every subdomain of it at any depth
-  (`api.github.com`, `a.b.github.com`) but not `github.com` itself: list both to allow both;
-- an IP address, such as `203.0.113.7` or `2001:db8::7`, which matches a URL that uses that address literally.
-
-Matching ignores case and a trailing dot, and an internationalized name may be given in either its Unicode or its
-`xn--` form. An entry names a host only, so it carries no scheme, port or path. The list is checked before every request
-the server sends, by the host name in the URL rather than by the addresses it resolves to: the requested page, its
-robots.txt check, and every redirect hop of either, from the tool and from the prompt alike. A request to any other host
-is refused before it is sent, and the client receives an error naming the refused host.
-
-The allowlist and the private-address guard are separate checks, and a request must pass both. Listing an internal
-host, such as `localhost` or `10.0.0.5`, does not by itself let the server reach it: that also needs
-`--allow-private-ips`, which in turn does not lift the allowlist.
-
-```json
-{
-  "mcpServers": {
-    "fetch": {
-      "command": "uvx",
-      "args": ["mcp-server-fetch", "--allowed-hosts", "docs.python.org", "*.wikipedia.org"]
-    }
-  }
-}
-```
-
-### Customization - User-agent
-
-By default, depending on if the request came from the model (via a tool), or was user initiated 
+treats a 5xx robots.t
