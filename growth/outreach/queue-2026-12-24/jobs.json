@@ -1,0 +1,47 @@
+[
+ {
+  "company": "weather-mcp",
+  "to": "dangahagan@gmail.com",
+  "contact_name": "Dan Gahagan",
+  "subject": "weather data for agents, in front of people installing MCP servers",
+  "body": "Hi Dan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,077 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-21/\n\nweather-mcp (https://skillmaxx.gilventures.ai/skills/dangahagan-weather-mcp/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+  "purpose": "outreach_first",
+  "source": "https://github.com/weather-mcp/weather-mcp",
+  "hygiene": {
+   "checked_et": "2026-12-21",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named owner/founder, published",
+   "source": "Dan Gahagan (author/owner of weather-mcp; GitHub login dgahagan): his commit author email in https://github.com/weather-mcp/weather-mcp (all 40 recent commits). Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain."
+  }
+ },
+ {
+  "company": "next-ai-draw-io",
+  "to": "jdy.toh@gmail.com",
+  "contact_name": "Dayuan Jiang",
+  "subject": "draw.io diagrams from agents, in front of people installing MCP servers",
+  "body": "Hi Dayuan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,077 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-21/\n\nThe next-ai-draw-io MCP server (https://skillmaxx.gilventures.ai/skills/next-ai-drawio-mcp-server/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+  "purpose": "outreach_first",
+  "source": "https://github.com/DayuanJiang/next-ai-draw-io",
+  "hygiene": {
+   "checked_et": "2026-12-21",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named owner/founder, published",
+   "source": "Dayuan Jiang (author/owner of DayuanJiang/next-ai-draw-io, ~37.6k stars; repo links his GitHub Sponsors page): his commit author email by login DayuanJiang in https://github.com/DayuanJiang/next-ai-draw-io. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain."
+  }
+ },
+ {
+  "company": "notion-mcp-server (awkoy)",
+  "to": "y.boikodevelop@gmail.com",
+  "contact_name": "Yaroslav Boiko",
+  "subject": "Notion for agents, in front of people installing MCP servers",
+  "body": "Hi Yaroslav,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,077 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-21/\n\nYour notion-mcp-server (https://skillmaxx.gilventures.ai/skills/notion-mcp-server/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+  "purpose": "outreach_first",
+  "source": "https://github.com/awkoy/notion-mcp-server",
+  "hygiene": {
+   "checked_et": "2026-12-21",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named owner/founder, published",
+   "source": "Yaroslav Boiko (owner of the awkoy account that publishes notion-mcp-server): public email on his GitHub profile https://github.com/awkoy and his commit author email in https://github.com/awkoy/notion-mcp-server. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain."
+  }
+ }
+]

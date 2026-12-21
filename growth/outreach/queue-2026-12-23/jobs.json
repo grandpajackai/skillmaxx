@@ -1,0 +1,47 @@
+[
+ {
+  "company": "IronBee DevTools",
+  "to": "serkanozal86@gmail.com",
+  "contact_name": "Serkan Özal",
+  "subject": "browser devtools for agents, in front of people installing agent tools",
+  "body": "Hi Serkan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,077 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-21/\n\nbrowser-devtools-mcp (https://skillmaxx.gilventures.ai/skills/browser-devtools-mcp/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+  "purpose": "outreach_first",
+  "source": "https://github.com/serkan-ozal",
+  "hygiene": {
+   "checked_et": "2026-12-21",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named owner/founder, published",
+   "source": "Serkan Özal (Founder @ IronBee; GitHub profile bio \"Founder @ IronBee | OpenTelemetry Maintainer | AWS Serverless Hero\"): public email on his GitHub profile https://github.com/serkan-ozal. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain."
+  }
+ },
+ {
+  "company": "cyanheads MCP servers",
+  "to": "casey@caseyjhand.com",
+  "contact_name": "Casey Hand",
+  "subject": "git and PubMed MCP servers, in front of people installing them",
+  "body": "Hi Casey,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,077 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-21/\n\nYour git MCP server (https://skillmaxx.gilventures.ai/skills/cyanheads-git-mcp-server/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+  "purpose": "outreach_first",
+  "source": "https://github.com/cyanheads",
+  "hygiene": {
+   "checked_et": "2026-12-21",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named owner/founder, published",
+   "source": "Casey Hand (author of the cyanheads MCP servers; npm author \"Casey Hand <casey@caseyjhand.com>\" on https://registry.npmjs.org/@cyanheads/git-mcp-server, same address public on his GitHub profile https://github.com/cyanheads). Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain."
+  }
+ },
+ {
+  "company": "mcpvault (bitbonsai)",
+  "to": "gh@bitbonsai.com",
+  "contact_name": "Mauricio Wolff",
+  "subject": "Obsidian vaults for agents, in front of people installing MCP servers",
+  "body": "Hi Mauricio,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,077 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-21/\n\nmcpvault (https://skillmaxx.gilventures.ai/skills/bitbonsai-mcpvault/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+  "purpose": "outreach_first",
+  "source": "https://github.com/bitbonsai",
+  "hygiene": {
+   "checked_et": "2026-12-21",
+   "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+   "result": "pass: named owner/founder, published",
+   "source": "Mauricio Wolff (owner of the bitbonsai GitHub account, which publishes mcpvault; site https://bitbonsai.com describes \"bitbonsai studio\" and names Mauricio Wolff): email published on his GitHub profile https://github.com/bitbonsai and as npm maintainer of @bitbonsai/mcpvault. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain."
+  }
+ }
+]
