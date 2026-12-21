@@ -1,0 +1,42 @@
+[
+ {
+  "company": "Sim",
+  "to": "walif6@gmail.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-16",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "OpenCode",
+  "to": "d@ironbay.co",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-16",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Dokploy",
+  "to": "siumauricio@icloud.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-16",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "LocalAI",
+  "to": "mudler@localai.io",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-16",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Logseq",
+  "to": "tiensonqin@gmail.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-21",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ }
+]

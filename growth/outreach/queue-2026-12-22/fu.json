@@ -1,0 +1,130 @@
+[
+ {
+  "company": "Neo4j",
+  "to": "partners@neo4j.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-07",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Factory",
+  "to": "partners@factory.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-07",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Morphik",
+  "to": "adi@morphik.ai",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-11-30",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "AI Hero",
+  "to": "matt@totaltypescript.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Superpowers",
+  "to": "jesse@fsck.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Postiz",
+  "to": "nevo@gitroom.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Marmicode",
+  "to": "younes@marmicode.io",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "MCPJam",
+  "to": "matthew@mcpjam.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Temporal",
+  "to": "samar@temporal.io",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "TinyFish",
+  "to": "shuhao@tinyfish.io",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Sendbird",
+  "to": "john@sendbird.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Arize AI",
+  "to": "jason@arize.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Zenrows",
+  "to": "ander@zenrows.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Dify",
+  "to": "luyu@dify.ai",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Stack AI",
+  "to": "arosinol@stack-ai.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ },
+ {
+  "company": "Confident AI",
+  "to": "jeffreyip@confident-ai.com",
+  "purpose": "outreach_followup",
+  "kind": "fu1",
+  "first_touch": "first touch 2026-12-08",
+  "note": "fu1 queued by weekly pipeline run 2026-12-21"
+ }
+]

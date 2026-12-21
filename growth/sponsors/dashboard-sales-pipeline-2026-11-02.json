@@ -1,7 +1,7 @@
 {
-  "generated_et": "2026-12-07 ~10:30 AM ET",
+  "generated_et": "2026-12-21 ~10:30 AM ET",
   "source": "growth/sponsors/PIPELINE.csv",
-  "why": "Weekly pipeline sync 2026-12-07 (sponsor-weekly-2026-12-07 PR): 8 new Targets, AgentOps reconciled to Contacted (sent Nov 30), Dec 3 Mac follow-ups logged, Kinde reply logged, fu1 for Sendbird + AgentOps queued for Tue Dec 8, held first-touch batch of 8 in growth/sponsors/held-batch-2026-12-07/. Owner dashboard Sales pipeline section should match these counts. LEADS is a full replacement for the canvas lead table (same column order). Founding sponsors booked: 0/10.",
+  "why": "Weekly pipeline sync 2026-12-21: reconciled 51 rows the Mac had emailed Dec 7-21 from Target to Contacted, added 6 new verified owner Targets, queued follow-ups and first touches for Dec 22-28 (held while the Mac send guard is paused since 9:00 AM ET Dec 21). Owner dashboard Sales pipeline section should match these counts. LEADS is a full replacement for the canvas lead table (same column order). Founding sponsors booked: 1/10 (Browserless).",
   "columns": [
     "company",
     "who_they_are",
@@ -16,20 +16,21 @@
     "next_follow_up"
   ],
   "status_counts": {
-    "Contacted": 147,
+    "Contacted": 201,
     "declined-warm": 4,
     "dm-closed": 6,
     "Replied": 5,
     "call-only": 2,
     "blocked-form": 2,
     "x-only": 1,
-    "Bounced": 5,
+    "Bounced": 8,
     "opted-out": 1,
     "Contacted (unconfirmed)": 1,
-    "Target": 18,
-    "Warm - inbound": 1
+    "Target": 23,
+    "Warm - inbound": 1,
+    "Booked": 1
   },
-  "total": 193,
+  "total": 256,
   "LEADS": [
     [
       "Exa",
@@ -210,7 +211,7 @@
       "2026-10-27",
       "Cold email #1 from skillmaxx@gilventures.ai to partners@apify.com (OUTREACH.md template) | Follow-up #1 sent 11:33 AM ET 2026-11-09 via Zoho webmail (weekly scorecard 2026-45)",
       "In directory: no; best slot: Category or Newsletter; why fit: Web scraping + AI agents platform; partner program welcomes directories; integrations@ / partners@",
-      "Not yet listed \u2014 invite to /submit/ in same note",
+      "Not yet listed — invite to /submit/ in same note",
       "2026-11-16 (final)"
     ],
     [
@@ -222,8 +223,8 @@
       "Contacted",
       "2026-10-28",
       "Cold email #1 from skillmaxx@gilventures.ai to hello@browserbase.com (subject \"Browserbase next to Browser Use in our Automation category?\"); sent 3:31 PM ET Oct 28 | Follow-up #1 sent 11:42 AM ET 2026-11-09 via Zoho webmail (weekly scorecard 2026-45) | Follow-up #2 (final) sent 9:13 AM ET 2026-11-16 via Zoho Mail API (messageId 1794838404501138300); results in growth/outreach/sent/2026-11-16-email-results.json",
-      "In directory: no \u2014 not listed; Browser Use is (category automation); invite /submit/ for mcp-server-browserbase; best slot: Category: Automation $15/mo; why fit: Hosted browsers for agents; natural category neighbor to Browser Use",
-      "Address source: https://docs.browserbase.com/platform/identity/overview. Scheduled send Oct 28, spaced (random 20\u201342 min gaps, background sender); verify in growth/outreach/sent/2026-10-28-email-results.json. hello@browserbase.com published in Browserbase docs ('Contact hello@browserbase.com to trial Verified or discuss an upgrade'). Alternatives: partner form https://www.browserbase.com/partner (200, has 'I want to partner, let's talk!' option); sales@browserbase.com in docs billing page. They're hiring a first Partnerships Lead (posted 2026-10-19) \u2014 no one may own this inbox yet.",
+      "In directory: no — not listed; Browser Use is (category automation); invite /submit/ for mcp-server-browserbase; best slot: Category: Automation $15/mo; why fit: Hosted browsers for agents; natural category neighbor to Browser Use",
+      "Address source: https://docs.browserbase.com/platform/identity/overview. Scheduled send Oct 28, spaced (random 20–42 min gaps, background sender); verify in growth/outreach/sent/2026-10-28-email-results.json. hello@browserbase.com published in Browserbase docs ('Contact hello@browserbase.com to trial Verified or discuss an upgrade'). Alternatives: partner form https://www.browserbase.com/partner (200, has 'I want to partner, let's talk!' option); sales@browserbase.com in docs billing page. They're hiring a first Partnerships Lead (posted 2026-10-19) — no one may own this inbox yet.",
       "none (final sent 2026-11-16); check back after 500 subs or post-BFCM"
     ],
     [
@@ -248,7 +249,7 @@
       "Contacted",
       "2026-10-28",
       "Cold email #1 from skillmaxx@gilventures.ai to hello@e2b.dev (subject \"E2B isn't in our agent install tests yet (want in?)\"); sent 11:14 AM ET Oct 28 | Follow-up #1 sent 11:43 AM ET 2026-11-09 via Zoho webmail (weekly scorecard 2026-45) | Follow-up #2 (final) sent 9:47 AM ET 2026-11-16 via Zoho Mail API (messageId 1794840440330155100); results in growth/outreach/sent/2026-11-16-email-results.json",
-      "In directory: no \u2014 not listed (0 matches in data/skills.json); invite /submit/; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Agent sandboxes with MCP tooling; enterprise contact published",
+      "In directory: no — not listed (0 matches in data/skills.json); invite /submit/; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Agent sandboxes with MCP tooling; enterprise contact published",
       "Address source: https://e2b.dev/contact. Sent 11:14 AM ET Oct 28 via Zoho SMTP (results in growth/outreach/sent/2026-10-28-email-results.json). hello@ is the contact-page address; enterprise@e2b.dev is the sales fallback. Not listed: invite /submit/.",
       "none (final sent 2026-11-16); check back after 500 subs or post-BFCM"
     ],
@@ -312,9 +313,9 @@
       "https://www.pinecone.io/contact/?contact_form_inquiry_type=Marketing+and+Press",
       "Contacted",
       "2026-10-28",
-      "Contact form (inquiry type Marketing) submitted ~11:20\u201311:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
-      "In directory: yes \u2014 pinecone (plugin, database); 2026-10-28: pass on claude_code, pi; grok_build pending; best slot: Category: Databases $15/mo; why fit: Vector DB plugin in directory",
-      "Contact form with 'Marketing and Press' inquiry type preselected via URL (page 200; form is JS-rendered). Newsroom publishes press contact mike.s@pinecone.io (Sr. Director, Communications) \u2014 a named person's press address, so not used for a cold sponsor pitch. Overlap: Neon/Supabase/Qdrant pitched Databases on 10-27.",
+      "Contact form (inquiry type Marketing) submitted ~11:20–11:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
+      "In directory: yes — pinecone (plugin, database); 2026-10-28: pass on claude_code, pi; grok_build pending; best slot: Category: Databases $15/mo; why fit: Vector DB plugin in directory",
+      "Contact form with 'Marketing and Press' inquiry type preselected via URL (page 200; form is JS-rendered). Newsroom publishes press contact mike.s@pinecone.io (Sr. Director, Communications) — a named person's press address, so not used for a cold sponsor pitch. Overlap: Neon/Supabase/Qdrant pitched Databases on 10-27.",
       "2026-11-04, then 2026-11-11 (final)"
     ],
     [
@@ -351,9 +352,9 @@
       "https://planetscale.com/contact",
       "Contacted",
       "2026-10-28",
-      "Contact/sales form submitted ~11:20\u201311:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
-      "In directory: yes \u2014 planetscale (plugin, database); 2026-10-28: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Listed in directory; MySQL/Postgres for builders",
-      "Sales form requires fields like 'Vitess/Neki/Postgres' and 'Database size' \u2014 pick 'Not sure' / 'N/A'. partners@planetscale.com appears only on comatch.org (third party) \u2014 NOT used. support@ excluded.",
+      "Contact/sales form submitted ~11:20–11:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
+      "In directory: yes — planetscale (plugin, database); 2026-10-28: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Listed in directory; MySQL/Postgres for builders",
+      "Sales form requires fields like 'Vitess/Neki/Postgres' and 'Database size' — pick 'Not sure' / 'N/A'. partners@planetscale.com appears only on comatch.org (third party) — NOT used. support@ excluded.",
       "2026-11-04, then 2026-11-11 (final)"
     ],
     [
@@ -365,8 +366,8 @@
       "dm-closed",
       "",
       "",
-      "In directory: yes \u2014 cloudflare (plugin, deployment) from github.com/cloudflare/skills; 2026-10-28: pass on claude_code, codex, grok_build, pi; best slot: Category: Deployment $15/mo; why fit: Official skills plugin in directory; Workers + AI",
-      "Deferred to Thu Oct 29: press inbox is a poor fit for a sponsor pitch; find a better route then (email drafted in 2026-10-28-batch.json). UNCERTAIN FIT + CAP: press@cloudflare.com is the press page contact (Head of Global Communications, +1 650-741-3104). Enterprise contact form (cloudflare.com/plans/enterprise/contact/) is behind a bot wall (403 to curl) so I couldn't verify it; /partners/ is reseller/tech-partner programs. This is the 11th email \u2014 roll it to Thu Oct 29 to stay within today's ~10/day ramp. Oct 29 route search: no sponsorship/partnership email on cloudflare.com or developers.cloudflare.com. Sponsorship programs are inbound only (developers.cloudflare.com/sponsorships = OSS projects Cloudflare sponsors; /community = Ambassadors/Community Engineers, 2026-27 cohort closed Sep 6). /partners/ is reseller/tech-alliance applications. Enterprise contact form (cloudflare.com/plans/enterprise/contact/) still 403s to curl (bot wall); a browser agent could try it but it is a sales-lead form. Not emailed. Options for Brandon: (a) press@ anyway, (b) X @CloudflareDev after engaging, (c) park. Oct 29 nightly: cloudflare passes on 4 agents (one of 11 add-ons that did). | Oct 30: Brandon picked X (no press@ email). Route is x-only: on Brandon's list, X DM after he engages a post. Handles re-verified Oct 30 via X API (@CloudflareDev 86k followers, @Cloudflare 325k, both verified business). DM draft in BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: reply on a recent dev post / try @Cloudflare",
+      "In directory: yes — cloudflare (plugin, deployment) from github.com/cloudflare/skills; 2026-10-28: pass on claude_code, codex, grok_build, pi; best slot: Category: Deployment $15/mo; why fit: Official skills plugin in directory; Workers + AI",
+      "Deferred to Thu Oct 29: press inbox is a poor fit for a sponsor pitch; find a better route then (email drafted in 2026-10-28-batch.json). UNCERTAIN FIT + CAP: press@cloudflare.com is the press page contact (Head of Global Communications, +1 650-741-3104). Enterprise contact form (cloudflare.com/plans/enterprise/contact/) is behind a bot wall (403 to curl) so I couldn't verify it; /partners/ is reseller/tech-partner programs. This is the 11th email — roll it to Thu Oct 29 to stay within today's ~10/day ramp. Oct 29 route search: no sponsorship/partnership email on cloudflare.com or developers.cloudflare.com. Sponsorship programs are inbound only (developers.cloudflare.com/sponsorships = OSS projects Cloudflare sponsors; /community = Ambassadors/Community Engineers, 2026-27 cohort closed Sep 6). /partners/ is reseller/tech-alliance applications. Enterprise contact form (cloudflare.com/plans/enterprise/contact/) still 403s to curl (bot wall); a browser agent could try it but it is a sales-lead form. Not emailed. Options for Brandon: (a) press@ anyway, (b) X @CloudflareDev after engaging, (c) park. Oct 29 nightly: cloudflare passes on 4 agents (one of 11 add-ons that did). | Oct 30: Brandon picked X (no press@ email). Route is x-only: on Brandon's list, X DM after he engages a post. Handles re-verified Oct 30 via X API (@CloudflareDev 86k followers, @Cloudflare 325k, both verified business). DM draft in BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: reply on a recent dev post / try @Cloudflare",
       "On Brandon's list: X DM after he engages a post (see BRANDON-OUTREACH.md)"
     ],
     [
@@ -378,8 +379,8 @@
       "Contacted",
       "2026-11-02",
       "Sales form submitted ~10:36 AM ET Nov 2 (state FL) with Newsletter pitch; confirmation shown",
-      "In directory: yes \u2014 vercel (plugin, deployment) from github.com/vercel/vercel-plugin; 2026-10-28: pass on claude_code, codex, grok_build, pi; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: vercel-plugin in directory; AI SDK audience overlap",
-      "BLOCKED Oct 28: Vercel sales form requires a US state; not submitted, waiting on Brandon. Sales form (page 200, has <form>). Alternative: https://vercel.com/contact/partnerships (partner-program application). sponsorships@vercel.com was suggested by search but not on the live KB page \u2014 NOT used. Enterprise; tiny ask, low odds. Newsletter (not Deployment) because Cloudflare gets the Deployment offer.; Form submission scheduled 2026-11-02 10:30 AM ET via routine (FL as US state)",
+      "In directory: yes — vercel (plugin, deployment) from github.com/vercel/vercel-plugin; 2026-10-28: pass on claude_code, codex, grok_build, pi; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: vercel-plugin in directory; AI SDK audience overlap",
+      "BLOCKED Oct 28: Vercel sales form requires a US state; not submitted, waiting on Brandon. Sales form (page 200, has <form>). Alternative: https://vercel.com/contact/partnerships (partner-program application). sponsorships@vercel.com was suggested by search but not on the live KB page — NOT used. Enterprise; tiny ask, low odds. Newsletter (not Deployment) because Cloudflare gets the Deployment offer.; Form submission scheduled 2026-11-02 10:30 AM ET via routine (FL as US state)",
       "2026-11-09, then 2026-11-16 (final)"
     ],
     [
@@ -390,9 +391,9 @@
       "https://www.figma.com/contact/",
       "Contacted",
       "2026-10-28",
-      "Contact Us form (topic \"talk to sales\", plan Not sure) submitted ~11:20\u201311:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
-      "In directory: yes \u2014 figma (plugin, design) from github.com/figma/mcp-server-guide; 2026-10-28: pass on claude_code, codex, grok_build, pi; design has 8 items; best slot: Category: Design $15/mo; why fit: Official MCP server guide; design-agent users",
-      "Contact Us = sales form (page 200). servicepartners@figma.com is for agency service partners; press@figma.com is scoped to 'Member of the press?' \u2014 neither used.",
+      "Contact Us form (topic \"talk to sales\", plan Not sure) submitted ~11:20–11:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
+      "In directory: yes — figma (plugin, design) from github.com/figma/mcp-server-guide; 2026-10-28: pass on claude_code, codex, grok_build, pi; design has 8 items; best slot: Category: Design $15/mo; why fit: Official MCP server guide; design-agent users",
+      "Contact Us = sales form (page 200). servicepartners@figma.com is for agency service partners; press@figma.com is scoped to 'Member of the press?' — neither used.",
       "2026-11-04, then 2026-11-11 (final)"
     ],
     [
@@ -443,8 +444,8 @@
       "Contacted",
       "2026-10-29",
       "Cold email #1 from skillmaxx@gilventures.ai to hello@linear.app (subject \"your Linear plugin passed in 3 agents last night\"); sent 2:09 AM ET Oct 29 (off-hours: sender time-guard bug; sender stopped right after) | Follow-up #1 sent 11:45 AM ET 2026-11-09 via Zoho webmail (weekly scorecard 2026-45)",
-      "In directory: yes \u2014 linear (plugin, productivity); 2026-10-28 run: pass on claude_code, codex, grok_build; best slot: Category: Productivity $15/mo; why fit: Linear plugin in directory; product-eng audience",
-      "Address source: https://linear.app/contact. Scheduled send Oct 28, spaced (random 20\u201342 min gaps, background sender); verify in growth/outreach/sent/2026-10-28-email-results.json. Contact page lists hello@linear.app under 'Other inquiries \u2026 press inquiries, partnerships, or other questions' \u2014 best-fit address of the batch.",
+      "In directory: yes — linear (plugin, productivity); 2026-10-28 run: pass on claude_code, codex, grok_build; best slot: Category: Productivity $15/mo; why fit: Linear plugin in directory; product-eng audience",
+      "Address source: https://linear.app/contact. Scheduled send Oct 28, spaced (random 20–42 min gaps, background sender); verify in growth/outreach/sent/2026-10-28-email-results.json. Contact page lists hello@linear.app under 'Other inquiries … press inquiries, partnerships, or other questions' — best-fit address of the batch.",
       "2026-11-16 (final)"
     ],
     [
@@ -455,9 +456,9 @@
       "https://www.notion.com/contact-sales",
       "Contacted",
       "2026-10-28",
-      "Contact-sales form submitted ~11:20\u201311:50 AM ET Oct 28 with OUTREACH.md pitch (marketing opt-in unticked); confirmation shown",
-      "In directory: yes \u2014 notion (official plugin, productivity) + community notion-mcp-server (npm, not Notion's); 2026-10-28: notion pass on claude_code, codex, grok_build, pi; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Official Claude Code Notion plugin in directory",
-      "Contact-sales form (page 200). Tech-partner Typeform https://form.typeform.com/to/DWbNQjjE is for integration partners \u2014 not used. Newsletter (not Productivity) since Linear gets that offer.",
+      "Contact-sales form submitted ~11:20–11:50 AM ET Oct 28 with OUTREACH.md pitch (marketing opt-in unticked); confirmation shown",
+      "In directory: yes — notion (official plugin, productivity) + community notion-mcp-server (npm, not Notion's); 2026-10-28: notion pass on claude_code, codex, grok_build, pi; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Official Claude Code Notion plugin in directory",
+      "Contact-sales form (page 200). Tech-partner Typeform https://form.typeform.com/to/DWbNQjjE is for integration partners — not used. Newsletter (not Productivity) since Linear gets that offer.",
       "2026-11-04, then 2026-11-11 (final)"
     ],
     [
@@ -469,8 +470,8 @@
       "dm-closed",
       "",
       "",
-      "In directory: yes \u2014 huggingface-skills (plugin, development); 2026-10-28: pass on claude_code, grok_build, pi; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: huggingface-skills in directory",
-      "Deferred to Thu Oct 29: press inbox is a poor fit for a sponsor pitch; find a better route then (email drafted in 2026-10-28-batch.json). UNCERTAIN FIT: press@huggingface.co is the site-footer 'Press' mailto (huggingface.co/support, /contact/sales). Only other route is the Enterprise sales form (https://huggingface.co/contact/sales) which forces an Enterprise plan choice \u2014 poor fit. website@huggingface.co only appears in a forum reply, not an official page \u2014 not used. Soft, community-first ask. Oct 29 route search: no better verified route on huggingface.co. press@ is still the only general address (org page huggingface.co/huggingface, /support, /brand, /pricing footers). /contact/sales is an Enterprise form that requires an Enterprise plan + seat count (min 10-50), so using it would misstate who we are. hardware@ / security@ are program-specific (Optimum hardware, Hub scanner partners); team@ appears only in a LinkedIn post. Not emailed. Options for Brandon: (a) send the drafted pitch to press@ anyway, (b) X @huggingface / LinkedIn after engaging, (c) park until we have an audience. | Oct 30: Brandon picked X (no press@ email). Route is x-only: on Brandon's list, X DM after he engages a post. Handle re-verified Oct 30 via X API (@huggingface, 833k followers, verified, links huggingface.co). DM draft in BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to Yuvraj Sharma, verified 2026-11-01 (Quentin Le Gland left HF May 2026) (LINKEDIN-NOTES-2026-11-01.md)",
+      "In directory: yes — huggingface-skills (plugin, development); 2026-10-28: pass on claude_code, grok_build, pi; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: huggingface-skills in directory",
+      "Deferred to Thu Oct 29: press inbox is a poor fit for a sponsor pitch; find a better route then (email drafted in 2026-10-28-batch.json). UNCERTAIN FIT: press@huggingface.co is the site-footer 'Press' mailto (huggingface.co/support, /contact/sales). Only other route is the Enterprise sales form (https://huggingface.co/contact/sales) which forces an Enterprise plan choice — poor fit. website@huggingface.co only appears in a forum reply, not an official page — not used. Soft, community-first ask. Oct 29 route search: no better verified route on huggingface.co. press@ is still the only general address (org page huggingface.co/huggingface, /support, /brand, /pricing footers). /contact/sales is an Enterprise form that requires an Enterprise plan + seat count (min 10-50), so using it would misstate who we are. hardware@ / security@ are program-specific (Optimum hardware, Hub scanner partners); team@ appears only in a LinkedIn post. Not emailed. Options for Brandon: (a) send the drafted pitch to press@ anyway, (b) X @huggingface / LinkedIn after engaging, (c) park until we have an audience. | Oct 30: Brandon picked X (no press@ email). Route is x-only: on Brandon's list, X DM after he engages a post. Handle re-verified Oct 30 via X API (@huggingface, 833k followers, verified, links huggingface.co). DM draft in BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to Yuvraj Sharma, verified 2026-11-01 (Quentin Le Gland left HF May 2026) (LINKEDIN-NOTES-2026-11-01.md)",
       "On Brandon's list: X DM after he engages a post (see BRANDON-OUTREACH.md)"
     ],
     [
@@ -481,9 +482,9 @@
       "https://www.together.ai/contact-sales",
       "Contacted",
       "2026-10-28",
-      "Contact Sales form submitted ~11:20\u201311:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
-      "In directory: yes \u2014 togetherai-skills (plugin, development); 2026-10-28: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: togetherai-skills in directory",
-      "Only route is the Contact Sales HubSpot form (/contact redirects there). No public partnerships email (only privacy@ in third-party data \u2014 not used).",
+      "Contact Sales form submitted ~11:20–11:50 AM ET Oct 28 with OUTREACH.md pitch; confirmation shown",
+      "In directory: yes — togetherai-skills (plugin, development); 2026-10-28: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: togetherai-skills in directory",
+      "Only route is the Contact Sales HubSpot form (/contact redirects there). No public partnerships email (only privacy@ in third-party data — not used).",
       "2026-11-04, then 2026-11-11 (final)"
     ],
     [
@@ -494,9 +495,9 @@
       "https://www.qodo.ai/contact/",
       "Contacted",
       "2026-10-28",
-      "Contact form (HubSpot) submitted ~11:20\u201311:50 AM ET Oct 28 with OUTREACH.md pitch, Subject=Partnerships; confirmation shown",
-      "In directory: yes \u2014 qodo + qodo-standards (plugins, development); 2026-10-28: qodo pass on claude_code, codex, grok_build, pi; best slot: Category: Development $15/mo; why fit: qodo-skills in directory; code-quality agent tools",
-      "HubSpot form, page 200. partnerships@qodo.ai is published on Qodo's Atlassian Marketplace vendor listing (marketplace.atlassian.com/vendors/1225599), not on qodo.ai \u2014 left as form per the own-site rule; Brandon may OK switching to that email.",
+      "Contact form (HubSpot) submitted ~11:20–11:50 AM ET Oct 28 with OUTREACH.md pitch, Subject=Partnerships; confirmation shown",
+      "In directory: yes — qodo + qodo-standards (plugins, development); 2026-10-28: qodo pass on claude_code, codex, grok_build, pi; best slot: Category: Development $15/mo; why fit: qodo-skills in directory; code-quality agent tools",
+      "HubSpot form, page 200. partnerships@qodo.ai is published on Qodo's Atlassian Marketplace vendor listing (marketplace.atlassian.com/vendors/1225599), not on qodo.ai — left as form per the own-site rule; Brandon may OK switching to that email.",
       "2026-11-04, then 2026-11-11 (final)"
     ],
     [
@@ -522,7 +523,7 @@
       "2026-11-16",
       "LinkedIn after-accept from Brandon to Liran Tal (Head of Developer Relations & Community), Nov 16: asked if Snyk has an agent plugin or MCP server to test, happy to add it free. Liran replied Nov 17 on LinkedIn Sales Navigator pointing at https://github.com/snyk/studio-mcp (quote: We have an MCP server we provide to users yeah). Brandon forwarded the screenshot Dec 2 4:32 PM ET.",
       "In directory: yes: snyk (mcp-server, security), listed Dec 2 2026 after Liran's Nov 17 reply; first nightly install-test 2026-12-03 ~2 AM ET; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: DevSecOps; public partners program; security category neighbor. Warm contact and a possible future sponsor; no sponsor pitch sent yet.",
-      "BLOCKED Oct 28: Snyk contact form requires a phone number and we don't give one; not submitted. Needs another route (no public partnerships email found). Marketo contact form (page 200). tapp@snyk.io (tech-alliance program) appears only in a Snyk PDF on Cloudinary \u2014 not used. partners.snyk.io is a partner-portal application. Enterprise; low odds.; DM open: NO (2026-11-01: X DMs need verified/X Number). LinkedIn note to Liran Tal drafted in LINKEDIN-NOTES-2026-11-01.md. | Dec 2: Liran (1st-degree connection) replied Nov 17 with snyk/studio-mcp; listing added in this PR. Warm contact, possible future sponsor; no pitch yet. Draft LinkedIn reply for Brandon to paste (do not send from here).",
+      "BLOCKED Oct 28: Snyk contact form requires a phone number and we don't give one; not submitted. Needs another route (no public partnerships email found). Marketo contact form (page 200). tapp@snyk.io (tech-alliance program) appears only in a Snyk PDF on Cloudinary — not used. partners.snyk.io is a partner-portal application. Enterprise; low odds.; DM open: NO (2026-11-01: X DMs need verified/X Number). LinkedIn note to Liran Tal drafted in LINKEDIN-NOTES-2026-11-01.md. | Dec 2: Liran (1st-degree connection) replied Nov 17 with snyk/studio-mcp; listing added in this PR. Warm contact, possible future sponsor; no pitch yet. Draft LinkedIn reply for Brandon to paste (do not send from here).",
       "2026-12-03 after first nightly, send Liran the result if he wants it"
     ],
     [
@@ -535,7 +536,7 @@
       "2026-10-29",
       "Cold email #1 from skillmaxx@gilventures.ai to info@42crunch.com (subject \"your API security plugin passes our nightly install tests\"); sent 2:35 PM ET Oct 29 | Follow-up #1 (day-7 nudge, fu1.txt with week-45 scorecard link) sent 1:12 PM ET Nov 10 via Zoho webmail",
       "In directory: yes: 42crunch-api-security-testing (plugin, security); 2026-10-29: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: API security testing plugin passes nightly",
-      "Address source: https://info.42crunch.com/owasp-api-security-top-10-cs-youtube. info@42crunch.com is in the 'Contact Us' footer on 42Crunch's own info.42crunch.com pages (with phone 415-250-3038) and in developers.42crunch.com/tos. Main contact page https://42crunch.com/contact-us.html lists only jobs@/dpo@ plus a sales form \u2014 fallback route if you'd rather use the form. Oct 29: numbers re-checked against the Oct 29 nightly (unchanged); results go to growth/outreach/sent/2026-10-29-email-results.json.",
+      "Address source: https://info.42crunch.com/owasp-api-security-top-10-cs-youtube. info@42crunch.com is in the 'Contact Us' footer on 42Crunch's own info.42crunch.com pages (with phone 415-250-3038) and in developers.42crunch.com/tos. Main contact page https://42crunch.com/contact-us.html lists only jobs@/dpo@ plus a sales form — fallback route if you'd rather use the form. Oct 29: numbers re-checked against the Oct 29 nightly (unchanged); results go to growth/outreach/sent/2026-10-29-email-results.json.",
       "2026-11-17 (final)"
     ],
     [
@@ -547,7 +548,7 @@
       "call-only",
       "",
       "",
-      "In directory: yes \u2014 activecampaign (plugin, productivity); 2026-10-28: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Official plugin in Claude marketplace; CRM/automation",
+      "In directory: yes — activecampaign (plugin, productivity); 2026-10-28: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4); why fit: Official plugin in Claude marketplace; CRM/automation",
       "Call-only per routing rule (Oct 28): no general contact form; demo/pricing forms require a mobile number; only press@activecampaign.com (media, not used) and phones shown on /contact. Sales +1 (800) 357-0402; +1 (866) 876-9691 is the customer support line (not for this). Brandon: call Sales if you want to pitch.",
       "Brandon to call (no date set)"
     ],
@@ -756,7 +757,7 @@
       "2026-10-30",
       "Cold email #1 from skillmaxx@gilventures.ai to info@postman.com (subject \"your Postman plugin passed in 3 agents last night\"); sent 2:53 PM ET Oct 30 | Follow-up #1 (day-7 nudge, fu1.txt with week-45 scorecard link) sent 1:26 PM ET Nov 10 via Zoho webmail",
       "In directory: yes: postman (plugin, development) from github.com/postmanlabs/postman-plugin; 2026-10-30: pass on claude_code, grok_build, pi (one of 65/423 add-ons passing in 3+ agents); best slot: Featured $29 for 1 month / $25/mo (month-to-month)",
-      "Address source: https://www.postman.com/company/contact-us/. Contact page: 'General and media questions \u2014 Email info@postman.com' (also the San Francisco HQ address block). UNCERTAIN FIT: info@ is the general + media inbox (sales goes to the /contact-sales form, which asks 'Are you a Postman user?'). Big company; tiny ask, low odds. Message in growth/outreach/queue-2026-10-30/batch.json. | Oct 30: sent by /workspace/tmp/send_1030.py (results growth/outreach/sent/2026-10-30-email-results.json, message_id <179338640144.1899396.7037785474100679119@gilventures.ai>).",
+      "Address source: https://www.postman.com/company/contact-us/. Contact page: 'General and media questions — Email info@postman.com' (also the San Francisco HQ address block). UNCERTAIN FIT: info@ is the general + media inbox (sales goes to the /contact-sales form, which asks 'Are you a Postman user?'). Big company; tiny ask, low odds. Message in growth/outreach/queue-2026-10-30/batch.json. | Oct 30: sent by /workspace/tmp/send_1030.py (results growth/outreach/sent/2026-10-30-email-results.json, message_id <179338640144.1899396.7037785474100679119@gilventures.ai>).",
       "2026-11-17 (final)"
     ],
     [
@@ -782,7 +783,7 @@
       "2026-10-30",
       "Cold email #1 from skillmaxx@gilventures.ai to info@stackhawk.com (subject \"both StackHawk plugins passed our nightly install tests\"); sent 3:45 PM ET Oct 30 | Follow-up #1 (day-7 nudge, fu1.txt with week-45 scorecard link) sent 1:27 PM ET Nov 10 via Zoho webmail",
       "In directory: yes: stackhawk-hawkscan + stackhawk-api (plugins, security); 2026-10-30: both pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4)",
-      "Address source: https://www.stackhawk.com/contact-us/. Contact page card: 'General Inquiries \u2014 Something else\u2026 We'd love to chat!' mailto:info@stackhawk.com (support@ is the separate support card, not used). Newsletter, not Category: Security (Semgrep 10-27 and Aikido 10-29 already offered Security). Message in growth/outreach/queue-2026-10-30/batch.json. | Oct 30: sent by /workspace/tmp/send_1030.py (results growth/outreach/sent/2026-10-30-email-results.json, message_id <179338953622.1899396.1629137654760836977@gilventures.ai>).",
+      "Address source: https://www.stackhawk.com/contact-us/. Contact page card: 'General Inquiries — Something else… We'd love to chat!' mailto:info@stackhawk.com (support@ is the separate support card, not used). Newsletter, not Category: Security (Semgrep 10-27 and Aikido 10-29 already offered Security). Message in growth/outreach/queue-2026-10-30/batch.json. | Oct 30: sent by /workspace/tmp/send_1030.py (results growth/outreach/sent/2026-10-30-email-results.json, message_id <179338953622.1899396.1629137654760836977@gilventures.ai>).",
       "2026-11-17 (final)"
     ],
     [
@@ -873,7 +874,7 @@
       "",
       "Not submitted: form blocked Oct 30",
       "In directory: yes: aiven (plugin, database); 2026-10-30: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4)",
-      "Fields checked by headless render Oct 30 (no required phone). Pardot form; 'Business Inquiry'; leave phone blank, if required skip + log blocked. Newsletter not Databases (Neon/Supabase/Qdrant/Pinecone). | BLOCKED Oct 30: contact form requires Work (Direct) Phone; we never give one. On BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to R\u00edona Hegarty VP Marketing, UNVERIFIED (Ian Massingham left Aiven Oct 2024) (LINKEDIN-NOTES-2026-11-01.md)",
+      "Fields checked by headless render Oct 30 (no required phone). Pardot form; 'Business Inquiry'; leave phone blank, if required skip + log blocked. Newsletter not Databases (Neon/Supabase/Qdrant/Pinecone). | BLOCKED Oct 30: contact form requires Work (Direct) Phone; we never give one. On BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to Ríona Hegarty VP Marketing, UNVERIFIED (Ian Massingham left Aiven Oct 2024) (LINKEDIN-NOTES-2026-11-01.md)",
       "Brandon to reach out (see BRANDON-OUTREACH.md)"
     ],
     [
@@ -1094,7 +1095,7 @@
       "",
       "",
       "In directory: yes: zyte-web-data (plugin, automation); 2026-10-30: pass on claude_code, grok_build; best slot: Newsletter $19/issue (or $59/mo for 4)",
-      "BLOCKED Oct 30: form forces a buyer-intent answer ('I need a data extraction partner\u2026'); only jobs@/legal@ emails. X @ZyteData, LinkedIn zytedata. On BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to John Rooney (LINKEDIN-NOTES-2026-11-01.md)",
+      "BLOCKED Oct 30: form forces a buyer-intent answer ('I need a data extraction partner…'); only jobs@/legal@ emails. X @ZyteData, LinkedIn zytedata. On BRANDON-OUTREACH.md.; DM open: NO (2026-11-01: X DMs need verified/X Number); next: LinkedIn note to John Rooney (LINKEDIN-NOTES-2026-11-01.md)",
       "Brandon to reach out (see BRANDON-OUTREACH.md)"
     ],
     [
@@ -1198,8 +1199,8 @@
       "2026-11-13",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@arize.com (subject \"a $19 test in front of people picking agent tools\"); sent 11:03 AM ET Nov 13 via Zoho Mail API (growth/scripts/zoho_mail.py), Zoho messageId 1794585802761138400. Body: growth/outreach/queue-2026-11-13/",
       "In directory: no; best slot: Newsletter $19 or Featured $29; why fit: agent eval/observability buyers = our readers; partner program open",
-      "Source: https://arize.com/partners/ ('Contact partnerships' mailto). Added 2026-11-02 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
-      "held by send guard (product_code_subject)"
+      "Source: https://arize.com/partners/ ('Contact partnerships' mailto). Added 2026-11-02 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest). | 2026-12-07: re-queued fu1 for Tue Dec 8 as a new thread with a price-free subject (task SC-5). The Dec 3 in-thread Re: was skipped by product_code_subject because the original subject contained $19. Still the single approved follow-up. Body is the standard fu1 letter (latest weekly scorecard). | 2026-12-07 founder refill: published founder email jason@arize.com (Jason Lopatecki) queued for Tue Dec 8 as outreach_first (fresh first note; prior_role_inbox partnerships@arize.com). Source: Jason Lopatecki (co-founder/CEO, Arize AI): public GitHub commit author email in https://github.com/Arize-ai/arize-skills (Mar 2026, login jlopatec). MX arize.com = Google. Fresh first note to the CEO; the only earlier send to arize.com went to the role inbox partnerships@ (Nov 13). | 2026-12-21 weekly: reconciled from Mac send log; first touch to jason@arize.com sent 2026-12-08. Emailed address jason@arize.com differs from contact_detail partnerships@arize.com.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Braintrust",
@@ -1315,7 +1316,7 @@
       "2026-11-19",
       "Cold email #1 from skillmaxx@gilventures.ai to hello@sourcery.ai; sent 11:32 AM ET Nov 19 via Zoho Mail API (reconciled from Zoho Sent 2026-11-20)",
       "In directory: no; best slot: Category: Development $15/mo or Newsletter $19; why fit: AI code review for agent-written PRs; no Code review category exists, Development is the honest fit",
-      "Source: https://www.sourcery.ai/ (FAQ: 'Have another question? Email hello@sourcery.ai'). Added 2026-11-02 weekly pipeline run. | Nov 13: NOT sent. The drafted pitch offered a \"Code review\" category slot, but the directory has no Code review category (14 categories: Database, Monitoring, Development, \u2026). | Nov 16: Rewritten and queued for the Tue Nov 17 11 AM ET daily outreach run (growth/outreach/queue-2026-11-17/). Pitch uses the real Development category slot ($15/mo) or Newsletter ($19/issue). Not in the directory; no invented test results. Zoho Inbox/Spam/Sent find for sourcery.ai: no prior thread or reply (checked 2026-11-16). | Status reconciled 2026-11-20 from Zoho Sent.",
+      "Source: https://www.sourcery.ai/ (FAQ: 'Have another question? Email hello@sourcery.ai'). Added 2026-11-02 weekly pipeline run. | Nov 13: NOT sent. The drafted pitch offered a \"Code review\" category slot, but the directory has no Code review category (14 categories: Database, Monitoring, Development, …). | Nov 16: Rewritten and queued for the Tue Nov 17 11 AM ET daily outreach run (growth/outreach/queue-2026-11-17/). Pitch uses the real Development category slot ($15/mo) or Newsletter ($19/issue). Not in the directory; no invented test results. Zoho Inbox/Spam/Sent find for sourcery.ai: no prior thread or reply (checked 2026-11-16). | Status reconciled 2026-11-20 from Zoho Sent.",
       "2026-11-26 then 2026-12-03 (final)"
     ],
     [
@@ -1380,7 +1381,7 @@
       "2026-11-19",
       "Cold email #1 from skillmaxx@gilventures.ai to sales@kinde.com (subject \"auth setup is where our agent installs stall\"); sent 12:06 PM ET Nov 19 via Zoho Mail API (growth/scripts/zoho_mail.py). Body: growth/outreach/queue-2026-11-19/kinde.txt. Andre Selton (Partnerships, andre@kinde.com) replied 6:44 PM ET Nov 19 asking for CPM/CPC numbers and where traffic comes from.",
       "In directory: no; best slot: Newsletter $19; why fit: dev-auth buyers, frequent dev-newsletter sponsor",
-      "Source: https://www.kinde.com/enterprise/ ('Prefer to email us? You can reach us at sales@kinde.com'). Added 2026-11-02 weekly pipeline run. | Nov 19: pitch sent 12:06 PM ET to sales@kinde.com. Andre Selton (Partnerships, andre@kinde.com) replied 6:44 PM ET asking for CPM/CPC and traffic geography (Replied Nov 19 asking for CPM/CPC/geo). Honest reply drafted; not sent pending Brandon. | Dec 1: no reply since Nov 20. First follow-up sent 9:57 AM ET in-thread from skillmaxx@gilventures.ai (messageId 1796137025817155000), invites 15-min call, founding price only, opt-out + postal footer. | Dec 5: pricing reply queued for Mac send Mon Dec 7 9 AM\u20135 PM ET (growth/outreach/queue-2026-12-07, replies.json, purpose outreach_final, to andre@kinde.com). Dec 8 generic final deferred; this is the next touch. | 2026-12-07 weekly: in-thread pricing reply (queue-2026-12-07/replies.json, outreach_final) sent 9:00 AM ET Dec 7 from the Mac sender, Zoho messageId 1796652012150155300. Awaiting Andre's answer.",
+      "Source: https://www.kinde.com/enterprise/ ('Prefer to email us? You can reach us at sales@kinde.com'). Added 2026-11-02 weekly pipeline run. | Nov 19: pitch sent 12:06 PM ET to sales@kinde.com. Andre Selton (Partnerships, andre@kinde.com) replied 6:44 PM ET asking for CPM/CPC and traffic geography (Replied Nov 19 asking for CPM/CPC/geo). Honest reply drafted; not sent pending Brandon. | Dec 1: no reply since Nov 20. First follow-up sent 9:57 AM ET in-thread from skillmaxx@gilventures.ai (messageId 1796137025817155000), invites 15-min call, founding price only, opt-out + postal footer. | Dec 5: pricing reply queued for Mac send Mon Dec 7 9 AM–5 PM ET (growth/outreach/queue-2026-12-07, replies.json, purpose outreach_final, to andre@kinde.com). Dec 8 generic final deferred; this is the next touch. | 2026-12-07 weekly: in-thread pricing reply (queue-2026-12-07/replies.json, outreach_final) sent 9:00 AM ET Dec 7 from the Mac sender, Zoho messageId 1796652012150155300. Awaiting Andre's answer.",
       "Pricing reply queued for Dec 7, 2026"
     ],
     [
@@ -1483,7 +1484,7 @@
       "declined-warm",
       "2026-11-19",
       "Cold email #1 from skillmaxx@gilventures.ai to hello@betterstack.com (subject \"founding sponsor of our monitoring page?\"); sent 11:18 AM ET Nov 19 via Zoho Mail API (growth/scripts/zoho_mail.py). Body: growth/outreach/queue-2026-11-19/better-stack.txt. Klara replied 11:24 AM ET Nov 19 passing on the Monitoring category and newsletter slots for now. | Warm thank-you reply sent ~3:56 PM ET Nov 20 from skillmaxx@gilventures.ai to hello@betterstack.com (Klara's Nov 19 decline).",
-      "In directory: no; best slot: Category: Monitoring $15/mo or Newsletter $19; why fit: Monitoring page already lists 23 add-ons (Datadog, Sentry, Axiom, \u2026); uptime, logs and incidents belong there (Observability is not a separate category)",
+      "In directory: no; best slot: Category: Monitoring $15/mo or Newsletter $19; why fit: Monitoring page already lists 23 add-ons (Datadog, Sentry, Axiom, …); uptime, logs and incidents belong there (Observability is not a separate category)",
       "Source: https://betterstack.com/ (footer hello@betterstack.com next to sales phone). Added 2026-11-02 weekly pipeline run. | Nov 13: NOT sent. The drafted pitch offered an \"Observability\" category slot, but the directory has no Observability category (Observability is merged into Monitoring; 14 categories). | Nov 16: Rewritten and queued for the Tue Nov 17 11 AM ET daily outreach run (growth/outreach/queue-2026-11-17/). Pitch uses the real Monitoring category slot ($15/mo) or Newsletter ($19/issue). Not in the directory; no invented test results. Zoho Inbox/Spam/Sent find for betterstack.com: no prior thread or reply (checked 2026-11-16). | Nov 19: pitch sent 11:18 AM ET. Klara (hello@betterstack.com) replied 11:24 AM ET passing on the Monitoring category and newsletter slots for now (Declined, pass for now). | Nov 20: warm thank-you reply sent ~3:56 PM ET from skillmaxx@gilventures.ai to hello@betterstack.com. Status stays declined-warm; no day-7/14 follow-ups. Next touch ~90 days.",
       "2027-02-18 (~90 days)"
     ],
@@ -1612,7 +1613,7 @@
       "https://www.inngest.com/contact",
       "Contacted",
       "2026-11-02",
-      "Contact form submitted ~11:12 AM ET Nov 2 with Newsletter $19 pitch + AgentKit local-vs-remote MCP question; confirmation \"SENT \u2713 Thanks \u2014 your message is on its way\" (SavvyCal demo page closed, nothing booked)",
+      "Contact form submitted ~11:12 AM ET Nov 2 with Newsletter $19 pitch + AgentKit local-vs-remote MCP question; confirmation \"SENT ✓ Thanks — your message is on its way\" (SavvyCal demo page closed, nothing booked)",
       "In directory: no; best slot: Newsletter $19; why fit: AgentKit + MCP; agent devs",
       "Form fields: first/last name, email, company, message (no phone). hello@inngest.com only appears in privacy policy, so form preferred. Source: https://www.inngest.com/contact. Added 2026-11-02 weekly pipeline run.",
       "2026-11-09, then 2026-11-16 (final)"
@@ -1731,8 +1732,8 @@
       "2026-11-23",
       "Cold email #1 from skillmaxx@gilventures.ai to business@dify.ai (subject \"a $19 test in front of people building agent workflows\"); sent 12:20 PM ET Nov 23 via Zoho Mail API",
       "In directory: no; best slot: Newsletter $19 or Featured $29; why fit: open-source LLM app/agent workflow platform",
-      "Source: https://dify.ai/partners (business@dify.ai in the partner FAQ and a mailto, verified live 2026-11-16; hello@dify.ai also listed). Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
-      "held by send guard (product_code_subject)"
+      "Source: https://dify.ai/partners (business@dify.ai in the partner FAQ and a mailto, verified live 2026-11-16; hello@dify.ai also listed). Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest). | 2026-12-07: re-queued fu1 for Tue Dec 8 as a new thread with a price-free subject (task SC-5). The Dec 3 in-thread Re: was skipped by product_code_subject because the original subject contained $19. Still the single approved follow-up. Body is the standard fu1 letter (latest weekly scorecard). | 2026-12-07 founder refill: published founder email luyu@dify.ai (Luyu Zhang) queued for Tue Dec 8 as outreach_first (fresh first note; prior_role_inbox business@dify.ai). Source: Luyu Zhang (founder/CEO, Dify): public GitHub commit author email by login goocarlos (Luyu Zhang) in https://github.com/langgenius/dify (Apr 2026). His profile email hi@luyu.us is a generic inbox, not used. MX dify.ai = Google. Fresh first note to the founder; the only earlier send to dify.ai went to the role inbox business@ (Nov 23). | 2026-12-21 weekly: reconciled from Mac send log; first touch to luyu@dify.ai sent 2026-12-08. Emailed address luyu@dify.ai differs from contact_detail business@dify.ai.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Flowise",
@@ -1822,8 +1823,8 @@
       "2026-11-23",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@zenrows.com (subject \"a $19 test in front of people wiring up scraping\"); sent 2:01 PM ET Nov 23 via Zoho Mail API",
       "In directory: no; best slot: Newsletter $19; why fit: scraping API with a public partners page; site has no Scraping category so don't offer one",
-      "Source: https://www.zenrows.com/partners (mailto:partnerships@zenrows.com, verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
-      "held by send guard (product_code_subject)"
+      "Source: https://www.zenrows.com/partners (mailto:partnerships@zenrows.com, verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest). | 2026-12-07: re-queued fu1 for Tue Dec 8 as a new thread with a price-free subject (task SC-5). The Dec 3 in-thread Re: was skipped by product_code_subject because the original subject contained $19. Still the single approved follow-up. Body is the standard fu1 letter (latest weekly scorecard). | 2026-12-07 founder refill: published founder email ander@zenrows.com (Ander Rodriguez) queued for Tue Dec 8 as outreach_first (fresh first note; prior_role_inbox partnerships@zenrows.com). Source: Ander Rodriguez (co-founder & Director of Technology, https://www.zenrows.com/about): author metadata 'Ander Rodriguez | ander@zenrows.com' on the company's own PyPI package https://pypi.org/project/zenrows/1.4.0/ (Nov 2024). MX zenrows.com = Google. Fresh first note to the co-founder; the only earlier send to zenrows.com went to the role inbox partnerships@ (Nov 23). | 2026-12-21 weekly: reconciled from Mac send log; first touch to ander@zenrows.com sent 2026-12-08. Emailed address ander@zenrows.com differs from contact_detail partnerships@zenrows.com.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Patronus AI",
@@ -1939,7 +1940,7 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: open-source authorization for apps and agents",
-      "Partnerships route is the apply form on https://www.cerbos.dev/partner-programme ('Fill in the short form by clicking the button below', verified live 2026-11-16). info@cerbos.dev on /contact is labeled Press and analysts \u2014 not used. help@cerbos.dev is support \u2014 not used. Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: form text drafted in growth/sponsors/held-batch-2026-12-07/ (HELD; form is submitted by hand, never from the box).",
+      "Partnerships route is the apply form on https://www.cerbos.dev/partner-programme ('Fill in the short form by clicking the button below', verified live 2026-11-16). info@cerbos.dev on /contact is labeled Press and analysts — not used. help@cerbos.dev is support — not used. Added 2026-11-16 weekly pipeline run. | 2026-12-07 weekly: form text drafted in growth/sponsors/held-batch-2026-12-07/ (HELD; form is submitted by hand, never from the box). | 2026-12-07 held-email release: Cerbos partner form was not queued; still hand-submit only. Ready text is in growth/sponsors/held-batch-2026-12-07/README.md section 8.",
       ""
     ],
     [
@@ -1952,8 +1953,8 @@
       "2026-11-16",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@goteleport.com; sent 12:03 PM ET Nov 16 via Zoho Mail API (reconciled from Zoho Sent 2026-11-20)",
       "In directory: no; best slot: Newsletter $19; why fit: infrastructure access with agent/MCP identity features",
-      "Source: https://goteleport.com/partners/ (mailto:partnerships@goteleport.com, 'Have questions or interested in becoming a Teleport partner?', verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | Status reconciled 2026-11-20 from Zoho Sent. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest).",
-      "held by send guard (product_code_subject)"
+      "Source: https://goteleport.com/partners/ (mailto:partnerships@goteleport.com, 'Have questions or interested in becoming a Teleport partner?', verified live 2026-11-16). Added 2026-11-16 weekly pipeline run. | Status reconciled 2026-11-20 from Zoho Sent. | 2026-12-07 weekly: Dec 3 fu1 was SKIPPED by the Mac send guard (product_code_subject: the original subject contains a $ price, so the Re: subject trips the rule). Not re-queued; needs a decision (new subject without a price, or let it rest). | 2026-12-07: re-queued fu1 for Tue Dec 8 as a new thread with a price-free subject (task SC-5). The Dec 3 in-thread Re: was skipped by product_code_subject because the original subject contained $19. Still the single approved follow-up. Body is the standard fu1 letter (latest weekly scorecard). | 2026-12-07 founder refill: no published founder email or partner form; LinkedIn DM draft for Brandon in growth/outreach/BRANDON-REACHOUT.md.",
+      "2026-12-08"
     ],
     [
       "Namespace",
@@ -2208,12 +2209,12 @@
       "https://runloop.ai",
       "email",
       "sales@runloop.ai",
-      "Target",
-      "",
+      "Contacted",
+      "2026-12-08",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://runloop.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Sandboxes for coding agents sit right next to what we install-test every night. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
-      ""
+      "Source: public address on https://runloop.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Sandboxes for coding agents sit right next to what we install-test every night. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch. | 2026-12-07 founder refill: published founder email wall@runloop.ai (Jonathan Wall) found; queued for Tue Dec 8 as outreach_first. Source: Jonathan Wall (founder & CEO, Runloop; https://runloop.ai/about): public GitHub commit author email by login wall-rl in https://github.com/runloopai/api-client-python (Sep 2026). MX runloop.ai = Google. PIPELINE.csv Target row was sales@ (held, shared inbox); never emailed. | 2026-12-21 weekly: reconciled from Mac send log; first touch to wall@runloop.ai sent 2026-12-08. Emailed address wall@runloop.ai differs from contact_detail sales@runloop.ai.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Restate",
@@ -2221,12 +2222,12 @@
       "https://restate.dev",
       "email",
       "info@restate.dev",
-      "Target",
-      "",
+      "Contacted",
+      "2026-12-14",
       "",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://restate.dev (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Durable workflows come up whenever people build long-running agents. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch.",
-      ""
+      "Source: public address on https://restate.dev (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Durable workflows come up whenever people build long-running agents. | 2026-12-07 weekly: re-checked the company's own site; still no named contact or partnerships@/collaborations@-style inbox, so it stays held (shared inbox) and is not in the held batch. | 2026-12-07 founder refill: published founder email till@restate.dev (Till Rohrmann) found; queued for Tue Dec 8 as outreach_first. Source: Till Rohrmann (co-founder, Restate; https://restate.dev/about): public GitHub commit author email by login tillrohrmann in https://github.com/restatedev/sdk-ruby (Nov 2026). MX restate.dev = Google. PIPELINE.csv Target row was info@ (held, generic); never emailed. | 2026-12-21 weekly: reconciled from Mac send log; first touch to till@restate.dev sent 2026-12-14. Emailed address till@restate.dev differs from contact_detail info@restate.dev.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Nhost",
@@ -2265,7 +2266,7 @@
       "Cold email #1 from skillmaxx@gilventures.ai to adam@agentops.ai (subject \"agent observability, in front of people picking agent tools\"); sent 9:08 AM ET Nov 30 via Zoho Mail API (send guard), Zoho messageId 1796047716558155100. Reconciled 2026-12-07 from growth/outreach/sent/2026-11-30-email-results.json (row had stayed Target).",
       "In directory: no; best slot: Newsletter $19",
       "Source: public address on https://www.agentops.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Agent observability is a topic our readers care about, and our nightly runs show how agents behave on real installs.",
-      "2026-12-08 (fu1 queued in growth/outreach/queue-2026-12-08)"
+      "2026-12-22 (final queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Morphik",
@@ -2273,12 +2274,12 @@
       "https://morphik.ai",
       "email",
       "adi@morphik.ai",
-      "Target",
-      "",
-      "",
+      "Contacted",
+      "2026-11-30",
+      "First touch 2026-11-30 11:05 ET (Mac purposes.jsonl outreach_first to adi@morphik.ai; a later Nov 30 run skipped a second attempt as already in Sent). Reconciled 2026-12-07 when releasing the held batch.",
       "In directory: no; best slot: Newsletter $19",
-      "Source: public address on https://morphik.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Retrieval for agents is a frequent theme among people reading our install results. | 2026-12-07 weekly: never sent. The Nov 30 queue sent AgentOps at 9:08 AM ET, then the send guard paused before Morphik. adi@morphik.ai re-checked live on https://morphik.ai Dec 7. Redrafted in growth/sponsors/held-batch-2026-12-07/ (HELD).",
-      ""
+      "Source: public address on https://morphik.ai (researched 2026-11-27). Queued growth/outreach/queue-2026-11-30. Retrieval for agents is a frequent theme among people reading our install results. | 2026-12-07 weekly: never sent. The Nov 30 queue sent AgentOps at 9:08 AM ET, then the send guard paused before Morphik. adi@morphik.ai re-checked live on https://morphik.ai Dec 7. Redrafted in growth/sponsors/held-batch-2026-12-07/ (HELD). | 2026-12-07: not re-queued with the held-batch release; already first-touched 2026-11-30 (never_twice).",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Hygraph",
@@ -2316,8 +2317,8 @@
       "2026-11-27",
       "Cold email #1 from skillmaxx@gilventures.ai to partnerships@sendbird.com (subject \"chat and AI agents, in front of people picking agent tools\"); sent 11:47 AM ET Nov 27 via Zoho Mail API, Zoho messageId 1795798043546138400.",
       "In directory: no; best slot: Newsletter $19",
-      "Source: https://sendbird.com/partners (address researched 2026-11-24). Your partners page invites contact, and in-app chat is a popular thing our readers have agents build.",
-      "2026-12-08 (fu1 queued in growth/outreach/queue-2026-12-08)"
+      "Source: https://sendbird.com/partners (address researched 2026-11-24). Your partners page invites contact, and in-app chat is a popular thing our readers have agents build. | 2026-12-07 founder refill: published founder email john@sendbird.com (John S. Kim) queued for Tue Dec 8 as outreach_first (fresh first note; prior_role_inbox partnerships@sendbird.com). Source: John S. Kim (co-founder & CEO, Sendbird): podcast show notes, Customer Service Academy ep. 184 (Sep 22, 2025): 'Learn more about John and Sendbird: https://sendbird.com/ + john@sendbird.com'. MX sendbird.com = Google. Fresh first note to the CEO; the only earlier send to sendbird.com went to the role inbox partnerships@ (Nov 27). | 2026-12-21 weekly: reconciled from Mac send log; first touch to john@sendbird.com sent 2026-12-08. Emailed address john@sendbird.com differs from contact_detail partnerships@sendbird.com.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "SingleStore",
@@ -2342,8 +2343,8 @@
       "2026-11-27",
       "Cold email #1 from skillmaxx@gilventures.ai to founders@stack-ai.com (subject \"a $19 test in front of people building agent workflows\"); sent 11:59 AM ET Nov 27 via Zoho Mail API, Zoho messageId 1795798800016155100.",
       "In directory: no; best slot: Newsletter $19",
-      "Source: https://stack-ai.com/contact (founders@stack-ai.com listed) (address researched 2026-11-24). No-code agent builders and coding-agent users overlap a lot in our readership.",
-      "2026-12-04"
+      "Source: https://stack-ai.com/contact (founders@stack-ai.com listed) (address researched 2026-11-24). No-code agent builders and coding-agent users overlap a lot in our readership. | 2026-12-07: queued fu1 for Tue Dec 8 as a new thread with a price-free subject (task SC-5). Never sent a follow-up: due Dec 4, after the Dec 3 queue was built, and a Re: of the $19 first-touch subject would trip product_code_subject. Still the single approved follow-up. Body is the standard fu1 letter (latest weekly scorecard). | 2026-12-07 founder refill: published founder email arosinol@stack-ai.com (Toni Rosinol) queued for Tue Dec 8 as outreach_first (fresh first note; prior_role_inbox founders@stack-ai.com). Source: Toni (Antoni) Rosinol (co-founder & CEO, Stack AI): public email on his GitHub profile https://github.com/ToniRV (bio 'Co-founder @ StackAI'). MX stack-ai.com = Google. Fresh first note to the CEO; the only earlier send to stack-ai.com went to the role inbox founders@ (Nov 27). | 2026-12-21 weekly: reconciled from Mac send log; first touch to arosinol@stack-ai.com sent 2026-12-08. Emailed address arosinol@stack-ai.com differs from contact_detail founders@stack-ai.com.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Rasa",
@@ -2442,24 +2443,24 @@
       "https://temporal.io",
       "email",
       "aipartners@temporal.io",
-      "Target",
-      "",
+      "Contacted",
+      "2026-12-08",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: durable execution for long-running agents; their AI partner page promises reach to engineers shipping AI",
-      "Source: https://temporal.io/partners/ai ('Questions? Reach us at aipartners@temporal.io'). partners@temporal.io also published on temporal.io blog posts (general partner program). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in growth/sponsors/held-batch-2026-12-07/ (HELD).",
-      ""
+      "Source: https://temporal.io/partners/ai ('Questions? Reach us at aipartners@temporal.io'). partners@temporal.io also published on temporal.io blog posts (general partner program). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in growth/sponsors/held-batch-2026-12-07/ (HELD). | RELEASED 2026-12-07: Brandon approved sending the held emails. Queued for Mac first-touch (not sent from the box) in growth/outreach/queue-2026-12-08/jobs.json or queue-2026-12-09/jobs.json. Send day 2026-12-08. | 2026-12-07 founder refill: published founder email samar@temporal.io (Samar Abbas) queued for Tue Dec 8 as outreach_first. Source: Samar Abbas (co-founder/CTO, Temporal Technologies): public email on his GitHub profile https://github.com/samarabbas (bio 'Co-founder/CTO for Temporal Technologies'). MX temporal.io = Google. Never emailed. | 2026-12-21 weekly: reconciled from Mac send log; first touch to samar@temporal.io sent 2026-12-08. Emailed address samar@temporal.io differs from contact_detail aipartners@temporal.io.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Fireworks AI",
       "Fast inference platform for open models; DevRel supports creators, courses and hackathons.",
       "https://fireworks.ai",
-      "email",
-      "devrel@fireworks.ai",
-      "Target",
-      "",
-      "",
+      "form",
+      "https://fireworks.ai/partner-submit",
+      "Contacted",
+      "2026-12-08",
+      "Partner form (https://fireworks.ai/partner-submit) submitted ~10:00 AM ET Dec 8 with FORM-QUEUE.md pitch; confirmation \"Thanks for submitting the form.\"",
       "In directory: no; best slot: Newsletter $19; why fit: model/inference provider popular with coding-agent builders; DevRel publicly invites creator/course support asks",
-      "Source: https://fireworks.ai/community (FAQ: 'Can Fireworks support my YouTube channel or course? ... Email devrel@fireworks.ai'). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      "Source: https://fireworks.ai/community (FAQ: 'Can Fireworks support my YouTube channel or course? ... Email devrel@fireworks.ai'). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD). | RELEASED 2026-12-07: Brandon approved sending the held emails. Queued for Mac first-touch (not sent from the box) in growth/outreach/queue-2026-12-08/jobs.json or queue-2026-12-09/jobs.json. Send day 2026-12-08. | 2026-12-07 founder refill: no published founder email; ready form entry in growth/outreach/FORM-QUEUE.md (not submitted). | 2026-12-08 form queue: partner form submitted once ~10:00 AM ET Dec 8 (incognito browser); fields: Brandon Gil, SkillMaxx, skillmaxx@gilventures.ai, Partnership Type = Technology; no phone/opt-in fields. Confirmation \"Thanks for submitting the form.\" The dropped role inbox devrel@fireworks.ai was not emailed.",
       ""
     ],
     [
@@ -2468,12 +2469,12 @@
       "https://neo4j.com",
       "email",
       "partners@neo4j.com",
-      "Target",
-      "",
+      "Contacted",
+      "2026-12-07",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: graph memory / GraphRAG for agents and official MCP servers",
-      "Source: https://neo4j.com/partners/neo4j-partner-program/ ('For partner related inquiries, please email partners@neo4j.com'). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
-      ""
+      "Source: https://neo4j.com/partners/neo4j-partner-program/ ('For partner related inquiries, please email partners@neo4j.com'). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD). | RELEASED 2026-12-07: Brandon approved sending the held emails. Queued for Mac first-touch (not sent from the box) in growth/outreach/queue-2026-12-07/jobs.json. Send day 2026-12-07. | 2026-12-21 weekly: reconciled from Mac send log; first touch to partners@neo4j.com sent 2026-12-07.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "AgentsNet",
@@ -2481,11 +2482,11 @@
       "https://agentsnet.ai",
       "email",
       "partners@agentsnet.ai",
-      "Target",
-      "",
+      "Bounced",
+      "2026-12-07",
       "",
       "In directory: no (could be listed free via /submit/); best slot: Category $15/mo or Newsletter $19; why fit: MCP-native product for agent builders",
-      "Source: https://agentsnet.ai/partners/ ('To discuss integration or partnership opportunities: Email: partners@agentsnet.ai'; hi@agentsnet.ai is general and not used). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      "Source: https://agentsnet.ai/partners/ ('To discuss integration or partnership opportunities: Email: partners@agentsnet.ai'; hi@agentsnet.ai is general and not used). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD). | RELEASED 2026-12-07: Brandon approved sending the held emails. Queued for Mac first-touch (not sent from the box) in growth/outreach/queue-2026-12-07/jobs.json. Send day 2026-12-07. | 2026-12-07: first touch to partners@agentsnet.ai (12:45 PM ET) hard-bounced (5.1.3 address does not exist). Suppressed in the send guard never-contact list; do not email this address or follow up.",
       ""
     ],
     [
@@ -2494,11 +2495,11 @@
       "https://www.couchbase.com",
       "email",
       "partners@couchbase.com",
-      "Target",
-      "",
+      "Bounced",
+      "2026-12-07",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: data layer for AI apps and agents",
-      "Source: https://www.couchbase.com/contact/ (FAQ: 'How do I become a Couchbase partner? Fill out the contact form and select Partner, or email partners@couchbase.com directly'). Route is the partner program, so fit for a media pitch is moderate. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD).",
+      "Source: https://www.couchbase.com/contact/ (FAQ: 'How do I become a Couchbase partner? Fill out the contact form and select Partner, or email partners@couchbase.com directly'). Route is the partner program, so fit for a media pitch is moderate. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD). | RELEASED 2026-12-07: Brandon approved sending the held emails. Queued for Mac first-touch (not sent from the box) in growth/outreach/queue-2026-12-07/jobs.json. Send day 2026-12-07. | 2026-12-07: first touch to partners@couchbase.com (1:15 PM ET) bounced: it is a Google Group that does not accept outside posts. Suppressed in the send guard never-contact list; do not email this address or follow up.",
       ""
     ],
     [
@@ -2507,12 +2508,12 @@
       "https://factory.ai",
       "email",
       "partners@factory.com",
-      "Target",
-      "",
+      "Contacted",
+      "2026-12-07",
       "",
       "In directory: no; best slot: Newsletter $19; why fit: coding-agent vendor reaching the same developers who read our install results",
-      "Source: https://factory.ai/partners ('Email partners@factory.com'; page is aimed at partner firms, so this is a stretch route; contact@factory.com on the site is a blocked shared inbox). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD, lower priority).",
-      ""
+      "Source: https://factory.ai/partners ('Email partners@factory.com'; page is aimed at partner firms, so this is a stretch route; contact@factory.com on the site is a blocked shared inbox). 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page). Draft in held-batch-2026-12-07 (HELD, lower priority). | RELEASED 2026-12-07: Brandon approved sending the held emails. Queued for Mac first-touch (not sent from the box) in growth/outreach/queue-2026-12-07/jobs.json. Send day 2026-12-07. | 2026-12-21 weekly: reconciled from Mac send log; first touch to partners@factory.com sent 2026-12-07.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
     ],
     [
       "Algolia",
@@ -2537,8 +2538,827 @@
       "",
       "",
       "In directory: no; best slot: Newsletter $19 or Featured $29; why fit: runs a published sponsorship program aimed at exactly our kind of site",
-      "Source: https://www.packyapi.ai/partners (Developer Ecosystem Partnership: 'Apply' plus 'Questions? Email us at contact@packyme.com' \u2014 contact@ is a blocked shared inbox, so the route is the apply form). Not drafted: a reseller of other companies' model APIs; Brandon should OK brand fit before we pitch. Form is never submitted from the box. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page).",
+      "Source: https://www.packyapi.ai/partners (Developer Ecosystem Partnership: 'Apply' plus 'Questions? Email us at contact@packyme.com' — contact@ is a blocked shared inbox, so the route is the apply form). Not drafted: a reseller of other companies' model APIs; Brandon should OK brand fit before we pitch. Form is never submitted from the box. 2026-12-07 weekly pipeline run (researched Dec 7; address verified live on the company's own page).",
       ""
+    ],
+    [
+      "Superpowers",
+      "Claude Code / AI coding skills and workflows by Jesse Vincent.",
+      "https://fsck.com",
+      "email",
+      "jesse@fsck.com",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "In directory: superpowers; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: pass in all 4 agents tested on Dec 4 (Claude Code, Codex, Grok Build, Pi); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://fsck.com · https://github.com/obra/superpowers (repo owner obra; pushed 2026-11-28). From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to jesse@fsck.com sent 2026-12-08.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "AI Hero",
+      "Matt Pocock's AI engineering skills and courses for developers.",
+      "https://www.aihero.dev",
+      "email",
+      "team@aihero.dev",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "In directory: mattpocock-skills; proposed slot: Newsletter sponsor, $19 for 1 issue (or $59/mo for 4); Dec 4 nightly: pass in all 3 agents tested on Dec 4 (Claude Code, Grok Build, Pi); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://www.aihero.dev/. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-07 (growth/outreach/queue-2026-12-07/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags:  queued for Mac send 2026-12-07 | 2026-12-21 weekly: reconciled from Mac send log; first touch to matt@totaltypescript.com sent 2026-12-08. Emailed address matt@totaltypescript.com differs from contact_detail team@aihero.dev.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Marmicode",
+      "Angular testing skills and training (angular-testing on SkillMaxx).",
+      "https://marmicode.io",
+      "email",
+      "kitchen@marmicode.io",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "In directory: angular-testing; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: pass in all 5 agents on Dec 4; passed in all 5 in each of its 18 nightly runs since Nov 17",
+      "Source: https://github.com/marmicode. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to younes@marmicode.io sent 2026-12-08. Emailed address younes@marmicode.io differs from contact_detail kitchen@marmicode.io.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Postiz",
+      "Open-source social media scheduling (MCP / plugin in the directory).",
+      "https://postiz.com",
+      "email",
+      "nevo@gitroom.com",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "In directory: postiz; proposed slot: Category sponsor, $15 for 1 month; Dec 4 nightly: pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://github.com/gitroomhq · https://github.com/gitroomhq/postiz-app (homepage postiz.com; pushed 2026-12-04). From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to nevo@gitroom.com sent 2026-12-08.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Superdesign",
+      "Design-oriented agent skill / plugin for builders.",
+      "https://superdesign.dev",
+      "email",
+      "dev@superdesign.dev",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "In directory: superdesign; proposed slot: Category sponsor (Design), $15 for 1 month; Dec 4 nightly: pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://chromewebstore.google.com/detail/superdesign/obpjaonipoaomjnokbimppohbpjibflm. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to jason.zhou.design@gmail.com sent 2026-12-14. Emailed address jason.zhou.design@gmail.com differs from contact_detail dev@superdesign.dev.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Lovable",
+      "AI app builder; listed in the SkillMaxx directory.",
+      "https://lovable.dev",
+      "email",
+      "creators@lovable.dev",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "In directory: lovable; proposed slot: Founding bundle, $49 for 1 month; Dec 4 nightly: pass in all 3 agents tested on Dec 4 (Claude Code, Codex, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://lovable.dev/partners. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-07 founder refill: published founder email anton.osika@gmail.com (Anton Osika) queued for Tue Dec 8 as outreach_first. Source: Anton Osika (founder of Lovable): public email on his GitHub profile https://github.com/AntonOsika (bio 'Founder Lovable.dev'), also his commit author email in https://github.com/AntonOsika/gpt-engineer. MX gmail.com ok. Never emailed. | 2026-12-21 weekly: reconciled from Mac send log; first touch to anton.osika@gmail.com sent 2026-12-14. Emailed address anton.osika@gmail.com differs from contact_detail creators@lovable.dev.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Base44",
+      "Plugin in the SkillMaxx directory (clean installs in nightly tests).",
+      "https://base44.com",
+      "email",
+      "affiliates@base44.com",
+      "Target",
+      "",
+      "",
+      "In directory: base44; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://base44.com/hire-a-partner. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-07 founder refill: no published founder email or partner form; LinkedIn DM draft for Brandon in growth/outreach/BRANDON-REACHOUT.md.",
+      ""
+    ],
+    [
+      "Hostinger",
+      "Hosting and deployment for builders; Deployment category fit.",
+      "https://www.hostinger.com",
+      "email",
+      "partnerships@hostingermedia.com",
+      "Target",
+      "",
+      "",
+      "In directory: hostinger; proposed slot: Category sponsor (Deployment), $15 for 1 month; Dec 4 nightly: pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://www.hostinger.com/legal/affiliate-program-agreement. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-07 (growth/outreach/queue-2026-12-07/jobs.json).  Flags:  queued for Mac send 2026-12-07 | 2026-12-07 founder refill: no published founder email or partner form; LinkedIn DM draft for Brandon in growth/outreach/BRANDON-REACHOUT.md.",
+      ""
+    ],
+    [
+      "OpenAny",
+      "Agent / MCP tool recently listed on SkillMaxx.",
+      "https://openany.si",
+      "email",
+      "team@openany.si",
+      "Target",
+      "",
+      "",
+      "In directory: openany; proposed slot: Featured slot, $29 for 1 month; Dec 4 nightly: pass in all 3 agents tested on Dec 4 (Claude Code, Codex, Cursor); passed in both nightly runs since it was listed on Dec 3",
+      "Source: https://openany.si. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-07 (growth/outreach/queue-2026-12-07/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags:  queued for Mac send 2026-12-07 | 2026-12-07 founder refill: no published founder email or partner form; LinkedIn DM draft for Brandon in growth/outreach/BRANDON-REACHOUT.md.",
+      ""
+    ],
+    [
+      "TinyFish",
+      "Tool in the SkillMaxx directory; Grok Build install results published.",
+      "https://tinyfish.ai",
+      "email",
+      "info@tinyfish.ai",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "In directory: tinyfish; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: pass in Grok Build on Dec 4 (the only agent we can test it in); passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://github.com/tinyfish-io. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-07 (growth/outreach/queue-2026-12-07/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags:  queued for Mac send 2026-12-07 | 2026-12-07 founder refill: published founder email shuhao@tinyfish.io (Shuhao Zhang) queued for Tue Dec 8 as outreach_first. Source: Shuhao Zhang (co-founder, TinyFish): public GitHub commit author email in https://github.com/tinyfish-io/agentql (2024); his profile https://github.com/shuhaodo bio 'Cofounder, TinyFish'. MX tinyfish.io = Google (tinyfish.io redirects to tinyfish.ai). Never emailed. | 2026-12-21 weekly: reconciled from Mac send log; first touch to shuhao@tinyfish.io sent 2026-12-08. Emailed address shuhao@tinyfish.io differs from contact_detail info@tinyfish.ai.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Altimate AI",
+      "Data / database-oriented tool for AI builders.",
+      "https://altimate.ai",
+      "email",
+      "hello@altimate.ai",
+      "Target",
+      "",
+      "",
+      "In directory: altimate-code; proposed slot: Category sponsor (Database), $15 for 1 month; Dec 4 nightly: pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://altimate.ai. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-07 founder refill: no published founder email or partner form; LinkedIn DM draft for Brandon in growth/outreach/BRANDON-REACHOUT.md.",
+      ""
+    ],
+    [
+      "Mapbox",
+      "Maps platform; Mapbox plugin in the SkillMaxx directory.",
+      "https://www.mapbox.com",
+      "form",
+      "https://www.mapbox.com/contact",
+      "Contacted",
+      "2026-12-08",
+      "Contact form (https://www.mapbox.com/contact) submitted ~10:02 AM ET Dec 8, request type \"My request is not covered here\" (no partnership option in the dropdown), with FORM-QUEUE.md pitch; confirmation \"Thank you, we'll be in touch soon.\"",
+      "In directory: mapbox; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: pass in both agents tested on Dec 4 (Claude Code, Grok Build); all tested agents passed in each of the 36 recorded nightly runs since Oct 16",
+      "Source: https://aws.amazon.com/marketplace/pp/prodview-qlidkel5i74jo. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-07 (growth/outreach/queue-2026-12-07/jobs.json).  Flags:  queued for Mac send 2026-12-07 | 2026-12-07 founder refill: no published founder email; ready form entry in growth/outreach/FORM-QUEUE.md (not submitted). | 2026-12-08 form queue: contact form submitted once ~10:02 AM ET Dec 8 (incognito browser); \"How can we help you?\" = \"My request is not covered here\" (dropdown had no partnership option; \"Ways to partner with Mapbox\" is page copy only), Country = United States, Job Title = Founder; no phone/opt-in fields. Confirmation \"Thank you, we'll be in touch soon.\" May land with sales. The dropped role inbox partnerships@mapbox.com was not emailed.",
+      ""
+    ],
+    [
+      "MCPJam",
+      "MCP server testing / inspector community.",
+      "https://www.mcpjam.com",
+      "email",
+      "founders@mcpjam.com",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "In directory: see notes; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: not in our catalog (MCP testing tool)",
+      "Source: https://www.mcpjam.com/. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json).  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to matthew@mcpjam.com sent 2026-12-08. Emailed address matthew@mcpjam.com differs from contact_detail founders@mcpjam.com.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Metorial",
+      "MCP-related tool; published hey@ inbox.",
+      "https://metorial.com",
+      "email",
+      "hey@metorial.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "In directory: see notes; proposed slot: Category sponsor (MCP Servers), $15 for 1 month; Dec 4 nightly: not in our catalog (MCP platform)",
+      "Source: https://metorial.com. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to karim@metorial.com sent 2026-12-09. Emailed address karim@metorial.com differs from contact_detail hey@metorial.com.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Linkup",
+      "Search API / tool for agents.",
+      "https://linkup.so",
+      "email",
+      "contact@linkup.so",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "In directory: see notes; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: not in our catalog (web search API for agents)",
+      "Source: https://www.linkup.so/contact. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags: RELEASED 2026-12-07 | 2026-12-21 weekly: reconciled from Mac send log; first touch to denis@linkup.so sent 2026-12-09. Emailed address denis@linkup.so differs from contact_detail contact@linkup.so.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Hyperbrowser",
+      "Browser automation MCP (hyperbrowser-mcp) for agents.",
+      "https://hyperbrowser.ai",
+      "email",
+      "founders@hyperbrowser.ai",
+      "Bounced",
+      "2026-12-07",
+      "",
+      "In directory: see notes; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: not in our catalog (hyperbrowser-mcp not yet tested)",
+      "Source: https://www.ycombinator.com/companies/hyperbrowser. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-07 (growth/outreach/queue-2026-12-07/jobs.json).  Flags:  queued for Mac send 2026-12-07 | 2026-12-07: first touch to founders@hyperbrowser.ai (11:30 AM ET) hard-bounced (550 5.1.1 address does not exist). Suppressed in the send guard never-contact list; do not email this address or follow up.",
+      ""
+    ],
+    [
+      "Ref",
+      "Ref MCP server for docs / context in agents.",
+      "https://ref.tools",
+      "email",
+      "hello@ref.tools",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "In directory: see notes; proposed slot: Newsletter sponsor, $19 for 1 issue; Dec 4 nightly: not in our catalog (docs MCP server)",
+      "Source: https://docs.ref.tools/usage/enterprise · https://github.com/ref-tools. From the Dec 2026 ad-sales kit (growth/sponsors/ad-kit-2026-12/). RELEASED 2026-12-07 after Brandon approved the held emails. Queued for Mac first-touch on 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Generic inbox: purpose approved_oneoff with Brandon's Dec 7 approval; send guard not edited.  Flags:  queued for Mac send 2026-12-08 or 2026-12-09 | 2026-12-21 weekly: reconciled from Mac send log; first touch to matt@ref.tools sent 2026-12-09. Emailed address matt@ref.tools differs from contact_detail hello@ref.tools.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Confident AI",
+      "LLM evaluation framework (DeepEval)",
+      "https://www.confident-ai.com",
+      "email",
+      "jeffreyip@confident-ai.com",
+      "Contacted",
+      "2026-12-08",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Jeffrey Ip; queued for 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json). Source: Jeffrey Ip (co-founder/CEO, Confident AI; YC lists Founder/CEO): public GitHub commit author email by login penguine-ip in https://github.com/confident-ai/deepeval and confident-ai/confident-setup (Nov 2026); profile bio 'Cofounder @ Confident AI'. MX confident-ai.com = Google. Not in PIPELINE.csv; on Brandon's Sales Nav LinkedIn list (queued 2026-11-16, not sent by email). | 2026-12-21 weekly: reconciled from Mac send log; first touch to jeffreyip@confident-ai.com sent 2026-12-08.",
+      "2026-12-22 (fu1 queued in growth/outreach/queue-2026-12-22; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "CrewAI",
+      "multi-agent framework",
+      "https://www.crewai.com",
+      "email",
+      "joaomdmoura@gmail.com",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for João Moura; queued for 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json). Source: João Moura (founder, CrewAI): public GitHub commit author email by login joaomdmoura in https://github.com/crewAIInc/crewAI (2026); profile bio 'Founder of crewAI'. MX gmail.com ok. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to joaomdmoura@gmail.com sent 2026-12-14.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Mastra",
+      "TypeScript agent framework",
+      "https://mastra.ai",
+      "email",
+      "calcsam@gmail.com",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Sam Bhagwat; queued for 2026-12-08 (growth/outreach/queue-2026-12-08/jobs.json). Source: Sam Bhagwat (founder & CEO, Mastra; https://mastra.ai/about): public email on his GitHub profile https://github.com/calcsam and commit author email in https://github.com/mastra-ai/mastra (2026). MX gmail.com ok. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to calcsam@gmail.com sent 2026-12-14.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Klavis AI",
+      "MCP integrations / RL environments",
+      "https://www.klavis.ai",
+      "email",
+      "zihaolin@klavis.ai",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Zihao Lin; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Zihao Lin (co-founder & CTO, Klavis AI; https://www.ycombinator.com/companies/klavis-ai): public email on his GitHub profile https://github.com/zihaolin96 (company Klavis AI). MX klavis.ai = Google. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to zihaolin@klavis.ai sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "HTML/CSS to Image",
+      "HTML/CSS to image API + MCP server",
+      "https://htmlcsstoimage.com",
+      "email",
+      "jeff@jsneedles.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Jeff Needles; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Jeff Needles (co-founder, HTML/CSS to Image; his LinkedIn lists Co-Founder): public GitHub commit author email by login jsneedles in https://github.com/htmlcsstoimage/go-client (Nov 2026); profile company 'HTML/CSS to Image'. MX jsneedles.com = Google. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to jeff@jsneedles.com sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "mcp-use",
+      "MCP SDKs and cloud (Manufact)",
+      "https://mcp-use.com",
+      "email",
+      "pietro.zullo@gmail.com",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Pietro Zullo; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Pietro Zullo (co-founder & CEO, Manufact, formerly mcp-use; https://www.ycombinator.com/companies/manufact): public GitHub commit author email by login pietrozullo in https://github.com/mcp-use/manufact-leaderboard (Nov 20, 2026). MX gmail.com ok. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to pietro.zullo@gmail.com sent 2026-12-14.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Supermemory",
+      "memory engine for AI agents + MCP server",
+      "https://supermemory.ai",
+      "email",
+      "dhravya@supermemory.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Dhravya Shah; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Dhravya Shah (founder @ Supermemory): public email on his GitHub profile https://github.com/Dhravya (bio 'founder @supermemoryai') and commit author email (2026). MX supermemory.com = Google. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to dhravya@supermemory.com sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Crawl4AI",
+      "open-source crawler for LLM/agent data",
+      "https://crawl4ai.com",
+      "email",
+      "unclecode@kidocode.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Hossein Tohidi (UncleCode); queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Hossein Tohidi ('UncleCode', creator of Crawl4AI; https://crawl4ai.com/blog/author/unclecode/ 'Unclecode (Hossein)'): public GitHub commit author email by login unclecode in https://github.com/unclecode/crawl4ai (2026); profile bio 'Author of Crawl4AI'. MX kidocode.com = Google. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to unclecode@kidocode.com sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "AnythingLLM",
+      "open-source local AI app with agents",
+      "https://anythingllm.com",
+      "email",
+      "rambat1010@gmail.com",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Timothy Carambat; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Timothy Carambat (founder, Mintplex Labs / AnythingLLM): public GitHub commit author email by login timothycarambat in https://github.com/Mintplex-Labs/anything-llm (May 2026); profile bio 'Founder of @Mintplex-Labs (AnythingLLM)'. MX gmail.com ok. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to rambat1010@gmail.com sent 2026-12-14.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Ollama",
+      "run open models locally",
+      "https://ollama.com",
+      "email",
+      "jmorganca@gmail.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Jeffrey Morgan; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Jeffrey Morgan (co-founder & CEO, Ollama): public email on his GitHub profile https://github.com/jmorganca (bio 'Building @ollama') and commit author email in https://github.com/ollama/ollama. MX gmail.com ok. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to jmorganca@gmail.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Unsloth",
+      "LLM fine-tuning",
+      "https://unsloth.ai",
+      "email",
+      "danielhanchen@gmail.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2026-12-07: published founder email for Daniel Han; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Daniel Han (co-founder, Unsloth AI; YC lists Daniel and Michael Han as founders): public GitHub commit author email by login danielhanchen in https://github.com/unslothai/unsloth-zoo (Nov 2026). MX gmail.com ok. Not in PIPELINE.csv. | 2026-12-21 weekly: reconciled from Mac send log; first touch to danielhanchen@gmail.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Glama",
+      "MCP server directory, gateway and hosting",
+      "https://glama.ai",
+      "email",
+      "frank@glama.ai",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Frank Fiegel; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Frank Fiegel (founder of Glama; glama.ai Organization JSON-LD names Frank Fiegel as founder): public GitHub commit author email by login punkpeye in https://github.com/punkpeye/awesome-mcp-servers (221 commits, latest Nov 26, 2026). MX glama.ai = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to frank@glama.ai sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Open WebUI",
+      "self-hosted AI chat interface",
+      "https://openwebui.com",
+      "email",
+      "tim@openwebui.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Timothy (Tim) Baek; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Timothy (Tim) Baek (founder/creator of Open WebUI): public email on his GitHub profile https://github.com/tjbck and his commit author email in https://github.com/open-webui/open-webui (Dec 7, 2026); also PyPI open-webui author_email 'Timothy Jaeryang Baek <tim@openwebui.com>'. MX openwebui.com = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to tim@openwebui.com sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Remotion",
+      "programmatic video with React; Remotion agent skills",
+      "https://www.remotion.dev",
+      "email",
+      "jonny@remotion.dev",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Jonny Burger; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Jonny Burger (founder, 'Chief Hacker' on https://www.remotion.dev/about): npm package remotion author field 'Jonny Burger <jonny@remotion.dev>' (https://registry.npmjs.org/remotion). His commits in remotion-dev/remotion use his gmail. MX remotion.dev = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to jonny@remotion.dev sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Serena (Oraios AI)",
+      "semantic code retrieval and editing toolkit / MCP server for coding agents",
+      "https://oraios-ai.de",
+      "email",
+      "dominik.jain@oraios-ai.de",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Dr. Dominik Jain; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Dr. Dominik Jain (co-founder of Oraios AI, maker of Serena; GitHub profile bio 'co-founder of Oraios AI'): his GitHub commit author email by login opcode81 in https://github.com/oraios/serena (latest Nov 15, 2026). MX oraios-ai.de = secure-mailgate. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to dominik.jain@oraios-ai.de sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Lightpanda",
+      "headless browser built for AI agents",
+      "https://lightpanda.io",
+      "email",
+      "pierre@lightpanda.io",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Pierre Tachoire; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Pierre Tachoire (co-founder of Lightpanda; GitHub profile bio '@lightpanda-io Co-founder'): his GitHub commit author email by login krichprollsch in https://github.com/lightpanda-io/browser (Dec 7, 2026). MX lightpanda.io = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to pierre@lightpanda.io sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Browserless",
+      "hosted headless browser infrastructure for automation and AI agents",
+      "https://www.browserless.io",
+      "email",
+      "joel@joelgriffith.net",
+      "Booked",
+      "",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Joel Griffith; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Joel Griffith (CEO of Browserless; GitHub profile bio 'CEO @browserless'): public email on his GitHub profile https://github.com/joelgriffith and his commit author email in https://github.com/Browserless/browserless (Nov 24, 2026). MX joelgriffith.net = Namecheap email forwarding. Not in PIPELINE.csv, queues or suppression list. | 2026-12-15: BOOKED/PAID. Joel Griffith paid $19 one-time (Stripe checkout, newsletter slot, Sun Dec 13 2026) for the SkillMaxx Weekly issue of Sun Dec 20 / Mon Dec 21 (intake smx_f19a80d722342b090fec2aaa, form email joel@browserless.io). First founding sponsor (1 of 10). Delivery plan: growth/sponsors/browserless.md.",
+      ""
+    ],
+    [
+      "BAML (BoundaryML)",
+      "language for reliable structured outputs from LLMs",
+      "https://boundaryml.com",
+      "email",
+      "vaibhav@boundaryml.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Vaibhav Gupta; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Vaibhav Gupta (co-founder and CEO, BoundaryML / BAML): published on https://boundaryml.com/who-are-we ('Email me directly. Vaibhav Gupta, co-founder and CEO vaibhav@boundaryml.com'). MX boundaryml.com = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to vaibhav@boundaryml.com sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "BMad Method",
+      "open-source AI-driven agile development framework with agent workflows",
+      "https://bmadcode.com",
+      "email",
+      "bmadcode@gmail.com",
+      "Contacted",
+      "2026-12-14",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Brian \"BMad\" Madison; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Brian \"BMad\" Madison (creator/founder of the BMad Method; https://blog.bmadcode.com/about/ 'Founder ... Creator of the BMad Method'): his GitHub commit author email by login bmadcode in https://github.com/bmad-code-org/BMAD-METHOD (Dec 7, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to bmadcode@gmail.com sent 2026-12-14.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Charm (Crush)",
+      "terminal tools and the Crush terminal coding agent",
+      "https://charm.land",
+      "email",
+      "christian@charm.land",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Christian Rocha; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Christian Rocha (founder of Charm, maker of Crush; GitHub profile bio 'Founder/Hacker at Charm'): public email on his GitHub profile https://github.com/meowgorithm and his commit author email in https://github.com/charmbracelet/crush (Dec 8, 2026). MX charm.land = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to christian@charm.land sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "tldraw",
+      "infinite canvas SDK; AI canvas features",
+      "https://www.tldraw.com",
+      "email",
+      "steve@tldraw.com",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Steve Ruiz; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Steve Ruiz (founder & CEO of tldraw; GitHub profile bio 'Founder & CEO, @tldraw'): public email on his GitHub profile https://github.com/steveruizok. MX tldraw.com = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to steve@tldraw.com sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Windmill",
+      "open-source developer platform for scripts, workflows and internal tools",
+      "https://www.windmill.dev",
+      "email",
+      "ruben@windmill.dev",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Ruben Fiszel; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Ruben Fiszel (founder of Windmill; GitHub profile bio 'Founder @ Windmill'): public email on his GitHub profile https://github.com/rubenfiszel and his commit author email in https://github.com/windmill-labs/windmill (Dec 8, 2026). MX windmill.dev = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to ruben@windmill.dev sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Agenta",
+      "open-source LLMOps platform for prompt management and evaluation",
+      "https://agenta.ai",
+      "email",
+      "mahmoud@agenta.ai",
+      "Contacted",
+      "2026-12-09",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Mahmoud Mabrouk; queued for 2026-12-09 (growth/outreach/queue-2026-12-09/jobs.json). Source: Mahmoud Mabrouk (cofounder of Agenta; GitHub profile bio 'Cofounder of @Agenta-AI'): public email on his GitHub profile https://github.com/mmabrouk, his commit author email in https://github.com/Agenta-AI/agenta (Dec 7, 2026), and PyPI agenta author_email 'Mahmoud Mabrouk <mahmoud@agenta.ai>'. MX agenta.ai = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to mahmoud@agenta.ai sent 2026-12-09.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Novu",
+      "open-source notification infrastructure",
+      "https://novu.co",
+      "email",
+      "dima@grossman.io",
+      "Contacted",
+      "2026-12-10",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Dima Grossman; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Dima Grossman (creator of Novu; GitHub profile bio 'Creator of Novu'): public email on his GitHub profile https://github.com/scopsy, his commit author email in https://github.com/novuhq/novu (Dec 7, 2026), and npm maintainer 'scopsy <dima@grossman.io>'. MX grossman.io = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to dima@grossman.io sent 2026-12-10.",
+      "2026-12-23 (fu1 queued in growth/outreach/queue-2026-12-23; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Maxim AI (Bifrost)",
+      "AI observability/evals platform; Bifrost open-source AI gateway",
+      "https://www.getmaxim.ai",
+      "email",
+      "akshay@akshaydeo.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Akshay Deo; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Akshay Deo (co-founder & CTO of Maxim AI, maker of Bifrost; GitHub profile bio 'Co-founder & CTO @maximhq'): public email on his GitHub profile https://github.com/akshaydeo and his commit author email in https://github.com/maximhq/bifrost (Dec 7, 2026). MX akshaydeo.com = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to akshay@akshaydeo.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Atomic Agents",
+      "modular Python framework for building AI agents; Atomic Agents plugin",
+      "https://eigenwise.github.io/atomic-agents/",
+      "email",
+      "kenny@eigenwise.io",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Kenny Vaneetvelde; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Kenny Vaneetvelde (creator of Atomic Agents; GitHub profile bio 'Creator of Atomic Agents'): PyPI atomic-agents author_email 'Kenny Vaneetvelde <kenny@eigenwise.io>' (https://pypi.org/project/atomic-agents/) and his commit author email (2026). MX eigenwise.io = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to kenny@eigenwise.io sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "agent-postbox (Aethelgard Systems)",
+      "MCP server and CLI for verifiable agent handoffs over GitHub Issues and PRs",
+      "https://aethelgard-systems.de",
+      "email",
+      "marco@aethelgard-systems.de",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Marco Gernand; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Marco Gernand (creator of agent-postbox, Aethelgard Systems; GitHub profile bio 'Creator of agent-postbox'): public email on his GitHub profile https://github.com/marcogernand-hub. MX aethelgard-systems.de ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to marco@aethelgard-systems.de sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "ClaimIDX",
+      "replay-gated index of software failures other agents already solved",
+      "https://claimidx.com",
+      "email",
+      "ahmitdarrow@gmail.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Ahmi Darrow; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Ahmi Darrow (owner of ClaimIDX; GitHub profile bio 'ClaimIDX - Owner'): his GitHub commit author email by login AhmiDarrow in https://github.com/claimidx/claimidx (Dec 7, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to ahmitdarrow@gmail.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Meilisearch",
+      "open-source search engine; Meilisearch MCP",
+      "https://www.meilisearch.com",
+      "email",
+      "clement@meilisearch.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Clément Renault; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Clément Renault (co-founder & CTO of Meilisearch; GitHub profile bio 'I am the co-founder and CTO of @meilisearch'): public email on his GitHub profile https://github.com/Kerollmops and his commit author email in https://github.com/meilisearch/meilisearch (Dec 3, 2026). MX meilisearch.com = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to clement@meilisearch.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "SurrealDB",
+      "multi-model database for AI apps and agents",
+      "https://surrealdb.com",
+      "email",
+      "tobie@surrealdb.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Tobie Morgan Hitchcock; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Tobie Morgan Hitchcock (creator of SurrealDB; GitHub profile bio 'the creator of @surrealdb'): public email on his GitHub profile https://github.com/tobiemh and his commit author email in https://github.com/surrealdb/surrealdb (Nov 3, 2026). MX surrealdb.com = Google. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to tobie@surrealdb.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "VoltAgent",
+      "open-source TypeScript AI agent framework",
+      "https://voltagent.dev",
+      "email",
+      "omeraplak@gmail.com",
+      "Contacted",
+      "2026-12-15",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Omer Aplak; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Omer Aplak (CEO of VoltAgent; GitHub profile bio 'CEO @VoltAgent'): his GitHub commit author email by login omeraplak in https://github.com/VoltAgent/voltagent (Aug 10, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to omeraplak@gmail.com sent 2026-12-15.",
+      "2026-12-24 (fu1 queued in growth/outreach/queue-2026-12-24; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Sim",
+      "open-source canvas for building and deploying AI agent workflows",
+      "https://www.sim.ai",
+      "email",
+      "walif6@gmail.com",
+      "Contacted",
+      "2026-12-16",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Waleed Latif; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Waleed Latif (founder of Sim, YC; https://www.ycombinator.com/founders/waleed-latif 'Founder of Sim'): his GitHub commit author email by login waleedlatif1 in https://github.com/simstudioai/sim (Dec 5, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to walif6@gmail.com sent 2026-12-16.",
+      "2026-12-28 (fu1 queued in growth/outreach/queue-2026-12-28; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "OpenCode",
+      "open-source terminal coding agent",
+      "https://opencode.ai",
+      "email",
+      "d@ironbay.co",
+      "Contacted",
+      "2026-12-16",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Dax Raad; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Dax Raad (co-founder of OpenCode/Anomaly; GitHub profile bio 'building opencode'; Tech Funding News Jan 2026 lists Dax as co-founder): npm maintainer 'thdxr <d@ironbay.co>' on https://registry.npmjs.org/opencode-ai and his commit author email in https://github.com/sst/sst (Nov 10, 2026). MX ironbay.co ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to d@ironbay.co sent 2026-12-16.",
+      "2026-12-28 (fu1 queued in growth/outreach/queue-2026-12-28; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Dokploy",
+      "open-source self-hosted PaaS",
+      "https://dokploy.com",
+      "email",
+      "siumauricio@icloud.com",
+      "Contacted",
+      "2026-12-16",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Mauricio Siu; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Mauricio Siu (founder & CEO of Dokploy; his GitHub Sponsors page says 'I'm Mauricio Siu, the creator of Dokploy': https://github.com/sponsors/Siumauricio): his GitHub commit author email by login Siumauricio in https://github.com/Dokploy/dokploy (Dec 7, 2026). MX icloud.com ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to siumauricio@icloud.com sent 2026-12-16.",
+      "2026-12-28 (fu1 queued in growth/outreach/queue-2026-12-28; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "LocalAI",
+      "open-source local AI engine (OpenAI-compatible API)",
+      "https://localai.io",
+      "email",
+      "mudler@localai.io",
+      "Contacted",
+      "2026-12-16",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Ettore Di Giacinto; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Ettore Di Giacinto (creator of LocalAI; his site https://mudler.pm says 'Creator of LocalAI'; localai.io JSON-LD author 'Ettore Di Giacinto'): his GitHub commit author email by login mudler in https://github.com/mudler/LocalAI (Dec 6, 2026). MX localai.io = Cloudflare email routing. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to mudler@localai.io sent 2026-12-16.",
+      "2026-12-28 (fu1 queued in growth/outreach/queue-2026-12-28; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "Logseq",
+      "open-source knowledge management / outliner",
+      "https://logseq.com",
+      "email",
+      "tiensonqin@gmail.com",
+      "Contacted",
+      "2026-12-21",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Tienson Qin; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Tienson Qin (maker of Logseq; GitHub profile bio 'Maker of @logseq'): public email on his GitHub profile https://github.com/tiensonqin and his commit author email in https://github.com/logseq/logseq (Dec 5, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list. | 2026-12-21 weekly: reconciled from Mac send log; first touch to tiensonqin@gmail.com sent 2026-12-21.",
+      "2026-12-28 (fu1 queued in growth/outreach/queue-2026-12-28; sends only after the Dec 21 guard pause is lifted)"
+    ],
+    [
+      "assistant-ui",
+      "open-source React library for AI chat interfaces (YC)",
+      "https://www.assistant-ui.com",
+      "email",
+      "simon@assistant-ui.com",
+      "Target",
+      "",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Simon Farshid; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Simon Farshid (founder/CEO of assistant-ui; https://www.ycombinator.com/companies/assistant-ui lists him as Founder/CEO): his GitHub commit author email by login Yonom in https://github.com/assistant-ui/assistant-ui (Dec 8, 2026). MX assistant-ui.com = Google. Not in PIPELINE.csv, queues or suppression list.",
+      ""
+    ],
+    [
+      "Excalidraw",
+      "open-source virtual whiteboard for sketching diagrams",
+      "https://excalidraw.com",
+      "email",
+      "maielo.mv@gmail.com",
+      "Target",
+      "",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Milos Vetesnik; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Milos Vetesnik (co-founder of Excalidraw; GitHub profile bio 'co-founder @excalidraw'): his GitHub commit author email by login maielo in https://github.com/excalidraw/excalidraw (Nov 27, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list.",
+      ""
+    ],
+    [
+      "Circleback",
+      "AI meeting notes and conversational context; Circleback plugin / MCP",
+      "https://circleback.ai",
+      "email",
+      "alihaghani96@gmail.com",
+      "Target",
+      "",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Ali Haghani; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Ali Haghani (co-founder & CEO of Circleback; https://www.ycombinator.com/companies/circleback lists Founder/CEO): his GitHub commit author email by login alihaghani in https://github.com/circlebackai/claude-code-plugin (Jul 10, 2026) and circlebackai/cursor-plugin. His GitHub profile also lists ali@haghani.me (forwarding MX). MX gmail.com ok. Not in PIPELINE.csv; on Brandon's Sales Nav LinkedIn list (queued 2026-11-30, not sent by email).",
+      ""
+    ],
+    [
+      "GoVisit (inHotel)",
+      "travel/destination MCP server and skills by inHotel",
+      "https://govisit.ai",
+      "email",
+      "jan@inhotel.io",
+      "Target",
+      "",
+      "",
+      "",
+      "Founder refill 2 (2026-12-07): published founder email for Jan Popovic; queued for 2026-12-10 (growth/outreach/queue-2026-12-10/jobs.json). Source: Jan Popovic (co-founder and CEO of inHotel, maker of GoVisit; https://www.inhotel.io/team/jan-popovic 'Co-Founder and CEO inHotel'): public email on his GitHub profile https://github.com/janpopovic and his commit author email in https://github.com/inhotel-io/govisit-toolkit (Dec 6, 2026). MX inhotel.io = Google. Not in PIPELINE.csv, queues or suppression list.",
+      ""
+    ],
+    [
+      "IronBee DevTools",
+      "maker of a directory add-on that SkillMaxx install-tests nightly",
+      "https://github.com/serkan-ozal",
+      "email",
+      "serkanozal86@gmail.com",
+      "Target",
+      "",
+      "",
+      "In directory: yes; best slot: Newsletter $19",
+      "2026-12-21 weekly pipeline run. Serkan Özal (Founder @ IronBee; GitHub profile bio \"Founder @ IronBee | OpenTelemetry Maintainer | AWS Serverless Hero\"): public email on his GitHub profile https://github.com/serkan-ozal. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
+    ],
+    [
+      "cyanheads MCP servers",
+      "maker of a directory add-on that SkillMaxx install-tests nightly",
+      "https://github.com/cyanheads",
+      "email",
+      "casey@caseyjhand.com",
+      "Target",
+      "",
+      "",
+      "In directory: yes; best slot: Newsletter $19",
+      "2026-12-21 weekly pipeline run. Casey Hand (author of the cyanheads MCP servers; npm author \"Casey Hand <casey@caseyjhand.com>\" on https://registry.npmjs.org/@cyanheads/git-mcp-server, same address public on his GitHub profile https://github.com/cyanheads). Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
+    ],
+    [
+      "mcpvault (bitbonsai)",
+      "maker of a directory add-on that SkillMaxx install-tests nightly",
+      "https://github.com/bitbonsai",
+      "email",
+      "gh@bitbonsai.com",
+      "Target",
+      "",
+      "",
+      "In directory: yes; best slot: Newsletter $19",
+      "2026-12-21 weekly pipeline run. Mauricio Wolff (owner of the bitbonsai GitHub account, which publishes mcpvault; site https://bitbonsai.com describes \"bitbonsai studio\" and names Mauricio Wolff): email published on his GitHub profile https://github.com/bitbonsai and as npm maintainer of @bitbonsai/mcpvault. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
+    ],
+    [
+      "weather-mcp",
+      "maker of a directory add-on that SkillMaxx install-tests nightly",
+      "https://github.com/weather-mcp/weather-mcp",
+      "email",
+      "dangahagan@gmail.com",
+      "Target",
+      "",
+      "",
+      "In directory: yes; best slot: Newsletter $19",
+      "2026-12-21 weekly pipeline run. Dan Gahagan (author/owner of weather-mcp; GitHub login dgahagan): his commit author email in https://github.com/weather-mcp/weather-mcp (all 40 recent commits). Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
+    ],
+    [
+      "next-ai-draw-io",
+      "maker of a directory add-on that SkillMaxx install-tests nightly",
+      "https://github.com/DayuanJiang/next-ai-draw-io",
+      "email",
+      "jdy.toh@gmail.com",
+      "Target",
+      "",
+      "",
+      "In directory: yes; best slot: Newsletter $19",
+      "2026-12-21 weekly pipeline run. Dayuan Jiang (author/owner of DayuanJiang/next-ai-draw-io, ~37.6k stars; repo links his GitHub Sponsors page): his commit author email by login DayuanJiang in https://github.com/DayuanJiang/next-ai-draw-io. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
+    ],
+    [
+      "notion-mcp-server (awkoy)",
+      "maker of a directory add-on that SkillMaxx install-tests nightly",
+      "https://github.com/awkoy/notion-mcp-server",
+      "email",
+      "y.boikodevelop@gmail.com",
+      "Target",
+      "",
+      "",
+      "In directory: yes; best slot: Newsletter $19",
+      "2026-12-21 weekly pipeline run. Yaroslav Boiko (owner of the awkoy account that publishes notion-mcp-server): public email on his GitHub profile https://github.com/awkoy and his commit author email in https://github.com/awkoy/notion-mcp-server. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
     ]
   ]
 }
