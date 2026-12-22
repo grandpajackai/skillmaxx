@@ -5,10 +5,15 @@ permalink: "/skills/{{ s.slug }}/"
 eleventyComputed:
   title: "{{ s.name | safe }}{% if skills | dupName(s) %} ({{ s.slug }}){% endif %}: install in Claude Code, Codex, Grok Build, Cursor & Pi"
   desc: "{{ seo.skillMeta[s.slug].desc | safe }}"
-  jsonld: {"@context":"https://schema.org","@type":"SoftwareApplication","name":"{{ s.name | safe }}","description":"{{ seo.skillMeta[s.slug].desc | safe }}","applicationCategory":"DeveloperApplication","applicationSubCategory":"{{ s.typeLabel }}","url":"{{ site.url }}/skills/{{ s.slug }}/","sameAs":"{{ s.source_url }}","operatingSystem":"Cross-platform","dateModified":"{{ s.contentChanged or seo.date }}"}
-  jsonld2: {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"{{ s.catLabel | safe }}","item":"{{ site.url }}{{ seo.skillMeta[s.slug].catHref }}"},{"@type":"ListItem","position":3,"name":"{{ s.name | safe }}","item":"{{ site.url }}/skills/{{ s.slug }}/"}]}
 ---
 {% from "macros.njk" import card, pill, status %}
+{# JSON-LD is built here, not in eleventyComputed: nested BreadcrumbList objects in paginated front matter were rendered once for the first skill and reused on every later page. #}
+{% set skillUrl = site.url + "/skills/" + s.slug + "/" %}
+{% set skillMeta = seo.skillMeta[s.slug] %}
+{% set skillLd = {"@context":"https://schema.org","@type":"SoftwareApplication","name":s.name,"description":skillMeta.desc,"applicationCategory":"DeveloperApplication","applicationSubCategory":s.typeLabel,"url":skillUrl,"sameAs":s.source_url,"operatingSystem":"Cross-platform","dateModified":s.contentChanged or seo.date} %}
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":s.catLabel,"item":site.url + skillMeta.catHref},{"@type":"ListItem","position":3,"name":s.name,"item":skillUrl}]} %}
+<script type="application/ld+json">{{ skillLd | json | safe }}</script>
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
 <div class="wrap detail">
 <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="{{ seo.skillMeta[s.slug].catHref }}">{{ s.catLabel }}</a> / {{ s.name }}</p>
 <header class="dh">{% if s.logo %}<img class="logo-img lg" src="{{ s.logo }}" alt="{{ s.name }} logo" width="64" height="64">{% else %}<span class="mono lg">{{ s.mono }}</span>{% endif %}<div><h1>{{ s.name }}</h1>{% set lt = "" %}{% for a in site.agents %}{% if s.test[a] and (s.test[a].at|day) > lt %}{% set lt = s.test[a].at|day %}{% endif %}{% endfor %}{% if lt %}<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ lt }}</a></p>{% endif %}<p class="lead">{{ s.description }}</p>

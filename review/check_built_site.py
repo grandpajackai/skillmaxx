@@ -9,6 +9,9 @@
   - a <meta name="description"> outside 120-155 characters (Bing flags too short / too long)
   - sitemap skill lastmod values that are all the same calendar day (nightly stamp anti-pattern)
   - a sitemap skill URL that is not linked from crawlable HTML on /, /matrix/, /works-in/ or /best/
+  - a /skills/<slug>/ page whose SoftwareApplication or BreadcrumbList JSON-LD names or URLs
+    belong to a different skill (Eleventy pagination used to reuse the first skill's nested
+    BreadcrumbList on every later page)
 Usage: python3 review/check_built_site.py [_site]"""
 import re, sys, glob, os, json, html as htmlmod
 root = sys.argv[1] if len(sys.argv) > 1 else "_site"
@@ -17,8 +20,80 @@ LEAK = re.compile(r"\{#|#\}|\{%|%\}|\{\{|\}\}")
 CARD = re.compile(r'<section class="[^"]*\bnlcard\b[^"]*"[^>]*>(.*?)</section>', re.S)
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 DESC = re.compile(r'<meta name="description" content="([^"]*)"', re.I)
+SKILL_PAGE = re.compile(r"(?:^|/)skills/([^/]+)/index\.html$")
+CANON = re.compile(r'<link rel="canonical" href="([^"]+)"', re.I)
+CRUMBS = re.compile(r'<p class="crumbs">(.*?)</p>', re.S)
+CRUMB_CAT = re.compile(r'<a href="([^"]+)">([^<]*)</a>\s*/\s*<a href="([^"]+)">([^<]*)</a>\s*/\s*(.*)$', re.S)
+
+def visible_text(fragment):
+    return htmlmod.unescape(re.sub(r"<[^>]+>", "", fragment or "")).strip()
+
+def skill_jsonld_problems(path, html):
+    """Return problems if this skill page's SoftwareApplication / BreadcrumbList JSON-LD is not about this skill."""
+    rel = path.replace("\\", "/")
+    m = SKILL_PAGE.search(rel)
+    if not m:
+        return []
+    slug = m.group(1)
+    problems = []
+    canon = CANON.search(html)
+    canon_url = htmlmod.unescape(canon.group(1)).strip() if canon else ""
+    crumbs = CRUMBS.search(html)
+    cat_name = skill_name = cat_href = ""
+    if crumbs:
+        cm = CRUMB_CAT.search(crumbs.group(1).strip())
+        if cm:
+            cat_href = htmlmod.unescape(cm.group(3)).strip()
+            cat_name = visible_text(cm.group(4))
+            skill_name = visible_text(cm.group(5))
+    if not skill_name:
+        h1 = re.search(r"<h1>(.*?)</h1>", html, re.S)
+        skill_name = visible_text(h1.group(1) if h1 else "")
+    blocks = []
+    for raw in LD.findall(html):
+        try:
+            blocks.append(json.loads(raw))
+        except ValueError:
+            continue
+    apps = [b for b in blocks if isinstance(b, dict) and b.get("@type") == "SoftwareApplication"]
+    crumbs_ld = [b for b in blocks if isinstance(b, dict) and b.get("@type") == "BreadcrumbList"]
+    expect_path = f"/skills/{slug}/"
+    if len(apps) != 1:
+        problems.append(f"{path}: expected 1 SoftwareApplication JSON-LD block, found {len(apps)}")
+    else:
+        app = apps[0]
+        app_url = str(app.get("url") or "")
+        app_name = str(app.get("name") or "")
+        if not app_url.endswith(expect_path) or (canon_url and app_url != canon_url):
+            problems.append(f"{path}: SoftwareApplication url {app_url!r} does not match this skill ({canon_url or expect_path})")
+        if skill_name and app_name != skill_name:
+            problems.append(f"{path}: SoftwareApplication name {app_name!r} does not match this skill ({skill_name!r})")
+    if len(crumbs_ld) != 1:
+        problems.append(f"{path}: expected 1 BreadcrumbList JSON-LD block, found {len(crumbs_ld)}")
+    else:
+        items = crumbs_ld[0].get("itemListElement") or []
+        if len(items) != 3:
+            problems.append(f"{path}: BreadcrumbList has {len(items)} items, expected 3")
+        else:
+            last = items[2] if isinstance(items[2], dict) else {}
+            mid = items[1] if isinstance(items[1], dict) else {}
+            last_url = str(last.get("item") or "")
+            last_name = str(last.get("name") or "")
+            mid_name = str(mid.get("name") or "")
+            mid_url = str(mid.get("item") or "")
+            if not last_url.endswith(expect_path) or (canon_url and last_url != canon_url):
+                problems.append(f"{path}: BreadcrumbList final URL {last_url!r} does not match this skill ({canon_url or expect_path})")
+            if skill_name and last_name != skill_name:
+                problems.append(f"{path}: BreadcrumbList final name {last_name!r} does not match this skill ({skill_name!r})")
+            if cat_name and mid_name != cat_name:
+                problems.append(f"{path}: BreadcrumbList category {mid_name!r} does not match this skill ({cat_name!r})")
+            if cat_href and cat_href not in mid_url:
+                problems.append(f"{path}: BreadcrumbList category URL {mid_url!r} does not match this skill ({cat_href!r})")
+    return problems
+
 bad = []
 files = glob.glob(os.path.join(root, "**", "*.html"), recursive=True)
+skill_pages = 0
 for f in files:
     s = open(f, encoding="utf-8", errors="replace").read()
     vis = re.sub(r"<[^>]*>", " ", STRIP.sub("", s))  # visible text only (attribute JSON is not shown)
@@ -30,6 +105,10 @@ for f in files:
             json.loads(ld)
         except ValueError as e:
             bad.append(f"{f}: invalid JSON-LD ({e})")
+    skill_issues = skill_jsonld_problems(f, s)
+    if SKILL_PAGE.search(f.replace("\\", "/")):
+        skill_pages += 1
+    bad.extend(skill_issues)
     dm = DESC.search(s)
     if not dm:
         bad.append(f"{f}: missing meta description")
@@ -74,6 +153,6 @@ if os.path.isfile(sitemap):
     if missing:
         bad.append(f"{sitemap}: {len(missing)} skill URLs lack a crawlable <a href> from /, /matrix/, /works-in/ or /best/ (e.g. {missing[0]})")
 
-print(f"checked {len(files)} pages: {len(bad)} problem(s)")
+print(f"checked {len(files)} pages ({skill_pages} skill pages): {len(bad)} problem(s)")
 for b in bad[:50]: print("  " + b)
 sys.exit(1 if bad else 0)
