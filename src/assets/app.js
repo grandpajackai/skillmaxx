@@ -44,7 +44,7 @@ setAgent(agent,false);if(filter)filter();
 // demo card
 const dd=$("#demodata");if(dd&&!matchMedia("(prefers-reduced-motion: reduce)").matches||dd){const d=JSON.parse(dd.textContent),order=Object.keys(NAMES);let i=0;
  const step=()=>{const a=order[i%order.length];$$(".dtabs span").forEach(s=>s.classList.toggle("on",s.dataset.a===a));$("#dcode").textContent=d.install[a]||`# No official ${NAMES[a]} instructions yet`;
-  $("#dst").innerHTML={tested:'<span class="st tested">Tested ✓</span>',failed:'<span class="st failed">✕ Failed</span>',documented:'<span class="st documented">✓ Verified from docs</span>'}[d.compat[a]]||'<span class="st unknown">Not yet tested</span>';i++};
+  $("#dst").innerHTML={tested:'<span class="st tested">Tested ✓</span>',failed:'<span class="st failed">✕ Failed</span>',needs_key:'<span class="st needs_key">Requires API key / OAuth</span>',documented:'<span class="st documented">✓ Verified from docs</span>'}[d.compat[a]]||'<span class="st unknown">Not yet tested</span>';i++};
  step();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(step,2200);}
 // matrix
 const mt=$(".matrix");if(mt&&$("#mq")){const rows=$$("tbody tr",mt),mq=$("#mq"),hu=$("#hideu"),a5=$("#all5");

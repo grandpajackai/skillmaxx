@@ -83,6 +83,11 @@ if __name__=="__main__":
   if only: items=[i for i in items if i["slug"] in only]
   with cf.ThreadPoolExecutor(10) as ex: res=list(ex.map(meta,items))
   out={**prev,**{r["slug"]:r for r in res}} if only else {r["slug"]:r for r in res}  # --only keeps the other entries in their old order
+  # Official marks that fetch_meta cannot discover (no GitHub repo / marketplace homepage).
+  KEEP_LOGO={"browserless":("browserless.svg","official Browserless mark")}
+  for slug,(fn,src) in KEEP_LOGO.items():
+    if slug in out and os.path.exists(os.path.join(LOGO,fn)):
+      out[slug]["logo"]=fn; out[slug]["logo_src"]=src
   json.dump(out,open(mp,"w"),indent=0)
   print({"items":len(res),"logos":sum(1 for r in res if r["logo"]),"repos":sum(1 for r in res if r["repo"]),"stars":sum(1 for r in res if r["stars"] is not None),"updated":sum(1 for r in res if r["updated"]),"readme":sum(r["readme"] for r in res)})
   from collections import Counter;print(Counter(r["logo_src"] for r in res))

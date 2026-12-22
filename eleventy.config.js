@@ -8,7 +8,7 @@ export default function(c){
  c.addFilter("listingLabel",u=>/anthropics\//.test(u)?"Claude marketplace":/xai-org\//.test(u)?"Grok marketplace":/openai\//.test(u)?"Codex marketplace":/npmjs/.test(u)?"npm":(()=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return "Listing"}})());
  c.addFilter("json",v=>JSON.stringify(v));
  c.addFilter("agentName",k=>({claude_code:"Claude Code",codex:"Codex",grok_build:"Grok Build",cursor:"Cursor",pi:"Pi"})[k]);
- c.addFilter("statusLabel",s=>({documented:"Verified from docs",tested:"Tested ✓",failed:"Failed",unknown:"Not yet tested"})[s]||"Not yet tested");
+ c.addFilter("statusLabel",s=>({documented:"Verified from docs",tested:"Tested ✓",failed:"Failed",needs_key:"Requires API key / OAuth",unknown:"Not yet tested"})[s]||"Not yet tested");
  c.addFilter("ago",d=>{if(!d)return "";const s=(Date.now()-new Date(d))/864e5;return s<1?"today":s<2?"yesterday":s<60?Math.round(s)+" days ago":s<730?Math.round(s/30)+" months ago":Math.round(s/365)+" years ago"});
  c.addFilter("kfmt",n=>n==null?"":n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n));
  c.addFilter("day",d=>d?String(d).slice(0,10):"");

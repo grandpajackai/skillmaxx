@@ -79,6 +79,8 @@ I read every reply.
 <div class="nlsponsor-top"><span class="nlsponsor-logo"><img src="/assets/sponsors/browserless-mark.svg" alt="Browserless logo" width="44" height="44" loading="lazy"></span><span class="nlsponsor-badges"><span class="nlsponsor-kicker">Sponsor</span><span class="nlsponsor-badge">Founding Sponsor</span></span></div>
 <p class="nlsponsor-name">Browserless</p>
 <p class="nlsponsor-copy">Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.</p>
+<figure class="nlsponsor-art"><img src="/assets/sponsors/browserless-showcase-1200x675.png" alt="Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly" width="1200" height="675" decoding="async"></figure>
+<p class="nlsponsor-links"><a href="/skills/browserless/">Browserless MCP listing</a> · paid placements never change test results.</p>
 <div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="https://www.browserless.io/?utm_source=skillmaxx&amp;utm_medium=sponsorship&amp;utm_campaign=skillmaxx_sponsorship_2026" rel="noopener sponsored">Visit browserless.io <span aria-hidden="true">&#8594;</span></a></p><span class="nlsponsor-domain">browserless.io</span></div>
 </aside>
 
