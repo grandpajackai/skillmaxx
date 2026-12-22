@@ -140,7 +140,12 @@ def build(d):
     delta = (f" A week earlier ({fmt(base['date'])}) it was {base['pass']:,} of {base['total']:,} ({rate(base['pass'], base.get('tested') or base['total'])}%)."
              if base else "")
     title = f"Mid-week check, {fmt(cd)}: {p:,} of {n:,} agent add-on installs passed"
-    desc = f"{fmt(cd, True)}: {p:,} of {n:,} installs of skills, plugins and MCP servers passed in 5 coding agents. {len(mv['broke'])} broke and {len(mv['fixed'])} got fixed {since}."
+    desc = (f"{fmt(cd, True)}: {p:,} of {n:,} installs of skills, plugins and MCP servers passed in 5 coding agents. "
+            f"{len(mv['broke'])} broke and {len(mv['fixed'])} got fixed {since}.")
+    if len(desc) < 120:
+        desc = desc + " Nightly SkillMaxx install-test results."
+    if len(desc) > 155:
+        desc = desc[:155].rsplit(" ", 1)[0]
     jsonld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "datePublished": d.isoformat(),
                          "description": desc, "author": {"@type": "Organization", "name": "SkillMaxx"}, "publisher": {"@type": "Organization", "name": "SkillMaxx"}})
     sunday = os.path.exists(os.path.join(ROOT, "src/blog", f"week-{prev_key}.njk"))

@@ -62,8 +62,12 @@ def main(argv):
     t = w["trend"][-1]; p, n = t["pass"], t["tested"]; rate = round(100 * p / n, 1) if n else 0
     runs = w["runs"]; span = f"{fmt(w['start'])} to {fmt(w['end'])}"
     title = f"Agent add-on installs, week of {fmt(w['start'])}: {p:,} of {n:,} passed"
-    desc = (f"{runs} nightly runs of real installs of skills, plugins and MCP servers in Claude Code, Codex, Grok Build, "
-            f"Cursor and Pi, {span}. Latest night: {p:,} of {n:,} passed ({rate}%). What got fixed, what broke, what is flaky.")
+    desc = (f"Week of {span}: {runs} nightly runs, latest night {p:,} of {n:,} installs passed ({rate}%). "
+            f"What got fixed, broke, or stayed flaky.")
+    if len(desc) < 120:
+        desc = desc + " SkillMaxx weekly install scorecard."
+    if len(desc) > 155:
+        desc = desc[:155].rsplit(" ", 1)[0]
     rows = "".join(f'<tr><th scope="row"><a href="/works-in/{SLUG.get(r["agent"], r["agent"])}/">{html.escape(r["name"])}</a></th>'
                    f'<td>{r["tested"]}</td><td>{r["pass"]}</td><td>{r["rate"]}%</td><td>{r.get("needs_key", 0)}</td></tr>'
                    for r in w["ranking"])

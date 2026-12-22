@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: true
 eleventyComputed:
   ogImage: "/assets/og/best-for-{{ t.agentSlug }}.png"
   title: "{{ t.title }}"
-  desc: "{{ t.pass }} of {{ t.tested }} {{ t.noun }} installed and loaded in {{ t.agentName }} on {{ seo.dateLabel }} ({{ t.rate }}%). Ranked by GitHub stars. Re-tested nightly."
+  desc: "{{ t.desc }}"
 ---
 <div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/best/">Best by category</a> › <a href="/best/{{ t.catSlug }}/">{{ t.catLabel }}</a> › {{ t.agentName }}</p>
 <h1 class="ph">{{ t.h1 }}</h1>

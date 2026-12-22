@@ -4,7 +4,7 @@ permalink: /reports/latest/
 ogType: article
 eleventyComputed:
   title: "Is it safe to install today? Agent skill and MCP install check ({{ reports[0].date }})"
-  desc: "Check if an agent skill, plugin or MCP server installs today in Claude Code, Codex, Grok Build, Cursor or Pi. Updated nightly from real sandbox installs: {{ reports[0].pass }} of {{ reports[0].total }} passed on {{ reports[0].date }}, {{ reports[0].needs_key }} only need an API key."
+  desc: "Check if a skill, plugin or MCP server installs today in Claude Code, Codex, Grok Build, Cursor or Pi from last night's tests."
 ---
 {% set r = reports[0] %}
 <div class="wrap prose"><p class="muted"><a href="/reports/">Daily reports</a> › Latest ({{ r.date }})</p>

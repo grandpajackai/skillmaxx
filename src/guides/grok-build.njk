@@ -3,7 +3,7 @@ layout: base.njk
 title: "What actually installs in Grok Build (tested)"
 permalink: /guides/what-installs-in-grok-build/
 ogType: article
-desc: "Plugins we installed in a real Grok Build CLI sandbox: which ones installed, which failed, and why. Real test results."
+desc: "Plugins we installed in a real Grok Build CLI sandbox: which ones installed, which failed, and why, with dated test results."
 ---
 {% set ok = [] %}{% set bad = [] %}{% for s in skills %}{% if s.test.grok_build %}{% if s.test.grok_build.status == "pass" %}{% set ok = (ok.push(s), ok) %}{% else %}{% set bad = (bad.push(s), bad) %}{% endif %}{% endif %}{% endfor %}
 <div class="wrap prose"><h1 class="ph">What actually installs in Grok Build</h1>

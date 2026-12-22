@@ -5,7 +5,7 @@ permalink: "/reports/week/{{ w.key }}/"
 ogType: article
 eleventyComputed:
   title: "Agent install scorecard, week {{ w.key }}: which skills and MCP servers really work"
-  desc: "SkillMaxx weekly scorecard {{ w.first }} to {{ w.last }}: {{ w.trend[w.trend.length-1].rate }}% of agent add-on installs passed. Confirmed broke {{ w.broke_n }}, really fixed {{ w.fixed_n }}, {{ w.flaky_n }} flaky. Most reliable agent: {{ w.ranking[0].name }}."
+  desc: "SkillMaxx week {{ w.key }} scorecard: {{ w.trend[w.trend.length-1].rate }}% of agent add-on installs passed. {{ w.broke_n }} broke, {{ w.fixed_n }} fixed, {{ w.flaky_n }} flaky. Top agent: {{ w.ranking[0].name }}."
   issueDate: "{{ w.last }}"
 ---
 {% set t = w.trend[w.trend.length-1] %}
