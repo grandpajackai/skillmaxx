@@ -3,7 +3,7 @@ layout: base.njk
 title: "How we test: every add-on, really installed in 5 agents, nightly"
 permalink: /how-we-test/
 ogType: article
-desc: "SkillMaxx runs the real install of every skill, plugin and MCP server in Claude Code, Codex, Grok Build, Cursor and Pi each night and publishes pass/fail with the reason. Methods, limits and FAQ."
+desc: "How SkillMaxx install-tests every skill, plugin and MCP server in five coding agents each night, including methods, limits and FAQ."
 ---
 <div class="wrap prose"><h1 class="ph">How we test</h1>
 <p class="answer">Short version: we don't trust READMEs. Every night we take each add-on, run its real install command in every agent that supports it (Claude Code, Codex, Grok Build, Cursor, Pi), check the agent actually loaded it, and publish pass or fail with the reason. Latest run, {{ testing.runDate }}: {{ testing.addons }} add-ons, {{ testing.total }} installs, {{ testing.pass }} passed, {{ testing.fail }} failed.</p>

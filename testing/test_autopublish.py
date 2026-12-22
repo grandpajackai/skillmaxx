@@ -118,7 +118,7 @@ def test_midweek():
     text = open(p, encoding="utf-8").read(); f = fm(text)
     assert f["permalink"] == "/blog/midweek-2026-47/" and f["tags"] == "blog" and f["layout"] == "base.njk" and f["issueDate"] == '"2026-11-18"'
     assert json.loads(f["jsonld"])["@type"] == "BlogPosting" and f["title"] and f["desc"]
-    assert len(json.loads(f["desc"])) <= 160
+    assert 120 <= len(json.loads(f["desc"])) <= 155
     for href in ("/works-in/", "/skills/", "/reports/2026-11-18/", "/reports/latest/", "/how-we-test/", "/best/"):
         assert f'href="{href}' in text, href
     assert '<p class="answer">' in text and "<table" in text and "{{" not in text and "None" not in text

@@ -32,6 +32,10 @@ export default raw.items.map(x=>{const c=(x.category||"other").toLowerCase();con
   else eff[a]=x.compatibility[a]}
  const tested=A.filter(a=>eff[a]==="tested");const install={...x.install};if(test.pi&&test.pi.status==="pass"&&!install.pi){const g=(x.source_url||"").match(/github\.com\/([^/]+)\/([^/#?]+)/);if(g)install.pi=`pi install git:github.com/${g[1]}/${g[2].replace(/\.git$/,"")}`}
  const lastTested=Object.values(test).map(t=>t.at).sort().pop()||null;
+ // lastmod must not follow the nightly re-test date: a same-status re-run is not a content change.
+ let contentChanged=null;
+ for(const a of A){const h=HIST[`${x.slug}|${a}`]||[];let prev=null;for(const row of h){const d=String(row.at||"").slice(0,10);if(!d)continue;if(prev===null||row.status!==prev){if(!contentChanged||d>contentChanged)contentChanged=d}prev=row.status}}
+ const metaUpdated=m.updated?String(m.updated).slice(0,10):null;if(metaUpdated&&(!contentChanged||metaUpdated>contentChanged))contentChanged=metaUpdated;
  const logoName=m.logo||logoFile(x.slug);
- return {...x,install,lastTested,smoke:SMK.by[x.slug]||null,smokeDate:SMK.date,meta:m,logo:logoName?("/assets/logos/"+logoName):null,test,eff,tested,testedCount:tested.length,readme:m.readme?readme(x.slug,m.repo):null,notesHtml:x.notes?md.render(x.notes):null,spotlight:SPOT[x.slug]||null,category:merge[c]||c,catLabel:(merge[c]||c).replace(/\b\w/g,m=>m.toUpperCase()).replace(/\bMcp\b/,"MCP").replace(/\bAi\b/,"AI").replace(/\bApi\b/,"API"),typeLabel:T[x.type]||x.type,docs,docCount:docs.length,mono:(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase(),
+ return {...x,install,lastTested,contentChanged,smoke:SMK.by[x.slug]||null,smokeDate:SMK.date,meta:m,logo:logoName?("/assets/logos/"+logoName):null,test,eff,tested,testedCount:tested.length,readme:m.readme?readme(x.slug,m.repo):null,notesHtml:x.notes?md.render(x.notes):null,spotlight:SPOT[x.slug]||null,category:merge[c]||c,catLabel:(merge[c]||c).replace(/\b\w/g,m=>m.toUpperCase()).replace(/\bMcp\b/,"MCP").replace(/\bAi\b/,"AI").replace(/\bApi\b/,"API"),typeLabel:T[x.type]||x.type,docs,docCount:docs.length,mono:(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase(),
   featured:x.listings.length>=3};}).sort((a,b)=>a.name.replace(/^@/,"").localeCompare(b.name.replace(/^@/,""),"en",{sensitivity:"base"}));

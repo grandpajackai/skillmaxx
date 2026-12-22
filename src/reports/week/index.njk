@@ -2,7 +2,7 @@
 layout: base.njk
 title: "Weekly agent install scorecards: which skills, plugins and MCP servers really work"
 permalink: /reports/week/
-desc: "SkillMaxx weekly install scorecards: pass-rate trend, agent reliability ranking, confirmed breakage and flaky add-ons across Claude Code, Codex, Grok Build, Cursor and Pi."
+desc: "Weekly SkillMaxx scorecards: pass-rate trend, agent reliability, confirmed breakage and flaky add-ons across five coding agents."
 ---
 <div class="wrap prose"><h1 class="ph">Weekly install scorecards</h1>
 <p class="answer">One page per ISO week, built from that week's nightly installs. Flaky results and missing-API-key failures are counted apart, so the numbers mean something.{% if weeks.length %} Latest: <a href="/reports/week/{{ weeks[0].key }}/">week {{ weeks[0].key }}</a>, most reliable agent {{ weeks[0].ranking[0].name }}.{% endif %}</p>

@@ -346,6 +346,10 @@ def build(d, root=None, radar=None):
     title = f"SkillMaxx #{n}: {p:,} of {tot:,} agent add-on installs passed"
     desc = (f"Issue #{n} of SkillMaxx Weekly: {p:,} of {tot:,} installs of skills, plugins and MCP servers passed on {fmt(lastd, True)}. "
             f"{wk.get('fixed_n', 0)} fixed, {wk.get('broke_n', 0)} broke, {wk.get('flaky_n', 0)} flaky.")
+    if len(desc) < 120:
+        desc = desc + " Nightly SkillMaxx install-test results."
+    if len(desc) > 155:
+        desc = desc[:155].rsplit(" ", 1)[0]
     jl = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": d.isoformat(),
                      "author": {"@type": "Organization", "name": "SkillMaxx"}, "publisher": {"@type": "Organization", "name": "SkillMaxx"},
                      "image": f"{SITE}{BANNER}"})

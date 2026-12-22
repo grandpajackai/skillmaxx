@@ -178,6 +178,8 @@ h2.h3{font-size:17px;margin:0 0 8px}
 .form-err:focus{outline:2px solid #F87171;outline-offset:2px}
 @media(max-width:640px){#form-card,#intake,#inquiry-form{padding:16px}}
 .qa{border:1px solid #26272b;border-radius:12px;padding:14px 18px;margin:18px 0}.qa h2{margin:0 0 6px}.qal{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:8px 0}
+.allskills{columns:3;gap:18px;padding:0;margin:12px 0 28px;list-style:none}.allskills li{break-inside:avoid;margin:0 0 6px}.allskills a{color:var(--m)}.linklist{padding-left:18px;margin:8px 0 16px}.linklist li{margin:0 0 6px}
+@media(max-width:720px){.allskills{columns:2}}
 /* SkillMaxx Weekly: premium issue layout (Dec 15 2026) */
 .nlissue{max-width:760px;font-size:16.5px;line-height:1.72}
 .nlissue .crumbs{font:12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}

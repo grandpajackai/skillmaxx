@@ -151,5 +151,54 @@ for(const s of skills){const x=answers[s.slug];if(!x)continue;
 // Per-page OG images exist only for the known categories/kinds (growth/seo/make_og_images.py); anything else falls back to the stock image.
 const ogFor=n=>fs.existsSync(new URL(`../assets/og/${n}.png`,import.meta.url))?`/assets/og/${n}.png`:"";
 for(const c of categories)c.og=ogFor(`best-${c.slug}`);for(const k of kinds)k.og=ogFor(`best-${k.slug}`);compare.og=ogFor("compare-agents");
-export default {date,dateLabel,answers,agents,categories,kinds,agentTypes,catAgents,compare,agentSlug:SLUG};
+
+const fitDesc=t=>{let s=String(t||"").replace(/\s+/g," ").trim();if(!s)s="SkillMaxx install-tests agent skills, plugins and MCP servers in Claude Code, Codex, Grok Build, Cursor and Pi.";if(s.length>155){let cut=s.slice(0,152);const sp=cut.lastIndexOf(" ");if(sp>=117)cut=cut.slice(0,sp);s=cut.replace(/[.,;:\-]+$/,"")+"...";if(s.length>155)s=s.slice(0,155)}const pad=" Nightly results on SkillMaxx.";while(s.length<120){if(s.length+pad.length<=155)s+=pad;else{s=(s+pad).slice(0,155);break}}return s};
+const catByKey=Object.fromEntries(categories.map(c=>[c.key,c]));
+const skillMeta={};
+for(const s of skills){
+  const ans=answers[s.slug];
+  const passed=ans?ans.rows.filter(r=>r.st==="pass").map(r=>r.name):[];
+  const needs=ans?ans.rows.filter(r=>r.st==="needs_key").map(r=>r.name):[];
+  const failed=ans?ans.rows.filter(r=>!["pass","needs_key"].includes(r.st)).map(r=>r.name):[];
+  const short=(s.description||"").replace(/\s+/g," ").trim();
+  let result="Install commands checked against official docs.";
+  if(ans){
+    if(passed.length)result=`Nightly tests: passed in ${passed.length} of ${ans.rows.length} agents.`;
+    else if(needs.length)result=`Nightly tests: requires API key / OAuth in ${needs.length} of ${ans.rows.length} agents.`;
+    else result=`Nightly tests: did not pass in ${failed.length||ans.rows.length} agents.`;
+  }
+  const head=`${s.name}: ${s.typeLabel} in ${s.catLabel}.`;
+  let desc=`${head} ${result}`;
+  if(short){
+    const room=155-head.length-result.length-2;
+    if(room>=24){
+      let mid=short.length>room?short.slice(0,room-3).replace(/\s+\S*$/,"")+"...":short;
+      desc=`${head} ${mid} ${result}`;
+    }
+  }
+  const relatedCat=skills.filter(x=>x.slug!==s.slug&&x.category===s.category).sort((a,b)=>b.testedCount-a.testedCount||a.name.localeCompare(b.name)).slice(0,8);
+  const agentKeys=s.tested;
+  const sameAgent=skills.filter(x=>x.slug!==s.slug&&agentKeys.some(a=>x.eff[a]==="tested")).sort((a,b)=>b.testedCount-a.testedCount||a.name.localeCompare(b.name)).slice(0,8);
+  const cat=catByKey[s.category];
+  let summary="";
+  if(ans){
+    const parts=[];
+    if(passed.length)parts.push(`passed in ${list(passed)}`);
+    if(needs.length)parts.push(`required an API key or OAuth sign-in in ${list(needs)}`);
+    if(failed.length)parts.push(`did not pass in ${list(failed)}`);
+    summary=`On ${dateLabel}, SkillMaxx ran the real install of ${s.name} in a clean sandbox. It ${parts.join("; ")}.`;
+    if(s.testedCount)summary+=` Hands-on tests currently pass in ${s.testedCount} of 5 agents.`;
+    if(s.meta.stars!=null)summary+=` The source listing shows ${s.meta.stars} GitHub stars.`;
+  }else{
+    summary=`${s.name} is listed as a ${s.typeLabel.toLowerCase()} in ${s.catLabel}. SkillMaxx has not published a nightly install result for it yet; the page shows the documented install commands we could verify.`;
+  }
+  skillMeta[s.slug]={desc:fitDesc(desc),summary,relatedCat,sameAgent,catHref:cat?`/best/${cat.slug}/`:"/best/",catLabel:s.catLabel};
+}
+for(const g of agents)g.desc=fitDesc(`${g.pass} of ${g.tested} agent add-ons installed and loaded in ${g.name} in our clean-sandbox test on ${dateLabel}. Full list, failures, and why.`);
+for(const c of categories)c.desc=fitDesc(`${c.passing.length} ${c.noun} installed in Claude Code, Codex, Grok Build, Cursor or Pi on ${dateLabel}, ranked by agents passed.`);
+for(const k of kinds)k.desc=fitDesc(`${k.passing.length} of ${k.items.length} ${k.noun} installed in at least one of Claude Code, Codex, Grok Build, Cursor or Pi on ${dateLabel}. Ranked by agents passed.`);
+for(const t of agentTypes)t.desc=fitDesc(`${t.pass} of ${t.tested} ${t.noun} installed and loaded in ${t.agentName} on ${dateLabel} (${t.rate}%). Ranked by GitHub stars from nightly tests.`);
+for(const t of catAgents)t.desc=fitDesc(`${t.pass} of ${t.tested} ${t.noun} installed and loaded in ${t.agentName} on ${dateLabel} (${t.rate}%). Ranked by GitHub stars from nightly tests.`);
+compare.desc=fitDesc(`Nightly install-test counts for Claude Code, Codex, Grok Build, Cursor and Pi on ${dateLabel}: how many skills, plugins and MCP servers installed in each agent, with sample sizes.`);
+export default {date,dateLabel,answers,agents,categories,kinds,agentTypes,catAgents,compare,agentSlug:SLUG,skillMeta,fitDesc};
 

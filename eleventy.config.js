@@ -16,6 +16,7 @@ export default function(c){
  c.addFilter("pluck",(a,k)=>a.map(x=>x[k]));
  c.addFilter("where",(a,k,v)=>a.filter(x=>x[k]===v));
  c.addFilter("related",(all,s)=>{const tok=t=>new Set((t||"").toLowerCase().match(/[a-z]{4,}/g)||[]);const st=tok(s.name+" "+s.description);const sc=x=>{const xt=tok(x.name+" "+x.description);let i=0;for(const w of xt)if(st.has(w))i++;return i/(st.size+xt.size-i||1)+(x.category===s.category?.15:0)+x.testedCount*.02};return all.filter(x=>x.slug!==s.slug).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1])});
+ c.addFilter("fitDesc",t=>{let s=String(t||"").replace(/\s+/g," ").trim();if(!s)s="SkillMaxx install-tests agent skills, plugins and MCP servers in Claude Code, Codex, Grok Build, Cursor and Pi.";if(s.length>155){let cut=s.slice(0,152);const sp=cut.lastIndexOf(" ");if(sp>=117)cut=cut.slice(0,sp);s=cut.replace(/[.,;:\-]+$/,"")+"...";if(s.length>155)s=s.slice(0,155)}const pad=" Nightly results on SkillMaxx.";while(s.length<120){if(s.length+pad.length<=155)s+=pad;else{s=(s+pad).slice(0,155);break}}return s});
  c.addFilter("dupName",(all,s)=>all.filter(x=>x.name===s.name).length>1);
  c.addFilter("dupDesc",(all,s)=>all.filter(x=>x.description===s.description).length>1);
  c.addFilter("sumDocs",a=>a.reduce((n,x)=>n+x.docCount,0));

@@ -3,7 +3,7 @@ layout: base.njk
 title: "Flaky vs broken: how we decide if an agent plugin install really failed"
 permalink: /guides/flaky-vs-broken/
 ogType: article
-desc: "Why one failed install isn't news: SkillMaxx only calls an agent skill or MCP server broken after two failing nights, labels flip-floppers flaky, and separates missing API keys."
+desc: "SkillMaxx calls an add-on broken only after two failing nights, labels flip-flops flaky, and separates missing API-key failures."
 ---
 {% set w = weeks | sort(false, false, "key") | last %}
 <div class="wrap prose"><h1 class="ph">Flaky vs broken: how we decide if an install really failed</h1>

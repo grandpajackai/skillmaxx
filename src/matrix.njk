@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "Compatibility matrix: agent skills across 5 coding agents"
-desc: "Which skills, plugins and MCP servers have install methods verified from official docs for Claude Code, Codex, Grok Build, Cursor and Pi."
+desc: "Compatibility matrix of skills, plugins and MCP servers versus Claude Code, Codex, Grok Build, Cursor and Pi, from docs and tests."
 ---
 {% from "macros.njk" import status %}
 <div class="wrap"><h1 class="ph">Compatibility matrix</h1><p class="lead">{{ skills.length }} skills × 5 agents, checked against official docs on {{ site.checked }}{% if testing.runAt %} and tested hands-on on {{ testing.runAt|day }} ({{ testing.pass }} of {{ testing.total }} checks passed){% endif %}.</p>
