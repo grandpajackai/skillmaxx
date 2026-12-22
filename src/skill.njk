@@ -21,21 +21,33 @@ eleventyComputed:
 <p class="muted">From our nightly clean-sandbox install test on {{ seo.date }}. {% set bc = seo.categories | where("key", s.category) %}{% if bc.length %}See also <a href="/best/{{ bc[0].slug }}/">the best {{ bc[0].noun }}</a>.{% endif %}</p></section>
 <script type="application/ld+json">{{ ans.ld | json | safe }}</script>{% for h in ans.howto %}<script type="application/ld+json">{{ h | json | safe }}</script>{% endfor %}{% endif %}
 <div class="dgrid">
+<div class="dmain">
+{% if s.spotlight %}{% set sp = s.spotlight %}
+<aside class="nlsponsor nlsponsor-branded skillspot" aria-label="{{ sp.kicker or 'Sponsor Spotlight' }}" {% if sp.brand_color %}style="--sb:{{ sp.brand_color }}"{% endif %}>
+<div class="nlsponsor-top">{% if sp.logo %}<span class="nlsponsor-logo"><img src="{{ sp.logo }}" alt="{{ sp.name }} logo" width="44" height="44" loading="lazy"></span>{% endif %}<span class="nlsponsor-badges"><span class="nlsponsor-kicker">{{ sp.kicker or "Sponsor Spotlight" }}</span>{% if sp.badge %}<span class="nlsponsor-badge">{{ sp.badge }}</span>{% endif %}</span></div>
+<p class="nlsponsor-name">{{ sp.name }}</p>
+{% if sp.writeup %}<p class="nlsponsor-copy">{{ sp.writeup }}</p>{% elif sp.copy %}<p class="nlsponsor-copy">{{ sp.copy }}</p>{% endif %}
+{% if sp.graphic %}<figure class="skillspot-art"><img src="{{ sp.graphic }}" alt="{{ sp.graphic_alt or (sp.name + ' sponsor spotlight') }}" width="1200" height="675" loading="lazy" decoding="async"></figure>{% endif %}
+<p class="skillspot-note">{{ sp.note or "Sponsored placement. Paid placements never change test results." }}</p>
+<div class="nlsponsor-foot"><p class="nlsponsor-cta">{% if sp.url %}<a href="{{ sp.url }}" rel="noopener sponsored">Visit {{ sp.link_text or sp.name }} <span aria-hidden="true">&#8594;</span></a>{% endif %}{% if sp.issue_url %}<a class="btn ghost" href="{{ sp.issue_url }}">{{ sp.issue_label or "Newsletter issue" }}</a>{% endif %}</p>{% if sp.link_text %}<span class="nlsponsor-domain">{{ sp.link_text }}</span>{% endif %}</div>
+</aside>
+{% endif %}
 <section class="installbox" data-install='{{ s.install|json }}'>
  <h2>Install</h2>
- <div class="tabs" role="tablist">{% for a in site.agents %}<button role="tab" type="button" data-tab="{{ a }}" class="tab {{ s.eff[a] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}{% if s.eff[a]=='tested' %} <span class="tk" aria-label="tested">✓</span>{% elif s.eff[a]=='failed' %} <span class="tx" aria-label="failed">✕</span>{% endif %}</button>{% endfor %}</div>
+ <div class="tabs" role="tablist">{% for a in site.agents %}<button role="tab" type="button" data-tab="{{ a }}" class="tab {{ s.eff[a] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}{% if s.eff[a]=='tested' %} <span class="tk" aria-label="tested">✓</span>{% elif s.eff[a]=='needs_key' %} <span class="ta" aria-label="requires API key or OAuth">●</span>{% elif s.eff[a]=='failed' %} <span class="tx" aria-label="failed">✕</span>{% endif %}</button>{% endfor %}</div>
  {% for a in site.agents %}{% set t = s.test[a] %}<div class="panel2" role="tabpanel" data-panel="{{ a }}" {% if not loop.first %}hidden{% endif %}>
   <div class="phead"><span class="sts">{% if t %}{{ status(s.eff[a]) }}{% endif %}{{ status(s.compatibility[a]) if s.compatibility[a]=='documented' or not t }}</span>{% if s.compat_sources[a] %}<a href="{{ s.compat_sources[a] }}" rel="nofollow noopener">Official docs ↗</a>{% endif %}</div>
   {% if s.install[a] %}<div class="code"><code>{{ s.install[a] }}</code><button class="copy" type="button">Copy</button></div>{% else %}<div class="none"><p><b>No official {{ a|agentName }} instructions yet.</b> We haven't found docs saying this works in {{ a|agentName }}.</p><a href="/submit/">Know it works? Tell us →</a></div>{% endif %}
-  {% if t %}<div class="testres {{ t.status }}"><p><b>{% if t.status=='pass' %}Tested ✓{% else %}Failed{% endif %}</b> on {{ t.at|day }}: {% if t.status=='pass' %}installed and loaded in a throwaway sandbox with no credentials.{% else %}the install or load check didn't pass in our sandbox. It may need an account, API key or extra setup.{% endif %}</p>
+  {% if t %}<div class="testres {{ t.ui or t.status }}"><p><b>{% if t.ui=='pass' or t.status=='pass' %}Tested ✓{% elif t.ui=='needs_key' or s.eff[a]=='needs_key' %}Requires API key / OAuth{% else %}Failed{% endif %}</b> on {{ t.at|day }}: {% if t.status=='pass' %}installed and loaded in a throwaway sandbox with no credentials.{% elif t.ui=='needs_key' or s.eff[a]=='needs_key' %}the keyless sandbox stopped at authentication. Add your API key or complete OAuth sign-in and it should connect. This is not a broken install.{% else %}the install or load check didn't pass in our sandbox. It may need an account, API key or extra setup.{% endif %}</p>
    {% if a=='codex' %}<p class="muted">Tested from a local mirror of the official openai/plugins marketplace, because the CLI reserves the official name for signed-in users.</p>{% endif %}{% if a=='pi' %}<p class="muted">Pi has no plugin system. This checks that Pi installs the repo as a package and finds its skills. Hooks don't load in Pi. MCP servers are tested separately with Pi's built-in MCP.</p>{% endif %}
    <details><summary>Log excerpt</summary><pre>{{ t.log }}</pre></details>
-   {% if t.history.length %}<div class="hist" aria-label="Test history">{% for h in t.history %}<span class="hd {{ h.status }}" title="{{ h.at|day }}: {{ 'Tested ✓' if h.status=='pass' else 'Failed' }}"></span>{% endfor %}<span class="muted">{{ t.history.length }} run{{ 's' if t.history.length>1 }}, latest {{ t.at|day }}</span></div>{% endif %}</div>
+   {% if t.history.length %}<div class="hist" aria-label="Test history">{% for h in t.history %}<span class="hd {{ h.ui or h.status }}" title="{{ h.at|day }}: {{ 'Tested ✓' if (h.ui or h.status)=='pass' else ('Requires API key / OAuth' if (h.ui or h.status)=='needs_key' else 'Failed') }}"></span>{% endfor %}<span class="muted">{{ t.history.length }} run{{ 's' if t.history.length>1 }}, latest {{ t.at|day }}</span></div>{% endif %}</div>
   {% elif s.install[a] %}<p class="foot">{% if s.compatibility[a]=='documented' %}Checked against official docs on {{ site.checked }}. Hands-on test not available for this agent yet.{% else %}This command follows {{ a|agentName }}'s general MCP setup format but hasn't been confirmed for this package. Check its README first.{% endif %}</p>{% endif %}
  </div>{% endfor %}
 </section>
+{% if s.notesHtml %}<section class="setupnotes" aria-labelledby="setuph"><h2 id="setuph" class="h3">Setup &amp; Auth Notes</h2><div class="setupnotes-body">{{ s.notesHtml | safe }}</div></section>{% endif %}
+</div>
 <aside class="compat"><h2>Compatibility</h2><ul>{% for a in site.agents %}<li><span><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</span>{{ status(s.eff[a]) }}</li>{% endfor %}</ul>
-{% if s.notes %}<p class="note">{{ s.notes }}</p>{% endif %}
 <p class="muted">Before installing, check the source repo: skills, plugins and MCP servers can run code and reach your accounts.</p></aside>
 </div>
 {% if s.smoke %}{% set sm = s.smoke %}<section class="smoke" aria-labelledby="smh"><h2 id="smh" class="h3">Do the tools respond?</h2>

@@ -12,7 +12,8 @@ desc: "Where SkillMaxx data comes from, what 'Tested ✓', 'Verified from docs' 
 <p><span class="st documented">✓ Verified from docs</span>: an official source (the agent's own docs or marketplace) publishes the install method. Every one of these links to that source on the skill's page.</p>
 <p><span class="st unknown">Not yet tested</span>: we found no official docs for that agent. It may still work. If you know it does, <a href="/submit/">tell us</a>.</p>
 <p><span class="st tested">Tested ✓</span>: our test harness installed it in that agent's real CLI, inside a throwaway sandbox with an empty home folder and no accounts or API keys, and the agent then listed it as enabled or loaded. For MCP servers, the agent's own health check had to connect.</p>
-<p><span class="st failed">✕ Failed</span>: the install or load check didn't pass. Common reasons are a required account, API key or extra arguments. Every result shows its date and a log excerpt.</p>
+<p><span class="st needs_key">Requires API key / OAuth</span>: the keyless sandbox stopped at authentication (HTTP 401, missing API key, or OAuth / sign-in). That is not a broken install. Add your key or complete sign-in and it should connect.</p>
+<p><span class="st failed">✕ Failed</span>: the install or load check didn't pass for a reason other than missing credentials. Every result shows its date and a log excerpt.</p>
 <h2>3. Hands-on tests</h2>
 {% if testing.runAt %}<p>Last run: <b>{{ testing.runAt | replace("T"," ") }}</b>. {{ testing.pass }} of {{ testing.total }} install checks passed.</p>
 <div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>CLI version</th><th>What we test</th><th>Passed</th><th>Failed</th></tr></thead><tbody>

@@ -12,16 +12,16 @@
   "total": 1247,
   "pass": 1077,
   "addons": 466,
-  "needs_key": 23,
-  "broken": 147,
+  "needs_key": 29,
+  "broken": 141,
   "pending": 0,
   "flaky": 4,
   "retried": 174,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 5,
-    "broken": 27,
+    "needs_key": 7,
+    "broken": 25,
     "pending": 0,
     "total": 409,
     "fail": 32,
@@ -29,8 +29,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 157,
     "fail": 28,
@@ -47,8 +47,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 92,
     "fail": 25,
@@ -65,7 +65,7 @@
    }
   },
   "fail": 170,
-  "tested": 1224,
+  "tested": 1218,
   "prev_date": "2026-12-21",
   "prev_pass": 1077,
   "prev_total": 1247,
@@ -238,6 +238,42 @@
     "slug": "zereight-mcp-gitlab",
     "name": "@zereight/mcp-gitlab",
     "agent": "pi",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
     "stars": null
    },
    {
@@ -606,24 +642,6 @@
     "slug": "brightspace-mcp-server",
     "name": "brightspace-mcp-server",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
     "stars": null
    },
    {
@@ -1089,24 +1107,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -1171,16 +1171,16 @@
   "total": 1247,
   "pass": 1077,
   "addons": 466,
-  "needs_key": 23,
-  "broken": 147,
+  "needs_key": 29,
+  "broken": 141,
   "pending": 0,
   "flaky": 15,
   "retried": 185,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 5,
-    "broken": 27,
+    "needs_key": 7,
+    "broken": 25,
     "pending": 0,
     "total": 409,
     "fail": 32,
@@ -1188,8 +1188,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 157,
     "fail": 28,
@@ -1206,8 +1206,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 92,
     "fail": 25,
@@ -1224,7 +1224,7 @@
    }
   },
   "fail": 170,
-  "tested": 1224,
+  "tested": 1218,
   "prev_date": "2026-12-20",
   "prev_pass": 1076,
   "prev_total": 1247,
@@ -1473,6 +1473,42 @@
     "stars": null
    },
    {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -1838,24 +1874,6 @@
     "slug": "brightspace-mcp-server",
     "name": "brightspace-mcp-server",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
     "stars": null
    },
    {
@@ -2321,24 +2339,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -2403,16 +2403,16 @@
   "total": 1247,
   "pass": 1076,
   "addons": 466,
-  "needs_key": 23,
-  "broken": 147,
+  "needs_key": 29,
+  "broken": 141,
   "pending": 1,
   "flaky": 5,
   "retried": 176,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 5,
-    "broken": 28,
+    "needs_key": 7,
+    "broken": 26,
     "pending": 0,
     "total": 409,
     "fail": 33,
@@ -2420,8 +2420,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 157,
     "fail": 28,
@@ -2438,8 +2438,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 92,
     "fail": 25,
@@ -2456,7 +2456,7 @@
    }
   },
   "fail": 171,
-  "tested": 1224,
+  "tested": 1218,
   "prev_date": "2026-12-19",
   "prev_pass": 1077,
   "prev_total": 1247,
@@ -2649,6 +2649,42 @@
     "slug": "zereight-mcp-gitlab",
     "name": "@zereight/mcp-gitlab",
     "agent": "pi",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
     "stars": null
    },
    {
@@ -3017,24 +3053,6 @@
     "slug": "brightspace-mcp-server",
     "name": "brightspace-mcp-server",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
     "stars": null
    },
    {
@@ -3500,24 +3518,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -3582,16 +3582,16 @@
   "total": 1247,
   "pass": 1077,
   "addons": 466,
-  "needs_key": 23,
-  "broken": 146,
+  "needs_key": 29,
+  "broken": 140,
   "pending": 1,
   "flaky": 8,
   "retried": 177,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 5,
-    "broken": 27,
+    "needs_key": 7,
+    "broken": 25,
     "pending": 1,
     "total": 409,
     "fail": 33,
@@ -3599,8 +3599,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 157,
     "fail": 28,
@@ -3617,8 +3617,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 92,
     "fail": 25,
@@ -3635,7 +3635,7 @@
    }
   },
   "fail": 170,
-  "tested": 1224,
+  "tested": 1218,
   "prev_date": "2026-12-18",
   "prev_pass": 1077,
   "prev_total": 1246,
@@ -3854,6 +3854,42 @@
     "stars": null
    },
    {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -4219,24 +4255,6 @@
     "slug": "brightspace-mcp-server",
     "name": "brightspace-mcp-server",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
     "stars": null
    },
    {
@@ -4696,24 +4714,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -4774,16 +4774,16 @@
   "total": 1246,
   "pass": 1077,
   "addons": 465,
-  "needs_key": 23,
-  "broken": 145,
+  "needs_key": 29,
+  "broken": 139,
   "pending": 1,
   "flaky": 7,
   "retried": 176,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 5,
-    "broken": 26,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 1,
     "total": 409,
     "fail": 32,
@@ -4791,8 +4791,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 157,
     "fail": 28,
@@ -4809,8 +4809,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 92,
     "fail": 25,
@@ -4827,7 +4827,7 @@
    }
   },
   "fail": 169,
-  "tested": 1223,
+  "tested": 1217,
   "prev_date": "2026-12-17",
   "prev_pass": 1076,
   "prev_total": 1246,
@@ -5028,6 +5028,42 @@
     "stars": null
    },
    {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -5393,24 +5429,6 @@
     "slug": "brightspace-mcp-server",
     "name": "brightspace-mcp-server",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
     "stars": null
    },
    {
@@ -5864,24 +5882,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -5946,16 +5946,16 @@
   "total": 1246,
   "pass": 1076,
   "addons": 465,
-  "needs_key": 23,
-  "broken": 147,
+  "needs_key": 29,
+  "broken": 141,
   "pending": 0,
   "flaky": 9,
   "retried": 179,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 5,
-    "broken": 27,
+    "needs_key": 7,
+    "broken": 25,
     "pending": 0,
     "total": 409,
     "fail": 32,
@@ -5963,8 +5963,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 157,
     "fail": 28,
@@ -5981,8 +5981,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 92,
     "fail": 25,
@@ -5999,7 +5999,7 @@
    }
   },
   "fail": 170,
-  "tested": 1223,
+  "tested": 1217,
   "prev_date": "2026-12-16",
   "prev_pass": 1076,
   "prev_total": 1246,
@@ -6205,6 +6205,42 @@
     "stars": null
    },
    {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -6570,24 +6606,6 @@
     "slug": "brightspace-mcp-server",
     "name": "brightspace-mcp-server",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
     "stars": null
    },
    {
@@ -7053,24 +7071,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -7135,26 +7135,26 @@
   "total": 1246,
   "pass": 1076,
   "addons": 465,
-  "needs_key": 23,
-  "broken": 144,
-  "pending": 3,
+  "needs_key": 29,
+  "broken": 141,
+  "pending": 0,
   "flaky": 8,
   "retried": 178,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 5,
-    "broken": 26,
-    "pending": 1,
+    "needs_key": 7,
+    "broken": 25,
+    "pending": 0,
     "total": 409,
     "fail": 32,
     "flaky": 2
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 22,
-    "pending": 1,
+    "needs_key": 7,
+    "broken": 21,
+    "pending": 0,
     "total": 157,
     "fail": 28,
     "flaky": 0
@@ -7170,9 +7170,9 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 19,
-    "pending": 1,
+    "needs_key": 7,
+    "broken": 18,
+    "pending": 0,
     "total": 92,
     "fail": 25,
     "flaky": 1
@@ -7188,32 +7188,13 @@
    }
   },
   "fail": 170,
-  "tested": 1223,
+  "tested": 1217,
   "prev_date": "2026-12-15",
   "prev_pass": 1076,
   "prev_total": 1243,
   "broke": [],
   "fixed": [],
-  "pending_list": [
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "browserless",
-    "name": "Browserless MCP",
-    "agent": "cursor",
-    "stars": null
-   }
-  ],
+  "pending_list": [],
   "flaky_list": [
    {
     "slug": "rigour-labs-mcp",
@@ -7412,6 +7393,42 @@
     "stars": null
    },
    {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "browserless",
+    "name": "Browserless MCP",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -8242,24 +8259,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -8324,16 +8323,16 @@
   "total": 1243,
   "pass": 1076,
   "addons": 464,
-  "needs_key": 23,
-  "broken": 144,
+  "needs_key": 26,
+  "broken": 141,
   "pending": 0,
   "flaky": 13,
   "retried": 179,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 5,
-    "broken": 26,
+    "needs_key": 6,
+    "broken": 25,
     "pending": 0,
     "total": 408,
     "fail": 31,
@@ -8341,8 +8340,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 22,
+    "needs_key": 6,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 27,
@@ -8359,8 +8358,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 19,
+    "needs_key": 6,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 24,
@@ -8377,7 +8376,7 @@
    }
   },
   "fail": 167,
-  "tested": 1220,
+  "tested": 1217,
   "prev_date": "2026-12-14",
   "prev_pass": 1075,
   "prev_total": 1243,
@@ -8607,6 +8606,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -9437,24 +9454,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -9519,16 +9518,16 @@
   "total": 1243,
   "pass": 1075,
   "addons": 464,
-  "needs_key": 23,
-  "broken": 144,
+  "needs_key": 26,
+  "broken": 141,
   "pending": 1,
   "flaky": 13,
   "retried": 178,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 5,
-    "broken": 26,
+    "needs_key": 6,
+    "broken": 25,
     "pending": 1,
     "total": 408,
     "fail": 32,
@@ -9536,8 +9535,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 22,
+    "needs_key": 6,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 27,
@@ -9554,8 +9553,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 19,
+    "needs_key": 6,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 24,
@@ -9572,7 +9571,7 @@
    }
   },
   "fail": 168,
-  "tested": 1220,
+  "tested": 1217,
   "prev_date": "2026-12-13",
   "prev_pass": 1072,
   "prev_total": 1243,
@@ -9809,6 +9808,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -10639,24 +10656,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -10721,16 +10720,16 @@
   "total": 1243,
   "pass": 1072,
   "addons": 464,
-  "needs_key": 23,
-  "broken": 145,
+  "needs_key": 26,
+  "broken": 142,
   "pending": 3,
   "flaky": 8,
   "retried": 179,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 5,
-    "broken": 26,
+    "needs_key": 6,
+    "broken": 25,
     "pending": 1,
     "total": 408,
     "fail": 32,
@@ -10738,8 +10737,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 22,
+    "needs_key": 6,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 27,
@@ -10756,8 +10755,8 @@
    },
    "cursor": {
     "pass": 66,
-    "needs_key": 5,
-    "broken": 19,
+    "needs_key": 6,
+    "broken": 18,
     "pending": 1,
     "total": 91,
     "fail": 25,
@@ -10774,7 +10773,7 @@
    }
   },
   "fail": 171,
-  "tested": 1220,
+  "tested": 1217,
   "prev_date": "2026-12-12",
   "prev_pass": 1074,
   "prev_total": 1243,
@@ -11000,6 +10999,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -11836,24 +11853,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -11918,16 +11917,16 @@
   "total": 1243,
   "pass": 1074,
   "addons": 464,
-  "needs_key": 23,
-  "broken": 144,
+  "needs_key": 26,
+  "broken": 141,
   "pending": 2,
   "flaky": 8,
   "retried": 176,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 5,
-    "broken": 26,
+    "needs_key": 6,
+    "broken": 25,
     "pending": 1,
     "total": 408,
     "fail": 32,
@@ -11935,8 +11934,8 @@
    },
    "codex": {
     "pass": 129,
-    "needs_key": 5,
-    "broken": 22,
+    "needs_key": 6,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 27,
@@ -11953,8 +11952,8 @@
    },
    "cursor": {
     "pass": 67,
-    "needs_key": 5,
-    "broken": 19,
+    "needs_key": 6,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 24,
@@ -11971,7 +11970,7 @@
    }
   },
   "fail": 169,
-  "tested": 1220,
+  "tested": 1217,
   "prev_date": "2026-12-11",
   "prev_pass": 1070,
   "prev_total": 1243,
@@ -12184,6 +12183,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -13014,24 +13031,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -13096,16 +13095,16 @@
   "total": 1243,
   "pass": 1070,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 144,
+  "needs_key": 31,
+  "broken": 141,
   "pending": 1,
   "flaky": 6,
   "retried": 179,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 6,
-    "broken": 26,
+    "needs_key": 7,
+    "broken": 25,
     "pending": 0,
     "total": 408,
     "fail": 32,
@@ -13113,8 +13112,8 @@
    },
    "codex": {
     "pass": 128,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 28,
@@ -13131,8 +13130,8 @@
    },
    "cursor": {
     "pass": 66,
-    "needs_key": 6,
-    "broken": 19,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 25,
@@ -13149,7 +13148,7 @@
    }
   },
   "fail": 173,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-10",
   "prev_pass": 1070,
   "prev_total": 1243,
@@ -13388,6 +13387,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -14218,24 +14235,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -14298,16 +14297,16 @@
   "total": 1243,
   "pass": 1070,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 144,
+  "needs_key": 31,
+  "broken": 141,
   "pending": 1,
   "flaky": 8,
   "retried": 181,
   "by": {
    "claude_code": {
     "pass": 375,
-    "needs_key": 6,
-    "broken": 27,
+    "needs_key": 7,
+    "broken": 26,
     "pending": 0,
     "total": 408,
     "fail": 33,
@@ -14315,8 +14314,8 @@
    },
    "codex": {
     "pass": 128,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 28,
@@ -14333,8 +14332,8 @@
    },
    "cursor": {
     "pass": 66,
-    "needs_key": 6,
-    "broken": 19,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 25,
@@ -14351,7 +14350,7 @@
    }
   },
   "fail": 173,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-09",
   "prev_pass": 1071,
   "prev_total": 1243,
@@ -14601,6 +14600,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -15431,24 +15448,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -15513,16 +15512,16 @@
   "total": 1243,
   "pass": 1071,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 142,
+  "needs_key": 31,
+  "broken": 139,
   "pending": 2,
   "flaky": 9,
   "retried": 180,
   "by": {
    "claude_code": {
     "pass": 375,
-    "needs_key": 6,
-    "broken": 25,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 2,
     "total": 408,
     "fail": 33,
@@ -15530,8 +15529,8 @@
    },
    "codex": {
     "pass": 128,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 28,
@@ -15548,8 +15547,8 @@
    },
    "cursor": {
     "pass": 66,
-    "needs_key": 6,
-    "broken": 19,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 25,
@@ -15566,7 +15565,7 @@
    }
   },
   "fail": 172,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-08",
   "prev_pass": 1073,
   "prev_total": 1243,
@@ -15815,6 +15814,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -16633,24 +16650,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -16715,16 +16714,16 @@
   "total": 1243,
   "pass": 1073,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 142,
+  "needs_key": 31,
+  "broken": 139,
   "pending": 0,
   "flaky": 6,
   "retried": 175,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 6,
-    "broken": 25,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 0,
     "total": 408,
     "fail": 31,
@@ -16732,8 +16731,8 @@
    },
    "codex": {
     "pass": 128,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 28,
@@ -16750,8 +16749,8 @@
    },
    "cursor": {
     "pass": 66,
-    "needs_key": 6,
-    "broken": 19,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 25,
@@ -16768,7 +16767,7 @@
    }
   },
   "fail": 170,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-07",
   "prev_pass": 1072,
   "prev_total": 1243,
@@ -16986,6 +16985,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -17804,24 +17821,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -17886,16 +17885,16 @@
   "total": 1243,
   "pass": 1072,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 142,
+  "needs_key": 31,
+  "broken": 139,
   "pending": 1,
   "flaky": 9,
   "retried": 175,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 6,
-    "broken": 25,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 1,
     "total": 408,
     "fail": 32,
@@ -17903,8 +17902,8 @@
    },
    "codex": {
     "pass": 128,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 0,
     "total": 156,
     "fail": 28,
@@ -17921,8 +17920,8 @@
    },
    "cursor": {
     "pass": 66,
-    "needs_key": 6,
-    "broken": 19,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 0,
     "total": 91,
     "fail": 25,
@@ -17939,7 +17938,7 @@
    }
   },
   "fail": 171,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-06",
   "prev_pass": 1066,
   "prev_total": 1243,
@@ -18201,6 +18200,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -19019,24 +19036,6 @@
     "stars": 6
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -19101,16 +19100,16 @@
   "total": 1243,
   "pass": 1066,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 141,
+  "needs_key": 31,
+  "broken": 138,
   "pending": 8,
   "flaky": 17,
   "retried": 182,
   "by": {
    "claude_code": {
     "pass": 375,
-    "needs_key": 6,
-    "broken": 25,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 2,
     "total": 408,
     "fail": 33,
@@ -19118,8 +19117,8 @@
    },
    "codex": {
     "pass": 127,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 1,
     "total": 156,
     "fail": 29,
@@ -19136,8 +19135,8 @@
    },
    "cursor": {
     "pass": 65,
-    "needs_key": 6,
-    "broken": 19,
+    "needs_key": 7,
+    "broken": 18,
     "pending": 1,
     "total": 91,
     "fail": 26,
@@ -19154,7 +19153,7 @@
    }
   },
   "fail": 177,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-05",
   "prev_pass": 1057,
   "prev_total": 1243,
@@ -19500,6 +19499,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -20312,24 +20329,6 @@
     "stars": 19
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -20394,16 +20393,16 @@
   "total": 1243,
   "pass": 1057,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 146,
+  "needs_key": 31,
+  "broken": 143,
   "pending": 12,
   "flaky": 13,
   "retried": 197,
   "by": {
    "claude_code": {
     "pass": 372,
-    "needs_key": 6,
-    "broken": 25,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 5,
     "total": 408,
     "fail": 36,
@@ -20411,8 +20410,8 @@
    },
    "codex": {
     "pass": 126,
-    "needs_key": 6,
-    "broken": 23,
+    "needs_key": 7,
+    "broken": 22,
     "pending": 1,
     "total": 156,
     "fail": 30,
@@ -20429,8 +20428,8 @@
    },
    "cursor": {
     "pass": 63,
-    "needs_key": 6,
-    "broken": 21,
+    "needs_key": 7,
+    "broken": 20,
     "pending": 1,
     "total": 91,
     "fail": 28,
@@ -20447,7 +20446,7 @@
    }
   },
   "fail": 186,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-04",
   "prev_pass": 1066,
   "prev_total": 1243,
@@ -20800,6 +20799,24 @@
     "stars": null
    },
    {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
+    "stars": null
+   },
+   {
     "slug": "xainvault",
     "name": "Xainvault",
     "agent": "claude_code",
@@ -21642,24 +21659,6 @@
     "stars": 19
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -21722,16 +21721,16 @@
   "total": 1243,
   "pass": 1066,
   "addons": 464,
-  "needs_key": 28,
-  "broken": 145,
+  "needs_key": 31,
+  "broken": 142,
   "pending": 4,
   "flaky": 8,
   "retried": 184,
   "by": {
    "claude_code": {
     "pass": 376,
-    "needs_key": 6,
-    "broken": 25,
+    "needs_key": 7,
+    "broken": 24,
     "pending": 1,
     "total": 408,
     "fail": 32,
@@ -21739,8 +21738,8 @@
    },
    "codex": {
     "pass": 127,
-    "needs_key": 6,
-    "broken": 22,
+    "needs_key": 7,
+    "broken": 21,
     "pending": 1,
     "total": 156,
     "fail": 29,
@@ -21757,8 +21756,8 @@
    },
    "cursor": {
     "pass": 64,
-    "needs_key": 6,
-    "broken": 20,
+    "needs_key": 7,
+    "broken": 19,
     "pending": 1,
     "total": 91,
     "fail": 27,
@@ -21775,7 +21774,7 @@
    }
   },
   "fail": 177,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-03",
   "prev_pass": 1068,
   "prev_total": 1243,
@@ -22040,6 +22039,24 @@
     "slug": "zereight-mcp-gitlab",
     "name": "@zereight/mcp-gitlab",
     "agent": "pi",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
     "stars": null
    },
    {
@@ -22879,24 +22896,6 @@
     "stars": 19
    },
    {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
-    "stars": null
-   },
-   {
     "slug": "ui-theme-designer",
     "name": "UI Theme Designer",
     "agent": "pi",
@@ -22959,26 +22958,26 @@
   "total": 1243,
   "pass": 1068,
   "addons": 464,
-  "needs_key": 28,
+  "needs_key": 31,
   "broken": 139,
-  "pending": 8,
+  "pending": 5,
   "flaky": 11,
   "retried": 186,
   "by": {
    "claude_code": {
     "pass": 377,
-    "needs_key": 6,
+    "needs_key": 7,
     "broken": 23,
-    "pending": 2,
+    "pending": 1,
     "total": 408,
     "fail": 31,
     "flaky": 3
    },
    "codex": {
     "pass": 128,
-    "needs_key": 6,
+    "needs_key": 7,
     "broken": 20,
-    "pending": 2,
+    "pending": 1,
     "total": 156,
     "fail": 28,
     "flaky": 3
@@ -22994,9 +22993,9 @@
    },
    "cursor": {
     "pass": 65,
-    "needs_key": 6,
+    "needs_key": 7,
     "broken": 18,
-    "pending": 2,
+    "pending": 1,
     "total": 91,
     "fail": 26,
     "flaky": 2
@@ -23012,7 +23011,7 @@
    }
   },
   "fail": 175,
-  "tested": 1215,
+  "tested": 1212,
   "prev_date": "2026-12-02",
   "prev_pass": 1022,
   "prev_total": 1194,
@@ -23060,24 +23059,6 @@
     "slug": "snyk",
     "name": "Snyk Studio MCP",
     "agent": "pi",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "claude_code",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "codex",
-    "stars": null
-   },
-   {
-    "slug": "superagnt",
-    "name": "superagnt",
-    "agent": "cursor",
     "stars": null
    }
   ],
@@ -23364,6 +23345,24 @@
     "slug": "zereight-mcp-gitlab",
     "name": "@zereight/mcp-gitlab",
     "agent": "pi",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "claude_code",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "codex",
+    "stars": null
+   },
+   {
+    "slug": "superagnt",
+    "name": "superagnt",
+    "agent": "cursor",
     "stars": null
    },
    {

@@ -13,15 +13,15 @@ const SKIP_CAT=new Set(["other"]);
 const fmt=d=>{if(!d)return "";const [y,m,dd]=d.split("-").map(Number);return new Date(Date.UTC(y,m-1,dd)).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})};
 const st={};for(const r of LR.rows)st[`${r.s}|${r.a}`]=r.st; // same statuses as /reports/latest/
 const date=LR.date;const dateLabel=fmt(date);
-const ANS={pass:"Yes",needs_key:"Likely, once you add your API key",broken:"No",pending:"Unclear (re-checking)",flaky:"Flaky"};
-const why={pass:a=>`it installed and loaded in ${NAME[a]} in a clean sandbox with no credentials`,needs_key:a=>`it failed in ${NAME[a]} only because our keyless sandbox has no API key or account, so it should work once you add yours`,broken:a=>`the install or load check failed in ${NAME[a]} two nights running`,pending:a=>`it failed in ${NAME[a]} once and is re-checked on the next nightly run`,flaky:a=>`it has flip-flopped between pass and fail in ${NAME[a]} across recent nights`};
+const ANS={pass:"Yes",needs_key:"Requires API key / OAuth",broken:"No",pending:"Unclear (re-checking)",flaky:"Flaky"};
+const why={pass:a=>`it installed and loaded in ${NAME[a]} in a clean sandbox with no credentials`,needs_key:a=>`the keyless sandbox stopped at authentication in ${NAME[a]}; add your API key or complete OAuth sign-in and it should connect`,broken:a=>`the install or load check failed in ${NAME[a]} two nights running`,pending:a=>`it failed in ${NAME[a]} once and is re-checked on the next nightly run`,flaky:a=>`it has flip-flopped between pass and fail in ${NAME[a]} across recent nights`};
 const list=a=>a.length<=1?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 // per-skill answer + FAQ (only for agents we actually tested last night)
 const answers={};
 for(const s of skills){const rows=A.filter(a=>st[`${s.slug}|${a}`]).map(a=>({a,name:NAME[a],slug:SLUG[a],st:st[`${s.slug}|${a}`]}));
  if(!rows.length)continue;
  const yes=rows.filter(r=>r.st==="pass").map(r=>r.name),key=rows.filter(r=>r.st==="needs_key").map(r=>r.name),no=rows.filter(r=>!["pass","needs_key"].includes(r.st)).map(r=>r.name),untested=A.filter(a=>!rows.find(r=>r.a===a)).map(a=>NAME[a]);
- const parts=[];if(yes.length)parts.push(`yes in ${list(yes)}`);if(key.length)parts.push(`in ${list(key)} it needs your own API key (it failed only for lack of credentials)`);if(no.length)parts.push(`not reliably in ${list(no)}`);
+ const parts=[];if(yes.length)parts.push(`yes in ${list(yes)}`);if(key.length)parts.push(`in ${list(key)} it requires an API key or OAuth sign-in`);if(no.length)parts.push(`not reliably in ${list(no)}`);
  let lead=`As of ${dateLabel}: ${parts.join("; ")}.`;if(untested.length)lead+=` Not tested in ${list(untested)} (no install path we can test there yet).`;
  answers[s.slug]={lead,rows:rows.map(r=>({...r,label:ANS[r.st],q:`Does ${s.name} work in ${r.name}?`,a:`${ANS[r.st]}. In SkillMaxx's nightly install test on ${dateLabel}, ${why[r.st](r.a)}.`}))};}
 // per-agent pages

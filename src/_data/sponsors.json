@@ -1,10 +1,30 @@
 {
-  "_readme": "Live sponsor placements and inventory. The /advertise/ Sponsors logo strip stays hidden while live is empty. booked counts drive the open-slot counter. capacity.category should match unique merged categories on the site (~14 today).",
+  "_readme": "Live sponsor placements and inventory. The /advertise/ Sponsors logo strip stays hidden while live is empty. booked counts drive the open-slot counter. capacity.category should match unique merged categories on the site (~14 today). spotlights drive the Sponsor Spotlight card on matching /skills/<slug>/ pages.",
   "live": [],
   "inventory": {
     "featured": { "capacity": 1, "booked": 0, "unit": "month" },
     "newsletter": { "capacity": 4, "booked": 1, "unit": "issues this month" },
     "category": { "capacity": 14, "booked": 0, "unit": "categories" }
   },
-  "founding": { "cap": 10, "booked": 1 }
+  "founding": { "cap": 10, "booked": 1 },
+  "spotlights": [
+    {
+      "slug": "browserless",
+      "name": "Browserless",
+      "kicker": "Sponsor Spotlight",
+      "badge": "Founding Sponsor",
+      "copy": "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.",
+      "writeup": "Browserless hosts headless browsers for automation and AI agents. Connect Claude Code, Codex, Cursor, Grok Build or Pi to the hosted MCP, then sign in with OAuth or an API token. Bring your own agent and library, or run theirs.",
+      "url": "https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026",
+      "link_text": "browserless.io",
+      "listing": "/skills/browserless/",
+      "issue_url": "/newsletter/issue-8/",
+      "issue_label": "SkillMaxx Weekly Issue #8",
+      "logo": "/assets/sponsors/browserless-mark.svg",
+      "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
+      "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly",
+      "brand_color": "#818CF8",
+      "note": "Sponsored placement. Paid placements never change test results."
+    }
+  ]
 }

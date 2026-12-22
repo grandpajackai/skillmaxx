@@ -18,7 +18,7 @@ eleventyComputed:
 <div id="sr" aria-live="polite"><p class="muted">Start typing to check a tool.</p></div>
 <script type="application/json" id="sd">{{ latestRows.rows | json | safe }}</script>
 <script>(function(){var D=JSON.parse(document.getElementById("sd").textContent),N=window.SMX_AGENTS||{},q=document.getElementById("sq"),a=document.getElementById("sa"),o=document.getElementById("sr");
-var V={pass:["Safe today","installed and loaded last night"],needs_key:["Needs your API key","only failed because our sandbox has no key; add yours"],broken:["Broken","failed two nights in a row, wait or check the log"],pending:["Wobbly","failed last night but worked the night before; re-checking tonight"]};
+var V={pass:["Safe today","installed and loaded last night"],needs_key:["Requires API key / OAuth","auth required in our keyless sandbox; add your key or sign in"],broken:["Broken","failed two nights in a row, wait or check the log"],pending:["Wobbly","failed last night but worked the night before; re-checking tonight"]};
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function go(){var t=q.value.trim().toLowerCase(),g=a.value;if(!t&&!g){o.innerHTML='<p class="muted">Start typing to check a tool.</p>';return}
 var m=D.filter(function(x){return(!g||x.a===g)&&(!t||x.n.toLowerCase().indexOf(t)>-1||x.s.indexOf(t)>-1)}).slice(0,25);

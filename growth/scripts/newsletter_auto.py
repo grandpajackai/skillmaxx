@@ -187,9 +187,16 @@ def sponsor_slot_for_issue(n, d):
         badge = clean(it.get("badge") or "")
         logo = str(it.get("logo") or "").strip()
         brand = str(it.get("brand_color") or "").strip()
+        listing = str(it.get("listing_url") or "").strip()
+        graphic = str(it.get("graphic") or "").strip()
+        graphic_alt = clean(it.get("graphic_alt") or (name + " sponsor spotlight"))
         e = html.escape
         if logo and not re.match(r"^/assets/[A-Za-z0-9_./-]+\.(svg|png|webp)$", logo):
             logo = ""
+        if graphic and not re.match(r"^/assets/[A-Za-z0-9_./-]+\.(svg|png|webp)$", graphic):
+            graphic = ""
+        if listing and not re.match(r"^/skills/[a-z0-9-]+/$", listing):
+            listing = ""
         if brand and not re.match(r"^#[0-9A-Fa-f]{6}$", brand):
             brand = ""
         cls = "nlsponsor" + (" nlsponsor-branded" if (logo or brand) else "")
@@ -201,10 +208,20 @@ def sponsor_slot_for_issue(n, d):
         if logo:
             head += '<span class="nlsponsor-logo"><img src="' + e(logo) + '" alt="' + e(name) + ' logo" width="44" height="44" loading="lazy"></span>'
         head += '<span class="nlsponsor-badges">' + badges + '</span></div>'
+        art = ""
+        if graphic:
+            art = ('<figure class="nlsponsor-art"><img src="' + e(graphic) + '" alt="' + e(graphic_alt)
+                   + '" width="1200" height="675" loading="lazy" decoding="async"></figure>' + chr(10))
+        links = ""
+        if listing:
+            links = ('<p class="nlsponsor-links"><a href="' + e(listing) + '">' + e(name)
+                     + ' listing</a> · paid placements never change test results.</p>' + chr(10))
         return ('<aside class="' + cls + '" aria-label="' + e(label) + '"' + style + '>' + chr(10)
                 + head + chr(10)
                 + '<p class="nlsponsor-name">' + e(name) + '</p>' + chr(10)
                 + '<p class="nlsponsor-copy">' + e(copy) + '</p>' + chr(10)
+                + art
+                + links
                 + '<div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="' + e(url) + '" rel="noopener sponsored">' + e(cta) + ' <span aria-hidden="true">&#8594;</span></a></p>'
                 + '<span class="nlsponsor-domain">' + e(clean(it.get("link_text") or name)) + '</span></div>' + chr(10)
                 + '</aside>')
