@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: "Mid-week check, Dec 23: 1,080 of 1,247 agent add-on installs passed"
+permalink: /blog/midweek-2026-52/
+tags: blog
+issueDate: "2026-12-23"
+ogType: article
+desc: "Dec 23, 2026: 1,080 of 1,247 installs of skills, plugins and MCP servers passed in 5 coding agents. 3 broke and 5 got fixed since Dec 16."
+jsonld: {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mid-week check, Dec 23: 1,080 of 1,247 agent add-on installs passed", "datePublished": "2026-12-23", "description": "Dec 23, 2026: 1,080 of 1,247 installs of skills, plugins and MCP servers passed in 5 coding agents. 3 broke and 5 got fixed since Dec 16.", "author": {"@type": "Organization", "name": "SkillMaxx"}, "publisher": {"@type": "Organization", "name": "SkillMaxx"}}
+---
+<div class="wrap prose"><p class="muted">Dec 23, 2026 · Data from the Dec 23 nightly run, compared with Dec 16 · generated from the nightly reports</p>
+<h1 class="ph">Mid-week check, Dec 23: 1,080 of 1,247 agent add-on installs passed</h1>
+<p class="answer">As of Dec 23, 2026, 1,080 of 1,247 sandboxed installs of agent skills, plugins and MCP servers passed in Claude Code, Codex, Grok Build, Cursor and Pi (88.7% of the 1,218 we can judge without an API key). A week earlier (Dec 16) it was 1,076 of 1,246 (88.4%). 3 add-on installs broke (failed two nights running) and 5 got fixed since Dec 16.</p>
+<h2>How did each agent do this week?</h2>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Passed (Dec 23)</th><th>Rate</th><th>Dec 16</th><th>Change (points)</th></tr></thead><tbody><tr><th scope="row"><a href="/works-in/claude-code/">Claude Code</a></th><td>376 / 402</td><td>93.5%</td><td>93.8%</td><td>-0.3</td></tr><tr><th scope="row"><a href="/works-in/grok-build/">Grok Build</a></th><td>384 / 413</td><td>93.0%</td><td>93.0%</td><td>0.0</td></tr><tr><th scope="row"><a href="/works-in/codex/">Codex</a></th><td>130 / 150</td><td>86.7%</td><td>86.0%</td><td>+0.7</td></tr><tr><th scope="row"><a href="/works-in/cursor/">Cursor</a></th><td>68 / 85</td><td>80.0%</td><td>78.8%</td><td>+1.2</td></tr><tr><th scope="row"><a href="/works-in/pi/">Pi</a></th><td>122 / 168</td><td>72.6%</td><td>71.3%</td><td>+1.3</td></tr></tbody></table></div>
+<p>Each agent is tested on different add-ons (only the kinds it supports), so this shows how ready those add-ons are, not a ranking of the agents.</p>
+<h2>What broke since Dec 16?</h2><ul><li><a href="/skills/hyperframes/">Hyperframes</a> in <a href="/works-in/claude-code/">Claude Code</a> (Dec 19)</li><li><a href="/skills/mcp-local-rag/">mcp-local-rag</a> in <a href="/works-in/claude-code/">Claude Code</a>, <a href="/works-in/grok-build/">Grok Build</a> (Dec 21)</li></ul>
+<h2>What got fixed since Dec 16?</h2><ul><li><a href="/skills/spanner/">Spanner</a> in <a href="/works-in/pi/">Pi</a> (Dec 23)</li><li><a href="/skills/gdharness/">gdharness</a> in <a href="/works-in/codex/">Codex</a>, <a href="/works-in/grok-build/">Grok Build</a>, <a href="/works-in/cursor/">Cursor</a>, <a href="/works-in/pi/">Pi</a> (Dec 23)</li></ul>
+<h2>Which kinds of add-ons install most reliably?</h2><p>On Dec 23, by add-on type (raw pass rate; installs that only need an API key count as not passed here):</p><div class="tw"><table class="matrix"><thead><tr><th>Type</th><th>Add-ons</th><th>Installs</th><th>Passed</th><th>Rate</th></tr></thead><tbody><tr><th scope="row">Plugins</th><td>374</td><td>801</td><td>760</td><td>94.9%</td></tr><tr><th scope="row">MCP servers (npm)</th><td>45</td><td>225</td><td>116</td><td>51.6%</td></tr><tr><th scope="row">Agent Skills</th><td>30</td><td>150</td><td>150</td><td>100.0%</td></tr><tr><th scope="row">MCP servers</th><td>17</td><td>71</td><td>54</td><td>76.1%</td></tr></tbody></table></div>
+
+<p>Full numbers: <a href="/reports/2026-12-23/">Dec 23 report</a> · <a href="/reports/latest/">latest report</a> · <a href="/best/">best add-ons by category</a> · <a href="/matrix/">compatibility matrix</a> · <a href="/blog/week-2026-51/">last Sunday’s weekly write-up</a> · <a href="/how-we-test/">how we test</a>.</p>
+</div>
