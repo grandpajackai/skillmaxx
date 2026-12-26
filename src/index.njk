@@ -28,6 +28,31 @@ desc: "We install each skill, plugin and MCP server in Claude Code, Codex, Grok 
  <div><b>{{ testing.addons }}</b><span>add-ons install-tested</span></div><div><b>{{ testing.total }}</b><span>real installs in the latest run</span></div>
  <div><b>{{ testing.pass }}</b><span>passed ({{ testing.fail }} failed, reasons published)</span></div><div><b>{{ testing.runDate }}</b><span>last test run</span></div>
 </section>
+<style>
+.explore{margin-top:28px}
+.explore .sh{margin:0 0 8px}
+.explore .lead{margin:0 0 14px;max-width:720px}
+.explore-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.explore-card{display:flex;flex-direction:column;gap:6px;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px;text-decoration:none;min-height:118px;transition:border-color .15s,transform .15s}
+.explore-card:hover{border-color:var(--b2);transform:translateY(-2px);color:var(--t)}
+.explore-card b{font-size:14px}
+.explore-card span{color:var(--m);font-size:12px;line-height:18px}
+.explore-card em{font-style:normal;color:var(--a);font-size:12px;margin-top:auto}
+@media (max-width:1100px){.explore-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.explore-grid{grid-template-columns:1fr 1fr}.explore-card{min-height:0}}
+</style>
+<section class="wrap explore" id="explore" aria-labelledby="explore-h">
+ <div class="rowh"><h2 class="sh" id="explore-h">Explore SkillMaxx</h2><a href="/tools/compare/">Compare add-ons →</a></div>
+ <p class="lead">Jump into the live hubs built from last night's install tests. Sponsorship never changes a result.</p>
+ <div class="explore-grid">
+  <a class="explore-card" href="/stacks/"><b>Starter stacks</b><span>Role-based add-on sets verified against the nightly catalog.</span><em>Open stacks →</em></a>
+  <a class="explore-card" href="/leaderboard/"><b>Leaderboard</b><span>Gold Standard and cross-agent champions from the latest run.</span><em>Open leaderboard →</em></a>
+  <a class="explore-card" href="/benchmarks/"><b>Benchmarks</b><span>The 2026 reliability report with charts you can cite.</span><em>Open benchmarks →</em></a>
+  <a class="explore-card" href="/use-cases/"><b>Use cases</b><span>Browser, database, docs, GitHub, and zero-key workflows.</span><em>Open use cases →</em></a>
+  <a class="explore-card" href="/tools/"><b>Tools</b><span>Stack builder, validators, badges, and the add-on comparator.</span><em>Open tools →</em></a>
+  <a class="explore-card" href="/sponsors/browserless/"><b>Browserless</b><span>Founding Sponsor placement, labeled and independent of test results.</span><em>Founding Sponsor →</em></a>
+ </div>
+</section>
 <section class="wrap how">
  <h2 class="sh">How we test (yes, actually)</h2>
  <ol><li><span>1</span><h3>We pull the add-ons</h3><p>From public lists: the official Claude Code, Codex and Grok Build marketplaces, the MCP reference servers and npm. {{ skills.length }} so far.</p></li>
