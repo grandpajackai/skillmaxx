@@ -221,7 +221,10 @@ h2.h3{font-size:17px;margin:0 0 8px}
 .skillspot .nlsponsor-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .skillspot .nlsponsor-cta a.btn.ghost{background:transparent;color:var(--t)!important;border:1px solid var(--b2);box-shadow:none}
 /* tools: stack builder + badge generator */
-.toolcards{margin-top:24px}.toolcards .card p{flex:1}.toolcards .btn{align-self:flex-start;position:relative;z-index:2}
+.grid.toolcards{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}.toolcards .card p{flex:1}.toolcards .btn{align-self:flex-start;position:relative;z-index:2}
+.tooltags{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:none!important}.tooltags .tag{text-transform:none}.tooltags .tag.new{color:var(--a);border-color:rgba(198,244,50,.4)}
+@media(max-width:1100px){.grid.toolcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid.toolcards{grid-template-columns:1fr}}
 .toolquick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
 .toolquick a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--b);border-radius:99px;color:var(--t);text-decoration:none;font-size:13px;background:var(--s)}
 .toolquick a:hover{border-color:var(--a);color:var(--a)}

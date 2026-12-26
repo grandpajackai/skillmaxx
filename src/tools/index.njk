@@ -1,68 +1,116 @@
 ---
 layout: base.njk
-title: "SkillMaxx tools: nine free browser helpers for agents"
+title: "SkillMaxx tools: twelve free browser helpers for agents"
 permalink: /tools/
 lastmodRun: true
-desc: "Nine free SkillMaxx browser tools: agent picker, stack builder, comparator, config generator, MCP validator, error decoder, and badges."
+desc: "Twelve free SkillMaxx browser tools for MCP configs, nightly audits, CI checks, team install scripts, badges, and agent comparisons."
 ---
 {% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
+{% set tools = [
+  {name:"Interactive Stack Builder", url:"/tools/stack-builder/"},
+  {name:"Live Reliability Badge Generator", url:"/tools/badge-generator/"},
+  {name:"MCP Config Validator & Converter", url:"/tools/mcp-validator/"},
+  {name:"MCP Error Decoder", url:"/tools/error-decoder/"},
+  {name:"Agent Migration & Compatibility Checker", url:"/tools/migration-checker/"},
+  {name:"README Table, HTML Card & GitHub Action Generator", url:"/tools/embed/"},
+  {name:"Interactive Agent Picker Quiz", url:"/tools/agent-picker/"},
+  {name:"Side-by-Side Add-on Comparator", url:"/tools/compare/"},
+  {name:"Multi-Agent MCP & Skill Config Generator", url:"/tools/config-generator/"},
+  {name:"MCP and Skill Pre-Install Audit", url:"/tools/mcp-audit/"},
+  {name:"CI MCP Reliability Check Generator", url:"/tools/ci-snippet/"},
+  {name:"Team MCP Onboarding Script Generator", url:"/tools/install-script/"}
+] %}
+{% set toolItems = [] %}
+{% for t in tools %}{% set toolItems = (toolItems.push({"@type":"ListItem","position":loop.index,"name":t.name,"url":site.url + t.url}), toolItems) %}{% endfor %}
+{% set toolsLd = {"@context":"https://schema.org","@type":"ItemList","name":"SkillMaxx free browser tools","numberOfItems":tools.length,"itemListElement":toolItems} %}
 <script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{{ toolsLd | json | safe }}</script>
 <div class="wrap">
   <p class="crumbs"><a href="/">SkillMaxx</a> / Tools</p>
   <h1 class="ph">Tools</h1>
-  <p class="lead">Nine free browser tools built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <p class="lead">Twelve free browser tools built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
   <nav class="toolquick" aria-label="Related hubs">
     <a href="/maintainers/">Maintainers</a>
     <a href="/stacks/">Starter stacks</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/security/">Security</a>
     <a href="/api/">Public API</a>
     <a href="/trends/">Trends</a>
     <a href="/changelog/">Changelog</a>
   </nav>
   <div class="grid toolcards">
     <article class="card static">
-      <h2 class="h3">Interactive Agent Picker Quiz</h2>
-      <p>Answer four questions and rank Claude Code, Codex, Grok Build, Cursor and Pi from last night's pass rates.</p>
-      <p><a class="btn" href="/tools/agent-picker/">Open agent picker</a></p>
-    </article>
-    <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Nightly data</span></p>
       <h2 class="h3">Interactive Stack Builder</h2>
       <p>Pick an agent, add add-ons that passed last night, and copy install commands or a shareable stack link.</p>
       <p><a class="btn" href="/tools/stack-builder/">Open stack builder</a></p>
     </article>
     <article class="card static">
-      <h2 class="h3">MCP Config Validator &amp; Converter</h2>
-      <p>Validate mcp.json, Claude Desktop, Cursor or Codex config.toml, then convert between agents.</p>
-      <p><a class="btn" href="/tools/mcp-validator/">Open MCP validator</a></p>
-    </article>
-    <article class="card static">
-      <h2 class="h3">MCP Error Decoder</h2>
-      <p>Paste an install error and get the failure class, harness fixes, and last night's matching add-ons.</p>
-      <p><a class="btn" href="/tools/error-decoder/">Open error decoder</a></p>
-    </article>
-    <article class="card static">
-      <h2 class="h3">Agent Migration &amp; Compatibility Checker</h2>
-      <p>See which MCP servers and skills still install when you switch Claude Code, Cursor, Codex, Grok Build or Pi.</p>
-      <p><a class="btn" href="/tools/migration-checker/">Open migration checker</a></p>
-    </article>
-    <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Live SVG</span></p>
       <h2 class="h3">Live Reliability Badge Generator</h2>
       <p>Search any listing, preview its live SVG badge, and copy Markdown or HTML that points back to SkillMaxx.</p>
       <p><a class="btn" href="/tools/badge-generator/">Open badge generator</a></p>
     </article>
     <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">JSON / TOML</span></p>
+      <h2 class="h3">MCP Config Validator &amp; Converter</h2>
+      <p>Validate mcp.json, Claude Desktop, Cursor or Codex config.toml, then convert between agents.</p>
+      <p><a class="btn" href="/tools/mcp-validator/">Open MCP validator</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Nightly data</span></p>
+      <h2 class="h3">MCP Error Decoder</h2>
+      <p>Paste an install error and get the failure class, harness fixes, and last night's matching add-ons.</p>
+      <p><a class="btn" href="/tools/error-decoder/">Open error decoder</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Nightly data</span></p>
+      <h2 class="h3">Agent Migration &amp; Compatibility Checker</h2>
+      <p>See which MCP servers and skills still install when you switch Claude Code, Cursor, Codex, Grok Build or Pi.</p>
+      <p><a class="btn" href="/tools/migration-checker/">Open migration checker</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">README</span></p>
       <h2 class="h3">README Table, HTML Card &amp; GitHub Action Generator</h2>
       <p>Pick add-ons or paste mcp.json, then copy a README table, HTML badge strip, or GitHub Action.</p>
       <p><a class="btn" href="/tools/embed/">Open embed generator</a></p>
     </article>
     <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Nightly data</span></p>
+      <h2 class="h3">Interactive Agent Picker Quiz</h2>
+      <p>Answer four questions and rank Claude Code, Codex, Grok Build, Cursor and Pi from last night's pass rates.</p>
+      <p><a class="btn" href="/tools/agent-picker/">Open agent picker</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Shareable</span></p>
       <h2 class="h3">Side-by-Side Add-on Comparator</h2>
       <p>Compare 2–4 add-ons across Claude Code, Codex, Grok Build, Cursor and Pi, then share the matrix with a ?skills= link.</p>
       <p><a class="btn" href="/tools/compare/">Open comparator</a></p>
     </article>
     <article class="card static">
+      <p class="tooltags"><span class="tag">Client-side</span><span class="tag">5 agents</span></p>
       <h2 class="h3">Multi-Agent MCP &amp; Skill Config Generator</h2>
       <p>Generate .mcp.json, .cursor/mcp.json, config.toml, Grok Build JSON, or a Pi install script from catalog add-ons.</p>
       <p><a class="btn" href="/tools/config-generator/">Open config generator</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag new">New</span><span class="tag">Client-side</span><span class="tag">Nightly data</span></p>
+      <h2 class="h3">MCP and Skill Pre-Install Audit</h2>
+      <p>Audit one catalog add-on or a batch .mcp.json before install, with API-key flags and 7-day changelog stability.</p>
+      <p><a class="btn" href="/tools/mcp-audit/">Open pre-install audit</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag new">New</span><span class="tag">Client-side</span><span class="tag">CI</span></p>
+      <h2 class="h3">CI MCP Reliability Check Generator</h2>
+      <p>Generate a zero-dependency GitHub Actions YAML or bash check that flags broken MCP add-ons from nightly JSON.</p>
+      <p><a class="btn" href="/tools/ci-snippet/">Open CI snippet generator</a></p>
+    </article>
+    <article class="card static">
+      <p class="tooltags"><span class="tag new">New</span><span class="tag">Client-side</span><span class="tag">Team setup</span></p>
+      <h2 class="h3">Team MCP Onboarding Script Generator</h2>
+      <p>Generate setup-mcp.sh, .env.example, nightly compatibility warnings, and a shareable team install link.</p>
+      <p><a class="btn" href="/tools/install-script/">Open install script generator</a></p>
     </article>
   </div>
   <p class="muted" style="margin-top:24px">Also useful: <a href="/matrix/">compatibility matrix</a>, <a href="/reports/latest/">last night's report</a>, and <a href="/submit/">tell us what to test next</a>.</p>
