@@ -8,7 +8,11 @@ import errorDecoder from "./errorDecoder.js";
 const rd = p => { try { return JSON.parse(fs.readFileSync(new URL(p, import.meta.url))); } catch { return null; } };
 const LR = rd("./latestRows.json") || { date: null, rows: [] };
 const A = ["claude_code", "codex", "grok_build", "cursor", "pi"];
+const NAME = { claude_code: "Claude Code", codex: "Codex", grok_build: "Grok Build", cursor: "Cursor", pi: "Pi" };
+const SLUG = { claude_code: "claude-code", codex: "codex", grok_build: "grok-build", cursor: "cursor", pi: "pi" };
 const MCP = new Set(["mcp-server", "npm-mcp-package"]);
+const RUN = rd("../../testing/results/" + (LR.date || "") + ".json") || {};
+const versions = RUN.versions || {};
 
 const fmt = d => {
   if (!d) return "";
@@ -43,11 +47,74 @@ const mcpStats = agent => {
     broken: by.broken.length,
     pending: by.pending.length + by.flaky.length,
     rate: rateOf(by.pass.length, tested),
+    failing: tested - by.pass.length - by.needs_key.length,
     passItems,
     top: passItems.slice(0, 12),
     keyItems: by.needs_key.slice().sort(byName),
     brokenItems: by.broken.slice().sort(byName)
   };
+};
+
+const sliceStats = (agent, pred) => {
+  const by = { pass: [], needs_key: [], broken: [], pending: [], flaky: [] };
+  for (const s of skills) {
+    if (!pred(s)) continue;
+    const v = statusOf(s.slug, agent);
+    if (v && by[v]) by[v].push(s);
+  }
+  const tested = Object.values(by).reduce((n, x) => n + x.length, 0);
+  const passItems = by.pass.slice().sort((x, y) => agentsPassed(y) - agentsPassed(x) || byName(x, y));
+  return {
+    tested,
+    pass: by.pass.length,
+    needsKey: by.needs_key.length,
+    broken: by.broken.length,
+    pending: by.pending.length + by.flaky.length,
+    failing: tested - by.pass.length - by.needs_key.length,
+    rate: rateOf(by.pass.length, tested),
+    passItems,
+    top: passItems.slice(0, 12),
+    keyItems: by.needs_key.slice().sort(byName),
+    brokenItems: by.broken.slice().sort(byName)
+  };
+};
+
+const SETUP = {
+  claude_code: {
+    config: ".mcp.json or claude mcp add",
+    format: "JSON mcpServers",
+    health: "claude mcp list says Connected",
+    friction: "Project, user and local scopes. Secrets stay in env.",
+    portable: "JSON mcpServers copies to Cursor and Pi with a path change."
+  },
+  cursor: {
+    config: ".cursor/mcp.json or ~/.cursor/mcp.json",
+    format: "JSON mcpServers",
+    health: "cursor-agent mcp list says ready",
+    friction: "Project vs global file. CLI has no plugin installer.",
+    portable: "Same JSON mcpServers shape as Claude Code and Pi."
+  },
+  codex: {
+    config: "~/.codex/config.toml or codex mcp add",
+    format: "TOML [mcp_servers.name]",
+    health: "codex mcp list shows enabled, then handshake",
+    friction: "TOML, not JSON. CLI has no MCP health check without sign-in.",
+    portable: "TOML tables do not paste into Claude, Cursor or Pi JSON."
+  },
+  grok_build: {
+    config: "~/.grok/config.toml or grok mcp add",
+    format: "TOML [mcp_servers.name]",
+    health: "grok mcp doctor completes the handshake",
+    friction: "User vs project TOML. Ambiguous plugin names need name@marketplace.",
+    portable: "TOML is close to Codex, not to Claude or Cursor JSON."
+  },
+  pi: {
+    config: "~/.pi/agent/mcp.json or pi mcp add",
+    format: "JSON mcpServers",
+    health: "pi mcp list says connected",
+    friction: "Needs Pi 0.99+ built-in MCP. Project file waits on trust.",
+    portable: "JSON mcpServers copies from Claude Code and Cursor."
+  }
 };
 
 const zeroKeyPool = skills.filter(s => passedAnywhere(s) && !isKeyed(s) && A.some(a => statusOf(s.slug, a)));
@@ -82,13 +149,49 @@ const failures = failOrder.map(id => patternById[id]).filter(Boolean).map(p => (
   examples: (p.examples || []).slice(0, 6)
 }));
 
+const grokMcp = mcpStats("grok_build");
+const piMcp = mcpStats("pi");
+const grokAgent = sliceStats("grok_build", () => true);
+const piAgent = sliceStats("pi", () => true);
+const piSkills = sliceStats("pi", s => s.type === "skill");
+const grokZero = grokAgent.passItems.filter(s => statusOf(s.slug, "grok_build") === "pass").slice(0, 12);
+const piZeroMcp = piMcp.passItems.slice(0, 12);
+const piZeroSkills = piSkills.passItems.slice(0, 12);
+
+const COMPARE_ORDER = ["claude_code", "cursor", "codex", "grok_build", "pi"];
+const comparison = COMPARE_ORDER.map(a => {
+  const all = sliceStats(a, () => true);
+  const mcp = mcpStats(a);
+  const skill = sliceStats(a, s => s.type === "skill");
+  return {
+    key: a,
+    name: NAME[a],
+    slug: SLUG[a],
+    version: versions[a] || "",
+    all,
+    mcp,
+    skill,
+    setup: SETUP[a]
+  };
+});
+
 export default {
   date,
   dateLabel,
   decoderDate: errorDecoder.date,
+  versions,
   claudeMcp: mcpStats("claude_code"),
   cursorMcp: mcpStats("cursor"),
   codexMcp: mcpStats("codex"),
+  grokMcp,
+  piMcp,
+  grokAgent,
+  piAgent,
+  piSkills,
+  grokZero,
+  piZeroMcp,
+  piZeroSkills,
+  comparison,
   zeroKey: {
     items: zeroKeyItems,
     mcp: zeroKeyMcp,

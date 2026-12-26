@@ -1,0 +1,75 @@
+---
+layout: base.njk
+title: "How to Set Up MCP Servers in Grok Build (With Nightly-Tested Add-ons)"
+permalink: /guides/grok-build-mcp-setup/
+ogType: article
+lastmodRun: true
+desc: "How to set up MCP servers in Grok Build with ~/.grok/config.toml, grok mcp doctor, and last night's SkillMaxx pass counts."
+---
+{% set g = guides.grokMcp %}
+{% set a = guides.grokAgent %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Grok Build MCP setup","item":site.url+"/guides/grok-build-mcp-setup/"}]} %}
+{% set howto = {"@context":"https://schema.org","@type":"HowTo","name":"How to set up MCP servers in Grok Build","description":"Add a Grok Build MCP server with grok mcp add or ~/.grok/config.toml, then confirm grok mcp doctor completes the handshake.","step":[{"@type":"HowToStep","position":1,"name":"Add the server","text":"Run grok mcp add with a local command, or write a [mcp_servers.name] table in ~/.grok/config.toml. Project servers can live in .grok/config.toml."},{"@type":"HowToStep","position":2,"name":"Keep secrets in the environment","text":"Name env vars in the TOML table and keep tokens out of git. Auth-gated servers show as Requires API key / OAuth, not Failed."},{"@type":"HowToStep","position":3,"name":"Verify the handshake","text":"Run grok mcp list and grok mcp doctor. A clean load completes the handshake. If the log asks for a key or OAuth, that is Requires API key / OAuth, not Failed."}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Grok Build MCP setup</p>
+<h1 class="ph">How to Set Up MCP Servers in Grok Build (With Nightly-Tested Add-ons)</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ guides.date }}</a></p>
+<p class="lead">Grok Build stores MCP servers in <code>~/.grok/config.toml</code> as <code>[mcp_servers.name]</code> tables, or you can run <code>grok mcp add</code>. On {{ guides.dateLabel }} we tested {{ g.tested }} MCP servers in Grok Build: <b>{{ g.pass }} passed</b> ({{ g.rate }}%), {{ g.needsKey }} required an API key or OAuth, and {{ g.failing }} did not pass. Across every add-on type, Grok Build passed {{ a.pass }} of {{ a.tested }} install tests ({{ a.rate }}%), with {{ a.needsKey }} Requires API key / OAuth and {{ a.failing }} failing.</p>
+<h2>How do I set up an MCP server in Grok Build?</h2>
+<p class="answer">Add the server with <code>grok mcp add NAME -- command</code>, or write a <code>[mcp_servers.name]</code> table in <code>~/.grok/config.toml</code>. Use a local command and args for a stdio server, or a url for a remote HTTP server. Then run <code>grok mcp doctor</code> and confirm the handshake completes.</p>
+<h2>What does Grok Build MCP config look like?</h2>
+<p>User config lives at <code>~/.grok/config.toml</code>. A project can also ship <code>.grok/config.toml</code>. This is the Git reference server SkillMaxx install-tests:</p>
+<div class="code"><code>[mcp_servers.git]
+command = "uvx"
+args = ["mcp-server-git"]</code><button class="copy" type="button">Copy</button></div>
+<p>Same server from the CLI, which is the command on the SkillMaxx listing:</p>
+<p><code>grok mcp add git -- uvx mcp-server-git</code></p>
+<p>Env vars belong in the TOML table. Grok expands <code>${VAR}</code> at load time, so the secret can stay in the environment:</p>
+<div class="code"><code>[mcp_servers.example]
+command = "npx"
+args = ["-y", "example-mcp"]
+env = { EXAMPLE_API_KEY = "${EXAMPLE_API_KEY}" }</code><button class="copy" type="button">Copy</button></div>
+<p>Generate Grok Build config from last night's catalog with the <a href="/tools/config-generator/">config generator</a>, then paste it into the <a href="/tools/mcp-validator/">MCP Config Validator</a>. Audit a candidate add-on with the <a href="/tools/mcp-audit/">MCP and skill pre-install audit</a>. Official docs: <a href="https://docs.x.ai/build/features/mcp-servers" rel="noopener">Grok Build MCP servers</a>.</p>
+<h2>How do I verify an MCP server loads cleanly in Grok Build?</h2>
+<p class="answer">Grok Build has to list the server and complete the MCP handshake. Our harness runs <code>grok mcp add</code>, then <code>grok mcp list</code> and <code>grok mcp doctor</code>. A pass needs handshake OK. If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed.</p>
+<ol>
+<li>Confirm you edited the file Grok Build actually reads: user <code>~/.grok/config.toml</code> or project <code>.grok/config.toml</code>.</li>
+<li>List servers: <code>grok mcp list</code>.</li>
+<li>Diagnose connectivity: <code>grok mcp doctor</code>. Handshake OK is the health check we use.</li>
+<li>If the command uses <code>npx</code> or <code>uvx</code>, run that command once in a terminal so a missing runtime is obvious.</li>
+<li>If the server needs an account, add the env var or complete OAuth. See <a href="/guides/mcp-auth-api-keys/">handling API keys and OAuth in MCP servers</a>.</li>
+<li>Open the server's SkillMaxx page for the dated log excerpt from our run.</li>
+</ol>
+<h2>How does SkillMaxx test Grok Build nightly?</h2>
+<p class="answer">Every night we run the real Grok Build CLI in a throwaway sandbox with no accounts or API keys. For MCP servers, <code>grok mcp doctor</code> must complete the handshake. Plugins must appear in <code>grok plugin list</code>. Standalone skills must appear in <code>grok inspect</code> under Skills. Auth-gated results stay amber <span class="st needs_key">Requires API key / OAuth</span>. They are never labeled Failed.</p>
+<p>On {{ guides.dateLabel }}{% if guides.versions.grok_build %} we tested Grok Build <code>{{ guides.versions.grok_build }}</code>{% endif %}. Across every add-on type we ran {{ a.tested }} Grok Build installs: {{ a.pass }} passed, {{ a.needsKey }} required an API key or OAuth, and {{ a.failing }} did not pass. MCP-only: {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey }} needed a key or OAuth, and {{ g.failing }} did not pass. One bad night is pending. Two failing nights is Failed. See <a href="/how-we-test/">how we test</a> and the <a href="/agents/grok-build/">Grok Build agent hub</a>.</p>
+<p>Our nightly Grok Build MCP sample is local stdio servers. Remote HTTP MCP is documented by Grok Build, and we do not yet include those servers in the Grok Build nightly count.</p>
+<h2>How many MCP servers work in Grok Build?</h2>
+<p class="answer">In SkillMaxx's nightly install test on {{ guides.dateLabel }}, {{ g.pass }} of {{ g.tested }} MCP servers we tested in Grok Build installed and completed the handshake in a clean sandbox with no credentials. {{ g.needsKey }} stopped at authentication and show as Requires API key / OAuth, not Failed. {{ g.broken }} failed two nights running.{% if g.pending %} {{ g.pending }} are pending or flaky and get re-checked.{% endif %}</p>
+{% if g.top.length %}<h2>Top nightly-verified Grok Build MCP servers ({{ g.top.length }})</h2>
+<p>These completed the handshake in Grok Build on {{ guides.dateLabel }}. Rank is agents passed across Claude Code, Codex, Grok Build, Cursor and Pi, then name. Open a row for the install command and dated log.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in g.top %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% if guides.grokZero.length %}<h2>Top zero-config passing add-ons for Grok Build ({{ guides.grokZero.length }})</h2>
+<p>These installed and loaded in Grok Build on {{ guides.dateLabel }} with no API key or OAuth in the sandbox. Rank is agents passed, then name.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Add-on</th><th>Type</th></tr></thead><tbody>
+{% for s in guides.grokZero %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>Full Grok Build plugin list: <a href="/guides/what-installs-in-grok-build/">what actually installs in Grok Build</a>.</p>{% endif %}
+{% if g.keyItems.length %}<h2>Which Grok Build MCP servers need an API key? ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless sandbox on {{ guides.dateLabel }}.</p>
+<ul>{% for s in g.keyItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% if g.brokenItems.length %}<h2>Which Grok Build MCP servers failed two nights running? ({{ g.brokenItems.length }})</h2>
+<ul>{% for s in g.brokenItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>{% endif %}
+{% set faqs = [
+ {q:"How do I set up an MCP server in Grok Build?", a:"Add the server with grok mcp add NAME -- command, or write a [mcp_servers.name] table in ~/.grok/config.toml. Then run grok mcp doctor and confirm the handshake completes."},
+ {q:"Where does Grok Build store MCP config?", a:"User MCP servers live in ~/.grok/config.toml under [mcp_servers.name] tables. A project can also ship .grok/config.toml. grok mcp add writes the user file by default."},
+ {q:"How many MCP servers work in Grok Build?", a:"In SkillMaxx's nightly install test on " + guides.dateLabel + ", " + g.pass + " of " + g.tested + " MCP servers we tested in Grok Build completed the handshake in a clean sandbox with no credentials. " + g.needsKey + " required an API key or OAuth, and " + g.failing + " did not pass."},
+ {q:"How does SkillMaxx test Grok Build MCP servers?", a:"Every night we run the real Grok Build CLI in a throwaway sandbox with no accounts or API keys. grok mcp doctor must complete the handshake. Requires API key / OAuth stays amber and is never labeled Failed."}
+] %}{% set art = {headline:"How to Set Up MCP Servers in Grok Build (With Nightly-Tested Add-ons)", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/agents/grok-build/">Grok Build agent hub →</a><a href="/tools/config-generator/">Config generator →</a><a href="/tools/mcp-validator/">MCP Config Validator →</a><a href="/tools/mcp-audit/">Pre-install audit →</a><a href="/guides/what-installs-in-grok-build/">What installs in Grok Build →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Connected" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
+<script type="application/ld+json">{{ howto | json | safe }}</script>

@@ -63,6 +63,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- **2026-12-26 · Cursor agent · Grok Build, Pi and five-agent MCP guides:** Added `/guides/grok-build-mcp-setup/`, `/guides/pi-mcp-setup/` and `/guides/claude-code-vs-cursor-vs-codex-mcp/` from live nightly `_data`.
 - **2026-12-26 · Cursor agent · MCP Security and Auth Readiness Hub:** Added `/security/` with a live nightly auth snapshot, a 12-point client-side checklist, and Markdown sign-off from catalog data.
 - **2026-12-26 · Cursor agent · Team MCP onboarding script generator:** Added `/tools/install-script/` — client-side `setup-mcp.sh`, `.env.example`, nightly compatibility warnings, and shareable `?agent=&skills=` team links.
 - **2026-12-26 · Cursor agent · CI MCP reliability check generator:** Added `/tools/ci-snippet/` — client-side GitHub Actions YAML and bash check generator from live `/api/skills.json`.
