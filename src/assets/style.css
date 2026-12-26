@@ -220,6 +220,30 @@ h2.h3{font-size:17px;margin:0 0 8px}
 .skillspot-note{margin:14px 0 0!important;color:var(--m);font-size:13px;position:relative;z-index:1}
 .skillspot .nlsponsor-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .skillspot .nlsponsor-cta a.btn.ghost{background:transparent;color:var(--t)!important;border:1px solid var(--b2);box-shadow:none}
+/* tools: stack builder + badge generator */
+.toolcards{margin-top:24px}.toolcards .card p{flex:1}.toolcards .btn{align-self:flex-start;position:relative;z-index:2}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.tool-panel{min-width:0}
+.tool-panel p,.tool-panel .muted{flex:none}
+.tl{display:block;font-size:13px;color:var(--m);margin:8px 0 6px}
+.tool-panel input[type=search],.stackbar + .mbar input[type=search],.mbar input[type=search]{width:100%;max-width:100%}
+.wrap pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.picklist{list-style:none;margin:10px 0 0;padding:0;max-height:420px;overflow:auto;border:1px solid var(--b);border-radius:10px}
+.picklist.tall{max-height:62vh}
+.picklist li{border-bottom:1px solid var(--b)}.picklist li:last-child{border:0}
+.picklist .muted,.picklist li.muted{padding:12px;color:var(--m)}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:none;border:0;color:var(--t);text-align:left;padding:10px 12px;cursor:pointer;font:inherit}
+.pick small{color:var(--m);font-size:12px}.pick:hover,.pick.on{background:rgba(198,244,50,.08)}.pick.on b{color:var(--a)}
+.badge-preview{margin:12px 0;padding:16px;background:#050506;border:1px solid var(--b);border-radius:10px}
+.badge-preview img{display:block;height:20px;width:auto;background:transparent}
+.agentbreak{list-style:none;padding:0;margin:8px 0 0}.agentbreak li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--b);font-size:14px}
+.agentbreak li span:first-child{display:flex;align-items:center;gap:8px}
+.agentpick{display:flex;flex-wrap:wrap;gap:6px;flex-direction:row}.agentpick .ag{margin:0;min-height:44px}.agentpick input{position:absolute;opacity:0;pointer-events:none}
+.agentpick .ag:has(input:checked),.agentpick .ag[aria-checked=true]{border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)}
+.mbar label{min-height:44px}.mbar input[type=checkbox]{width:18px;height:18px}
+.stack-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.compat-sum{margin:8px 0 0;color:var(--t)}
+.code.codeblock{align-items:flex-start}.code.codeblock code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:960px){.tool-grid{grid-template-columns:1fr}.picklist.tall{max-height:40vh}}
 .nlsponsor-links{margin:14px 0 0;font-size:14px;position:relative;z-index:1}.nlsponsor-links a{color:var(--doc)}
 .nlsponsor-art{margin:18px 0 4px;position:relative;z-index:1}.nlsponsor-art img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
 /* sponsor estimator + tool-author callout */

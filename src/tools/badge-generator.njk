@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: "README badge generator: live SkillMaxx SVG badges"
+permalink: /tools/badge-generator/
+lastmodRun: true
+desc: "Search any SkillMaxx listing, preview its live nightly SVG badge, and copy Markdown or HTML that links back to the skill page with real pass counts."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"README badge generator","item":site.url + "/tools/badge-generator/"}]} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<div class="wrap">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Badge generator</p>
+  <h1 class="ph">README badge generator</h1>
+  <p class="lead">Each listed skill, plugin and MCP server has a static SVG at <code>/badges/&lt;slug&gt;.svg</code>. The right-hand side is last night's result: passing count, requires API key, or 0/5 passing. Deep-link with <code>?skill=browserless</code>.</p>
+  {% include "badgegen.njk" %}
+  <p class="muted">The badge is not a paid ranking. Money never changes a test result. Found a wrong result? Tell us and we will rerun it.</p>
+</div>
+<script src="/assets/tools.js" defer></script>
