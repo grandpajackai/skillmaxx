@@ -291,6 +291,32 @@ h2.h3{font-size:17px;margin:0 0 8px}
 @media (max-width:760px){.hubstats{grid-template-columns:1fr 1fr}}
 .nlcta .news{margin:40px 0}
 @media (max-width:760px){.est-fields,.est-grid{grid-template-columns:1fr}}
+/* historical trends dashboard */
+.trends .trend-kpis{margin:24px 0 8px}
+.trend-block{margin-top:8px}
+.trend-chart{position:relative;margin:16px 0 8px;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:12px 12px 8px}
+.trend-svg{display:block;height:auto;outline:none}
+.trend-svg:focus{box-shadow:0 0 0 2px rgba(198,244,50,.35);border-radius:8px}
+.trend-tip{position:absolute;z-index:3;min-width:140px;max-width:220px;background:#050506;border:1px solid var(--b2);border-radius:8px;padding:8px 10px;font-size:12px;line-height:18px;pointer-events:none;color:var(--t)}
+.trend-legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.trend-tog{display:inline-flex;align-items:center;gap:7px;background:var(--s);border:1px solid var(--b);color:var(--t);border-radius:99px;padding:7px 13px;font:500 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.trend-tog[aria-pressed=false]{opacity:.45}
+.trend-tog[aria-pressed=true]{border-color:var(--a)}
+.trends{min-width:0;max-width:100%}
+.trend-scroll{overflow:auto;max-width:100%;border:1px solid var(--b);border-radius:14px;-webkit-overflow-scrolling:touch}
+.trend-table{max-height:420px}
+.trend-scroll .rank{min-width:640px}
+.nk{color:#FBBF24}
+.mover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.mover-card{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px}
+.mover-card h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.mover-card h3 span{font:600 13px var(--mono);color:var(--a)}
+.mover-card.amber h3 span{color:#FBBF24}
+.mover-card.fail h3 span{color:#F87171}
+.mover-card ul{margin:10px 0 0;padding-left:18px}
+.mover-card li{margin:0 0 6px}
+@media (max-width:900px){.mover-grid{grid-template-columns:1fr}.trends .trend-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.trends .trend-kpis{grid-template-columns:1fr}.trends .trend-kpis div{border-left:0;border-top:1px solid var(--b)}.trends .trend-kpis div:first-child{border-top:0}.trend-scroll{max-height:360px}.trend-chart{padding:8px}}
 /* tools: MCP config validator */
 .localnote{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 12px;border-radius:99px;border:1px solid rgba(198,244,50,.35);background:rgba(198,244,50,.08);color:var(--a);font-size:13px}
 .fmtpick{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}
