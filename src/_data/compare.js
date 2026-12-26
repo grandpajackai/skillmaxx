@@ -53,6 +53,31 @@ const crumbs = items => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: URL0 + u }))
 });
+const itemList = (name, items) => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name,
+  numberOfItems: items.length,
+  itemListElement: items.slice(0, 100).map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: s.name,
+    url: `${URL0}/skills/${s.slug}/`
+  }))
+});
+const pickCompare = (items, preferred) => {
+  const have = new Set(items.map(i => i.slug));
+  const picked = [];
+  for (const slug of preferred || []) {
+    if (have.has(slug) && !picked.includes(slug)) picked.push(slug);
+    if (picked.length === 4) break;
+  }
+  for (const i of items) {
+    if (picked.length >= 4) break;
+    if (!picked.includes(i.slug)) picked.push(i.slug);
+  }
+  return picked.length >= 2 ? `/tools/compare/?skills=${picked.join(",")}` : null;
+};
 const faqLd = qs => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -345,7 +370,116 @@ const STACK_DEFS = [
   }
 ];
 
-const stacks = STACK_DEFS.map(def => {
+const DESIGN_COMMERCIAL = new Set([
+  "figma", "frontend-design", "modern-web-guidance", "ui-theme-designer", "canva",
+  "adobe-for-creativity", "superdesign", "product-design", "build-web-apps",
+  "4sh-ui-kit", "magicpath", "expo"
+]);
+const DEVOPS_COMMERCIAL = new Set([
+  "aws-agents", "aws-agents-for-devsecops", "aws-amplify", "aws-core", "aws-data-analytics",
+  "aws-serverless", "aws-startup-advisor", "aws-transform", "deploy-on-aws", "databases-on-aws",
+  "migration-to-aws", "sagemaker-ai", "cloudflare", "vercel", "terraform", "azure",
+  "netlify", "netlify-skills", "railway", "render", "hostinger", "valtown", "google-cloud-storage"
+]);
+const WORK_COMMERCIAL = new Set([
+  "notion", "notion-mcp-server", "slack", "linear", "atlassian", "atlassian-rovo", "atlassian-twg-cli",
+  "asana", "clickup", "taazkareem-clickup-mcp-server", "monday-com", "monday-crm", "airtable",
+  "gmail", "google-calendar", "google-drive", "teams", "zoom", "zoom-plugin", "miro"
+]);
+const QA_COMMERCIAL = new Set([
+  "playwright", "angular-testing", "test-android-apps", "plugin-eval", "deepeval", "codspeed",
+  "currents-mcp", "chrome-devtools", "chrome-devtools-mcp", "browser-devtools-mcp",
+  "mozilla-firefox-devtools-mcp", "mozilla-firefox-devtools-mcp-moz", "agent-device",
+  "postman", "postman-postman-mcp-server"
+]);
+const matchDatabaseCommercial = s =>
+  s.category === "database" || DB_MCP.has(s.slug) ||
+  /postgres|mysql|sqlite|neon|supabase|mongodb|redis|duckdb|clickhouse|snowflake|bigquery|prisma|planetscale|cockroach/i.test(slugName(s));
+const matchDesignCommercial = s =>
+  s.category === "design" || DESIGN_COMMERCIAL.has(s.slug) ||
+  /figma|framer|storybook|tailwind|frontend-design|ui-theme|ui kit|superdesign|product-design/i.test(slugName(s));
+const matchDevopsCommercial = s =>
+  s.category === "deployment" || DEVOPS_COMMERCIAL.has(s.slug) ||
+  /^(aws-|deploy-on-aws|databases-on-aws|migration-to-aws)/.test(s.slug) ||
+  /cloudflare|vercel|terraform|kubernetes|docker|azure/i.test(slugName(s));
+const matchWorkCommercial = s =>
+  WORK_COMMERCIAL.has(s.slug) || /notion|slack|linear|jira|confluence|clickup|asana|monday\.com|atlassian/i.test(slugName(s));
+const matchQaSecurity = s =>
+  s.category === "security" || s.category === "testing" || QA_COMMERCIAL.has(s.slug) ||
+  ((/playwright|e2e test|angular-testing|semgrep|sonarqube|snyk|aikido|42crunch|stackhawk|code.?audit/i.test(slugName(s))) &&
+    s.slug !== "mcp-everything" && s.slug !== "growthbook");
+
+// Commercial-intent pages. /compare/browser-automation-mcps/ already exists, so this
+// browser page uses a nearby slug. Counts still come from the live catalog + nightly rows.
+const COMMERCIAL_DEFS = [
+  {
+    slug: "browser-automation-playwright-mcps",
+    commercial: true,
+    title: "Browserless, Playwright, Puppeteer and Firecrawl compared (tested)",
+    h1: "Browserless, Playwright, Puppeteer and Firecrawl compared",
+    noun: "browser automation add-ons",
+    match: matchBrowser,
+    sponsorSlug: "browserless",
+    puppeteerNote: true,
+    comparePrefer: ["browserless", "playwright", "firecrawl", "chrome-devtools-mcp"],
+    lead: "Browserless, Playwright, Firecrawl and other browser automation add-ons in the SkillMaxx catalog. Results are install-and-load checks from the latest nightly run."
+  },
+  {
+    slug: "database-postgres-supabase-mcps",
+    commercial: true,
+    title: "Postgres, Supabase, SQLite and Neon MCP servers compared (tested)",
+    h1: "Postgres, Supabase, SQLite and Neon MCPs compared",
+    noun: "database add-ons",
+    match: matchDatabaseCommercial,
+    catalogNote: "SQLite does not have a dedicated MCP server or plugin in the SkillMaxx catalog yet, so this page does not invent a SQLite result.",
+    comparePrefer: ["yawlabs-postgres-mcp", "supabase", "neon", "prisma"],
+    lead: "Postgres, Supabase, Neon and other database add-ons in the SkillMaxx catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "design-figma-ui-mcps",
+    commercial: true,
+    title: "Figma, Framer, Storybook, Tailwind and UI MCP servers compared (tested)",
+    h1: "Figma, Framer, Storybook and UI MCPs compared",
+    noun: "design and UI add-ons",
+    match: matchDesignCommercial,
+    catalogNote: "Framer, Storybook and Tailwind do not have a dedicated MCP server or plugin in the SkillMaxx catalog yet, so this page does not invent those results.",
+    comparePrefer: ["figma", "frontend-design", "ui-theme-designer", "canva"],
+    lead: "Figma and other UI or design add-ons in the SkillMaxx catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "devops-docker-kubernetes-mcps",
+    commercial: true,
+    title: "Docker, Kubernetes, Cloudflare, AWS and Terraform MCPs compared (tested)",
+    h1: "Docker, Kubernetes, Cloudflare and Terraform MCPs compared",
+    noun: "DevOps and cloud add-ons",
+    match: matchDevopsCommercial,
+    catalogNote: "Docker and Kubernetes do not have a dedicated MCP server in the SkillMaxx catalog yet, so this page does not invent a Docker or Kubernetes result.",
+    comparePrefer: ["cloudflare", "terraform", "aws-core", "vercel"],
+    lead: "Cloudflare, AWS, Terraform and other DevOps add-ons from the catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "productivity-notion-linear-slack-mcps",
+    commercial: true,
+    title: "Notion, Linear, Slack, Jira and productivity MCP servers compared (tested)",
+    h1: "Notion, Linear, Slack and Jira MCPs compared",
+    noun: "team productivity add-ons",
+    match: matchWorkCommercial,
+    comparePrefer: ["notion", "linear", "slack", "atlassian"],
+    lead: "Notion, Linear, Slack, Jira and other team productivity add-ons in the SkillMaxx catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "testing-qa-security-mcps",
+    commercial: true,
+    title: "Testing, QA, security and code-auditing MCP servers compared (tested)",
+    h1: "Testing, QA, security and code-auditing MCPs compared",
+    noun: "testing, QA and security add-ons",
+    match: matchQaSecurity,
+    comparePrefer: ["playwright", "semgrep", "sonarqube", "aikido"],
+    lead: "Testing, QA, security and code-auditing add-ons from the catalog, with nightly install results. A pass means the add-on installed and loaded, not that a scan found every issue."
+  }
+];
+
+const stacks = [...STACK_DEFS, ...COMMERCIAL_DEFS].map(def => {
   const pool = skills.filter(def.match).slice().sort(byName);
   const sponsor = def.sponsorSlug ? pool.find(s => s.slug === def.sponsorSlug) : null;
   const items = pool.map(s => {
@@ -406,6 +540,7 @@ const stacks = STACK_DEFS.map(def => {
     takeaways.push("Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result.");
   }
   const desc = fit(`${passing.length} of ${items.length} ${def.noun} installed in at least one coding agent on ${dateLabel}. Nightly SkillMaxx comparison.`);
+  const compareHref = pickCompare(items, def.comparePrefer);
   return {
     ...def,
     items,
@@ -417,10 +552,12 @@ const stacks = STACK_DEFS.map(def => {
     desc,
     faqs,
     takeaways,
+    compareHref,
     others: [],
     ld: [
       faqLd(faqs),
       crumbs([["SkillMaxx", "/"], ["Compare", "/compare/"], [def.h1, u]]),
+      itemList(def.h1, items),
       dataset(`${def.h1} (SkillMaxx nightly tests)`, `Nightly install results for ${items.length} ${def.noun} across five coding agents.`, u)
     ]
   };
@@ -431,7 +568,7 @@ for (const s of stacks) s.others = stacks.filter(o => o.slug !== s.slug).map(o =
 const hubFaqs = [
   {
     q: "What can I compare on SkillMaxx?",
-    a: `This hub lists agent head-to-head pages for all 10 pairs of Claude Code, Codex, Grok Build, Cursor and Pi, plus stack comparisons for browser automation, databases, code security, developer docs, Git and PR review, web search and scraping, workspace tools, cloud and DevOps, memory and RAG, and E2E testing. Numbers come from the nightly install test on ${dateLabel}.`
+    a: `This hub lists agent head-to-head pages for all 10 pairs of Claude Code, Codex, Grok Build, Cursor and Pi, plus stack comparisons for browser automation, databases, design and UI, DevOps, workspace tools, testing and security, developer docs, Git and PR review, web search, cloud, memory and RAG. Numbers come from the nightly install test on ${dateLabel}.`
   },
   {
     q: "Are these comparisons a ranking of which agent is best?",
@@ -445,7 +582,7 @@ const hubFaqs = [
 
 const hub = {
   title: "Compare coding agents, MCP servers and agent skills (tested)",
-  desc: fit(`Compare Claude Code, Codex, Cursor, Grok Build and Pi, plus Git, search, workspace, cloud, memory and testing stacks, from SkillMaxx nightly tests on ${dateLabel}.`),
+  desc: fit(`Compare Claude Code, Codex, Cursor, Grok Build and Pi, plus browser, database, design, DevOps, workspace and testing stacks, from SkillMaxx nightly tests on ${dateLabel}.`),
   faqs: hubFaqs,
   ld: [
     faqLd(hubFaqs),
