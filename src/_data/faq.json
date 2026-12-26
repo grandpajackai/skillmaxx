@@ -1,0 +1,181 @@
+{
+  "title": "SkillMaxx & MCP Ecosystem FAQ",
+  "h1": "SkillMaxx and MCP ecosystem FAQ",
+  "lead": "Direct answers for developers, maintainers, and sponsors: how nightly install tests work, how MCP config files differ, how live README badges count agents, and how labeled placements stay separate from results.",
+  "categories": [
+    { "id": "testing", "label": "Nightly Testing & Methodology" },
+    { "id": "mcp", "label": "MCP Setup, Config & Troubleshooting" },
+    { "id": "maintainers", "label": "Maintainers, Submissions & Live Badges" },
+    { "id": "sponsors", "label": "Sponsors & Directory Partnerships" }
+  ],
+  "items": [
+    {
+      "slug": "how-skillmaxx-tests-addons",
+      "category": "testing",
+      "q": "How does SkillMaxx test add-ons across Claude Code, Codex, Grok Build, Cursor, and Pi?",
+      "a": "Every night SkillMaxx runs the real install command for each listed add-on in every agent that supports that kind of add-on: Claude Code, Codex, Grok Build, Cursor, and Pi. Each install runs in a throwaway sandbox with an empty home folder and no accounts or API keys. After install, the agent has to list the add-on as installed, enabled, or loaded. For MCP servers, the health check has to connect. A pass means install and load, not that every feature was exercised. Details are on /how-we-test/ and /how-it-works/.",
+      "html": "Every night SkillMaxx runs the real install command for each listed add-on in every agent that supports that kind of add-on: Claude Code, Codex, Grok Build, Cursor, and Pi. Each install runs in a throwaway sandbox with an empty home folder and no accounts or API keys. After install, the agent has to list the add-on as installed, enabled, or loaded. For MCP servers, the health check has to connect. A pass means install and load, not that every feature was exercised. Details are on <a href=\"/how-we-test/\">how we test</a> and <a href=\"/how-it-works/\">how it works</a>."
+    },
+    {
+      "slug": "passing-needs-key-failed",
+      "category": "testing",
+      "q": "What counts as Passing versus Requires API key / OAuth versus Failed?",
+      "a": "Passing, shown as Tested, means the agent's CLI installed the add-on in the keyless sandbox and then listed it as loaded. Requires API key / OAuth, stored as needs_key and shown in amber, means the sandbox stopped at authentication: HTTP 401, a missing API key, or an OAuth or sign-in prompt. That is not a Failed result. Failed means the install or load check did not pass for a reason other than missing credentials. A failure is retried once, and SkillMaxx calls something broken only after two failing nights. Status definitions are on /how-it-works/.",
+      "html": "Passing, shown as Tested, means the agent's CLI installed the add-on in the keyless sandbox and then listed it as loaded. <span class=\"st needs_key\">Requires API key / OAuth</span>, stored as <code>needs_key</code> and shown in amber, means the sandbox stopped at authentication: HTTP 401, a missing API key, or an OAuth or sign-in prompt. That is not a Failed result. Failed means the install or load check did not pass for a reason other than missing credentials. A failure is retried once, and SkillMaxx calls something broken only after two failing nights. Status definitions are on <a href=\"/how-it-works/\">how it works</a>."
+    },
+    {
+      "slug": "how-often-reports-run",
+      "category": "testing",
+      "q": "How often do SkillMaxx reports run?",
+      "a": "The install harness re-runs nightly, around 2 AM ET. Each skill page shows the date it was last tested. If a run fails or is skipped, the dates on the site say so. SkillMaxx never backfills a result it did not run. The latest daily write-up is at /reports/latest/, and the archive is at /reports/.",
+      "html": "The install harness re-runs nightly, around 2 AM ET. Each skill page shows the date it was last tested. If a run fails or is skipped, the dates on the site say so. SkillMaxx never backfills a result it did not run. The latest daily write-up is at <a href=\"/reports/latest/\">/reports/latest/</a>, and the archive is at <a href=\"/reports/\">/reports/</a>."
+    },
+    {
+      "slug": "how-to-read-reports-trends-changelog-benchmarks",
+      "category": "testing",
+      "q": "How do I read /reports/, /trends/, /changelog/, and /benchmarks/?",
+      "a": "/reports/ is the daily install log: what ran, what passed, and what failed, with dates. /trends/ charts pass rate over the recorded nightly snapshots. Pass rate there is passes divided by installs that can be judged without an API key, so Requires API key / OAuth stays auth-gated and is never counted as Failed. /changelog/ lists recoveries, regressions, and newly added add-ons versus the previous night and about seven days prior. /benchmarks/ is the citeable snapshot of the same live catalog, latest run, and history. Rankings from that dataset are on /leaderboard/.",
+      "html": "<a href=\"/reports/\">/reports/</a> is the daily install log: what ran, what passed, and what failed, with dates. <a href=\"/trends/\">/trends/</a> charts pass rate over the recorded nightly snapshots. Pass rate there is passes divided by installs that can be judged without an API key, so Requires API key / OAuth stays auth-gated and is never counted as Failed. <a href=\"/changelog/\">/changelog/</a> lists recoveries, regressions, and newly added add-ons versus the previous night and about seven days prior. <a href=\"/benchmarks/\">/benchmarks/</a> is the citeable snapshot of the same live catalog, latest run, and history. Rankings from that dataset are on <a href=\"/leaderboard/\">/leaderboard/</a>."
+    },
+    {
+      "slug": "why-not-tested-in-all-five-agents",
+      "category": "testing",
+      "q": "Why isn't every add-on tested in all five agents?",
+      "a": "SkillMaxx only tests an add-on in agents that support that kind of add-on. Cursor's CLI has no plugin installer, so Cursor gets MCP servers and standalone skills, not plugins. MCP servers and standalone skills are tested in all five agents. An agent with no install path for that listing stays out of the tested set. The compatibility matrix at /matrix/ shows which agents apply.",
+      "html": "SkillMaxx only tests an add-on in agents that support that kind of add-on. Cursor's CLI has no plugin installer, so Cursor gets MCP servers and standalone skills, not plugins. MCP servers and standalone skills are tested in all five agents. An agent with no install path for that listing stays out of the tested set. The compatibility matrix at <a href=\"/matrix/\">/matrix/</a> shows which agents apply."
+    },
+    {
+      "slug": "what-a-pass-means",
+      "category": "testing",
+      "q": "What does a SkillMaxx pass actually mean?",
+      "a": "A pass means you should not get stuck at step one: the add-on installed and loaded in that agent. SkillMaxx does not run your prompts or poke every feature. For standalone skills, the agent has to list the skill, except Cursor, where the CLI cannot list skills without signing in, so the check is that SKILL.md landed in a folder Cursor reads. That Cursor skill check is weaker than the other four. Limits are spelled out on /how-we-test/.",
+      "html": "A pass means you should not get stuck at step one: the add-on installed and loaded in that agent. SkillMaxx does not run your prompts or poke every feature. For standalone skills, the agent has to list the skill, except Cursor, where the CLI cannot list skills without signing in, so the check is that <code>SKILL.md</code> landed in a folder Cursor reads. That Cursor skill check is weaker than the other four. Limits are spelled out on <a href=\"/how-we-test/\">how we test</a>."
+    },
+    {
+      "slug": "mcp-json-vs-cursor-vs-toml-vs-skill-md",
+      "category": "mcp",
+      "q": "What is the difference between .mcp.json, .cursor/mcp.json, config.toml, and SKILL.md?",
+      "a": ".mcp.json is the Claude Code project MCP file, usually an mcpServers object with command, args, env, or a remote URL. Cursor reads MCP servers from .cursor/mcp.json in a similar JSON shape, scoped to that editor. Codex CLI stores MCP servers in config.toml under mcp_servers tables. SKILL.md is not an MCP config: it is the instruction file inside an Agent Skill folder, installed with a command such as npx skills add. Generate the right file for each agent at /tools/config-generator/, or convert a pasted file at /tools/mcp-validator/. Term definitions are in the /glossary/.",
+      "html": "<code>.mcp.json</code> is the Claude Code project MCP file, usually an <code>mcpServers</code> object with command, args, env, or a remote URL. Cursor reads MCP servers from <code>.cursor/mcp.json</code> in a similar JSON shape, scoped to that editor. Codex CLI stores MCP servers in <code>config.toml</code> under <code>mcp_servers</code> tables. <code>SKILL.md</code> is not an MCP config: it is the instruction file inside an Agent Skill folder, installed with a command such as <code>npx skills add</code>. Generate the right file for each agent at <a href=\"/tools/config-generator/\">/tools/config-generator/</a>, or convert a pasted file at <a href=\"/tools/mcp-validator/\">/tools/mcp-validator/</a>. Term definitions are in the <a href=\"/glossary/\">glossary</a>."
+    },
+    {
+      "slug": "http-401-missing-env-var",
+      "category": "mcp",
+      "q": "Why do auth-gated MCP servers return HTTP 401 or a missing environment variable?",
+      "a": "Many hosted MCP servers refuse to connect until the client sends an API key or completes OAuth. In SkillMaxx's keyless sandbox that stop is recorded as Requires API key / OAuth, not Failed. On your machine the same server often prints HTTP 401, unauthorized, or a missing env var because the key was never exported into the agent process. Put the secret in the agent's env block or your OS secret store, not in a committed config. The guide at /guides/mcp-auth-api-keys/ covers storage, and /tools/error-decoder/ classifies pasted 401 and missing-key logs.",
+      "html": "Many hosted MCP servers refuse to connect until the client sends an API key or completes OAuth. In SkillMaxx's keyless sandbox that stop is recorded as <span class=\"st needs_key\">Requires API key / OAuth</span>, not Failed. On your machine the same server often prints HTTP 401, unauthorized, or a missing env var because the key was never exported into the agent process. Put the secret in the agent's env block or your OS secret store, not in a committed config. The guide at <a href=\"/guides/mcp-auth-api-keys/\">/guides/mcp-auth-api-keys/</a> covers storage, and <a href=\"/tools/error-decoder/\">/tools/error-decoder/</a> classifies pasted 401 and missing-key logs."
+    },
+    {
+      "slug": "how-to-use-config-generator",
+      "category": "mcp",
+      "q": "How do I use /tools/config-generator/?",
+      "a": "Open /tools/config-generator/, pick Claude Code, Cursor, Codex, Grok Build, or Pi, then select catalog add-ons. The page writes Claude Code .mcp.json, Cursor .cursor/mcp.json, Codex config.toml, Grok Build mcpServers JSON, or a Pi install script from the listing's real install metadata and last night's status. Requires API key / OAuth stays amber, and the generator lists environment variables to export. Everything runs in the browser. Paste the result into /tools/mcp-validator/ if you want a second syntax check.",
+      "html": "Open <a href=\"/tools/config-generator/\">/tools/config-generator/</a>, pick Claude Code, Cursor, Codex, Grok Build, or Pi, then select catalog add-ons. The page writes Claude Code <code>.mcp.json</code>, Cursor <code>.cursor/mcp.json</code>, Codex <code>config.toml</code>, Grok Build <code>mcpServers</code> JSON, or a Pi install script from the listing's real install metadata and last night's status. Requires API key / OAuth stays amber, and the generator lists environment variables to export. Everything runs in the browser. Paste the result into <a href=\"/tools/mcp-validator/\">/tools/mcp-validator/</a> if you want a second syntax check."
+    },
+    {
+      "slug": "how-to-use-mcp-validator",
+      "category": "mcp",
+      "q": "How do I use /tools/mcp-validator/?",
+      "a": "Paste mcp.json, claude_desktop_config.json, Cursor .cursor/mcp.json, or a Codex config.toml block into /tools/mcp-validator/. The tool auto-detects JSON versus TOML, checks syntax and common pitfalls, matches each server to SkillMaxx nightly results, and can convert the file for Claude Code, Cursor, or Codex. Parsing stays in the browser. Nothing is sent to a SkillMaxx server.",
+      "html": "Paste <code>mcp.json</code>, <code>claude_desktop_config.json</code>, Cursor <code>.cursor/mcp.json</code>, or a Codex <code>config.toml</code> block into <a href=\"/tools/mcp-validator/\">/tools/mcp-validator/</a>. The tool auto-detects JSON versus TOML, checks syntax and common pitfalls, matches each server to SkillMaxx nightly results, and can convert the file for Claude Code, Cursor, or Codex. Parsing stays in the browser. Nothing is sent to a SkillMaxx server."
+    },
+    {
+      "slug": "how-to-use-error-decoder",
+      "category": "mcp",
+      "q": "How do I use /tools/error-decoder/?",
+      "a": "Paste a CLI, install, or runtime error from Claude Code, Codex, Cursor, Grok Build, or Pi into /tools/error-decoder/. The decoder names the failure class, explains the likely cause, and shows harness-specific fix steps. Shareable links use pattern ids such as ?pattern=auth or ?pattern=timeout. Live examples come from the latest nightly run. API key errors stay amber, matching the Requires API key / OAuth status.",
+      "html": "Paste a CLI, install, or runtime error from Claude Code, Codex, Cursor, Grok Build, or Pi into <a href=\"/tools/error-decoder/\">/tools/error-decoder/</a>. The decoder names the failure class, explains the likely cause, and shows harness-specific fix steps. Shareable links use pattern ids such as <code>?pattern=auth</code> or <code>?pattern=timeout</code>. Live examples come from the latest nightly run. API key errors stay amber, matching the Requires API key / OAuth status."
+    },
+    {
+      "slug": "how-to-use-mcp-audit",
+      "category": "mcp",
+      "q": "How do I use /tools/mcp-audit/?",
+      "a": "Open /tools/mcp-audit/ to audit one catalog add-on or a batch .mcp.json before install. The page matches servers to SkillMaxx listings, shows last night's per-agent status, flags Requires API key / OAuth, and reads 7-day changelog stability from the public JSON. Pass scores use only the agents SkillMaxx actually tested for that add-on. Untested agents stay N/A and out of the denominator. Unlisted servers get a submit link at /submit/.",
+      "html": "Open <a href=\"/tools/mcp-audit/\">/tools/mcp-audit/</a> to audit one catalog add-on or a batch <code>.mcp.json</code> before install. The page matches servers to SkillMaxx listings, shows last night's per-agent status, flags Requires API key / OAuth, and reads 7-day changelog stability from the public JSON. Pass scores use only the agents SkillMaxx actually tested for that add-on. Untested agents stay N/A and out of the denominator. Unlisted servers get a submit link at <a href=\"/submit/\">/submit/</a>."
+    },
+    {
+      "slug": "how-to-use-migration-checker",
+      "category": "mcp",
+      "q": "How do I use /tools/migration-checker/?",
+      "a": "Open /tools/migration-checker/, pick a from-agent and a to-agent, then select the MCP servers and skills you use, or paste mcp.json or config.toml. The report shows which add-ons passed last night on the target, which need an API key, which failed, and verified alternatives in the same category. Ready on Target means the add-on installed and loaded in the destination agent's keyless sandbox. Share a report with a URL such as ?from=cursor&to=claude-code&skills=browserless.",
+      "html": "Open <a href=\"/tools/migration-checker/\">/tools/migration-checker/</a>, pick a from-agent and a to-agent, then select the MCP servers and skills you use, or paste <code>mcp.json</code> or <code>config.toml</code>. The report shows which add-ons passed last night on the target, which need an API key, which failed, and verified alternatives in the same category. Ready on Target means the add-on installed and loaded in the destination agent's keyless sandbox. Share a report with a URL such as <code>?from=cursor&amp;to=claude-code&amp;skills=browserless</code>."
+    },
+    {
+      "slug": "how-to-submit-an-addon",
+      "category": "maintainers",
+      "q": "How do I submit an add-on at /submit/?",
+      "a": "Open /submit/, enter the skill, plugin, or MCP server name and a public source URL, and optionally add a description, category, email, and official install-doc links. Listing is free. SkillMaxx checks the source and, where it can, sandbox-tests the install. You do not need an account. After the add-on is in the catalog, the nightly harness can install-test it. The longer walkthrough is at /guides/submit-skill-to-skillmaxx/.",
+      "html": "Open <a href=\"/submit/\">/submit/</a>, enter the skill, plugin, or MCP server name and a public source URL, and optionally add a description, category, email, and official install-doc links. Listing is free. SkillMaxx checks the source and, where it can, sandbox-tests the install. You do not need an account. After the add-on is in the catalog, the nightly harness can install-test it. The longer walkthrough is at <a href=\"/guides/submit-skill-to-skillmaxx/\">/guides/submit-skill-to-skillmaxx/</a>."
+    },
+    {
+      "slug": "how-to-embed-live-badge",
+      "category": "maintainers",
+      "q": "How do I embed a live /badges/slug.svg badge?",
+      "a": "Each listed add-on has a static SVG at /badges/slug.svg. Open /tools/badge-generator/ or /badge/, search the listing, preview the badge, and copy Markdown or HTML that links back to /skills/slug/. For a README table, HTML badge strip, or GitHub Action, use /tools/embed/. The badge is not a paid ranking. Deep-link the generator with ?skill=your-slug after the listing is live.",
+      "html": "Each listed add-on has a static SVG at <code>/badges/&lt;slug&gt;.svg</code>. Open <a href=\"/tools/badge-generator/\">/tools/badge-generator/</a> or <a href=\"/badge/\">/badge/</a>, search the listing, preview the badge, and copy Markdown or HTML that links back to <code>/skills/&lt;slug&gt;/</code>. For a README table, HTML badge strip, or GitHub Action, use <a href=\"/tools/embed/\">/tools/embed/</a>. The badge is not a paid ranking. Deep-link the generator with <code>?skill=your-slug</code> after the listing is live."
+    },
+    {
+      "slug": "applicable-agent-denominators",
+      "category": "maintainers",
+      "q": "How do applicable-agent denominators work on live badges?",
+      "a": "The right-hand side of /badges/slug.svg is last night's result. If at least one tested agent passed, the badge shows passing count over agents SkillMaxx actually tested for that skill, not a hardcoded 5. Agents with no install path or no nightly row stay out of the denominator. If nothing passed and the sandbox stopped at authentication, the badge says Requires API key in amber. If every tested agent failed for another reason, the badge shows 0 over the tested count. The same tested-agent rule is used on /tools/mcp-audit/.",
+      "html": "The right-hand side of <code>/badges/&lt;slug&gt;.svg</code> is last night's result. If at least one tested agent passed, the badge shows passing count over agents SkillMaxx actually tested for that skill, not a hardcoded 5. Agents with no install path or no nightly row stay out of the denominator. If nothing passed and the sandbox stopped at authentication, the badge says Requires API key in amber. If every tested agent failed for another reason, the badge shows 0 over the tested count. The same tested-agent rule is used on <a href=\"/tools/mcp-audit/\">/tools/mcp-audit/</a>."
+    },
+    {
+      "slug": "report-false-failure-or-update-install-command",
+      "category": "maintainers",
+      "q": "How do I report a false failure or update an install command?",
+      "a": "Look up the listing on /maintainers/ to see last night's per-agent status, the live badge, and the skill page log excerpt. If a result looks wrong, or the listed install command is stale, email the details or send the corrected public source through /submit/. SkillMaxx reruns listings when a result or command was recorded incorrectly. Failures stay published until a later nightly run records a different outcome.",
+      "html": "Look up the listing on <a href=\"/maintainers/\">/maintainers/</a> to see last night's per-agent status, the live badge, and the skill page log excerpt. If a result looks wrong, or the listed install command is stale, email the details or send the corrected public source through <a href=\"/submit/\">/submit/</a>. SkillMaxx reruns listings when a result or command was recorded incorrectly. Failures stay published until a later nightly run records a different outcome."
+    },
+    {
+      "slug": "badge-generator-vs-embed",
+      "category": "maintainers",
+      "q": "What is the difference between the badge generator and the embed generator?",
+      "a": "/tools/badge-generator/ and /badge/ are for one listing: preview /badges/slug.svg and copy Markdown or HTML. /tools/embed/ is for 1 to 12 add-ons, or a pasted mcp.json: copy a README status table, an HTML badge strip, or a GitHub Action that reads /api/skills.json. The GitHub Action treats Requires API key / OAuth as a warning, not a job failure. Maintainers can also copy the same badge kit from /maintainers/.",
+      "html": "<a href=\"/tools/badge-generator/\">/tools/badge-generator/</a> and <a href=\"/badge/\">/badge/</a> are for one listing: preview <code>/badges/&lt;slug&gt;.svg</code> and copy Markdown or HTML. <a href=\"/tools/embed/\">/tools/embed/</a> is for 1 to 12 add-ons, or a pasted <code>mcp.json</code>: copy a README status table, an HTML badge strip, or a GitHub Action that reads <a href=\"/api/skills.json\"><code>/api/skills.json</code></a>. The GitHub Action treats Requires API key / OAuth as a warning, not a job failure. Maintainers can also copy the same badge kit from <a href=\"/maintainers/\">/maintainers/</a>."
+    },
+    {
+      "slug": "maintainers-lookup",
+      "category": "maintainers",
+      "q": "Where can maintainers look up last night's result for a listing?",
+      "a": "Open /maintainers/ and search the catalog by name or slug. The lookup shows last night's status in each tested agent, including amber Requires API key / OAuth, plus Markdown and HTML badge snippets. The same nightly rows are on the skill page at /skills/slug/ and in /api/skills.json. If the add-on is not listed yet, submit it at /submit/.",
+      "html": "Open <a href=\"/maintainers/\">/maintainers/</a> and search the catalog by name or slug. The lookup shows last night's status in each tested agent, including amber Requires API key / OAuth, plus Markdown and HTML badge snippets. The same nightly rows are on the skill page at <code>/skills/&lt;slug&gt;/</code> and in <a href=\"/api/skills.json\"><code>/api/skills.json</code></a>. If the add-on is not listed yet, submit it at <a href=\"/submit/\">/submit/</a>."
+    },
+    {
+      "slug": "founding-sponsor-and-spotlight",
+      "category": "sponsors",
+      "q": "How do Founding Sponsor and Sponsor Spotlight placements work?",
+      "a": "Founding Sponsor packages and current rates are on /advertise/ and /media-kit/. Placements can include a labeled homepage Featured card, a Sponsor Spotlight on the tool's skill page, a category strip, and a SkillMaxx Weekly mention, depending on the package. Every paid slot is marked Sponsored. The first founding sponsors also get a written install deep-dive, a spotlight post, and a README badge. Preview the current offer on /advertise/ before booking.",
+      "html": "Founding Sponsor packages and current rates are on <a href=\"/advertise/\">/advertise/</a> and <a href=\"/media-kit/\">/media-kit/</a>. Placements can include a labeled homepage Featured card, a Sponsor Spotlight on the tool's skill page, a category strip, and a SkillMaxx Weekly mention, depending on the package. Every paid slot is marked Sponsored. The first founding sponsors also get a written install deep-dive, a spotlight post, and a README badge. Preview the current offer on <a href=\"/advertise/\">/advertise/</a> before booking."
+    },
+    {
+      "slug": "how-browserless-is-featured",
+      "category": "sponsors",
+      "q": "How is Browserless featured as a Founding Sponsor?",
+      "a": "Browserless is a Founding Sponsor. The showcase at /sponsors/browserless/ walks the live placement: a labeled Sponsor Spotlight on /skills/browserless/, the real nightly status, the live README badge, and the SkillMaxx Weekly feature. Browserless MCP requires an account, so the listing shows the amber Requires API key / OAuth status. That is the same classification developers see on the skill page. Paid placement never changes a test result. The sponsors hub is at /sponsors/.",
+      "html": "Browserless is a Founding Sponsor. The showcase at <a href=\"/sponsors/browserless/\">/sponsors/browserless/</a> walks the live placement: a labeled Sponsor Spotlight on <a href=\"/skills/browserless/\">/skills/browserless/</a>, the real nightly status, the live README badge, and the SkillMaxx Weekly feature. Browserless MCP requires an account, so the listing shows the amber <span class=\"st needs_key\">Requires API key / OAuth</span> status. That is the same classification developers see on the skill page. Paid placement never changes a test result. The sponsors hub is at <a href=\"/sponsors/\">/sponsors/</a>."
+    },
+    {
+      "slug": "preview-listing-as-sponsor",
+      "category": "sponsors",
+      "q": "How can I preview a listing as a sponsor?",
+      "a": "Open /advertise/#sponsor-preview, pick a catalog listing or type a custom tool name and tagline, and the page shows the Sponsor Spotlight card plus the SkillMaxx Weekly feature block. A second preview at /advertise/#sponsor-estimator shows how a labeled Example listing would sit on the homepage, skill page, category page, or weekly scorecard for each founding package. The live Browserless path is on /sponsors/browserless/. Mockups stay labeled. They do not change nightly results.",
+      "html": "Open <a href=\"/advertise/#sponsor-preview\">/advertise/#sponsor-preview</a>, pick a catalog listing or type a custom tool name and tagline, and the page shows the Sponsor Spotlight card plus the SkillMaxx Weekly feature block. A second preview at <a href=\"/advertise/#sponsor-estimator\">/advertise/#sponsor-estimator</a> shows how a labeled Example listing would sit on the homepage, skill page, category page, or weekly scorecard for each founding package. The live Browserless path is on <a href=\"/sponsors/browserless/\">/sponsors/browserless/</a>. Mockups stay labeled. They do not change nightly results."
+    },
+    {
+      "slug": "do-sponsorships-influence-nightly-results",
+      "category": "sponsors",
+      "q": "Do sponsorships influence nightly test results?",
+      "a": "No. Nightly results are 100% automated and independent. The harness runs the real install in a keyless sandbox and records pass, Requires API key / OAuth, or Failed from that run. Sponsored placements are always labeled and never change a status, a ranking, a badge, or a changelog entry. If a sponsored tool stops at authentication or fails an install, the listing says so. See /how-we-test/ and /advertise/.",
+      "html": "No. Nightly results are 100% automated and independent. The harness runs the real install in a keyless sandbox and records pass, Requires API key / OAuth, or Failed from that run. Sponsored placements are always labeled and never change a status, a ranking, a badge, or a changelog entry. If a sponsored tool stops at authentication or fails an install, the listing says so. See <a href=\"/how-we-test/\">how we test</a> and <a href=\"/advertise/\">advertise</a>."
+    },
+    {
+      "slug": "media-kit-and-founding-rates",
+      "category": "sponsors",
+      "q": "What does the media kit include, and where do founding rates live?",
+      "a": "/media-kit/ lists catalog size, nightly test counts, founding rates, ad specs, and sample placements. SkillMaxx publishes only verified numbers and does not invent traffic claims. Current founding packages, open-slot counts, and the inquiry form are on /advertise/. Booked sponsors can ask for current audience numbers. Money still never changes a test result.",
+      "html": "<a href=\"/media-kit/\">/media-kit/</a> lists catalog size, nightly test counts, founding rates, ad specs, and sample placements. SkillMaxx publishes only verified numbers and does not invent traffic claims. Current founding packages, open-slot counts, and the inquiry form are on <a href=\"/advertise/\">/advertise/</a>. Booked sponsors can ask for current audience numbers. Money still never changes a test result."
+    }
+  ]
+}
