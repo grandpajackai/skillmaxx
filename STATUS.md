@@ -64,6 +64,7 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · Add-on comparator and homepage discovery:** Added `/tools/compare/` for 2–4 add-on side-by-side nightly matrices and a compact homepage Explore SkillMaxx strip.
+- **2026-12-26 · Cursor agent · SEO/AEO sitemap, llms.txt, tools hub and meta audit:** Confirmed Wave 5 hubs in sitemap.xml, added them to llms.txt, listed the agent picker on `/tools/`, and added leaderboard, benchmarks, use cases and sponsors to the footer.
 - **2026-12-26 · Cursor agent · Leaderboard and 2026 benchmark report:** Added `/leaderboard/` and `/benchmarks/` from live nightly `_data` and the 57-run history, with SVG charts, citation copy buttons, and JSON-LD.
 - **2026-12-26 · Cursor agent · Agent picker quiz and use-case hub:** Added `/tools/agent-picker/` and `/use-cases/` plus eight data-driven use-case pages from live nightly catalog results.
 - **2026-12-26 · Cursor agent · Sponsor conversion showcase:** Added `/sponsors/` and `/sponsors/browserless/` plus a client-side Preview Your Tool as a Sponsor widget on `/advertise/`.
