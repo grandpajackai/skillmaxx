@@ -1,0 +1,52 @@
+[
+  {
+    "n": "Browserless MCP",
+    "s": "browserless",
+    "c": "mcp servers",
+    "cl": "MCP Servers",
+    "t": "MCP server",
+    "d": ["claude_code", "codex", "cursor"],
+    "i": {
+      "claude_code": "claude mcp add --transport http browserless https://mcp.browserless.io/mcp",
+      "codex": "codex mcp add browserless --url https://mcp.browserless.io/mcp",
+      "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"browserless\":{\"url\":\"https://mcp.browserless.io/mcp\"}}}"
+    }
+  },
+  {
+    "n": "Git MCP",
+    "s": "mcp-git",
+    "c": "mcp servers",
+    "cl": "MCP Servers",
+    "t": "MCP server",
+    "d": ["claude_code", "codex", "grok_build", "cursor"],
+    "i": {
+      "claude_code": "claude mcp add git -- uvx mcp-server-git",
+      "codex": "codex mcp add git -- uvx mcp-server-git",
+      "grok_build": "grok mcp add git -- uvx mcp-server-git",
+      "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"git\":{\"command\":\"uvx\",\"args\":[\"mcp-server-git\"]}}}"
+    }
+  },
+  {
+    "n": "Broken Plugin",
+    "s": "broken-plugin",
+    "c": "development",
+    "cl": "Development",
+    "t": "Plugin",
+    "d": ["claude_code"],
+    "i": {
+      "claude_code": "claude plugin install broken-plugin"
+    }
+  },
+  {
+    "n": "Filesystem MCP",
+    "s": "filesystem",
+    "c": "mcp servers",
+    "cl": "MCP Servers",
+    "t": "MCP server",
+    "d": ["claude_code", "grok_build"],
+    "i": {
+      "claude_code": "claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /tmp",
+      "grok_build": "grok mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /tmp"
+    }
+  }
+]

@@ -64,19 +64,20 @@ needs_key = [s["slug"] for s in skills["items"] if s["needs_key_count"]]
 print(len(skills["items"]), "add-ons;", len(needs_key), "need a key in at least one agent")</code><button class="copy" type="button">Copy</button></div>
 
 <h2>AI agents and MCP clients</h2>
-<p>Agents can read the catalog without scraping HTML:</p>
+<p>Agents can read the catalog without scraping HTML. For Claude Code, Cursor, OpenAI Codex and Grok Build, install the zero-auth <a href="/mcp/">SkillMaxx MCP server</a> and query last night's results with <code>check_skill</code>, <code>search_verified_skills</code>, <code>compare_agents</code> and <code>get_nightly_summary</code>.</p>
 <ol>
 <li>Fetch <a href="/api/summary.json"><code>/api/summary.json</code></a> for the latest run and endpoint links.</li>
 <li>Fetch <a href="/api/skills.json"><code>/api/skills.json</code></a> and filter <code>agents.&lt;harness&gt;</code> for <code>passed</code> or <code>needs_key</code>.</li>
 <li>Open the add-on's <code>url</code> for install commands, or use <code>badge_url</code> when linking a listing.</li>
 <li>Read <a href="/llms.txt"><code>/llms.txt</code></a> for methodology and the rest of the site map.</li>
+<li>Or skip the HTTP calls and use the <a href="/mcp/">SkillMaxx MCP server</a> inside your coding agent.</li>
 </ol>
 <div class="code"><code># Give an agent the machine-readable catalog
 # 1. {{ site.url }}/api/summary.json
 # 2. {{ site.url }}/api/skills.json
 # 3. {{ site.url }}/llms.txt
 # Treat needs_key as auth-gated, never as failed.</code><button class="copy" type="button">Copy</button></div>
-<p>If you wrap this data in an MCP server or tool, keep the status labels unchanged and link each result back to its SkillMaxx listing.</p>
+<p>If you wrap this data in an MCP server or tool, keep the status labels unchanged and link each result back to its SkillMaxx listing. The official read-only server and setup snippets are on <a href="/mcp/">/mcp/</a>.</p>
 
 <h2>Attribution</h2>
 <p>You may reuse these files for free. Please link back to <a href="{{ site.url }}/">{{ site.url }}/</a> and to the specific <code>/skills/&lt;slug&gt;/</code> page when you quote a result. Do not present SkillMaxx numbers as your own tests. Sponsorship never changes a status.</p>

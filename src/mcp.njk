@@ -1,0 +1,90 @@
+---
+layout: base.njk
+title: "Use SkillMaxx inside your AI coding agent"
+permalink: /mcp/
+lastmodRun: true
+ogType: article
+desc: "Query SkillMaxx nightly install results from Claude Code, Cursor, Codex and Grok Build with a free zero-auth MCP server and public JSON API."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"SkillMaxx MCP server","item":site.url + "/mcp/"}]} %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SkillMaxx MCP Server","description":"Zero-auth read-only MCP server that lets Claude Code, Cursor, OpenAI Codex and Grok Build query SkillMaxx nightly install-test results.","applicationCategory":"DeveloperApplication","operatingSystem":"Node.js 18 or newer","url":"{{ site.url }}/mcp/","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<style>
+.mcpdoc .stats{margin:24px 0;max-width:none}
+.mcpdoc .stats b{font-size:24px;overflow-wrap:anywhere}
+.mcpdoc .code,.mcpdoc table{max-width:100%;min-width:0}
+.mcpdoc .code{align-items:stretch;margin:10px 0 18px;overflow:hidden}
+.mcpdoc .code code{white-space:pre-wrap;overflow-wrap:anywhere;display:block;min-width:0;max-width:100%}
+.mcpdoc table{width:100%;border-collapse:collapse;margin:12px 0 20px;display:block;overflow-x:auto}
+.mcpdoc th,.mcpdoc td{border-bottom:1px solid var(--b);padding:8px 10px;text-align:left;vertical-align:top;font-size:14px}
+.mcpdoc th{color:var(--m);font-weight:500}
+</style>
+<div class="wrap prose mcpdoc">
+<p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / MCP server</p>
+<h1 class="ph">Use SkillMaxx inside your AI coding agent before you install an MCP server.</h1>
+<p class="lead">Ask Claude Code, Cursor, OpenAI Codex or Grok Build whether an add-on passed last night's SkillMaxx sandbox run. The MCP server is free, read-only and needs no API key. It reads the same public JSON files as <a href="/api/">/api/</a>.</p>
+
+<div class="stats">
+  <div><b>{{ publicApi.summary.totals.addons }}</b><span>tested add-ons</span></div>
+  <div><b>Nightly</b><span>latest run {{ publicApi.runDate }}</span></div>
+  <div><b>Zero</b><span>auth required</span></div>
+  <div><b>Free</b><span>public JSON API</span></div>
+</div>
+<p>Latest snapshot: <b>{{ publicApi.summary.totals.installs_tested }}</b> installs tested, <b>{{ publicApi.summary.totals.passed }}</b> passed, <b>{{ publicApi.summary.totals.needs_key }}</b> labeled Requires API key / OAuth, <b>{{ publicApi.summary.totals.failed }}</b> failed. A pass means the add-on installed and loaded in a clean sandbox with no credentials.</p>
+
+<h2>Install the server</h2>
+<p>Clone the public repo, then point your agent at the stdio server. Node.js 18 or newer is required. There is no signup and no token.</p>
+<div class="code"><code>git clone https://github.com/grandpajackai/skillmaxx.git
+node skillmaxx/tools/skillmaxx-mcp/index.mjs</code><button class="copy" type="button">Copy</button></div>
+<p class="muted">Replace <code>/absolute/path/to/skillmaxx</code> below with the clone path on your machine.</p>
+
+<h2>Claude Code</h2>
+<div class="code"><code>claude mcp add skillmaxx -- node /absolute/path/to/skillmaxx/tools/skillmaxx-mcp/index.mjs</code><button class="copy" type="button">Copy</button></div>
+<p>Then run <code>claude mcp list</code> and confirm <code>skillmaxx</code> is connected.</p>
+
+<h2>Cursor</h2>
+<p>Add this to <code>~/.cursor/mcp.json</code> or the project <code>.cursor/mcp.json</code>:</p>
+<div class="code codeblock"><code>{
+  "mcpServers": {
+    "skillmaxx": {
+      "command": "node",
+      "args": ["/absolute/path/to/skillmaxx/tools/skillmaxx-mcp/index.mjs"]
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+
+<h2>OpenAI Codex</h2>
+<p>Add this to <code>~/.codex/config.toml</code>:</p>
+<div class="code codeblock"><code>[mcp_servers.skillmaxx]
+command = "node"
+args = ["/absolute/path/to/skillmaxx/tools/skillmaxx-mcp/index.mjs"]</code><button class="copy" type="button">Copy</button></div>
+
+<h2>Grok Build</h2>
+<div class="code"><code>grok mcp add skillmaxx -- node /absolute/path/to/skillmaxx/tools/skillmaxx-mcp/index.mjs</code><button class="copy" type="button">Copy</button></div>
+<p>Or put the same command in <code>~/.grok/config.toml</code>:</p>
+<div class="code codeblock"><code>[mcp_servers.skillmaxx]
+command = "node"
+args = ["/absolute/path/to/skillmaxx/tools/skillmaxx-mcp/index.mjs"]</code><button class="copy" type="button">Copy</button></div>
+<p>Then run <code>grok mcp doctor skillmaxx</code>.</p>
+
+<h2>Example prompts</h2>
+<ul>
+<li>Ask Claude Code: check if browserless passes nightly on SkillMaxx before installing.</li>
+<li>Ask Cursor: search SkillMaxx for MCP servers that passed last night in Cursor.</li>
+<li>Ask Codex: compare SkillMaxx nightly pass rates across Claude Code, Codex, Cursor, Grok Build and Pi.</li>
+<li>Ask Grok Build: get the latest SkillMaxx nightly summary and tell me how many installs needed an API key.</li>
+</ul>
+
+<h2>Tools</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>check_skill</code></td><td>Look up a skill or MCP server by slug or name. Returns last night's Pass / Requires API key / OAuth / Failed status in all 5 harnesses, install commands, and the SkillMaxx page URL.</td></tr>
+<tr><td><code>search_verified_skills</code></td><td>Filter {{ publicApi.summary.totals.addons }} add-ons by query, agent (<code>claude-code</code>, <code>codex</code>, <code>cursor</code>, <code>grok-build</code>, <code>pi</code>), status (<code>pass</code>, <code>needs_key</code>) or category. Returns top matches with pass rates and URLs.</td></tr>
+<tr><td><code>compare_agents</code></td><td>Live nightly pass-rate leaderboard across Claude Code, Codex, Grok Build, Cursor and Pi.</td></tr>
+<tr><td><code>get_nightly_summary</code></td><td>Latest report date, tested / passed / Requires API key / OAuth / failed counts, and the report URL.</td></tr>
+</tbody>
+</table>
+<p>Requires API key / OAuth means the keyless sandbox stopped at authentication. That result is not Failed. Source files: <a href="https://github.com/grandpajackai/skillmaxx/tree/master/tools/skillmaxx-mcp">tools/skillmaxx-mcp</a> on GitHub. Public endpoints: <a href="/api/summary.json"><code>/api/summary.json</code></a>, <a href="/api/skills.json"><code>/api/skills.json</code></a>, <a href="/api/agents.json"><code>/api/agents.json</code></a>.</p>
+<p class="related-links"><a href="/tools/">Tools →</a><a href="/api/">Public JSON API →</a><a href="/tools/mcp-validator/">MCP validator →</a><a href="/reports/latest/">Latest nightly report →</a></p>
+</div>

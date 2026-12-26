@@ -63,6 +63,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- **2026-12-26 · Cursor agent · SkillMaxx MCP server:** Added zero-auth stdio MCP server at `tools/skillmaxx-mcp/` and `/mcp/` setup page for Claude Code, Cursor, Codex and Grok Build.
 - **2026-12-26 · Cursor agent · Programmatic SEO Wave 2:** Added 6 `/compare/` stack pages and 4 `/guides/` AEO pages from live nightly data.
 - **2026-12-26 · Cursor agent · Category SEO/AEO landings:** Added `/categories/` and `/categories/<slug>/` from live nightly data, with footer and llms.txt links.
 - **2026-12-26 · Cursor agent · Historical reliability trends dashboard:** Added `/trends/` and `/api/trends.json` from the real nightly snapshots, with SVG pass-rate charts, streaks, and latest-vs-prior movers.
