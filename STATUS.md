@@ -63,6 +63,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- **2026-12-26 · Cursor agent · Agent picker quiz and use-case hub:** Added `/tools/agent-picker/` and `/use-cases/` plus eight data-driven use-case pages from live nightly catalog results.
 - **2026-12-26 · Cursor agent · Site cohesion, badge denominator, tools hub, llms.txt:** Fixed `/badges/<slug>.svg` so the passing denominator counts only tested agents, unified `/tools/` around all six shipped tools, documented trends/changelog API URLs, and expanded llms.txt plus footer discovery links.
 - **2026-12-26 · Cursor agent · Verified Starter Stacks:** Added `/stacks/` and six role-based starter stack pages from live catalog and nightly snapshot data.
 - **2026-12-26 · Cursor agent · README embed generator:** Added `/tools/embed/` — client-side README table, HTML badge strip, and zero-dependency GitHub Action generator from nightly catalog data.

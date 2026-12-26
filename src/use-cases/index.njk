@@ -1,0 +1,49 @@
+---
+layout: base.njk
+permalink: /use-cases/
+ogType: website
+lastmodRun: true
+eleventyComputed:
+  title: "{{ useCases.hub.title }}"
+  desc: "{{ useCases.hub.desc }}"
+---
+{% for l in useCases.hub.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+<style>
+.usecases-page .hubstats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.usecases-page .hubstat span{white-space:normal}
+@media (max-width:420px){.usecases-page .hubstats{grid-template-columns:1fr}}
+</style>
+<div class="wrap usecases-page">
+<p class="crumbs"><a href="/">SkillMaxx</a> / Use cases</p>
+<h1 class="ph">{{ useCases.hub.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ useCases.date }}</a></p>
+<p class="answer">These eight use-case pages filter the live SkillMaxx catalog and last night's install tests. They sit beside <a href="/categories/">/categories/</a>, <a href="/best/">/best/</a> and <a href="/stacks/">/stacks/</a>: categories group the catalog, stacks are curated starter sets, and these pages answer a job such as browser automation or GitHub review. On {{ useCases.dateLabel }}, pass still means install and load with no credentials. <span class="st needs_key">Requires API key / OAuth</span> is auth-gated, not Failed.</p>
+<div class="stats catkpis">
+  <div><b>{{ useCases.list.length }}</b><span>Use-case pages</span></div>
+  <div><b>{{ useCases.totals.passing }}</b><span>Unique passing add-ons</span></div>
+  <div><b>{{ useCases.totals.passingInstalls }}</b><span>Installs passed</span></div>
+  <div><b{% if useCases.totals.authGated %} class="amber"{% endif %}>{{ useCases.totals.authGated }}</b><span>Auth-gated add-ons</span></div>
+</div>
+<div class="catgrid">
+{% for c in useCases.list %}
+<article class="card static catcard">
+  <div class="ch">
+    <div class="cn">
+      <h2 class="h3"><a href="{{ c.url }}">{{ c.h1 }}</a></h2>
+      <span class="meta2">{{ c.summary.addons }} add-ons · {{ c.summary.passing }} passed in at least one agent{% if c.summary.authGated %} · {{ c.summary.authGated }} require{{ '' if c.summary.authGated != 1 else 's' }} API key / OAuth{% endif %}</span>
+    </div>
+  </div>
+  <p>{{ c.lead }}</p>
+  {% if c.sponsorRow %}
+  <p class="cattop"><span class="spon">Founding Sponsor</span> <a href="/skills/{{ c.sponsorRow.slug }}/">{{ c.sponsorRow.name }}</a> is listed on this page. Sponsorship never changes a test result.</p>
+  {% elif c.passingAddons.length %}
+  <p class="cattop">Passing examples: {% for t in c.passingAddons %}{% if loop.index <= 3 %}<a href="/skills/{{ t.slug }}/">{{ t.name }}</a>{% if loop.index < 3 and loop.index < c.passingAddons.length %}, {% endif %}{% endif %}{% endfor %}</p>
+  {% endif %}
+  <p><a class="btn sm" href="{{ c.url }}">Open {{ c.kicker }}</a></p>
+</article>
+{% endfor %}
+</div>
+<p class="related-links"><a href="/tools/agent-picker/">Agent picker quiz →</a><a href="/stacks/">Starter stacks →</a><a href="/categories/">Categories →</a><a href="/best/">Best by category →</a><a href="/how-we-test/">How we test →</a></p>
+<p class="muted">A pass means the add-on installed and loaded in a clean sandbox with no credentials. We do not run your prompts. See <a href="/how-we-test/">how we test</a>. Missing a listing? <a href="/submit/">Submit a skill</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
