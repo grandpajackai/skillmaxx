@@ -64,6 +64,7 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · README embed generator:** Added `/tools/embed/` — client-side README table, HTML badge strip, and zero-dependency GitHub Action generator from nightly catalog data.
+- **2026-12-26 · Cursor agent · Maintainers portal:** Added `/maintainers/` with live nightly stats, catalog lookup, README badge kit, and sponsor funnel.
 - **2026-12-26 · Cursor agent · Agent migration checker:** Added `/tools/migration-checker/` — client-side from→to reports, paste detection, verified alternatives, and pair counts from nightly data.
 - **2026-12-26 · Cursor agent · Nightly reliability changelog:** Added `/changelog/` and `/api/changelog.json` from the real nightly snapshots, with 24h and 7-day recoveries, regressions, and newly added add-ons.
 - **2026-12-26 · Cursor agent · MCP Error Decoder:** Added `/tools/error-decoder/` — client-side diagnosis of 8 MCP/install failure classes with harness fixes and nightly SkillMaxx examples.
