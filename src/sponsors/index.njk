@@ -1,0 +1,48 @@
+---
+layout: base.njk
+title: "SkillMaxx sponsors: Founding Sponsor showcase"
+permalink: /sponsors/
+ogType: website
+desc: "See how a Founding Sponsor placement looks on SkillMaxx, from the Browserless spotlight to the newsletter and category pages."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Sponsors","item":site.url + "/sponsors/"}]} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<style>
+.sp-hero{padding:8px 0 4px}
+.sp-hero h1{max-width:18em}
+.sp-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin:22px 0}
+.sp-card{display:flex;flex-direction:column;gap:10px}
+.sp-card .btn{align-self:flex-start}
+.sp-kicker{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin:0}
+.sp-cta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+@media (max-width:800px){.sp-grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / Sponsors</p>
+  <section class="sp-hero" aria-labelledby="sp-h">
+    <p class="sp-kicker">Founding Sponsor program</p>
+    <h1 class="ph" id="sp-h">Sponsors on SkillMaxx</h1>
+    <p class="lead">Labeled placements for developer tools that sit next to real install tests. Money never changes a status, a ranking, or a nightly result. Browserless is a Founding Sponsor, and the live pages below show the full placement.</p>
+    <div class="sp-cta">
+      <a class="btn" href="/sponsors/browserless/">Open the Browserless showcase</a>
+      <a class="btn ghost" href="/advertise/">Book a Q1 Founding Sponsor slot</a>
+      <a class="btn ghost" href="/media-kit/">Media kit</a>
+    </div>
+  </section>
+
+  <div class="sp-grid">
+    <article class="card static sp-card">
+      <p class="sp-kicker">Live partnership</p>
+      <h2 class="h3">Browserless · Founding Sponsor</h2>
+      <p>Hosted browsers for agents, with a dedicated Sponsor Spotlight, an honest Requires API key / OAuth status, a live README badge, a SkillMaxx Weekly feature, and a labeled listing on the MCP servers category page.</p>
+      <p><a class="btn" href="/sponsors/browserless/">See the end-to-end placement</a></p>
+    </article>
+    <article class="card static sp-card">
+      <p class="sp-kicker">Q1 Founding Sponsor slot</p>
+      <h2 class="h3">Put your tool on the same path</h2>
+      <p>Preview your listing as a sponsor, then lock a founding package. Founding seats left: <b>{{ sponsors.founding.cap - sponsors.founding.booked }}</b> of {{ sponsors.founding.cap }}.</p>
+      <p><a class="btn" href="/advertise/#sponsor-preview">Preview your listing</a></p>
+      <p class="muted"><a href="/advertise/">Advertise</a> · <a href="/media-kit/">Media kit</a></p>
+    </article>
+  </div>
+</div>
