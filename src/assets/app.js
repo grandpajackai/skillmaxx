@@ -1,6 +1,6 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NAMES=window.SMX_AGENTS,KEY="smx-agent";let agent=localStorage.getItem(KEY)||"",INS=null;
-const toast=$(".toast");function copied(btn){btn.textContent="Copied ✓";toast.hidden=false;clearTimeout(copied.t);copied.t=setTimeout(()=>{toast.hidden=true;btn.textContent="Copy"},1400)}
+const toast=$(".toast");function copied(btn){const prev=btn.dataset.label||btn.textContent;btn.dataset.label=prev;btn.textContent="Copied ✓";toast.hidden=false;clearTimeout(copied.t);copied.t=setTimeout(()=>{toast.hidden=true;btn.textContent=prev},1400)}
 function copy(text,btn){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{}).finally(()=>copied(btn))}
 // picker + quick install
 function setAgent(a,persist=true){agent=a;if(persist){a?localStorage.setItem(KEY,a):localStorage.removeItem(KEY)}

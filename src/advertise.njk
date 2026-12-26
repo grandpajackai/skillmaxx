@@ -12,6 +12,66 @@ desc: "Sponsor the SkillMaxx newsletter or a featured directory slot for develop
 {% set nlOpen = inv.newsletter.capacity - inv.newsletter.booked %}
 {% set catOpen = inv.category.capacity - inv.category.booked %}
 <p class="muted" id="open-slots" style="font-size:13px;max-width:52rem;margin:0 0 14px"><b>Open slots this month:</b> Featured <b>{{ featOpen }}</b> of {{ inv.featured.capacity }} · Newsletter <b>{{ nlOpen }}</b> of {{ inv.newsletter.capacity }} issue slots · Category <b>{{ catOpen }}</b> of {{ inv.category.capacity }} · Founding seats left <b>{{ sponsors.founding.cap - sponsors.founding.booked }}</b> of {{ sponsors.founding.cap }}.</p>
+{% set featuredSlot = sponsorLinks.slots[1] %}{% for t in sponsorLinks.slots %}{% if t.key == "featured" %}{% set featuredSlot = t %}{% endif %}{% endfor %}
+<section class="card static est" id="sponsor-estimator" aria-labelledby="est-h">
+  <h2 class="h3" id="est-h">Sponsor placement preview</h2>
+  <p class="muted">Toggle a founding package and see how a labeled Example listing would sit on the homepage, on its <code>/skills/&lt;slug&gt;/</code> page, and in the weekly scorecard. Prices come from the same founding sheet as the cards below. Mockups use Example, not a real customer.</p>
+  <div class="est-toggles" role="group" aria-label="Sponsor package">
+    <button type="button" data-est="featured" aria-pressed="true">Featured Homepage Card</button>
+    <button type="button" data-est="category" aria-pressed="false">Category Sponsor</button>
+    <button type="button" data-est="newsletter" aria-pressed="false">Newsletter Spotlight</button>
+    <button type="button" data-est="bundle" aria-pressed="false">Founding Sponsor Bundle</button>
+  </div>
+  <div class="est-fields">
+    <label>Tool name <input id="est-name" type="text" maxlength="40" value="Example" autocomplete="off"></label>
+    <label>One-line pitch <input id="est-pitch" type="text" maxlength="90" value="A labeled example listing for this preview." autocomplete="off"></label>
+  </div>
+  <div class="est-grid">
+    <div class="est-preview" aria-live="polite">
+      <div class="est-mock" data-show="featured bundle">
+        <p class="est-kicker">Homepage Featured row</p>
+        <article class="card sponsor static">
+          <div class="ch"><span class="mono" id="est-mono">EX</span><div class="cn"><h3 id="est-card-name">Example</h3><span class="meta2">Sponsored slot · 1 per row</span></div><span class="spon">Sponsored</span></div>
+          <p id="est-card-pitch">A labeled example listing for this preview.</p>
+        </article>
+      </div>
+      <div class="est-mock" data-show="featured bundle">
+        <p class="est-kicker">Skill page · /skills/example/</p>
+        <aside class="nlsponsor skillspot" aria-label="Sponsor Spotlight">
+          <div class="nlsponsor-top"><span class="nlsponsor-logo"><span class="mono" id="est-spot-mono">EX</span></span><span class="nlsponsor-badges"><span class="nlsponsor-kicker">Sponsor Spotlight</span><span class="nlsponsor-badge">Founding Sponsor</span></span></div>
+          <p class="nlsponsor-name" id="est-spot-name">Example</p>
+          <p class="nlsponsor-copy" id="est-spot-copy">A labeled example listing for this preview.</p>
+          <p class="skillspot-note">Sponsored placement. Paid placements never change test results.</p>
+        </aside>
+      </div>
+      <div class="est-mock" data-show="category bundle" hidden>
+        <p class="est-kicker">Category page strip</p>
+        <div class="catspon"><span class="mono" id="est-cat-mono">EX</span><span><b id="est-cat-name">Example</b> · <span class="spon">Sponsored</span></span></div>
+      </div>
+      <div class="est-mock" data-show="newsletter bundle" hidden>
+        <p class="est-kicker">Weekly scorecard mention</p>
+        <p class="est-score"><b>Sponsor:</b> <span id="est-nl-name">Example</span> — <span id="est-nl-pitch">A labeled example listing for this preview.</span> One labeled line in SkillMaxx Weekly, about 50 words and one link.</p>
+      </div>
+    </div>
+    <div class="est-side">
+      <p class="est-kicker" id="est-pack-label">Featured Homepage Card</p>
+      <p class="price" id="est-price">${{ featuredSlot.price }}<small> {{ featuredSlot.priceSuffix }}</small></p>
+      <p class="muted" id="est-lock">Founding price · month-to-month (no long lock)</p>
+      <ul class="est-inc" id="est-included">
+        <li><b>Homepage Featured card</b> with name, pitch and logo, always marked Sponsored</li>
+        <li><b>Sponsor Spotlight</b> on the tool's <code>/skills/&lt;slug&gt;/</code> page</li>
+        <li>Top-of-category placement</li>
+      </ul>
+      <div class="est-cta">
+        <a class="btn" id="est-buy" href="{{ featuredSlot.url }}" rel="noopener">{{ featuredSlot.bookLabel }}</a>
+        <a class="btn ghost" id="est-sub" href="{{ featuredSlot.subUrl }}" rel="noopener">{{ featuredSlot.subBookLabel }}</a>
+        <a class="btn ghost" id="est-mail" href="mailto:skillmaxx@gilventures.ai?subject=SkillMaxx%20Featured%20Homepage%20Card">Ask about this package</a>
+      </div>
+      <p class="muted" style="margin-top:12px">Founding seats left: <b>{{ sponsors.founding.cap - sponsors.founding.booked }}</b> of {{ sponsors.founding.cap }}. Money never changes a test result.</p>
+    </div>
+  </div>
+  <script type="application/json" id="est-slots">{{ sponsorLinks.slots | json | safe }}</script>
+</section>
 <div class="tiers">{% for t in sponsorLinks.slots %}<div class="card static tier{% if t.highlight %} hl2{% endif %}" id="slot-{{ t.key }}"><h2 class="h3">{{ t.name }}</h2><p class="price">${{ t.price }}<small> {{ t.priceSuffix }}</small></p>{% if t.key == "featured" %}<p class="muted" style="font-size:12px;margin:0 0 6px">Founding price · month-to-month (no long lock)</p>{% else %}<p class="muted" style="font-size:12px;margin:0 0 6px">Founding price, locked for 6 months</p>{% endif %}<p class="muted">{{ t.desc }}</p>{% if t.url %}<a class="btn book" href="{{ t.url }}" rel="noopener" data-slot="{{ t.key }}">{{ t.bookLabel }}</a>{% if t.subUrl %}<a class="btn book sub" href="{{ t.subUrl }}" rel="noopener" data-slot="{{ t.key }}-monthly" style="margin-top:8px">{{ t.subBookLabel }}</a>{% endif %}{% else %}<a class="btn book" href="#inquiry-form" data-slot="{{ t.key }}" aria-label="Book {{ t.name }}: open the inquiry form">Book now</a>{% endif %}</div>
 {% endfor %}</div>
 {% if sponsorLinks.compareNote %}<p class="muted" style="font-size:13px;margin-top:12px;max-width:52rem">{{ sponsorLinks.compareNote }}</p>{% endif %}
@@ -68,6 +128,17 @@ desc: "Sponsor the SkillMaxx newsletter or a featured directory slot for develop
 <div class="why"><div><h2>High-intent readers</h2><p>Visitors arrive searching for a specific capability and leave with an install command. That's the moment they pick a tool.</p></div><div><h2>Every agent at once</h2><p>One listing reaches Claude Code, Codex, Grok Build, Cursor and Pi users, not a single ecosystem.</p></div><div><h2>Labeled, never blended</h2><p>Sponsored cards are marked "Sponsored" and never alter compatibility statuses or sort order.</p></div></div>
 <p class="muted" style="margin-bottom:10px">Paid placements never change a status or a ranking.</p>
 
+{% set faqs = [
+  {q: "Why do dev-tool founders sponsor SkillMaxx?", a: "Developers land here while they are choosing what to install in Claude Code, Codex, Grok Build, Cursor or Pi. The directory lists " + skills.length + " add-ons, and the latest nightly run recorded " + testing.total + " sandboxed installs across 5 coding agents. A labeled placement sits next to that decision. Money never changes a test result."},
+  {q: "Does a sponsorship change a pass, fail, or ranking?", a: "No. Sponsored slots are labeled Sponsored. If a tool fails a nightly install, the page says so, and we will rerun it if we got the listing wrong."},
+  {q: "What can I preview and book?", a: "Featured Homepage Card, Category Sponsor, Newsletter Spotlight, and the Founding Sponsor Bundle. Founding prices are on this page. Checkout uses the same Stripe links as the price cards."},
+  {q: "What does Founding Sponsor include?", a: "The first 10 sponsors get founding pricing plus a written install deep-dive across five agents, one spotlight post, and a Tested by SkillMaxx README badge. Browserless is a Founding Sponsor. Results stay honest either way."},
+  {q: "How do I book or ask a question?", a: "Use the Stripe checkout on the selected package, the inquiry form on this page, or email skillmaxx@gilventures.ai."}
+] %}
+<section class="faq" id="sponsor-faq" aria-labelledby="sponsor-faqh"><h2 id="sponsor-faqh">Why dev-tool founders sponsor SkillMaxx</h2>{% for f in faqs %}<details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
 
 <section class="card static" id="media-kit" style="margin-top:28px"><h2 class="h3">Media kit: the real numbers</h2>
 <p class="muted">Updated automatically every time the site builds. We only publish numbers we can prove. Shareable page: <a href="/media-kit/">/media-kit/</a>.</p>
@@ -129,6 +200,44 @@ desc: "Sponsor the SkillMaxx newsletter or a featured directory slot for develop
   document.querySelectorAll('a.book[href="#inquiry-form"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var picked=pick(a.dataset.slot);document.getElementById('inquiry-form').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){(picked?email:sel).focus({preventScroll:true})},400);history.replaceState(null,'','#inquiry-form')})});
   document.querySelectorAll('.tier').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var b=c.querySelector('a.book');if(b)b.click()})});
   var m=location.search.match(/[?&]slot=([a-z0-9-]+)/);if(m)pick(m[1]);
+})();
+(function(){
+  var slots=JSON.parse(document.getElementById('est-slots').textContent||'[]');
+  var by={};slots.forEach(function(s){by[s.key]=s});
+  var labels={featured:'Featured Homepage Card',category:'Category Sponsor',newsletter:'Newsletter Spotlight',bundle:'Founding Sponsor Bundle'};
+  var included={
+    featured:["Homepage Featured card with name, pitch and logo, always marked Sponsored","Sponsor Spotlight on the tool listing page","Top-of-category placement"],
+    category:["Logo and link on one category browse page","One sponsor per category","Always labeled Sponsored"],
+    newsletter:["About 50 words and one link in SkillMaxx Weekly","Labeled Sponsor mention on the weekly scorecard","One sponsor per issue"],
+    bundle:["1 newsletter issue + Featured Homepage Card + Category Sponsor","Founding Sponsor credit on this page","Sponsor Spotlight on the tool listing page"]
+  };
+  var key='featured';
+  var nameEl=document.getElementById('est-name'),pitchEl=document.getElementById('est-pitch');
+  function mono(n){var p=String(n||"EX").replace(/^@/,"").split(/[\s\-_/]+/).filter(Boolean);return ((p[0]||"E")[0]+((p[1]||p[0]||"X")[1]||(p[0]||"X")[0]||"X")).toUpperCase()}
+  function paint(){
+    var name=(nameEl.value||'Example').trim()||'Example';
+    var pitch=(pitchEl.value||'A labeled example listing for this preview.').trim()||'A labeled example listing for this preview.';
+    var m=mono(name);
+    ['est-card-name','est-spot-name','est-cat-name','est-nl-name'].forEach(function(id){document.getElementById(id).textContent=name});
+    ['est-card-pitch','est-spot-copy','est-nl-pitch'].forEach(function(id){document.getElementById(id).textContent=pitch});
+    ['est-mono','est-spot-mono','est-cat-mono'].forEach(function(id){document.getElementById(id).textContent=m});
+    document.querySelectorAll('.est-mock').forEach(function(el){el.hidden=(' '+el.dataset.show+' ').indexOf(' '+key+' ')<0});
+    var t=by[key]||{};
+    document.getElementById('est-pack-label').textContent=labels[key]||t.name||key;
+    document.getElementById('est-price').innerHTML='$'+(t.price||'')+'<small> '+(t.priceSuffix||'')+'</small>';
+    document.getElementById('est-lock').textContent=key==='featured'?'Founding price · month-to-month (no long lock)':'Founding price, locked for 6 months';
+    document.getElementById('est-included').innerHTML=(included[key]||[]).map(function(x){return '<li>'+x+'</li>'}).join('');
+    var buy=document.getElementById('est-buy'),sub=document.getElementById('est-sub'),mail=document.getElementById('est-mail');
+    buy.href=t.url||'#inquiry-form';buy.textContent=t.bookLabel||'Book now';
+    if(t.subUrl){sub.hidden=false;sub.href=t.subUrl;sub.textContent=t.subBookLabel||'Subscribe'}else{sub.hidden=true}
+    var subj='SkillMaxx '+(labels[key]||t.name||'sponsorship');
+    var body="Hi SkillMaxx,\n\nI would like to sponsor as: "+(labels[key]||t.name)+"\nTool: "+name+"\nPitch: "+pitch+"\n";
+    mail.href='mailto:skillmaxx@gilventures.ai?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    document.querySelectorAll('.est-toggles button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.est===key?'true':'false')});
+  }
+  document.querySelectorAll('.est-toggles button').forEach(function(b){b.addEventListener('click',function(){key=b.dataset.est;paint()})});
+  nameEl.addEventListener('input',paint);pitchEl.addEventListener('input',paint);
+  paint();
 })();
 </script>
 <script src="/assets/forms.js" type="module"></script>
