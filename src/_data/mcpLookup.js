@@ -107,6 +107,7 @@ export default {
       e,
       c: latestCounts(s.slug),
       p,
+      r: A.filter((a) => s.test[a]).length,
       k,
       f,
       href: `/skills/${s.slug}/`,

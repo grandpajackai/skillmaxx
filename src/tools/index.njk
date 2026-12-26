@@ -3,50 +3,52 @@ layout: base.njk
 title: "SkillMaxx tools: stack builder, MCP validator, error decoder"
 permalink: /tools/
 lastmodRun: true
-desc: "Free SkillMaxx tools: stack builder, MCP validator, error decoder, live README badges, and last night's sandbox install report."
+desc: "Six free SkillMaxx tools: stack builder, MCP config validator, error decoder, migration checker, live README badges, and embed generator."
 ---
 {% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
 <script type="application/ld+json">{{ crumbLd | json | safe }}</script>
 <div class="wrap">
   <p class="crumbs"><a href="/">SkillMaxx</a> / Tools</p>
   <h1 class="ph">Tools</h1>
-  <p class="lead">Small helpers built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <p class="lead">Six interactive helpers built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <nav class="toolquick" aria-label="Related hubs">
+    <a href="/maintainers/">Maintainers</a>
+    <a href="/stacks/">Starter stacks</a>
+    <a href="/api/">Public API</a>
+    <a href="/trends/">Trends</a>
+    <a href="/changelog/">Changelog</a>
+  </nav>
   <div class="grid toolcards">
     <article class="card static">
-      <h2 class="h3">Verified stack builder</h2>
-      <p>Pick Claude Code, Codex, Cursor, Grok Build or Pi, add add-ons that passed last night, and copy install commands or a shareable stack link.</p>
+      <h2 class="h3">Interactive Stack Builder</h2>
+      <p>Pick an agent, add add-ons that passed last night, and copy install commands or a shareable stack link.</p>
       <p><a class="btn" href="/tools/stack-builder/">Open stack builder</a></p>
     </article>
     <article class="card static">
-      <h2 class="h3">README badge generator</h2>
-      <p>Search any listing, preview its live <code>/badges/&lt;slug&gt;.svg</code> badge, and copy Markdown or HTML that points back to the SkillMaxx page.</p>
-      <p><a class="btn" href="/tools/badge-generator/">Open badge generator</a></p>
-    </article>
-    <article class="card static">
       <h2 class="h3">MCP Config Validator &amp; Converter</h2>
-      <p>Paste <code>mcp.json</code>, Claude Desktop, Cursor or Codex <code>config.toml</code>. Validate locally, match last night's SkillMaxx results, and convert between agents.</p>
+      <p>Validate mcp.json, Claude Desktop, Cursor or Codex config.toml, then convert between agents.</p>
       <p><a class="btn" href="/tools/mcp-validator/">Open MCP validator</a></p>
     </article>
     <article class="card static">
       <h2 class="h3">MCP Error Decoder</h2>
-      <p>Paste a Claude Code, Codex, Cursor, Grok Build or Pi install error. Get the failure class, harness fix steps, and last night's matching SkillMaxx add-ons.</p>
+      <p>Paste an install error and get the failure class, harness fixes, and last night's matching add-ons.</p>
       <p><a class="btn" href="/tools/error-decoder/">Open error decoder</a></p>
     </article>
     <article class="card static">
-      <h2 class="h3">Compatibility matrix</h2>
-      <p>{{ skills.length }} skills × 5 agents. Docs checks plus hands-on results, including failures and add-ons that stopped at an API key.</p>
-      <p><a class="btn ghost" href="/matrix/">Open the matrix</a></p>
+      <h2 class="h3">Agent Migration &amp; Compatibility Checker</h2>
+      <p>See which MCP servers and skills still install when you switch Claude Code, Cursor, Codex, Grok Build or Pi.</p>
+      <p><a class="btn" href="/tools/migration-checker/">Open migration checker</a></p>
     </article>
     <article class="card static">
-      <h2 class="h3">Latest nightly report</h2>
-      <p>{% if reports.length %}{{ reports[0].pass }} of {{ reports[0].total }} installs passed on {{ reports[0].date }}. Failures stay on the page with the log.{% else %}Nightly install results for every listed add-on, failures included.{% endif %}</p>
-      <p><a class="btn ghost" href="/reports/latest/">Read last night's report</a></p>
+      <h2 class="h3">Live Reliability Badge Generator</h2>
+      <p>Search any listing, preview its live SVG badge, and copy Markdown or HTML that points back to SkillMaxx.</p>
+      <p><a class="btn" href="/tools/badge-generator/">Open badge generator</a></p>
     </article>
     <article class="card static">
-      <h2 class="h3">Reliability trends</h2>
-      <p>Historical pass-rate charts, per-agent stability, longest 100% pass streaks, and factual movers from the latest nightly run versus the prior run.</p>
-      <p><a class="btn ghost" href="/trends/">Open trends dashboard</a></p>
+      <h2 class="h3">README Table, HTML Card &amp; GitHub Action Generator</h2>
+      <p>Pick add-ons or paste mcp.json, then copy a README table, HTML badge strip, or GitHub Action.</p>
+      <p><a class="btn" href="/tools/embed/">Open embed generator</a></p>
     </article>
   </div>
-  <p class="muted" style="margin-top:24px">Is this useful, or is something missing? <a href="/submit/">Tell us what to test next</a>.</p>
+  <p class="muted" style="margin-top:24px">Also useful: <a href="/matrix/">compatibility matrix</a>, <a href="/reports/latest/">last night's report</a>, and <a href="/submit/">tell us what to test next</a>.</p>
 </div>

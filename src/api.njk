@@ -26,13 +26,13 @@ desc: "Free static JSON API and RSS for SkillMaxx nightly install tests of agent
 <table>
 <thead><tr><th>URL</th><th>What it contains</th></tr></thead>
 <tbody>
-<tr><td><a href="/api/summary.json"><code>/api/summary.json</code></a></td><td>Latest run date, catalog totals, per-agent pass / needs-key / fail counts, and links to the other machine-readable files.</td></tr>
-<tr><td><a href="/api/skills.json"><code>/api/skills.json</code></a></td><td>Every tested add-on: slug, name, category, kind (<code>skill</code> or <code>mcp</code>), listing URL, badge URL, repo URL when known, pass counts, and a per-agent status map.</td></tr>
-<tr><td><a href="/api/agents.json"><code>/api/agents.json</code></a></td><td>Per-harness summary stats, pass rates, and top passing slugs for Claude Code, Codex, Grok Build, Cursor and Pi.</td></tr>
-<tr><td><a href="/api/trends.json"><code>/api/trends.json</code></a></td><td>Historical daily pass rates, per-agent series, most reliable add-ons, and latest-vs-prior movers. <code>needs_key</code> is never labeled failed.</td></tr>
-<tr><td><a href="/api/changelog.json"><code>/api/changelog.json</code></a></td><td>Latest-vs-previous and 7-day recoveries, regressions, newly added add-ons, and auth-gated changes. <code>needs_key</code> is never labeled failed.</td></tr>
-<tr><td><a href="/llms.txt"><code>/llms.txt</code></a></td><td>Plain-text site summary for AI agents.</td></tr>
-<tr><td><a href="/feed.xml"><code>/feed.xml</code></a></td><td>RSS 2.0 feed of the latest nightly reports and newsletter issues.</td></tr>
+<tr><td><a href="/api/summary.json"><code>{{ site.url }}/api/summary.json</code></a></td><td>Latest run date, catalog totals, per-agent pass / needs-key / fail counts, and links to the other machine-readable files.</td></tr>
+<tr><td><a href="/api/skills.json"><code>{{ site.url }}/api/skills.json</code></a></td><td>Every tested add-on: slug, name, category, kind (<code>skill</code> or <code>mcp</code>), listing URL, badge URL, repo URL when known, pass counts, and a per-agent status map.</td></tr>
+<tr><td><a href="/api/agents.json"><code>{{ site.url }}/api/agents.json</code></a></td><td>Per-harness summary stats, pass rates, and top passing slugs for Claude Code, Codex, Grok Build, Cursor and Pi.</td></tr>
+<tr><td><a href="/api/trends.json"><code>{{ site.url }}/api/trends.json</code></a></td><td>Historical daily pass rates, per-agent series, most reliable add-ons, and latest-vs-prior movers. <code>needs_key</code> is never labeled failed.</td></tr>
+<tr><td><a href="/api/changelog.json"><code>{{ site.url }}/api/changelog.json</code></a></td><td>Latest-vs-previous and 7-day recoveries, regressions, newly added add-ons, and auth-gated changes. <code>needs_key</code> is never labeled failed.</td></tr>
+<tr><td><a href="/llms.txt"><code>{{ site.url }}/llms.txt</code></a></td><td>Plain-text site summary for AI agents.</td></tr>
+<tr><td><a href="/feed.xml"><code>{{ site.url }}/feed.xml</code></a></td><td>RSS 2.0 feed of the latest nightly reports and newsletter issues.</td></tr>
 </tbody>
 </table>
 <p>Latest snapshot: <b>{{ publicApi.summary.totals.addons }}</b> add-ons, <b>{{ publicApi.summary.totals.installs_tested }}</b> installs tested, <b>{{ publicApi.summary.totals.passed }}</b> passed, <b>{{ publicApi.summary.totals.needs_key }}</b> need an API key or OAuth, <b>{{ publicApi.summary.totals.failed }}</b> failed.</p>
