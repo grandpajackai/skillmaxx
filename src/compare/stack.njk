@@ -14,6 +14,8 @@ eleventyComputed:
 <p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
 <p class="answer">{{ s.faqs[0].a }}</p>
 <p>{{ s.lead }}</p>
+{% if s.compareHref %}<p><a class="btn" href="{{ s.compareHref }}">Compare these live side-by-side</a></p>{% endif %}
+<p class="related-links"><a href="/tools/config-generator/">Generate an MCP config →</a><a href="/advertise/">Advertise on SkillMaxx →</a></p>
 {% if s.sponsor %}
 <div class="card static" style="margin:20px 0">
 <p class="muted"><span class="spon">Founding Sponsor</span></p>
