@@ -64,6 +64,8 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · Leaderboard and 2026 benchmark report:** Added `/leaderboard/` and `/benchmarks/` from live nightly `_data` and the 57-run history, with SVG charts, citation copy buttons, and JSON-LD.
+- **2026-12-26 · Cursor agent · Agent picker quiz and use-case hub:** Added `/tools/agent-picker/` and `/use-cases/` plus eight data-driven use-case pages from live nightly catalog results.
+- **2026-12-26 · Cursor agent · Sponsor conversion showcase:** Added `/sponsors/` and `/sponsors/browserless/` plus a client-side Preview Your Tool as a Sponsor widget on `/advertise/`.
 - **2026-12-26 · Cursor agent · Site cohesion, badge denominator, tools hub, llms.txt:** Fixed `/badges/<slug>.svg` so the passing denominator counts only tested agents, unified `/tools/` around all six shipped tools, documented trends/changelog API URLs, and expanded llms.txt plus footer discovery links.
 - **2026-12-26 · Cursor agent · Verified Starter Stacks:** Added `/stacks/` and six role-based starter stack pages from live catalog and nightly snapshot data.
 - **2026-12-26 · Cursor agent · README embed generator:** Added `/tools/embed/` — client-side README table, HTML badge strip, and zero-dependency GitHub Action generator from nightly catalog data.

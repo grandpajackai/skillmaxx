@@ -1,0 +1,112 @@
+---
+layout: base.njk
+permalink: /use-cases/devops-cloud-infra/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ useCases.bySlug['devops-cloud-infra'].title }}"
+  desc: "{{ useCases.bySlug['devops-cloud-infra'].desc }}"
+---
+{% set u = useCases.bySlug['devops-cloud-infra'] %}
+{# JSON-LD is emitted in the template body so each use-case page keeps its own ItemList and BreadcrumbList. #}
+{% for l in u.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+<style>
+.usecases-page .hubstats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.usecases-page .hubstat .st,.usecases-page .card .st{white-space:normal;max-width:100%;line-height:1.35}
+.usecases-page .setupnote{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 16px;margin:16px 0}
+@media (max-width:420px){.usecases-page .hubstats{grid-template-columns:1fr}}
+</style>
+<div class="wrap usecases-page">
+<p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/use-cases/">Use cases</a> / {{ u.kicker }}</p>
+<h1 class="ph">{{ u.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ useCases.date }}</a></p>
+<p class="answer">{{ u.lead }} On {{ useCases.dateLabel }}, {{ u.summary.passing }} of {{ u.summary.addons }} {{ u.noun }} installed and loaded in at least one coding agent. {{ u.summary.passingInstalls }} of {{ u.summary.installs }} install{{ '' if u.summary.installs == 1 else 's' }} passed ({{ u.summary.rate }}%). {{ u.summary.authGated }} add-on{{ '' if u.summary.authGated == 1 else 's' }} required an API key or OAuth; that result is auth-gated, not Failed.</p>
+<div class="stats catkpis">
+  <div><b>{{ u.summary.addons }}</b><span>Add-ons</span></div>
+  <div><b>{{ u.summary.installs }}</b><span>Installs tested</span></div>
+  <div><b>{{ u.summary.passing }}</b><span>Passing add-ons</span></div>
+  <div><b>{{ u.summary.rate }}%</b><span>Install pass rate</span></div>
+  <div><b{% if u.summary.authGated %} class="amber"{% endif %}>{{ u.summary.authGated }}</b><span>Auth-gated</span></div>
+</div>
+
+<h2 class="sh">Compatibility by agent</h2>
+<p>Pass counts below are add-ons on this page that installed and loaded in that agent on {{ useCases.dateLabel }}. Sample sizes differ because we only test an add-on where we have an install path.</p>
+<div class="hubstats" role="list">
+{% for p in u.summary.perAgent %}
+<div class="hubstat" role="listitem">
+<span class="hubstat-name"><i class="ad" style="--c:{{ site.agentColor[p.a] }}"></i><a href="/agents/{{ p.slug }}/">{{ p.name }}</a></span>
+<b>{{ p.pass }}</b>
+<span>{{ p.pass }} of {{ p.tested }} passed · {{ p.rate }}%</span>
+{% if p.needsKey %}<span class="st needs_key">{{ p.needsKey }} require API key / OAuth</span>{% endif %}
+</div>
+{% endfor %}
+</div>
+
+{% if u.sponsorRow %}
+<aside class="card static" aria-label="Founding Sponsor">
+<p class="muted"><span class="spon">Founding Sponsor</span></p>
+<h2 class="h3"><a href="/skills/{{ u.sponsorRow.slug }}/">{{ u.sponsorRow.name }}</a></h2>
+<p>Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. The hosted MCP needs a Browserless account (OAuth or an API token).</p>
+<p>{% for c in u.sponsorRow.cells %}{% if c.st == "needs_key" %}<span class="st needs_key">{{ c.name }}: Requires API key / OAuth</span> {% elif c.st == "pass" %}<span class="st tested">{{ c.name }}: Tested ✓</span> {% elif c.st %}<span class="st failed">{{ c.name }}: {{ c.label }}</span> {% else %}<span class="st unknown">{{ c.name }}: Not tested</span> {% endif %}{% endfor %}</p>
+<p><a href="/skills/browserless/">Browserless listing and catalog install commands →</a></p>
+</aside>
+{% endif %}
+
+<div class="setupnote">
+<h2 class="h3">Practical setup</h2>
+<p>{{ u.setup }}</p>
+</div>
+
+{% if u.passingAddons.length %}
+<h2 class="sh">Verified passing add-ons</h2>
+<p>{% if u.passingAddons.length == 1 %}This{% else %}These {{ u.passingAddons.length }}{% endif %} {{ u.noun }} installed and loaded in at least one agent on {{ useCases.dateLabel }}. Open a listing for install commands.</p>
+<div class="tw"><table class="matrix cmp cattable"><thead><tr><th>Add-on</th><th>Type</th><th>Verified passes</th><th>Agent compatibility</th></tr></thead><tbody>
+{% for i in u.passingAddons %}
+<tr>
+  <th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a></th>
+  <td data-label="Type">{{ i.typeLabel }} · {{ i.catLabel }}</td>
+  <td data-label="Verified passes">{{ i.passed }} of {{ i.tested }} tested</td>
+  <td data-label="Agent compatibility" class="catcells">{% for cell in i.cells %}{% if cell.st == "pass" %}<span class="st tested" title="{{ cell.name }}: Tested ✓">{{ cell.name }}</span>{% elif cell.st == "needs_key" %}<span class="st needs_key" title="{{ cell.name }}: Requires API key / OAuth">{{ cell.name }}</span>{% elif cell.st %}<span class="st failed" title="{{ cell.name }}: {{ cell.label }}">{{ cell.name }}</span>{% endif %}{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<p>No {{ u.noun }} passed a keyless install on {{ useCases.dateLabel }}. Auth-gated and other results are listed below.</p>
+{% endif %}
+
+{% if u.authAddons.length %}
+<h2 class="sh">Auth-gated add-ons</h2>
+<p>{% if u.authAddons.length == 1 %}This add-on{% else %}These {{ u.authAddons.length }} {{ u.noun }}{% endif %} did not pass a keyless install because the sandbox stopped at authentication. Status is <span class="st needs_key">Requires API key / OAuth</span>, never Failed. Add your API key or complete OAuth sign-in and the add-on should connect.</p>
+<div class="tw"><table class="matrix cmp cattable"><thead><tr><th>Add-on</th><th>Type</th><th>Auth status</th><th>Agent compatibility</th></tr></thead><tbody>
+{% for i in u.authAddons %}
+<tr>
+  <th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a></th>
+  <td data-label="Type">{{ i.typeLabel }} · {{ i.catLabel }}</td>
+  <td data-label="Auth status"><span class="st needs_key">Requires API key / OAuth</span></td>
+  <td data-label="Agent compatibility" class="catcells">{% for cell in i.cells %}{% if cell.st == "needs_key" %}<span class="st needs_key" title="{{ cell.name }}: Requires API key / OAuth">{{ cell.name }}</span>{% elif cell.st == "pass" %}<span class="st tested">{{ cell.name }}</span>{% elif cell.st %}<span class="st failed">{{ cell.name }}</span>{% endif %}{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+{% if u.otherAddons.length %}
+<h2 class="sh">Other add-ons for this use case</h2>
+<p>{% if u.otherAddons.length == 1 %}This add-on{% else %}These {{ u.otherAddons.length }} {{ u.noun }}{% endif %} did not pass and {% if u.otherAddons.length == 1 %}was{% else %}were{% endif %} not classified as auth-gated on {{ useCases.dateLabel }}. A Failed badge means the install or load check did not pass.</p>
+<div class="tw"><table class="matrix cmp cattable"><thead><tr><th>Add-on</th><th>Type</th><th>Latest results</th></tr></thead><tbody>
+{% for i in u.otherAddons %}
+<tr>
+  <th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a></th>
+  <td data-label="Type">{{ i.typeLabel }}</td>
+  <td data-label="Latest results" class="catcells">{% for cell in i.cells %}{% if cell.st == "needs_key" %}<span class="st needs_key">{{ cell.name }}</span>{% elif cell.st %}<span class="st failed">{{ cell.name }}</span>{% else %}<span class="st unknown">{{ cell.name }}</span>{% endif %}{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+<p class="related-links"><a href="/use-cases/">All use cases →</a><a href="/tools/agent-picker/">Agent picker quiz →</a><a href="/stacks/">Starter stacks →</a><a href="/categories/">Categories →</a><a href="/how-we-test/">How we test →</a>{% for o in useCases.list %}{% if o.slug != u.slug %}<a href="{{ o.url }}">{{ o.kicker }} →</a>{% endif %}{% endfor %}</p>
+<p class="muted">A pass means install and load in a sandbox with no credentials. We do not run your prompts. See <a href="/how-we-test/">how we test</a>. Found a wrong result? <a href="/submit/">Tell us</a> and we will rerun it.</p>
+</div>
+{% set nlh = "Get the weekly SkillMaxx install scorecard" %}
+{% set nlp = "Which skills broke, which new MCPs actually pass. Free, every Tuesday." %}
+{% include "newsletter-cta.njk" %}
+
