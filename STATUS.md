@@ -63,6 +63,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- **2026-12-26 · Cursor agent · MCP and skill pre-install audit:** Added `/tools/mcp-audit/` — client-side single add-on and batch `.mcp.json` audits from live `/api/skills.json`, `/api/trends.json`, and `/api/changelog.json`.
 - **2026-12-26 · Cursor agent · Commercial stack comparisons:** Added 6 `/compare/` commercial-intent stack pages from live catalog and nightly pass counts, with side-by-side comparator links.
 - **2026-12-26 · Cursor agent · Unified 9-tool hub:** Added `/tools/compare/` and `/tools/config-generator/` cards so `/tools/` lists all 9 free browser tools, and listed both URLs in llms.txt.
 - **2026-12-26 · Cursor agent · Multi-agent config generator:** Added `/tools/config-generator/` — client-side Claude Code, Cursor, Codex, Grok Build and Pi configs from the 466-add-on nightly catalog.
