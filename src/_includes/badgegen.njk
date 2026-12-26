@@ -1,0 +1,28 @@
+<div class="tool" data-tool="badge">
+  <div class="tool-grid">
+    <section class="card static tool-panel">
+      <h2 class="h3">Pick a listing</h2>
+      <label class="tl" for="bg-q">Search the catalog</label>
+      <input id="bg-q" type="search" placeholder="Name or slug, e.g. browserless" autocomplete="off">
+      <p class="muted" id="bg-n"></p>
+      <ul class="picklist" id="bg-list" role="listbox" aria-label="Matching skills"></ul>
+    </section>
+    <section class="card static tool-panel" id="bg-out" hidden>
+      <h2 class="h3" id="bg-name">Badge preview</h2>
+      <p class="muted" id="bg-meta"></p>
+      <p class="badge-preview"><img id="bg-img" alt="" width="180" height="20"></p>
+      <p><a id="bg-page" href="#">Open the SkillMaxx listing →</a></p>
+      <h3 class="h3" style="margin-top:18px">Last night, by agent</h3>
+      <ul class="agentbreak" id="bg-agents"></ul>
+      <h3 class="h3" style="margin-top:18px">Markdown</h3>
+      <div class="code"><code id="bg-md"></code><button class="copy" type="button">Copy</button></div>
+      <h3 class="h3" style="margin-top:18px">HTML</h3>
+      <div class="code"><code id="bg-html"></code><button class="copy" type="button">Copy</button></div>
+      <p class="muted" style="margin-top:14px">The badge is a static SVG rebuilt with the nightly data. Green means at least one agent installed and loaded it. Amber means the sandbox stopped at an API key or OAuth. Red means none of the five agents passed. Pass means install and load, not that every feature was exercised.</p>
+    </section>
+    <section class="card static tool-panel" id="bg-empty">
+      <h2 class="h3">Live preview</h2>
+      <p class="muted">Search for a skill, plugin or MCP server. The preview uses that listing's real <code>/badges/&lt;slug&gt;.svg</code> file from last night's run{% if latestRows.date %} ({{ latestRows.date }}){% endif %}.</p>
+    </section>
+  </div>
+</div>

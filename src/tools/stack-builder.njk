@@ -1,0 +1,55 @@
+---
+layout: base.njk
+title: "Verified agent stack builder and config generator"
+permalink: /tools/stack-builder/
+lastmodRun: true
+desc: "Pick Claude Code, Codex, Cursor, Grok Build or Pi, add skills that passed last night's sandbox run, and copy install commands or a shareable stack link."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"Stack builder","item":site.url + "/tools/stack-builder/"}]} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<div class="wrap" data-tool="stack">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Stack builder</p>
+  <h1 class="ph">Verified stack builder</h1>
+  <p class="lead">Choose your coding agent, add skills and MCP servers that passed last night's sandbox run, then copy the install commands. Pass means it installed and loaded with no credentials. Add-ons that need an API key stay off unless you opt in.</p>
+
+  <div class="mbar stackbar">
+    <fieldset class="agentpick">
+      <legend class="sr">Coding agent</legend>
+      {% for a in site.agents %}
+      <label class="ag" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}"><input type="radio" name="sb-agent" value="{{ a }}" {% if loop.first %}checked{% endif %}><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</label>
+      {% endfor %}
+    </fieldset>
+  </div>
+  <div class="mbar">
+    <input id="sb-q" type="search" placeholder="Filter add-ons…" aria-label="Filter add-ons">
+    <label>Category
+      <select id="sb-cat"><option value="">All categories</option></select>
+    </label>
+    <label><input type="checkbox" id="sb-keys"> Include Requires API key / OAuth</label>
+    <span class="muted" id="sb-n"></span>
+  </div>
+
+  <div class="tool-grid stack-grid">
+    <section class="card static tool-panel">
+      <h2 class="h3">Catalog</h2>
+      <p class="muted" id="sb-filter-note">Showing add-ons that passed last night in the selected agent.</p>
+      <ul class="picklist tall" id="sb-list"></ul>
+    </section>
+    <section class="card static tool-panel">
+      <h2 class="h3">Your stack</h2>
+      <p class="compat-sum" id="sb-sum">Nothing selected yet.</p>
+      <ul class="picklist" id="sb-stack"></ul>
+      <div class="stack-actions">
+        <button class="btn sm" type="button" id="sb-share">Copy shareable stack link</button>
+        <button class="btn ghost sm" type="button" id="sb-clear">Clear stack</button>
+      </div>
+      <h3 class="h3" style="margin-top:18px">Install commands</h3>
+      <div class="code codeblock"><code id="sb-cmds"># Pick an add-on to generate commands.</code><button class="copy" type="button">Copy</button></div>
+      <h3 class="h3" style="margin-top:18px">mcp.json snippet</h3>
+      <p class="muted">MCP servers only. This starter file merges the selected servers. Cursor listing lines on each skill page are the per-server config. Plugins and Agent Skills use the install commands above.</p>
+      <div class="code codeblock"><code id="sb-mcp">{ }</code><button class="copy" type="button">Copy</button></div>
+    </section>
+  </div>
+  <p class="muted">Share links use <code>?agent=claude-code&amp;skills=slug1,slug2</code>. Found a wrong result? Tell us and we will rerun it.</p>
+</div>
+<script src="/assets/tools.js" defer></script>

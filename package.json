@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "eleventy",
+    "build": "SITE_URL=https://skillmaxx.gilventures.ai PATH_PREFIX=/ eleventy",
     "test": "node --test intake/contract.test.mjs intake/worker.test.mjs"
   },
   "keywords": [],
