@@ -1,0 +1,170 @@
+---
+layout: base.njk
+title: "Agent migration and compatibility checker"
+permalink: /tools/migration-checker/
+lastmodRun: true
+desc: "See which MCP servers and skills still install when you switch Claude Code, Cursor, Codex, Grok Build or Pi, using last night's SkillMaxx results."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"Agent Migration Checker","item":site.url + "/tools/migration-checker/"}]} %}
+{% set faqs = [
+ {q:"Does this migration checker send my stack or MCP config to a server?", a:"No. Agent picks, catalog search, pasted mcp.json or config.toml matching, and the migration report all run in your browser. SkillMaxx only serves the static nightly JSON."},
+ {q:"What does Ready on Target mean?", a:"Ready means the add-on passed last night's sandbox install on the destination agent: it installed and loaded with no credentials. Pass is install and load, not a full feature test."},
+ {q:"Why is Requires API key / OAuth shown in amber?", a:"Our sandbox has no credentials on purpose. If an install stopped at an API key or OAuth prompt, that is not a Failed result. Add your key on the target agent and it should connect."},
+ {q:"How are verified alternatives chosen?", a:"When an add-on fails or is untested on the target agent, the report lists up to three other catalog add-ons in the same category that passed on that target in the latest nightly run."},
+ {q:"Can I share a migration report?", a:"Yes. The page writes from, to and skills into the URL, for example ?from=cursor&to=claude-code&skills=browserless,playwright. Anyone with the link sees the same pair and stack."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillMaxx Agent Migration and Compatibility Checker","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/migration-checker/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<div class="wrap" data-tool="migration">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Migration checker</p>
+  <h1 class="ph">Agent migration &amp; compatibility checker</h1>
+  <p class="lead">Switching or running Claude Code, Cursor, Codex, Grok Build and Pi side by side? Pick a from-agent and a to-agent, select the MCP servers and skills you use, and see which still install on the target, which need an API key, and which verified alternatives passed last night.</p>
+  <p class="localnote" id="mc-local">Runs locally in your browser from SkillMaxx nightly JSON. Nothing you paste is sent to a server.</p>
+  {% if migration.date %}<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ migration.date }}</a> · {{ migration.addons }} catalog add-ons</p>{% endif %}
+
+  <section class="card static tool-panel" aria-labelledby="mc-step1">
+    <h2 class="h3" id="mc-step1">1. Pick from-agent → to-agent</h2>
+    <p class="muted">Presets cover the most common switches. You can also choose any pair of the five agents.</p>
+    <div class="preset-row" role="group" aria-label="Popular migration pairs">
+      <button class="btn ghost sm" type="button" data-pair="cursor,claude-code">Cursor → Claude Code</button>
+      <button class="btn ghost sm" type="button" data-pair="claude-code,codex">Claude Code → Codex</button>
+      <button class="btn ghost sm" type="button" data-pair="claude-code,cursor">Claude Code → Cursor</button>
+      <button class="btn ghost sm" type="button" data-pair="cursor,grok-build">Cursor → Grok Build</button>
+      <button class="btn ghost sm" type="button" data-pair="codex,claude-code">Codex → Claude Code</button>
+    </div>
+    <div class="mc-agents">
+      <fieldset class="agentpick">
+        <legend>From agent</legend>
+        {% for a in site.agents %}
+        <label class="ag"><input type="radio" name="mc-from" value="{{ a }}" {% if a == "cursor" %}checked{% endif %}><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</label>
+        {% endfor %}
+      </fieldset>
+      <fieldset class="agentpick">
+        <legend>To agent</legend>
+        {% for a in site.agents %}
+        <label class="ag"><input type="radio" name="mc-to" value="{{ a }}" {% if a == "claude_code" %}checked{% endif %}><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</label>
+        {% endfor %}
+      </fieldset>
+    </div>
+    <p class="muted" id="mc-pair-note">Cursor → Claude Code</p>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="mc-step2">
+    <h2 class="h3" id="mc-step2">2. Select your stack</h2>
+    <p class="muted">Quick-pick popular add-ons, search all {{ migration.addons }} catalog listings, or paste an existing <code>mcp.json</code> / <code>config.toml</code> to auto-detect matches.</p>
+    <p class="tl">Popular add-ons</p>
+    <div class="preset-row" id="mc-popular" role="group" aria-label="Popular add-ons">
+      {% for p in migration.popular %}
+      <button class="btn ghost sm" type="button" data-popular="{{ p.slug }}">{{ p.name }}</button>
+      {% endfor %}
+    </div>
+    <div class="mbar">
+      <input id="mc-q" type="search" placeholder="Search all {{ migration.addons }} add-ons…" aria-label="Search add-ons">
+      <label>Category
+        <select id="mc-cat"><option value="">All categories</option></select>
+      </label>
+      <span class="muted" id="mc-n">Loading catalog…</span>
+    </div>
+    <div class="tool-grid stack-grid">
+      <div>
+        <p class="tl">Catalog</p>
+        <ul class="picklist tall" id="mc-list"><li class="muted">Loading SkillMaxx catalog…</li></ul>
+      </div>
+      <div>
+        <p class="tl">Selected stack</p>
+        <ul class="picklist" id="mc-stack"><li class="muted">Nothing selected yet.</li></ul>
+        <div class="stack-actions">
+          <button class="btn ghost sm" type="button" id="mc-clear">Clear stack</button>
+          <button class="btn ghost sm" type="button" id="mc-share">Copy shareable report link</button>
+        </div>
+      </div>
+    </div>
+    <label class="tl" for="mc-paste">Paste mcp.json or Codex config.toml</label>
+    <textarea id="mc-paste" class="mv-input mc-paste" spellcheck="false" rows="8" placeholder='Paste { "mcpServers": { … } } or [mcp_servers.name] tables. Matching stays in this browser.'></textarea>
+    <div class="stack-actions">
+      <button class="btn sm" type="button" id="mc-detect">Detect add-ons from config</button>
+    </div>
+    <p class="muted" id="mc-detect-note" hidden></p>
+  </section>
+
+  <section class="card static tool-panel" id="mc-report" hidden aria-labelledby="mc-step3">
+    <h2 class="h3" id="mc-step3">3. Migration report</h2>
+    <p class="compat-sum" id="mc-sum">Select at least one add-on to score the migration.</p>
+    <div class="mc-score" id="mc-score" hidden>
+      <div class="mc-bar" id="mc-bar" role="img" aria-label="Migration score bar"></div>
+      <ul class="mc-kpis">
+        <li class="ok"><span>Ready on Target (Pass)</span><b id="mc-k-pass">0</b></li>
+        <li class="amber"><span>Requires API key / OAuth</span><b id="mc-k-key">0</b></li>
+        <li class="fail"><span>Failing / Unsupported on Target</span><b id="mc-k-fail">0</b></li>
+        <li><span>Migration Readiness</span><b id="mc-k-ready">0%</b></li>
+      </ul>
+    </div>
+    <div id="mc-rows"></div>
+    <h3 class="h3" style="margin-top:18px">Copyable target setup</h3>
+    <p class="muted">Markdown checklist and install commands cover add-ons that passed on the target. Requires API key / OAuth items are listed separately and are never labeled Failed.</p>
+    <div class="stack-actions">
+      <button class="btn sm" type="button" id="mc-copy-md">Copy Markdown checklist</button>
+      <button class="btn ghost sm" type="button" id="mc-copy-cmds">Copy install commands</button>
+      <button class="btn ghost sm" type="button" id="mc-copy-json">Copy JSON config snippet</button>
+    </div>
+    <p class="tl">Markdown checklist</p>
+    <div class="code codeblock"><code id="mc-md"># Select add-ons to generate a checklist.</code><button class="copy" type="button">Copy</button></div>
+    <p class="tl">Target install commands</p>
+    <div class="code codeblock"><code id="mc-cmds"># Passing add-ons will list destination install commands here.</code><button class="copy" type="button">Copy</button></div>
+    <p class="tl">mcp.json snippet for passing MCP servers</p>
+    <div class="code codeblock"><code id="mc-json">{ }</code><button class="copy" type="button">Copy</button></div>
+  </section>
+
+  <section class="mc-overview" aria-labelledby="mc-overview-h">
+    <h2 class="h3" id="mc-overview-h">Pair compatibility overview</h2>
+    <p>These counts are rendered at build time from the {% if migration.date %}{{ migration.date }}{% endif %} SkillMaxx nightly run. Pass means the add-on installed and loaded in that agent's CLI in a clean sandbox with no credentials. Requires API key / OAuth is counted separately and is never labeled Failed.</p>
+    <h3 class="h3">Add-ons that pass on both agents</h3>
+    <p class="muted">Each row is the set of catalog add-ons tested in both agents of the pair.</p>
+    <div class="tw"><table class="matrix cmp">
+      <thead><tr><th>Agent pair</th><th>Tested in both</th><th>Pass on both</th><th>Pass on first only</th><th>Pass on second only</th><th>Share passing both</th></tr></thead>
+      <tbody>
+      {% for p in migration.unordered %}
+        <tr>
+          <th scope="row"><a href="/compare/{{ p.compareSlug }}/">{{ p.aName }} and {{ p.bName }}</a></th>
+          <td data-label="Tested in both">{{ p.overlap }}</td>
+          <td data-label="Pass on both">{{ p.bothPass }}</td>
+          <td data-label="Pass on first only">{{ p.aOnlyPass }}</td>
+          <td data-label="Pass on second only">{{ p.bOnlyPass }}</td>
+          <td data-label="Share passing both">{{ p.bothPassRate }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <h3 class="h3">Directed migration readiness</h3>
+    <p class="muted">For each from → to pair, readiness is the share of add-ons that passed on the source agent and also passed on the target. Needs-key and failing or untested destination results stay in their own columns.</p>
+    <div class="tw"><table class="matrix cmp">
+      <thead><tr><th>From → To</th><th>Passed on source</th><th>Ready on target</th><th>Requires API key / OAuth</th><th>Failing / unsupported</th><th>Readiness</th></tr></thead>
+      <tbody>
+      {% for d in migration.directed %}
+        <tr>
+          <th scope="row"><a href="/tools/migration-checker/?from={{ d.fromSlug }}&amp;to={{ d.toSlug }}">{{ d.fromName }} → {{ d.toName }}</a></th>
+          <td data-label="Passed on source">{{ d.fromPass }}</td>
+          <td data-label="Ready on target">{{ d.ready }}</td>
+          <td data-label="Requires API key / OAuth">{{ d.needsKey }}</td>
+          <td data-label="Failing / unsupported">{{ d.blocked }}</td>
+          <td data-label="Readiness">{{ d.readiness }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="muted">Head-to-head writeups: {% for p in migration.unordered %}<a href="/compare/{{ p.compareSlug }}/">{{ p.aName }} vs {{ p.bName }}</a>{% if not loop.last %} · {% endif %}{% endfor %}. Full grid: <a href="/matrix/">compatibility matrix</a>. Method: <a href="/how-we-test/">how we test</a>.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="muted">Pass means install and load in a clean sandbox. See <a href="/how-we-test/">how we test</a> or the <a href="/guides/migrate-agent-skills/">MCP config migration guide</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script src="/assets/migration-checker.js" defer></script>
