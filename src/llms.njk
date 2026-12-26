@@ -19,8 +19,12 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 - [Daily report archive]({{ site.url }}/reports/): dated nightly pages (web only, not emailed, not indexed; use /reports/latest/ for the current answer)
 - [How it works]({{ site.url }}/how-it-works/): methodology and status definitions
 - [Machine-readable index]({{ site.url }}/index.json): all skills as JSON
+- [Public JSON API]({{ site.url }}/api/): free unauthenticated static endpoints generated from the latest nightly run
+- [API summary]({{ site.url }}/api/summary.json): latest run date, totals, per-agent breakdown, and links
+- [API skills catalog]({{ site.url }}/api/skills.json): every tested add-on with per-agent status (needs_key is auth-gated, never failed)
+- [API agent stats]({{ site.url }}/api/agents.json): per-harness pass rates and top passing slugs
 - [Full add-on index for LLMs]({{ site.url }}/llms-full.txt): one line per add-on with its install-test status in each agent
-- [Blog feed]({{ site.url }}/feed.xml): Atom feed of the data posts
+- [RSS feed]({{ site.url }}/feed.xml): RSS 2.0 feed of nightly reports and newsletter issues
 
 ## Agent hubs (updated nightly, last run {{ seo.date }})
 - [Coding agent hubs]({{ site.url }}/agents/): Claude Code, Codex, Grok Build, Cursor and Pi, with live pass rates, install commands and troubleshooting

@@ -1,0 +1,83 @@
+---
+layout: base.njk
+title: "SkillMaxx public JSON API: nightly install-test data"
+permalink: /api/
+lastmodRun: true
+ogType: article
+desc: "Free static JSON API and RSS for SkillMaxx nightly install tests of agent skills, plugins and MCP servers. No key, updated nightly."
+---
+<script type="application/ld+json">{{ publicApi.pageLd | json | safe }}</script>
+<script type="application/ld+json">{{ publicApi.articleLd | json | safe }}</script>
+<style>
+.apidoc,.apidoc .code,.apidoc table{max-width:100%;min-width:0}
+.apidoc .code{align-items:stretch;margin:10px 0 18px;overflow:hidden}
+.apidoc .code code{white-space:pre;display:block;min-width:0;max-width:100%;overflow-x:auto}
+.apidoc table{width:100%;border-collapse:collapse;margin:12px 0 20px;display:block;overflow-x:auto}
+.apidoc th,.apidoc td{border-bottom:1px solid var(--b);padding:8px 10px;text-align:left;vertical-align:top;font-size:14px}
+.apidoc th{color:var(--m);font-weight:500}
+</style>
+<div class="wrap prose apidoc">
+<p class="crumbs"><a href="/">SkillMaxx</a> / API</p>
+<h1 class="ph">Public JSON API</h1>
+<p class="lead">SkillMaxx publishes a free, unauthenticated, static JSON API generated at build time from the latest nightly install tests. There is no API key, no rate-limit token, and no signup. Files refresh when the nightly run rebuilds the site{% if publicApi.runDate %} (latest run {{ publicApi.runDate }}){% endif %}.</p>
+<p>These endpoints are static files on GitHub Pages. Fetch them with any HTTP client. CORS is whatever the host allows for public GET requests; server-side clients and agents can always read them.</p>
+
+<h2>Endpoints</h2>
+<table>
+<thead><tr><th>URL</th><th>What it contains</th></tr></thead>
+<tbody>
+<tr><td><a href="/api/summary.json"><code>/api/summary.json</code></a></td><td>Latest run date, catalog totals, per-agent pass / needs-key / fail counts, and links to the other machine-readable files.</td></tr>
+<tr><td><a href="/api/skills.json"><code>/api/skills.json</code></a></td><td>Every tested add-on: slug, name, category, kind (<code>skill</code> or <code>mcp</code>), listing URL, badge URL, repo URL when known, pass counts, and a per-agent status map.</td></tr>
+<tr><td><a href="/api/agents.json"><code>/api/agents.json</code></a></td><td>Per-harness summary stats, pass rates, and top passing slugs for Claude Code, Codex, Grok Build, Cursor and Pi.</td></tr>
+<tr><td><a href="/llms.txt"><code>/llms.txt</code></a></td><td>Plain-text site summary for AI agents.</td></tr>
+<tr><td><a href="/feed.xml"><code>/feed.xml</code></a></td><td>RSS 2.0 feed of the latest nightly reports and newsletter issues.</td></tr>
+</tbody>
+</table>
+<p>Latest snapshot: <b>{{ publicApi.summary.totals.addons }}</b> add-ons, <b>{{ publicApi.summary.totals.installs_tested }}</b> installs tested, <b>{{ publicApi.summary.totals.passed }}</b> passed, <b>{{ publicApi.summary.totals.needs_key }}</b> need an API key or OAuth, <b>{{ publicApi.summary.totals.failed }}</b> failed.</p>
+
+<h2>Status values</h2>
+<p>Per-agent status is one of <code>passed</code>, <code>needs_key</code>, <code>failed</code>, or <code>not_applicable</code>. <code>needs_key</code> means the keyless sandbox stopped at authentication. That result is auth-gated, not a failed install. <code>not_applicable</code> means we did not test that add-on in that agent (no supported install path). A pass means the add-on installed and loaded; we do not exercise every feature.</p>
+<p><code>kind</code> is <code>mcp</code> for MCP servers and npm MCP packages, and <code>skill</code> for plugins and standalone Agent Skills.</p>
+
+<h2>curl</h2>
+<div class="code"><code>curl -sS {{ site.url }}/api/summary.json
+curl -sS {{ site.url }}/api/skills.json
+curl -sS {{ site.url }}/api/agents.json</code><button class="copy" type="button">Copy</button></div>
+
+<h2>JavaScript fetch</h2>
+<div class="code"><code>const summary = await fetch("{{ site.url }}/api/summary.json").then(r => r.json());
+const catalog = await fetch("{{ site.url }}/api/skills.json").then(r => r.json());
+const passing = catalog.items.filter(s => s.agents.cursor === "passed");
+console.log(summary.totals, passing.map(s => s.slug));</code><button class="copy" type="button">Copy</button></div>
+
+<h2>Python</h2>
+<p>Standard library:</p>
+<div class="code"><code>import json, urllib.request
+summary = json.load(urllib.request.urlopen("{{ site.url }}/api/summary.json"))
+print(summary["run_date"], summary["totals"])</code><button class="copy" type="button">Copy</button></div>
+<p>With <code>requests</code>:</p>
+<div class="code"><code>import requests
+skills = requests.get("{{ site.url }}/api/skills.json", timeout=30).json()
+needs_key = [s["slug"] for s in skills["items"] if s["needs_key_count"]]
+print(len(skills["items"]), "add-ons;", len(needs_key), "need a key in at least one agent")</code><button class="copy" type="button">Copy</button></div>
+
+<h2>AI agents and MCP clients</h2>
+<p>Agents can read the catalog without scraping HTML:</p>
+<ol>
+<li>Fetch <a href="/api/summary.json"><code>/api/summary.json</code></a> for the latest run and endpoint links.</li>
+<li>Fetch <a href="/api/skills.json"><code>/api/skills.json</code></a> and filter <code>agents.&lt;harness&gt;</code> for <code>passed</code> or <code>needs_key</code>.</li>
+<li>Open the add-on's <code>url</code> for install commands, or use <code>badge_url</code> when linking a listing.</li>
+<li>Read <a href="/llms.txt"><code>/llms.txt</code></a> for methodology and the rest of the site map.</li>
+</ol>
+<div class="code"><code># Give an agent the machine-readable catalog
+# 1. {{ site.url }}/api/summary.json
+# 2. {{ site.url }}/api/skills.json
+# 3. {{ site.url }}/llms.txt
+# Treat needs_key as auth-gated, never as failed.</code><button class="copy" type="button">Copy</button></div>
+<p>If you wrap this data in an MCP server or tool, keep the status labels unchanged and link each result back to its SkillMaxx listing.</p>
+
+<h2>Attribution</h2>
+<p>You may reuse these files for free. Please link back to <a href="{{ site.url }}/">{{ site.url }}/</a> and to the specific <code>/skills/&lt;slug&gt;/</code> page when you quote a result. Do not present SkillMaxx numbers as your own tests. Sponsorship never changes a status.</p>
+<p>Tool authors: listing pages, README badges, and labeled sponsor options are on <a href="/advertise/">/advertise/</a>.</p>
+<p class="related-links"><a href="/how-we-test/">How we test →</a><a href="/llms.txt">llms.txt →</a><a href="/feed.xml">RSS feed →</a><a href="/advertise/">Advertise →</a></p>
+</div>

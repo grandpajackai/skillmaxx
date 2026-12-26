@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: "SkillMaxx tools: stack builder, README badges, matrix"
+permalink: /tools/
+lastmodRun: true
+desc: "Free SkillMaxx tools: build a verified agent stack, generate a live README badge, open the compatibility matrix, and read last night's report."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<div class="wrap">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / Tools</p>
+  <h1 class="ph">Tools</h1>
+  <p class="lead">Small helpers built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <div class="grid toolcards">
+    <article class="card static">
+      <h2 class="h3">Verified stack builder</h2>
+      <p>Pick Claude Code, Codex, Cursor, Grok Build or Pi, add add-ons that passed last night, and copy install commands or a shareable stack link.</p>
+      <p><a class="btn" href="/tools/stack-builder/">Open stack builder</a></p>
+    </article>
+    <article class="card static">
+      <h2 class="h3">README badge generator</h2>
+      <p>Search any listing, preview its live <code>/badges/&lt;slug&gt;.svg</code> badge, and copy Markdown or HTML that points back to the SkillMaxx page.</p>
+      <p><a class="btn" href="/tools/badge-generator/">Open badge generator</a></p>
+    </article>
+    <article class="card static">
+      <h2 class="h3">Compatibility matrix</h2>
+      <p>{{ skills.length }} skills × 5 agents. Docs checks plus hands-on results, including failures and add-ons that stopped at an API key.</p>
+      <p><a class="btn ghost" href="/matrix/">Open the matrix</a></p>
+    </article>
+    <article class="card static">
+      <h2 class="h3">Latest nightly report</h2>
+      <p>{% if reports.length %}{{ reports[0].pass }} of {{ reports[0].total }} installs passed on {{ reports[0].date }}. Failures stay on the page with the log.{% else %}Nightly install results for every listed add-on, failures included.{% endif %}</p>
+      <p><a class="btn ghost" href="/reports/latest/">Read last night's report</a></p>
+    </article>
+  </div>
+  <p class="muted" style="margin-top:24px">Is this useful, or is something missing? <a href="/submit/">Tell us what to test next</a>.</p>
+</div>
