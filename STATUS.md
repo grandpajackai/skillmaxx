@@ -64,6 +64,7 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · MCP glossary:** Added `/glossary/` with 32 MCP and agent-skill terms, client-side search, DefinedTermSet JSON-LD, and links to existing SkillMaxx tools and hubs.
+- **2026-12-26 · Cursor agent · MCP and skill pre-install audit:** Added `/tools/mcp-audit/` — client-side single add-on and batch `.mcp.json` audits from live `/api/skills.json`, `/api/trends.json`, and `/api/changelog.json`.
 - **2026-12-26 · Cursor agent · Commercial stack comparisons:** Added 6 `/compare/` commercial-intent stack pages from live catalog and nightly pass counts, with side-by-side comparator links.
 - **2026-12-26 · Cursor agent · Unified 9-tool hub:** Added `/tools/compare/` and `/tools/config-generator/` cards so `/tools/` lists all 9 free browser tools, and listed both URLs in llms.txt.
 - **2026-12-26 · Cursor agent · Multi-agent config generator:** Added `/tools/config-generator/` — client-side Claude Code, Cursor, Codex, Grok Build and Pi configs from the 466-add-on nightly catalog.
