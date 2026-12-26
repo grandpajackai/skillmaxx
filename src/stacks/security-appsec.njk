@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /stacks/security-appsec/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.bySlug['security-appsec'].title | safe }}"
+  desc: "{{ stacks.bySlug['security-appsec'].desc | safe }}"
+---
+{% set stack = stacks.bySlug['security-appsec'] %}
+{% include "stack-detail.njk" %}

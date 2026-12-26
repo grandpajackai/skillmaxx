@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /stacks/solo-fullstack-dev/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.bySlug['solo-fullstack-dev'].title | safe }}"
+  desc: "{{ stacks.bySlug['solo-fullstack-dev'].desc | safe }}"
+---
+{% set stack = stacks.bySlug['solo-fullstack-dev'] %}
+{% include "stack-detail.njk" %}

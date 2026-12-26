@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /stacks/devops-sre/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.bySlug['devops-sre'].title | safe }}"
+  desc: "{{ stacks.bySlug['devops-sre'].desc | safe }}"
+---
+{% set stack = stacks.bySlug['devops-sre'] %}
+{% include "stack-detail.njk" %}

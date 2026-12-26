@@ -1,0 +1,69 @@
+---
+layout: base.njk
+permalink: /stacks/
+ogType: website
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.hub.title | safe }}"
+  desc: "{{ stacks.hub.desc | safe }}"
+---
+{% for l in stacks.hub.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+<style>
+.stacks-page .hubstats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.stacks-page .hubstat .st,.stacks-page .hubstat .needs_key{white-space:normal;max-width:100%;line-height:1.35}
+@media (max-width:420px){.stacks-page .hubstats{grid-template-columns:1fr}}
+</style>
+<div class="wrap stacks-page">
+<p class="crumbs"><a href="/">SkillMaxx</a> / Starter stacks</p>
+<h1 class="ph">{{ stacks.hub.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ stacks.date }}</a></p>
+<p class="answer">SkillMaxx Verified Starter Stacks are curated bundles of catalog add-ons, checked by the same nightly install tests used on <a href="/skills/">/skills/</a>, <a href="/categories/">/categories/</a> and <a href="/compare/">/compare/</a>. On {{ stacks.dateLabel }}, {{ stacks.catalog.pass }} of {{ stacks.catalog.installs }} installs passed across Claude Code, Codex, Grok Build, Cursor and Pi. <span class="st needs_key">Requires API key / OAuth</span> is auth-gated, not Failed.</p>
+<p class="lead">Each stack lists 5–8 real listings, grouped by the job they do. Open a stack for live per-agent badges, copyable starter config, and a link into the stack builder.</p>
+<div class="stats catkpis">
+  <div><b>{{ stacks.stackCount }}</b><span>Starter stacks</span></div>
+  <div><b>{{ stacks.uniqueAddons }}</b><span>Catalog add-ons in these stacks</span></div>
+  <div><b>{{ stacks.catalog.addons }}</b><span>Add-ons in the catalog</span></div>
+  <div><b>{{ stacks.catalog.pass }}</b><span>Installs passed on {{ stacks.date }}</span></div>
+  <div><b{% if stacks.catalog.needsKey %} class="amber"{% endif %}>{{ stacks.catalog.needsKey }}</b><span>Require API key / OAuth</span></div>
+</div>
+<h2 class="sh">Latest nightly pass counts</h2>
+<div class="hubstats" role="list">
+{% for p in stacks.catalog.perAgent %}
+<div class="hubstat" role="listitem">
+<span class="hubstat-name"><i class="ad" style="--c:{{ site.agentColor[p.a] }}"></i>{{ p.name }}</span>
+<b>{{ p.pass }}</b>
+<span>{{ p.pass }} of {{ p.tested }} passed</span>
+{% if p.needsKey %}<span class="needs_key">{{ p.needsKey }} require API key / OAuth</span>{% endif %}
+</div>
+{% endfor %}
+</div>
+<h2 class="sh">Role and use-case stacks</h2>
+<div class="catgrid">
+{% for s in stacks.list %}
+<article class="card static catcard">
+  <div class="ch">
+    <div class="cn">
+      <h2 class="h3"><a href="{{ s.url }}">{{ s.h1 }}</a></h2>
+      <span class="meta2">{{ s.count }} add-ons · {{ s.summary.passing }} passed in at least one agent{% if s.summary.authGated %} · {{ s.summary.authGated }} require{{ 's' if s.summary.authGated == 1 else '' }} API key / OAuth{% endif %}</span>
+    </div>
+  </div>
+  <p>{{ s.lead }}</p>
+  <p class="cattop">Includes {% for i in s.items %}<a href="/skills/{{ i.slug }}/">{{ i.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  <p><a class="btn sm" href="{{ s.url }}">Open {{ s.kicker }} stack</a></p>
+</article>
+{% endfor %}
+<article class="card static catcard">
+  <div class="ch">
+    <div class="cn">
+      <h2 class="h3"><a href="/tools/stack-builder/">Verified stack builder</a></h2>
+      <span class="meta2">Customize any starter stack</span>
+    </div>
+  </div>
+  <p>Pick Claude Code, Codex, Cursor, Grok Build or Pi, add listings that passed last night, and copy install commands or a shareable stack link.</p>
+  <p><a class="btn sm" href="/tools/stack-builder/">Open stack builder</a></p>
+</article>
+</div>
+<p class="related-links"><a href="/tools/stack-builder/">Stack builder →</a><a href="/tools/mcp-validator/">MCP validator →</a><a href="/categories/">Categories →</a><a href="/compare/">Compare →</a><a href="/how-we-test/">How we test →</a></p>
+<p class="muted">A pass means the add-on installed and loaded in a clean sandbox with no credentials. We do not run your prompts. See <a href="/how-we-test/">how we test</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}

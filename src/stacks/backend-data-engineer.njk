@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /stacks/backend-data-engineer/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.bySlug['backend-data-engineer'].title | safe }}"
+  desc: "{{ stacks.bySlug['backend-data-engineer'].desc | safe }}"
+---
+{% set stack = stacks.bySlug['backend-data-engineer'] %}
+{% include "stack-detail.njk" %}
