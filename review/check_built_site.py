@@ -23,7 +23,7 @@ DESC = re.compile(r'<meta name="description" content="([^"]*)"', re.I)
 SKILL_PAGE = re.compile(r"(?:^|/)skills/([^/]+)/index\.html$")
 CANON = re.compile(r'<link rel="canonical" href="([^"]+)"', re.I)
 CRUMBS = re.compile(r'<p class="crumbs">(.*?)</p>', re.S)
-CRUMB_CAT = re.compile(r'<a href="([^"]+)">([^<]*)</a>\s*/\s*<a href="([^"]+)">([^<]*)</a>\s*/\s*(.*)$', re.S)
+CRUMB_SKILLS = re.compile(r'<a href="([^"]+)">([^<]*)</a>\s*/\s*<a href="([^"]+)">([^<]*)</a>\s*/\s*(.*)$', re.S)
 
 def visible_text(fragment):
     return htmlmod.unescape(re.sub(r"<[^>]+>", "", fragment or "")).strip()
@@ -39,12 +39,10 @@ def skill_jsonld_problems(path, html):
     canon = CANON.search(html)
     canon_url = htmlmod.unescape(canon.group(1)).strip() if canon else ""
     crumbs = CRUMBS.search(html)
-    cat_name = skill_name = cat_href = ""
+    skill_name = ""
     if crumbs:
-        cm = CRUMB_CAT.search(crumbs.group(1).strip())
+        cm = CRUMB_SKILLS.search(crumbs.group(1).strip())
         if cm:
-            cat_href = htmlmod.unescape(cm.group(3)).strip()
-            cat_name = visible_text(cm.group(4))
             skill_name = visible_text(cm.group(5))
     if not skill_name:
         h1 = re.search(r"<h1>(.*?)</h1>", html, re.S)
@@ -75,20 +73,27 @@ def skill_jsonld_problems(path, html):
         if len(items) != 3:
             problems.append(f"{path}: BreadcrumbList has {len(items)} items, expected 3")
         else:
+            first = items[0] if isinstance(items[0], dict) else {}
             last = items[2] if isinstance(items[2], dict) else {}
             mid = items[1] if isinstance(items[1], dict) else {}
+            first_name = str(first.get("name") or "")
+            first_url = str(first.get("item") or "")
             last_url = str(last.get("item") or "")
             last_name = str(last.get("name") or "")
             mid_name = str(mid.get("name") or "")
             mid_url = str(mid.get("item") or "")
+            if first_name != "Home":
+                problems.append(f"{path}: BreadcrumbList first name {first_name!r} is not Home")
+            if canon_url and first_url and first_url.rstrip("/") != canon_url.split("/skills/")[0].rstrip("/"):
+                problems.append(f"{path}: BreadcrumbList Home URL {first_url!r} does not match this site")
             if not last_url.endswith(expect_path) or (canon_url and last_url != canon_url):
                 problems.append(f"{path}: BreadcrumbList final URL {last_url!r} does not match this skill ({canon_url or expect_path})")
             if skill_name and last_name != skill_name:
                 problems.append(f"{path}: BreadcrumbList final name {last_name!r} does not match this skill ({skill_name!r})")
-            if cat_name and mid_name != cat_name:
-                problems.append(f"{path}: BreadcrumbList category {mid_name!r} does not match this skill ({cat_name!r})")
-            if cat_href and cat_href not in mid_url:
-                problems.append(f"{path}: BreadcrumbList category URL {mid_url!r} does not match this skill ({cat_href!r})")
+            if mid_name != "Skills":
+                problems.append(f"{path}: BreadcrumbList second name {mid_name!r} is not Skills")
+            if not mid_url.rstrip("/").endswith("/skills"):
+                problems.append(f"{path}: BreadcrumbList Skills URL {mid_url!r} does not point at /skills/")
     return problems
 
 bad = []
