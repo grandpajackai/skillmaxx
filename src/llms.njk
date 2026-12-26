@@ -37,6 +37,10 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 ## What works in each agent (updated nightly, last run {{ seo.date }})
 {% for g in seo.agents %}- [Which skills, plugins and MCP servers work in {{ g.name }}?]({{ site.url }}/works-in/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} need an API key, {{ g.broken.length }} failed
 {% endfor %}
+## Categories (install-tested, last run {{ categories.date }})
+- [All categories]({{ site.url }}/categories/): {{ categories.list.length }} categories, {{ categories.totals.addons }} add-ons, {{ categories.totals.passing }} passed in at least one agent ({{ categories.totals.rate }}% of {{ categories.totals.installs }} installs)
+{% for c in categories.list %}- [{{ c.label | safe }}]({{ site.url }}/categories/{{ c.slug }}/): {{ c.passing }} of {{ c.addons }} passed; {{ c.authGated }} require an API key / OAuth; {{ c.installs }} install{{ '' if c.installs == 1 else 's' }} tested
+{% endfor %}
 ## Best add-ons by category (install-tested)
 {% for c in seo.categories %}- [Best {{ c.noun }}]({{ site.url }}/best/{{ c.slug }}/): {{ c.passing.length }} of {{ c.items.length }} passed in at least one agent; top: {% for i in c.passing.slice(0,3) %}{{ i.s.name }}{% if not loop.last %}, {% endif %}{% endfor %}
 {% endfor %}

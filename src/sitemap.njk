@@ -27,6 +27,9 @@ eleventyExcludeFromCollections: true
 {%- for c in seo.categories %}
 <url><loc>{{ site.url }}/best/{{ c.slug }}/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- endfor %}
+{%- for c in categories.list %}
+<url><loc>{{ site.url }}/categories/{{ c.slug }}/</loc>{% if categories.date %}<lastmod>{{ categories.date }}</lastmod>{% endif %}</url>
+{%- endfor %}
 {%- for k in seo.kinds %}
 <url><loc>{{ site.url }}/best/{{ k.slug }}/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- endfor %}
