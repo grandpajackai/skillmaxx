@@ -277,3 +277,16 @@ h2.h3{font-size:17px;margin:0 0 8px}
 .authnote{margin:10px 0 0;padding:8px 10px;border-radius:8px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);color:#FBBF24;font-size:13px}
 .nlcta .news{margin:40px 0}
 @media (max-width:760px){.est-fields,.est-grid{grid-template-columns:1fr}}
+/* category directory */
+.catkpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:20px 0 28px}
+.catkpis b.amber{color:#FBBF24}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:8px 0 24px}
+.catcard h2{font-size:18px}.catcard h2 a{text-decoration:none}.catcard h2 a:hover{color:var(--a)}
+.cat-rate{flex:none;font:600 12px var(--mono);color:#052e16;background:var(--ok);border-radius:99px;padding:4px 10px}
+.catcard .cattop{font-size:13px;color:var(--m);margin:0}.catcard .cattop a{color:var(--t)}
+.catcard .btn{align-self:flex-start;margin-top:auto}
+.catbars{margin:12px 0 8px}
+.catcells{white-space:normal!important;display:flex;flex-wrap:wrap;gap:6px}
+.catlinks{white-space:nowrap}
+.cattable td,.cattable th{vertical-align:top}
+
