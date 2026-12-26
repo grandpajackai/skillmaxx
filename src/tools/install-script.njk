@@ -1,0 +1,176 @@
+---
+layout: base.njk
+title: "Team MCP onboarding script generator"
+permalink: /tools/install-script/
+lastmodRun: true
+desc: "Generate a team MCP onboarding script for Claude Code, Cursor, Codex, Grok Build or Pi from SkillMaxx nightly tests, plus .env.example and a share link."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"Team MCP onboarding script","item":site.url + "/tools/install-script/"}]} %}
+{% set faqs = [
+ {q:"Does this onboarding script generator send my selection to a server?", a:"No. Agent choice, catalog search, script rendering, copy, download and the shareable team URL all run in your browser. SkillMaxx serves this static page with nightly catalog data, and the page can refresh statuses from /api/skills.json."},
+ {q:"What files does the generator produce?", a:"setup-mcp.sh is a POSIX/bash onboarding script with set -euo pipefail, a prerequisites check, catalog install commands for the chosen agent, nightly status comments, and a verification step. .env.example lists placeholder variables for selected add-ons that require an API key or OAuth."},
+ {q:"Why is Requires API key / OAuth shown in amber?", a:"SkillMaxx sandboxes run with no credentials. If an install stopped at an API key or OAuth prompt, that status is Requires API key / OAuth, not Failed. The generator never labels those add-ons as Failed."},
+ {q:"Can I share an exact team onboarding script?", a:"Yes. The page writes ?agent=<agent>&skills=<slug1,slug2> into the URL. Copy the team link and paste it in Slack, a pull request, or onboarding docs so every engineer gets the same script."},
+ {q:"Where do the install commands come from?", a:"Every command is the listing's real install metadata from the SkillMaxx catalog, annotated with last night's pass, needs-key or fail result for the selected agent."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillMaxx Team MCP Onboarding Script Generator","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/install-script/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SkillMaxx Team MCP Onboarding Script Generator","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/install-script/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.is-page{min-width:0}
+.is-page .tool-grid{align-items:start}
+.is-page .agentpick .ag{font-size:13px}
+.is-sel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.is-sel li{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b2);border-radius:99px;padding:4px 8px 4px 12px;font-size:13px}
+.is-sel button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:8px 10px;min-width:44px;min-height:44px}
+.is-sel button:hover{color:var(--a)}
+.is-page .code{margin-top:8px}
+.is-page .code code{white-space:pre;display:block;max-width:100%;overflow:auto;max-height:52vh}
+.is-page [hidden]{display:none!important}
+.is-warn{margin:14px 0 0;padding:12px 14px;border:1px solid var(--b);border-radius:12px;background:var(--s2)}
+.is-warn h3{margin:0 0 8px;font-size:15px}
+.is-warn ul{margin:0;padding:0;list-style:none}
+.is-warn li{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.is-filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.is-filters .btn.ghost.on,.is-tabs .btn.ghost.on{border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)!important}
+.is-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.is-share{margin:12px 0 0;padding:12px 14px;border:1px solid var(--b);border-radius:12px;background:var(--s)}
+.is-share code{display:block;margin-top:8px;overflow-wrap:anywhere;font-size:12px;color:var(--m)}
+.is-page .faq{margin-top:28px}
+.is-page .preset-row .btn,.is-page .stack-actions .btn,.is-page .stack-actions .btn.ghost,.is-filters .btn,.is-tabs .btn{min-height:44px}
+.is-page .mbar input[type=checkbox]{width:22px;height:22px}
+.is-cross{margin-top:18px}
+.is-cta{margin-top:12px;font-size:13px;color:var(--m)}
+@media (max-width:960px){.is-page .tool-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.is-page .agentpick .ag{width:100%}.is-page .stack-actions .btn{width:100%}}
+</style>
+<div class="wrap is-page" data-tool="install-script">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Team MCP onboarding script</p>
+  <h1 class="ph">Team MCP onboarding script generator</h1>
+  <p class="lead">Pick Claude Code, Cursor, Codex, Grok Build, Pi, or all 5 agents, add SkillMaxx-tested add-ons, and copy a team <code>setup-mcp.sh</code> plus <code>.env.example</code>. Commands and nightly statuses come from the live {{ skills.length }}-add-on catalog{% if latestRows.date %} ({{ latestRows.date }} run){% endif %}.</p>
+  <p class="localnote" id="is-local">Runs locally in your browser from SkillMaxx nightly catalog data. Nothing is sent to a server.</p>
+  <p class="ltb"><a href="/how-we-test/" class="tag tok" id="is-load">{{ skills.length }} catalog add-ons</a>{% if latestRows.date %} · last tested {{ latestRows.date }}{% endif %}</p>
+
+  <section class="card static tool-panel" aria-labelledby="is-step1">
+    <h2 class="h3" id="is-step1">1. Select target agent</h2>
+    <p class="muted">Each agent uses a different install path. All 5 Agents writes a combined setup with a section per harness.</p>
+    <fieldset class="agentpick" id="is-agents">
+      <legend class="sr">Target agent</legend>
+      <label class="ag"><input type="radio" name="is-agent" value="claude-code" checked> Claude Code</label>
+      <label class="ag"><input type="radio" name="is-agent" value="cursor"> Cursor</label>
+      <label class="ag"><input type="radio" name="is-agent" value="codex"> Codex</label>
+      <label class="ag"><input type="radio" name="is-agent" value="grok-build"> Grok Build</label>
+      <label class="ag"><input type="radio" name="is-agent" value="pi"> Pi</label>
+      <label class="ag"><input type="radio" name="is-agent" value="all"> All 5 Agents</label>
+    </fieldset>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="is-step2">
+    <h2 class="h3" id="is-step2">2. Pick verified add-ons</h2>
+    <p class="muted">Search all {{ skills.length }} catalog listings, filter by nightly status, or start from a team preset. <span class="st needs_key">Requires API key / OAuth</span> stays amber. It is never labeled Failed.</p>
+    <div class="preset-row" role="group" aria-label="Quick-add presets">
+      <button class="btn ghost sm" type="button" data-preset="starter">Starter Dev Stack</button>
+      <button class="btn ghost sm" type="button" data-preset="web">Web &amp; Browser Automation</button>
+      <button class="btn ghost sm" type="button" data-preset="db">Database &amp; Backend</button>
+      <button class="btn ghost sm" type="button" data-preset="github">GitHub &amp; Productivity</button>
+    </div>
+    <div class="is-filters" role="group" aria-label="Filter by nightly status">
+      <button class="btn ghost sm on" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="btn ghost sm" type="button" data-filter="passing" aria-pressed="false">Passing</button>
+      <button class="btn ghost sm" type="button" data-filter="needs_key" aria-pressed="false">Requires API key / OAuth</button>
+    </div>
+    <div class="mbar">
+      <input id="is-q" type="search" placeholder="Search name, slug or category…" aria-label="Search add-ons" autocomplete="off">
+      <label>Category
+        <select id="is-cat"><option value="">All categories</option></select>
+      </label>
+      <span class="muted" id="is-n">{{ skills.length }} catalog add-ons</span>
+    </div>
+    <div class="tool-grid stack-grid">
+      <div>
+        <p class="tl">Catalog</p>
+        <ul class="picklist tall" id="is-list" role="listbox" aria-label="Catalog add-ons"></ul>
+      </div>
+      <div>
+        <p class="tl">Selected add-ons</p>
+        <p class="compat-sum" id="is-sum">Nothing selected yet. Pick add-ons or use a preset.</p>
+        <ul class="is-sel" id="is-selected"></ul>
+        <div class="stack-actions">
+          <button class="btn ghost sm" type="button" id="is-clear">Clear selection</button>
+        </div>
+        <div class="is-warn" id="is-warn">
+          <h3>Live nightly compatibility</h3>
+          <p class="muted" id="is-warn-empty">Select add-ons to see last night's status for the chosen agent.</p>
+          <ul id="is-warn-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="is-step3">
+    <h2 class="h3" id="is-step3">3. Generated team outputs</h2>
+    <p class="muted">Copy or download the onboarding script and env template. Share the team URL so every engineer runs the same setup.</p>
+    <div class="is-tabs" role="tablist" aria-label="Generated outputs">
+      <button class="btn ghost sm on" type="button" role="tab" id="is-tab-sh" data-tab="sh" aria-selected="true">setup-mcp.sh</button>
+      <button class="btn ghost sm" type="button" role="tab" id="is-tab-env" data-tab="env" aria-selected="false">.env.example</button>
+      <button class="btn ghost sm" type="button" role="tab" id="is-tab-url" data-tab="url" aria-selected="false">Team URL</button>
+    </div>
+    <div id="is-panel-sh" role="tabpanel" aria-labelledby="is-tab-sh">
+      <div class="code codeblock"><code id="is-sh">#!/usr/bin/env bash
+# Pick add-ons to generate setup-mcp.sh
+</code><button class="copy" type="button" id="is-copy-sh">Copy</button></div>
+      <div class="stack-actions">
+        <button class="btn" type="button" id="is-copy-sh-btn">1-click Copy</button>
+        <button class="btn ghost" type="button" id="is-dl-sh">Download setup-mcp.sh</button>
+      </div>
+    </div>
+    <div id="is-panel-env" role="tabpanel" aria-labelledby="is-tab-env" hidden>
+      <div class="code codeblock"><code id="is-env"># Requires API key / OAuth — never commit real keys
+</code><button class="copy" type="button" id="is-copy-env">Copy</button></div>
+      <div class="stack-actions">
+        <button class="btn" type="button" id="is-copy-env-btn">1-click Copy</button>
+        <button class="btn ghost" type="button" id="is-dl-env">Download .env.example</button>
+      </div>
+    </div>
+    <div id="is-panel-url" role="tabpanel" aria-labelledby="is-tab-url" hidden>
+      <div class="is-share">
+        <p class="muted">Share links use <code>?agent=&lt;agent&gt;&amp;skills=&lt;slug1,slug2,...&gt;</code>.</p>
+        <code id="is-url">https://skillmaxx.gilventures.ai/tools/install-script/</code>
+        <div class="stack-actions">
+          <button class="btn" type="button" id="is-copy-url">Copy team link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="is-cross muted">Need a config file instead of a shell script? Use the <a href="/tools/config-generator/">config generator</a>. Audit an add-on first in the <a href="/tools/mcp-audit/">pre-install audit</a>, or paste a file into the <a href="/tools/mcp-validator/">MCP Config Validator</a>. Browse every helper on the <a href="/tools/">tools hub</a>.</p>
+  <p class="is-cta">Maintain an add-on? Claim it on the <a href="/maintainers/">maintainers portal</a>. Teams that want a labeled placement can see <a href="/advertise/">advertise</a>.</p>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="muted">Pass means install and load in a clean sandbox. See <a href="/how-we-test/">how we test</a>.</p>
+  <noscript>
+    <p class="muted">JavaScript is required for the interactive generator. Open a shareable example: <a href="/tools/install-script/?agent=claude-code&amp;skills=mcp-git,github,context7">Starter Dev Stack for Claude Code</a>.</p>
+  </noscript>
+</div>
+{% include "newsletter-cta.njk" %}
+<script type="application/json" id="is-data">{
+  "date": {{ latestRows.date | json | safe }},
+  "addons": {{ skills.length }},
+  "agents": [
+    {% for a in site.agents %}{"id":{{ a | json | safe }},"name":{{ site.agentNames[a] | json | safe }},"color":{{ site.agentColor[a] | json | safe }}}{% if not loop.last %},{% endif %}{% endfor %}
+  ],
+  "skills": [
+  {% for s in skills %}
+    {"s":{{ s.slug | json | safe }},"n":{{ s.name | json | safe }},"d":{{ s.description | json | safe }},"c":{{ s.category | json | safe }},"cl":{{ s.catLabel | json | safe }},"t":{{ s.type | json | safe }},"tl":{{ s.typeLabel | json | safe }},"i":{{ s.install | json | replace("<", "\\u003c") | safe }},"e":{{ s.eff | json | safe }},"o":{{ (s.notes or "") | json | replace("<", "\\u003c") | safe }}}{% if not loop.last %},{% endif %}
+  {% endfor %}
+  ]
+}</script>
+<script src="/assets/install-script.js" defer></script>

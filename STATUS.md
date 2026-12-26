@@ -64,6 +64,8 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · MCP Security and Auth Readiness Hub:** Added `/security/` with a live nightly auth snapshot, a 12-point client-side checklist, and Markdown sign-off from catalog data.
+- **2026-12-26 · Cursor agent · Team MCP onboarding script generator:** Added `/tools/install-script/` — client-side `setup-mcp.sh`, `.env.example`, nightly compatibility warnings, and shareable `?agent=&skills=` team links.
+- **2026-12-26 · Cursor agent · CI MCP reliability check generator:** Added `/tools/ci-snippet/` — client-side GitHub Actions YAML and bash check generator from live `/api/skills.json`.
 - **2026-12-26 · Cursor agent · SkillMaxx and MCP FAQ hub:** Added `/faq/` with 24 categorized Q&As, search and filter pills, accordion anchors, and FAQPage plus BreadcrumbList JSON-LD.
 - **2026-12-26 · Cursor agent · MCP setup and troubleshooting guides:** Added five `/guides/` pages for Claude Code, Cursor and Codex MCP setup, connection-error fixes, and zero-API-key add-ons from live nightly `_data`.
 - **2026-12-26 · Cursor agent · MCP glossary:** Added `/glossary/` with 32 MCP and agent-skill terms, client-side search, DefinedTermSet JSON-LD, and links to existing SkillMaxx tools and hubs.
