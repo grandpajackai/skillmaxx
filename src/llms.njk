@@ -13,6 +13,8 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 ## Key pages
 - [Directory home]({{ site.url }}/): search all skills and filter by agent
 - [Compatibility matrix]({{ site.url }}/matrix/): every skill × 5 agents
+- [Tools]({{ site.url }}/tools/): stack builder, README badges, and the MCP config validator
+- [MCP Config Validator & Converter]({{ site.url }}/tools/mcp-validator/): paste mcp.json, Claude Desktop, Cursor or Codex config.toml, validate locally, match nightly results, and convert between agents
 - [How we test]({{ site.url }}/how-we-test/): nightly install-testing methodology, limits and FAQ
 - [Is it safe to install today?]({{ site.url }}/reports/latest/): always-current nightly results with a per-agent lookup for every add-on. Statuses: pass, needs your API key (failed only for lack of credentials), pending (one bad night, re-checked), broken (failed two nights running), flaky (flip-flopping). Latest run {{ reports[0].date }}: {{ reports[0].pass }}/{{ reports[0].total }} passed, {{ reports[0].needs_key }} need a key, {{ reports[0].broken }} broken, {{ reports[0].pending }} pending
 - [Weekly install scorecards]({{ site.url }}/reports/week/): pass-rate trend chart and agent reliability ranking per ISO week{% if weeks.length %}; latest week {{ weeks[0].key }}, most reliable agent {{ weeks[0].ranking[0].name }} ({{ weeks[0].ranking[0].rate }}%){% endif %}. The free weekly newsletter (Tuesdays) carries this scorecard
@@ -26,6 +28,10 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 - [Full add-on index for LLMs]({{ site.url }}/llms-full.txt): one line per add-on with its install-test status in each agent
 - [RSS feed]({{ site.url }}/feed.xml): RSS 2.0 feed of nightly reports and newsletter issues
 
+## Agent hubs (updated nightly, last run {{ seo.date }})
+- [Coding agent hubs]({{ site.url }}/agents/): Claude Code, Codex, Grok Build, Cursor and Pi, with live pass rates, install commands and troubleshooting
+{% for g in seo.hubs %}- [{{ g.name }} hub]({{ site.url }}/agents/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} require API key / OAuth, {{ g.failing }} did not pass
+{% endfor %}
 ## What works in each agent (updated nightly, last run {{ seo.date }})
 {% for g in seo.agents %}- [Which skills, plugins and MCP servers work in {{ g.name }}?]({{ site.url }}/works-in/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} need an API key, {{ g.broken.length }} failed
 {% endfor %}

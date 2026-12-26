@@ -50,6 +50,11 @@ const dd=$("#demodata");if(dd&&!matchMedia("(prefers-reduced-motion: reduce)").m
 const mt=$(".matrix");if(mt&&$("#mq")){const rows=$$("tbody tr",mt),mq=$("#mq"),hu=$("#hideu"),a5=$("#all5");
  const run=()=>{const t=mq.value.toLowerCase();let n=0;rows.forEach(r=>{const ok=(!t||r.dataset.text.includes(t))&&(!hu.checked||!agent||r.dataset.docs.split(" ").includes(agent))&&(!a5.checked||r.dataset.n==="5");r.hidden=!ok;n+=ok});$("#mn").textContent=`${n} shown${hu.checked&&!agent?" (pick your agent on the home page to use 'hide')":""}`};
  if(agent)$$(`[data-a="${agent}"]`,mt).forEach(c=>c.classList.add("mine"));[mq,hu,a5].forEach(e=>e.addEventListener("input",run));run();}
+// agent hub table filter
+const hubq=$("#hubq"),hubtype=$("#hubtype"),hubpass=$("#hubpass");
+if(hubq&&hubpass){const rows=$$("tbody tr",hubpass),n=$("#hubn");
+ const run=()=>{const t=(hubq.value||"").toLowerCase().trim(),ty=hubtype?hubtype.value:"";let c=0;rows.forEach(r=>{const ok=(!t||(r.dataset.text||"").includes(t))&&(!ty||r.dataset.type===ty);r.hidden=!ok;if(ok)c++});if(n)n.textContent=`${c} shown`};
+ hubq.addEventListener("input",run);if(hubtype)hubtype.addEventListener("change",run);run();}
 // command palette
 const pal=$("#palette"),pq=$("#pq"),pr=$("#pr");let idx=null,sel=0,res=[];
 async function openPal(){if(!idx)idx=await (window.SMX_IDX_P||(window.SMX_IDX_P=fetch(window.SMX_INDEX_URL).then(r=>r.json())));pal.showModal();pq.value="";render();pq.focus()}
