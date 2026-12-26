@@ -1,0 +1,32 @@
+---
+layout: base.njk
+permalink: /agents/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ seo.agentsHub.title }}"
+  desc: "{{ seo.agentsHub.desc }}"
+---
+<div class="wrap prose"><p class="muted"><a href="/">Home</a> › Agents</p>
+<h1 class="ph">Coding agent hubs</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ seo.date }}</a></p>
+<p class="answer">{{ seo.agentsHub.faqs[0].a }}</p>
+<p>Each hub uses the latest nightly run. Pass means the add-on installed and loaded in a keyless sandbox. <span class="st needs_key">Requires API key / OAuth</span> is not a Failed result.</p>
+<div class="hubstats" role="list">
+{% for g in seo.hubs %}
+<a class="hubstat" role="listitem" href="/agents/{{ g.slug }}/">
+<span class="hubstat-name"><i class="ad" style="--c:{{ site.agentColor[g.key] }}"></i>{{ g.name }}</span>
+<b>{{ g.rate }}%</b>
+<span>{{ g.pass }} of {{ g.tested }} passed</span>
+<span class="needs_key">{{ g.needsKey.length }} require API key / OAuth</span>
+<span>{{ g.failing }} did not pass</span>
+</a>
+{% endfor %}
+</div>
+<div class="tw"><table class="matrix"><thead><tr><th>Agent</th><th>Pass rate</th><th>Passed</th><th>Tested</th><th>Requires API key / OAuth</th><th>Did not pass</th></tr></thead><tbody>
+{% for g in seo.hubs %}<tr><th scope="row"><a href="/agents/{{ g.slug }}/">{{ g.name }}</a></th><td>{{ g.rate }}%</td><td>{{ g.pass }}</td><td>{{ g.tested }}</td><td><span class="st needs_key">{{ g.needsKey.length }}</span></td><td>{{ g.failing }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="related-links"><a href="/works-in/">What works in each agent →</a><a href="/compare/">Compare agents →</a><a href="/guides/">Guides →</a><a href="/matrix/">Compatibility matrix →</a><a href="/how-we-test/">How we test →</a></p>
+<section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in seo.agentsHub.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+<p class="muted">"Passed" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+{% for l in seo.agentsHub.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}

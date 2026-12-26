@@ -1,0 +1,13 @@
+---
+layout: base.njk
+permalink: /skills/
+eleventyComputed:
+  title: "All agent skills, plugins and MCP servers tested on SkillMaxx"
+  desc: "Browse every SkillMaxx listing: install commands and nightly results for Claude Code, Codex, Grok Build, Cursor and Pi."
+---
+<div class="wrap prose"><p class="muted"><a href="/">Home</a> › Skills</p>
+<h1 class="ph">All skills, plugins and MCP servers</h1>
+<p class="lead">{{ skills.length }} listings with install commands and nightly results for Claude Code, Codex, Grok Build, Cursor and Pi. Last tested {{ seo.date }}.</p>
+<ul class="linklist">{% for s in skills %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="muted">{{ s.typeLabel }} · {{ s.catLabel }}{% if s.testedCount %} · tested in {{ s.testedCount }} of 5{% endif %}</span></li>{% endfor %}</ul>
+<p class="related-links"><a href="/#browse">Search and filter on the home page →</a><a href="/matrix/">Compatibility matrix →</a><a href="/agents/">Agent hubs →</a></p>
+</div>

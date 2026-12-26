@@ -20,6 +20,10 @@ eleventyExcludeFromCollections: true
 {%- for g in seo.agents %}
 <url><loc>{{ site.url }}/works-in/{{ g.slug }}/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- endfor %}
+{%- for g in seo.hubs %}
+<url><loc>{{ site.url }}/agents/{{ g.slug }}/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
+{%- endfor %}
+<url><loc>{{ site.url }}/skills/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- for c in seo.categories %}
 <url><loc>{{ site.url }}/best/{{ c.slug }}/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- endfor %}
