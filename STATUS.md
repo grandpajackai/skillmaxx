@@ -63,6 +63,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- **2026-12-26 · Cursor agent · Team MCP onboarding script generator:** Added `/tools/install-script/` — client-side `setup-mcp.sh`, `.env.example`, nightly compatibility warnings, and shareable `?agent=&skills=` team links.
 - **2026-12-26 · Cursor agent · MCP setup and troubleshooting guides:** Added five `/guides/` pages for Claude Code, Cursor and Codex MCP setup, connection-error fixes, and zero-API-key add-ons from live nightly `_data`.
 - **2026-12-26 · Cursor agent · MCP glossary:** Added `/glossary/` with 32 MCP and agent-skill terms, client-side search, DefinedTermSet JSON-LD, and links to existing SkillMaxx tools and hubs.
 - **2026-12-26 · Cursor agent · MCP and skill pre-install audit:** Added `/tools/mcp-audit/` — client-side single add-on and batch `.mcp.json` audits from live `/api/skills.json`, `/api/trends.json`, and `/api/changelog.json`.
