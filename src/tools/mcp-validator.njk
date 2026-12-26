@@ -1,0 +1,86 @@
+---
+layout: base.njk
+title: "MCP Config Validator & Cross-Agent Converter"
+permalink: /tools/mcp-validator/
+lastmodRun: true
+desc: "Validate mcp.json, Claude Desktop, Cursor and Codex MCP configs in your browser, then convert them and match SkillMaxx nightly results."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"MCP Config Validator","item":site.url + "/tools/mcp-validator/"}]} %}
+{% set faqs = [
+ {q:"Does this MCP validator send my config to a server?", a:"No. Parsing, secret checks, catalog matching and conversion all run locally in your browser. Nothing is sent to a SkillMaxx server."},
+ {q:"Which MCP config files can I paste?", a:"Claude Code and Claude Desktop mcp.json or claude_desktop_config.json, Cursor .cursor/mcp.json, and Codex CLI config.toml blocks under mcp_servers. The tool auto-detects JSON versus TOML."},
+ {q:"What does SkillMaxx matching show?", a:"Each pasted server is matched against SkillMaxx tested add-ons by server name, package in args, or repo and domain hint. You then see last night's install status in Claude Code, Codex, Cursor, Grok Build and Pi."},
+ {q:"Why is Requires API key / OAuth shown in amber?", a:"Our sandbox has no credentials on purpose. If an install stopped at an API key or OAuth prompt, that is not a Failed result. Add your key and it should connect."},
+ {q:"Can I convert a Claude mcp.json into Codex config.toml?", a:"Yes. After a successful parse, convert to Claude Code or Claude Desktop mcpServers JSON, Cursor .cursor/mcp.json, or Codex [mcp_servers] TOML, then copy or download the file."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MCP Config Validator and Cross-Agent Converter","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/mcp-validator/","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<div class="wrap" data-tool="mcp-validator">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / MCP Config Validator</p>
+  <h1 class="ph">MCP Config Validator &amp; Cross-Agent Converter</h1>
+  <p class="lead">Paste <code>mcp.json</code>, <code>claude_desktop_config.json</code>, Cursor <code>.cursor/mcp.json</code> or Codex <code>config.toml</code>. We check syntax, structure and common pitfalls, match each server to SkillMaxx nightly results, and convert the file for another agent.</p>
+  <p class="localnote" id="mv-local">Runs locally in your browser; nothing is sent to a server.</p>
+
+  <div class="mbar mv-bar">
+    <fieldset class="fmtpick">
+      <legend class="sr">Input format</legend>
+      <label class="ag"><input type="radio" name="mv-fmt" value="auto" checked> Auto-detect</label>
+      <label class="ag"><input type="radio" name="mv-fmt" value="json"> JSON</label>
+      <label class="ag"><input type="radio" name="mv-fmt" value="toml"> Codex TOML</label>
+    </fieldset>
+    <span class="muted" id="mv-detected">Waiting for a config.</span>
+  </div>
+
+  <div class="preset-row" role="group" aria-label="Sample configs">
+    <button class="btn ghost sm" type="button" id="mv-preset-json" data-preset="json">Claude Code / Cursor JSON</button>
+    <button class="btn ghost sm" type="button" id="mv-preset-toml" data-preset="toml">Codex TOML</button>
+    <button class="btn ghost sm" type="button" id="mv-preset-broken" data-preset="broken">Broken config with common pitfalls</button>
+  </div>
+
+  <label class="tl" for="mv-input">MCP config</label>
+  <textarea id="mv-input" class="mv-input" spellcheck="false" rows="16" placeholder='Paste mcp.json or Codex config.toml here…'></textarea>
+  <div class="stack-actions">
+    <button class="btn" type="button" id="mv-validate">Validate config</button>
+    <button class="btn ghost" type="button" id="mv-clear">Clear</button>
+  </div>
+
+  <section class="card static tool-panel" id="mv-results" hidden>
+    <h2 class="h3">Validation</h2>
+    <p class="compat-sum" id="mv-sum"></p>
+    <ul class="issuelist" id="mv-issues"></ul>
+  </section>
+
+  <section class="card static tool-panel" id="mv-catalog" hidden>
+    <h2 class="h3">SkillMaxx nightly match</h2>
+    <p class="muted" id="mv-catalog-note">Matched against {{ mcpLookup.addons }} tested add-ons{% if mcpLookup.date %} from the {{ mcpLookup.date }} run{% endif %}. Requires API key / OAuth is amber, not Failed.</p>
+    <div id="mv-matches"></div>
+  </section>
+
+  <section class="card static tool-panel" id="mv-convert" hidden>
+    <h2 class="h3">Convert for another agent</h2>
+    <p class="muted">Claude Code and Claude Desktop use <code>mcpServers</code> JSON. Cursor uses the same object in <code>.cursor/mcp.json</code>. Codex CLI uses <code>[mcp_servers.&lt;name&gt;]</code> in <code>config.toml</code>.</p>
+    <div class="stack-actions">
+      <button class="btn ghost sm" type="button" id="mv-to-claude" data-target="claude">Claude Code / Desktop JSON</button>
+      <button class="btn ghost sm" type="button" id="mv-to-cursor" data-target="cursor">Cursor .cursor/mcp.json</button>
+      <button class="btn ghost sm" type="button" id="mv-to-codex" data-target="codex">Codex config.toml</button>
+    </div>
+    <p class="muted" id="mv-out-label">Converted output</p>
+    <div class="code codeblock"><code id="mv-out"></code><button class="copy" type="button" id="mv-copy">Copy</button></div>
+    <div class="stack-actions">
+      <button class="btn sm" type="button" id="mv-download">Download file</button>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="muted">Pass means install and load in a clean sandbox. See <a href="/how-we-test/">how we test</a> or migrate with the <a href="/guides/migrate-agent-skills/">MCP config migration guide</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script src="/assets/mcp-validator.js" defer></script>
