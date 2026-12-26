@@ -13,7 +13,8 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 ## Key pages
 - [Directory home]({{ site.url }}/): search all skills and filter by agent
 - [Compatibility matrix]({{ site.url }}/matrix/): every skill × 5 agents
-- [Tools]({{ site.url }}/tools/): stack builder, README badges, and the MCP config validator
+- [Tools]({{ site.url }}/tools/): MCP server, stack builder, README badges, and the MCP config validator
+- [SkillMaxx MCP server]({{ site.url }}/mcp/): zero-auth read-only MCP server so Claude Code, Cursor, Codex and Grok Build can query nightly pass / Requires API key / OAuth / fail results before install
 - [MCP Config Validator & Converter]({{ site.url }}/tools/mcp-validator/): paste mcp.json, Claude Desktop, Cursor or Codex config.toml, validate locally, match nightly results, and convert between agents
 - [How we test]({{ site.url }}/how-we-test/): nightly install-testing methodology, limits and FAQ
 - [Is it safe to install today?]({{ site.url }}/reports/latest/): always-current nightly results with a per-agent lookup for every add-on. Statuses: pass, needs your API key (failed only for lack of credentials), pending (one bad night, re-checked), broken (failed two nights running), flaky (flip-flopping). Latest run {{ reports[0].date }}: {{ reports[0].pass }}/{{ reports[0].total }} passed, {{ reports[0].needs_key }} need a key, {{ reports[0].broken }} broken, {{ reports[0].pending }} pending

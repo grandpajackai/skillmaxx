@@ -13,6 +13,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: node --test intake/contract.test.mjs intake/worker.test.mjs
+      - run: node tools/skillmaxx-mcp/test.mjs
       - name: Send guard and outreach tests (no network, no sends)
         run: python3 growth/guard/test_guard.py && python3 growth/outreach/test_lib.py && python3 growth/outreach/test_mac_outreach.py && python3 testing/test_nightly_launcher.py && python3 testing/test_sunday_recap.py && python3 testing/test_pipeline_weekly.py && python3 testing/test_indexnow.py
       - run: npx @11ty/eleventy
