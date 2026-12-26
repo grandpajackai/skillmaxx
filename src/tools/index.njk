@@ -1,16 +1,16 @@
 ---
 layout: base.njk
-title: "SkillMaxx tools: stack builder, MCP validator, error decoder"
+title: "SkillMaxx tools: agent picker, stack builder, MCP validator"
 permalink: /tools/
 lastmodRun: true
-desc: "Six free SkillMaxx tools: stack builder, MCP config validator, error decoder, migration checker, live README badges, and embed generator."
+desc: "Seven free SkillMaxx tools: agent picker, stack builder, MCP config validator, error decoder, migration checker, live README badges, and embed generator."
 ---
 {% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
 <script type="application/ld+json">{{ crumbLd | json | safe }}</script>
 <div class="wrap">
   <p class="crumbs"><a href="/">SkillMaxx</a> / Tools</p>
   <h1 class="ph">Tools</h1>
-  <p class="lead">Six interactive helpers built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <p class="lead">Seven interactive helpers built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
   <nav class="toolquick" aria-label="Related hubs">
     <a href="/maintainers/">Maintainers</a>
     <a href="/stacks/">Starter stacks</a>
@@ -19,6 +19,11 @@ desc: "Six free SkillMaxx tools: stack builder, MCP config validator, error deco
     <a href="/changelog/">Changelog</a>
   </nav>
   <div class="grid toolcards">
+    <article class="card static">
+      <h2 class="h3">Interactive Agent Picker Quiz</h2>
+      <p>Answer four questions and rank Claude Code, Codex, Grok Build, Cursor and Pi from last night's pass rates.</p>
+      <p><a class="btn" href="/tools/agent-picker/">Open agent picker</a></p>
+    </article>
     <article class="card static">
       <h2 class="h3">Interactive Stack Builder</h2>
       <p>Pick an agent, add add-ons that passed last night, and copy install commands or a shareable stack link.</p>
