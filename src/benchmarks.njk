@@ -1,0 +1,152 @@
+---
+layout: base.njk
+permalink: /benchmarks/
+lastmodRun: true
+ogType: article
+eleventyComputed:
+  title: "{{ benchmarkData.benchmarkTitle }}"
+  desc: "{{ benchmarkData.benchmarkDesc }}"
+---
+<script type="application/ld+json">{{ benchmarkData.datasetLd | json | safe }}</script>
+<script type="application/ld+json">{{ benchmarkData.reportLd | json | safe }}</script>
+<script type="application/ld+json">{{ benchmarkData.crumbBench | json | safe }}</script>
+<style>
+.bm .ph{margin-top:16px}
+.bm-kpis{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--b);border-radius:14px;background:var(--s);margin:24px 0}
+.bm-kpis div{padding:16px 14px;border-left:1px solid var(--b)}
+.bm-kpis div:first-child{border:0}
+.bm-kpis b{display:block;font:600 22px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bm-kpis span{color:var(--m);font-size:12px;line-height:16px}
+.bm-chart{margin:16px 0 8px;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:12px}
+.bm-svg{display:block;height:auto}
+.bm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bm-method,.bm-cite{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px 20px;margin:16px 0}
+.bm-cite .code{margin:8px 0 16px}
+.bm-cite pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/20px var(--mono);color:#D9F99D}
+.bm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:960px){
+  .bm-kpis{grid-template-columns:repeat(3,1fr)}
+  .bm-kpis div:nth-child(4){border-left:0}
+  .bm-kpis div:nth-child(n+4){border-top:1px solid var(--b)}
+  .bm-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .bm-kpis{grid-template-columns:1fr 1fr}
+  .bm-kpis div:nth-child(3),.bm-kpis div:nth-child(5){border-left:0}
+  .bm-kpis div:nth-child(n+3){border-top:1px solid var(--b)}
+  .bm .ph{font-size:30px;line-height:36px}
+}
+</style>
+<div class="wrap bm">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / Benchmarks</p>
+  <p class="eyebrow"><span class="live"></span> Citeable nightly dataset</p>
+  <h1 class="ph">2026 AI Agent Ecosystem Benchmark</h1>
+  <p class="lead">A public, citeable snapshot of SkillMaxx nightly install tests. Every figure on this page is computed from the live catalog, last night's results, and the real {{ benchmarkData.historyRuns }}-run history. Pass rate is passes divided by installs we can judge without an API key. <span class="st needs_key">Requires API key / OAuth</span> stays auth-gated and is never counted as Failed.</p>
+  <p class="muted">Window {{ benchmarkData.firstDate }} to {{ benchmarkData.runDate }} · {{ benchmarkData.historyRuns }} nightly snapshots · JSON: <a href="/api/summary.json"><code>/api/summary.json</code></a> and <a href="/api/trends.json"><code>/api/trends.json</code></a> · rankings on the <a href="/leaderboard/">leaderboard</a>.</p>
+
+  <section class="bm-kpis" aria-label="Benchmark KPIs">
+    <div><b>{{ benchmarkData.kpis.addons }}</b><span>add-ons tested</span></div>
+    <div><b>{{ benchmarkData.kpis.installs }}</b><span>nightly install checks</span></div>
+    <div><b>{{ benchmarkData.kpis.pass_rate }}%</b><span>overall judged pass rate · {{ benchmarkData.kpis.passed }}/{{ benchmarkData.kpis.judged }}</span></div>
+    <div><b>{{ benchmarkData.kpis.needs_key }}</b><span>needs_key · Requires API key / OAuth</span></div>
+    <div><b>{{ benchmarkData.kpis.failed }}</b><span>failed install or load checks</span></div>
+    <div><b>{{ benchmarkData.kpis.run_date }}</b><span>latest verified run date</span></div>
+  </section>
+
+  <section aria-labelledby="agent-h">
+    <h2 id="agent-h" class="sh">Pass rate by agent</h2>
+    <p class="muted">Judged pass rate = passed / (tested − needs_key). Tested counts differ because an add-on is only run in agents that have an install path.</p>
+    <figure class="bm-chart">
+      {{ benchmarkData.agentBarSvg | safe }}
+      <figcaption class="muted">Claude Code, Codex, Grok Build, Cursor, and Pi on {{ benchmarkData.runDate }}. Exact counts are printed on each bar.</figcaption>
+    </figure>
+    <div class="trend-scroll"><table class="rank">
+      <thead><tr><th>Agent</th><th>Tested</th><th>Passed</th><th>Needs key</th><th>Failed</th><th>Judged pass rate</th></tr></thead>
+      <tbody>
+      {% for a in benchmarkData.agents %}
+        <tr>
+          <th scope="row">{{ a.name }}</th>
+          <td>{{ a.tested }}</td>
+          <td class="tok">{{ a.pass }}</td>
+          <td>{{ a.needs_key }}</td>
+          <td>{{ a.failed }}</td>
+          <td>{{ a.pass_rate }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="tax-h">
+    <h2 id="tax-h" class="sh">Status and failure taxonomy</h2>
+    <p class="muted">Latest run totals, then the top failure categories classified from the real nightly logs. Auth-gated results stay in their own amber bucket.</p>
+    <div class="bm-grid">
+      <figure class="bm-chart">
+        {{ benchmarkData.statusSvg | safe }}
+        <figcaption class="muted">Passing vs Requires API key / OAuth vs Failed on {{ benchmarkData.runDate }}.</figcaption>
+      </figure>
+      <figure class="bm-chart">
+        {{ benchmarkData.failSvg | safe }}
+        <figcaption class="muted">Failed checks only. Categories come from last night's install and health-check logs.</figcaption>
+      </figure>
+    </div>
+    <div class="trend-scroll"><table class="rank">
+      <thead><tr><th>Failure category</th><th>Checks</th></tr></thead>
+      <tbody>
+      {% for c in benchmarkData.failureCats %}
+        <tr><th scope="row">{{ c.label }}</th><td>{{ c.count }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="bm-method" aria-labelledby="method-h">
+    <h2 id="method-h" class="sh" style="margin-top:0">Methodology</h2>
+    <ul>
+      <li><b>Fresh isolated nightly installs.</b> Each add-on is installed with the agent's real CLI inside a throwaway sandbox ({{ benchmarkData.sandbox }}). Latest run {{ benchmarkData.runDate }}{% if benchmarkData.kpis.run_at %} at {{ benchmarkData.kpis.run_at }}{% endif %}.</li>
+      <li><b>Real CLI / MCP checks.</b> A pass means the agent listed the add-on as installed, enabled, or loaded. MCP servers also had to complete the harness health check. We do not run user prompts or exercise every feature.</li>
+      <li><b>Auth-gated is not Failed.</b> If the keyless sandbox stops at an API key or OAuth, the result is <code>needs_key</code> / Requires API key / OAuth.</li>
+      <li><b>Open JSON API.</b> Machine-readable totals live at <a href="/api/summary.json"><code>/api/summary.json</code></a>; the {{ benchmarkData.historyRuns }}-day history lives at <a href="/api/trends.json"><code>/api/trends.json</code></a>.</li>
+      <li><b>History.</b> This report uses {{ benchmarkData.historyRuns }} real snapshots from {{ benchmarkData.firstDate }} through {{ benchmarkData.runDate }}. Missed nights are not backfilled.</li>
+    </ul>
+    <p class="muted">Agent versions on the latest run:
+      {% for a in benchmarkData.agents %}{{ a.name }} {{ benchmarkData.versions[a.key] or "n/a" }}{% if not loop.last %} · {% endif %}{% endfor %}.
+      Full method: <a href="/how-we-test/">How we test</a>.</p>
+  </section>
+
+  <section class="bm-cite" aria-labelledby="cite-h">
+    <h2 id="cite-h" class="sh" style="margin-top:0">Cite This Benchmark</h2>
+    <p class="muted">Copy a ready-made citation for a blog, newsletter, paper, or README. The URL stays stable; the numbers refresh after each nightly run.</p>
+
+    <h3 class="h3">Markdown link</h3>
+    <div class="code"><pre id="cite-md">{{ benchmarkData.citations.markdown }}</pre></div>
+    <div class="bm-actions"><button type="button" class="btn ghost sm" data-cite="cite-md">Copy Markdown link</button></div>
+
+    <h3 class="h3" style="margin-top:18px">Plain-text citation</h3>
+    <div class="code"><pre id="cite-plain">{{ benchmarkData.citations.plain }}</pre></div>
+    <div class="bm-actions"><button type="button" class="btn ghost sm" data-cite="cite-plain">Copy plain-text citation</button></div>
+
+    <h3 class="h3" style="margin-top:18px">BibTeX</h3>
+    <div class="code"><pre id="cite-bib">{{ benchmarkData.citations.bibtex }}</pre></div>
+    <div class="bm-actions"><button type="button" class="btn ghost sm" data-cite="cite-bib">Copy BibTeX</button></div>
+  </section>
+</div>
+<script>
+(function(){
+  document.addEventListener("click", function(e){
+    var b=e.target.closest("[data-cite]");
+    if(!b) return;
+    var el=document.getElementById(b.getAttribute("data-cite"));
+    var text=el ? el.textContent : "";
+    var done=function(){
+      var prev=b.dataset.label||b.textContent;
+      b.dataset.label=prev; b.textContent="Copied ✓";
+      var toast=document.querySelector(".toast");
+      if(toast){ toast.hidden=false; clearTimeout(done.t); done.t=setTimeout(function(){ toast.hidden=true; b.textContent=prev; },1400); }
+      else setTimeout(function(){ b.textContent=prev; },1400);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+    else done();
+  });
+})();
+</script>
