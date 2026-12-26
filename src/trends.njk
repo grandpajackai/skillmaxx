@@ -1,0 +1,122 @@
+---
+layout: base.njk
+permalink: /trends/
+lastmodRun: true
+ogType: article
+eleventyComputed:
+  title: "{{ trends.title }}"
+  desc: "{{ trends.desc }}"
+---
+<script type="application/ld+json">{{ trends.datasetLd | json | safe }}</script>
+<script type="application/ld+json">{{ trends.crumbLd | json | safe }}</script>
+<div class="wrap trends">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / Trends</p>
+  <h1 class="ph">Historical reliability and nightly stability</h1>
+  <p class="lead">Every point on this page comes from a real SkillMaxx nightly install run. Pass rate is passes divided by installs we can judge without an API key. <span class="st needs_key">Requires API key / OAuth</span> is auth-gated, never counted as Failed.</p>
+  {% if trends.latest %}
+  <p class="muted">Window {{ trends.first.date }} to {{ trends.latest.date }} · {{ trends.kpis.runs }} nightly runs · source <a href="/api/trends.json"><code>/api/trends.json</code></a></p>
+
+  <section class="stats trend-kpis" aria-label="Trend summary">
+    <div><b>{{ trends.kpis.latest_run_date }}</b><span>latest run · {{ trends.kpis.latest_pass_rate }}% pass rate ({{ trends.kpis.latest_pass }}/{{ trends.kpis.latest_tested }} judged)</span></div>
+    <div><b>{% if trends.kpis.seven_night_delta > 0 %}+{% endif %}{{ trends.kpis.seven_night_delta }} pp</b><span>7-night delta vs {{ trends.kpis.seven_night_date }} · window {% if trends.kpis.window_delta > 0 %}+{% endif %}{{ trends.kpis.window_delta }} pp vs {{ trends.kpis.window_first_date }}</span></div>
+    <div><b>{% if trends.kpis.catalog_growth > 0 %}+{% endif %}{{ trends.kpis.catalog_growth }}</b><span>catalog growth · {{ trends.kpis.catalog_first }} → {{ trends.kpis.catalog_latest }} add-ons tested</span></div>
+    <div><b>{{ trends.kpis.longest_streak }}</b><span>longest 100% pass streak (nightly runs) · {{ trends.kpis.full_window_perfect }} add-ons held it for the full window</span></div>
+  </section>
+
+  <section class="trend-block" aria-labelledby="overall-h">
+    <h2 id="overall-h" class="sh">Overall pass-rate trend</h2>
+    <p class="muted">{{ trends.latest.pass }} passed, {{ trends.latest.needs_key }} need a key, {{ trends.latest.failed }} failed, {{ trends.latest.addons }} add-ons, {{ trends.latest.total }} installs on {{ trends.latest.date }}.</p>
+    <figure class="trend-chart" data-chart="overall">
+      {{ trends.overallSvg | safe }}
+      <div class="trend-tip" hidden></div>
+      <figcaption class="muted">Nightly pass rate from {{ trends.first.date }} to {{ trends.latest.date }}. Hover or focus the chart for the exact night.</figcaption>
+    </figure>
+  </section>
+
+  <section class="trend-block" aria-labelledby="agent-h">
+    <h2 id="agent-h" class="sh">Per-agent pass-rate trend</h2>
+    <p class="muted">Toggle a harness to show or hide its line. Tested counts differ because we only run an add-on in agents that have an install path.</p>
+    <div class="trend-legend" role="group" aria-label="Toggle agent lines">
+      {% for a in trends.agents %}
+      <button type="button" class="trend-tog" data-series="{{ a.key }}" aria-pressed="true"><i class="ad" style="--c:{{ a.color }}"></i>{{ a.name }}{% if a.latest %} · {{ a.latest.pass_rate | round(1) }}%{% endif %}</button>
+      {% endfor %}
+    </div>
+    <figure class="trend-chart" data-chart="agents">
+      {{ trends.agentSvg | safe }}
+      <div class="trend-tip" hidden></div>
+      <figcaption class="muted">Claude Code, Codex, Cursor, Grok Build, and Pi. Same judged pass-rate definition as the overall chart.</figcaption>
+    </figure>
+  </section>
+
+  <section class="trend-block" aria-labelledby="table-h">
+    <h2 id="table-h" class="sh">Daily results table</h2>
+    <p class="muted">Tabular fallback for the charts. Failed excludes auth-gated <code>needs_key</code> results.</p>
+    <div class="trend-scroll trend-table"><table class="rank">
+      <thead><tr><th>Date</th><th>Add-ons</th><th>Installs</th><th>Passed</th><th>Needs key</th><th>Failed</th><th>Pass rate</th><th>Claude Code</th><th>Codex</th><th>Grok Build</th><th>Cursor</th><th>Pi</th></tr></thead>
+      <tbody>
+      {% for d in trends.daily %}
+        <tr>
+          <th scope="row"><a href="/reports/{{ d.date }}/">{{ d.date }}</a></th>
+          <td>{{ d.addons }}</td><td>{{ d.total }}</td><td>{{ d.pass }}</td>
+          <td class="nk">{{ d.needs_key }}</td><td>{{ d.failed }}</td><td class="tok">{{ d.pass_rate }}%</td>
+          <td>{{ d.agents.claude_code.pass_rate }}%</td><td>{{ d.agents.codex.pass_rate }}%</td><td>{{ d.agents.grok_build.pass_rate }}%</td><td>{{ d.agents.cursor.pass_rate }}%</td><td>{{ d.agents.pi.pass_rate }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="trend-block" aria-labelledby="movers-h">
+    <h2 id="movers-h" class="sh">Recent movers</h2>
+    <p class="muted">Status changes from {{ trends.movers.prior_date }} to {{ trends.movers.latest_date }}. Only slug + agent pairs tested on both nights. Newly failing means the install did not pass and was not auth-gated: pending is one failed night, broken is two. Empty lists mean no pair changed into that bucket.</p>
+    <div class="mover-grid">
+      <article class="mover-card">
+        <h3>Newly passing <span>{{ trends.movers.newly_passing.length }}</span></h3>
+        {% if trends.movers.newly_passing.length %}
+        <ul>{% for m in trends.movers.newly_passing %}<li><a href="{{ m.url }}">{{ m.name }}</a> · {{ m.agent_name }} <span class="muted">{{ m.from }} → pass</span></li>{% endfor %}</ul>
+        {% else %}<p class="muted">No tested pair moved into pass.</p>{% endif %}
+      </article>
+      <article class="mover-card amber">
+        <h3>Newly auth-gated <span>{{ trends.movers.newly_auth_gated.length }}</span></h3>
+        {% if trends.movers.newly_auth_gated.length %}
+        <ul>{% for m in trends.movers.newly_auth_gated %}<li><a href="{{ m.url }}">{{ m.name }}</a> · {{ m.agent_name }} <span class="muted">{{ m.from }} → needs_key</span></li>{% endfor %}</ul>
+        {% else %}<p class="muted">No tested pair moved into needs_key.</p>{% endif %}
+      </article>
+      <article class="mover-card fail">
+        <h3>Newly failing <span>{{ trends.movers.newly_failing.length }}</span></h3>
+        {% if trends.movers.newly_failing.length %}
+        <ul>{% for m in trends.movers.newly_failing %}<li><a href="{{ m.url }}">{{ m.name }}</a> · {{ m.agent_name }} <span class="muted">{{ m.from }} → {{ m.to }}</span></li>{% endfor %}</ul>
+        {% else %}<p class="muted">No tested pair moved into fail.</p>{% endif %}
+      </article>
+    </div>
+  </section>
+
+  <section class="trend-block" aria-labelledby="reliable-h">
+    <h2 id="reliable-h" class="sh">Most reliable add-ons</h2>
+    <p class="muted">Longest consecutive nightly runs where every install for that add-on passed. {{ trends.reliableCount }} add-ons have at least one perfect night. Ties break by current streak, then agents tested on the latest night.</p>
+    <div class="trend-scroll"><table class="rank">
+      <thead><tr><th>#</th><th>Add-on</th><th>Longest streak</th><th>Current streak</th><th>Streak window</th><th>Agents latest night</th></tr></thead>
+      <tbody>
+      {% for r in trends.reliable %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a></th>
+          <td class="tok">{{ r.longest_streak }}</td>
+          <td>{{ r.current_streak }}</td>
+          <td>{{ r.streak_start }} → {{ r.streak_end }}</td>
+          <td>{{ r.latest_agents }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% else %}
+  <p>No nightly result files are available yet.</p>
+  {% endif %}
+  <p class="related-links"><a href="/reports/latest/">Latest nightly report →</a><a href="/reports/week/">Weekly scorecards →</a><a href="/tools/">Tools →</a><a href="/api/">Public API →</a><a href="/how-we-test/">How we test →</a></p>
+</div>
+{% set nlh = "Get the weekly SkillMaxx install scorecard" %}
+{% set nlp = "Pass-rate trends, newly failing add-ons, and what actually installed this week. Free, every Tuesday." %}
+{% include "newsletter-cta.njk" %}
+<script type="application/json" id="trend-data">{{ trends.chartData | json | safe }}</script>
+<script src="/assets/trends.js" defer></script>

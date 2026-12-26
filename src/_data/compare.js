@@ -218,6 +218,44 @@ const matchDatabase = s => s.category === "database" || DB_MCP.has(s.slug);
 const matchSecurity = s => s.category === "security";
 const matchDocs = s => DOC_SLUGS.has(s.slug) || (/documentation lookup|docs mcp|context7|microsoft docs|developer documentation/i.test(`${s.slug} ${s.name} ${s.description || ""}`) && !/govisit/i.test(s.slug));
 
+const GIT_SLUGS = new Set([
+  "agent-postbox", "code-review", "coderabbit", "commit-commands", "cyanheads-git-mcp-server",
+  "github", "gitkraken", "gitlab", "greptile", "mcp-git", "mergify", "pr-review-toolkit",
+  "qodo", "zereight-mcp-gitlab"
+]);
+const SEARCH_SLUGS = new Set([
+  "browserless", "playwright", "firecrawl", "browser-use", "chrome-devtools", "chrome-devtools-mcp",
+  "browser-devtools-mcp", "mozilla-firefox-devtools-mcp", "mozilla-firefox-devtools-mcp-moz",
+  "safari-mcp", "skyvern", "zyte-web-data", "brightdata-plugin", "mcp-fetch", "nimble", "tinyfish",
+  "exa", "tavily", "octen", "youdotcom-agent-skills", "ironbee-ai-devtools"
+]);
+const WORK_SLUGS = new Set([
+  "notion", "notion-mcp-server", "slack", "linear", "atlassian", "atlassian-rovo", "atlassian-twg-cli",
+  "asana", "clickup", "taazkareem-clickup-mcp-server", "monday-com", "monday-crm", "airtable"
+]);
+const CLOUD_SLUGS = new Set([
+  "aws-agents", "aws-agents-for-devsecops", "aws-amplify", "aws-core", "aws-data-analytics",
+  "aws-serverless", "aws-startup-advisor", "aws-transform", "deploy-on-aws", "databases-on-aws",
+  "migration-to-aws", "sagemaker-ai", "cloudflare", "vercel", "supabase", "terraform", "azure",
+  "netlify", "netlify-skills", "railway", "render", "hostinger", "valtown", "google-cloud-storage"
+]);
+const MEMORY_SLUGS = new Set([
+  "mcp-memory", "mcp-local-rag", "pinecone", "qdrant-skills", "remember",
+  "putervision-state-memory-mcp", "putervision-vision-memory-mcp", "pixeltable", "lumen"
+]);
+const QA_SLUGS = new Set([
+  "playwright", "browserless", "chrome-devtools", "chrome-devtools-mcp", "browser-use",
+  "angular-testing", "agent-device", "safari-mcp", "mozilla-firefox-devtools-mcp",
+  "mozilla-firefox-devtools-mcp-moz", "browser-devtools-mcp", "ironbee-ai-devtools", "build-web-apps"
+]);
+const slugName = s => `${s.slug} ${s.name}`;
+const matchGit = s => GIT_SLUGS.has(s.slug) || (/(^|[^a-z])(git|github|gitlab|gitkraken|pr-review)([^a-z]|$)/i.test(slugName(s)) && !/govisit/i.test(s.slug));
+const matchSearch = s => SEARCH_SLUGS.has(s.slug) || (/web search|web scrap|headless browser|firecrawl|tavily|browserless|playwright/i.test(`${slugName(s)} ${s.description || ""}`) && !/govisit/i.test(s.slug));
+const matchWork = s => WORK_SLUGS.has(s.slug) || /notion|slack|linear|jira|confluence|clickup|asana|monday\.com/i.test(slugName(s));
+const matchCloud = s => CLOUD_SLUGS.has(s.slug) || /^(aws-|deploy-on-aws|databases-on-aws|migration-to-aws)/.test(s.slug) || /cloudflare|vercel|supabase|docker|kubernetes|terraform/i.test(slugName(s));
+const matchMemory = s => MEMORY_SLUGS.has(s.slug) || ((/knowledge.?graph|vector search|vector database|local rag|\brag\b|persistent memory|zilliz|pinecone|qdrant/i.test(`${slugName(s)} ${s.description || ""}`)) && !/sql developer|cosmos/i.test(slugName(s)));
+const matchQa = s => QA_SLUGS.has(s.slug) || ((s.category === "testing" || /playwright|puppeteer|browserless|e2e test/i.test(slugName(s))) && s.slug !== "mcp-everything" && s.slug !== "growthbook");
+
 const STACK_DEFS = [
   {
     slug: "browser-automation-mcps",
@@ -252,6 +290,58 @@ const STACK_DEFS = [
     noun: "developer docs add-ons",
     match: matchDocs,
     lead: "Add-ons that pull library or product documentation into a coding agent, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "git-github-mcps",
+    title: "Git, GitHub, GitLab and PR review MCP servers compared (tested)",
+    h1: "Git, GitHub and GitLab MCP servers compared",
+    noun: "Git and pull-request add-ons",
+    match: matchGit,
+    lead: "Git, GitHub, GitLab and pull-request review add-ons from the SkillMaxx catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "search-web-scraping-mcps",
+    title: "Web search, scraping and headless browser MCP servers compared (tested)",
+    h1: "Web search, scraping and headless browser MCPs compared",
+    noun: "web search, scraping and headless browser add-ons",
+    match: matchSearch,
+    sponsorSlug: "browserless",
+    lead: "Web search, scraping and headless browser tools for coding agents. Results are install-and-load checks, not a ranking of which tool is best at fetching pages."
+  },
+  {
+    slug: "productivity-slack-notion-mcps",
+    title: "Notion, Slack, Linear, Jira and workspace MCP servers compared (tested)",
+    h1: "Notion, Slack, Linear and Jira MCP servers compared",
+    noun: "workspace productivity add-ons",
+    match: matchWork,
+    lead: "Notion, Slack, Linear, Jira and other workspace add-ons in the SkillMaxx catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "cloud-devops-mcps",
+    title: "AWS, Cloudflare, Vercel, Supabase and DevOps MCP servers compared (tested)",
+    h1: "Cloud and DevOps MCP servers compared",
+    noun: "cloud and DevOps add-ons",
+    match: matchCloud,
+    catalogNote: "Docker and Kubernetes do not have a dedicated MCP server in the SkillMaxx catalog yet, so this page does not invent a Docker or Kubernetes result.",
+    lead: "AWS, Cloudflare, Vercel, Supabase and other cloud or DevOps add-ons from the catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "ai-memory-rag-mcps",
+    title: "Memory, knowledge graph and vector RAG MCP servers compared (tested)",
+    h1: "Memory, knowledge graph and RAG MCP servers compared",
+    noun: "memory, knowledge graph and RAG add-ons",
+    match: matchMemory,
+    lead: "Memory, knowledge-graph and vector or RAG add-ons in the SkillMaxx catalog, with the latest nightly install result in each agent we could test."
+  },
+  {
+    slug: "testing-qa-mcps",
+    title: "Playwright, Browserless and E2E testing MCP servers compared (tested)",
+    h1: "Playwright, Browserless and E2E testing MCPs compared",
+    noun: "E2E and QA testing add-ons",
+    match: matchQa,
+    sponsorSlug: "browserless",
+    puppeteerNote: true,
+    lead: "Playwright, Browserless and other end-to-end or QA testing add-ons. Results are install-and-load checks, not a ranking of which tool is best at running tests."
   }
 ];
 
@@ -266,6 +356,7 @@ const stacks = STACK_DEFS.map(def => {
     return { ...row, s, tested: tested.length, passed: passed.length, keyed: keyed.length, passNames: passed.map(a => NAME[a]), keyNames: keyed.map(a => NAME[a]) };
   });
   const passing = items.filter(i => i.passed);
+  const sponsorRow = def.sponsorSlug ? items.find(i => i.slug === def.sponsorSlug) : null;
   const perAgent = A.map(a => {
     const tested = items.filter(i => statusOf(i.slug, a));
     const pass = tested.filter(i => statusOf(i.slug, a) === "pass").length;
@@ -274,6 +365,7 @@ const stacks = STACK_DEFS.map(def => {
     return { a, name: NAME[a], slug: SLUG[a], tested: tested.length, pass, needsKey, broken, rate: rateOf(pass, tested.length) };
   }).filter(x => x.tested);
   const topPass = passing.slice().sort((x, y) => y.passed - x.passed || byName(x, y)).slice(0, 3);
+  const keyedCount = items.filter(i => i.keyed).length;
   const u = `/compare/${def.slug}/`;
   const faqs = [
     {
@@ -282,7 +374,7 @@ const stacks = STACK_DEFS.map(def => {
     },
     {
       q: `How many ${def.noun} need an API key?`,
-      a: `${items.filter(i => i.keyed).length} of ${items.length} ${def.noun} required an API key or OAuth in at least one agent on ${dateLabel}. Those results show as Requires API key / OAuth, not as Failed.`
+      a: `${keyedCount} of ${items.length} ${def.noun} required an API key or OAuth in at least one agent on ${dateLabel}. Those results show as Requires API key / OAuth, not as Failed.`
     },
     {
       q: `How does SkillMaxx compare these ${def.noun}?`,
@@ -290,10 +382,28 @@ const stacks = STACK_DEFS.map(def => {
     }
   ];
   if (def.sponsorSlug) {
+    const bl = items.find(i => i.slug === "browserless");
+    const blKey = bl ? bl.keyNames : [];
+    const blPass = bl ? bl.passNames : [];
+    let blLine = "On the latest nightly run the hosted Browserless MCP is listed with its live install result in each agent we could test.";
+    if (blKey.length && !blPass.length) {
+      blLine = `On ${dateLabel} our keyless sandbox recorded Browserless as Requires API key / OAuth in ${list(blKey)}, which is the expected result for a hosted server that needs sign-in.`;
+    } else if (blPass.length) {
+      blLine = `On ${dateLabel} Browserless installed and loaded in ${list(blPass)}${blKey.length ? `, and required an API key or OAuth in ${list(blKey)}` : ""}.`;
+    }
     faqs.push({
       q: "Is Browserless a SkillMaxx sponsor?",
-      a: "Yes. Browserless is a Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. On the latest nightly run the hosted Browserless MCP required an API key or OAuth in our keyless sandbox, which is the expected result for a hosted server that needs sign-in."
+      a: `Yes. Browserless is a Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. ${blLine}`
     });
+  }
+  const takeaways = [
+    `On ${dateLabel}, ${passing.length} of ${items.length} ${def.noun} installed and loaded in at least one of Claude Code, Codex, Grok Build, Cursor or Pi.`,
+    `${keyedCount} of ${items.length} required an API key or OAuth in at least one agent. Those results show as Requires API key / OAuth, not as Failed.`,
+    topPass.length ? `Add-ons that passed in the most agents on this page include ${list(topPass.map(i => i.name))}. Rows stay A–Z; this is not a feature ranking.` : `Open any row for the install command and the dated log excerpt.`,
+    `A pass means install and load in a keyless sandbox. We do not run your prompts.`
+  ];
+  if (def.sponsorSlug) {
+    takeaways.push("Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result.");
   }
   const desc = fit(`${passing.length} of ${items.length} ${def.noun} installed in at least one coding agent on ${dateLabel}. Nightly SkillMaxx comparison.`);
   return {
@@ -302,9 +412,11 @@ const stacks = STACK_DEFS.map(def => {
     passing,
     perAgent,
     sponsor,
+    sponsorRow,
     title: def.title,
     desc,
     faqs,
+    takeaways,
     others: [],
     ld: [
       faqLd(faqs),
@@ -319,7 +431,7 @@ for (const s of stacks) s.others = stacks.filter(o => o.slug !== s.slug).map(o =
 const hubFaqs = [
   {
     q: "What can I compare on SkillMaxx?",
-    a: `This hub lists agent head-to-head pages for all 10 pairs of Claude Code, Codex, Grok Build, Cursor and Pi, plus category comparisons for browser automation, databases, code security and developer docs. Numbers come from the nightly install test on ${dateLabel}.`
+    a: `This hub lists agent head-to-head pages for all 10 pairs of Claude Code, Codex, Grok Build, Cursor and Pi, plus stack comparisons for browser automation, databases, code security, developer docs, Git and PR review, web search and scraping, workspace tools, cloud and DevOps, memory and RAG, and E2E testing. Numbers come from the nightly install test on ${dateLabel}.`
   },
   {
     q: "Are these comparisons a ranking of which agent is best?",
@@ -333,7 +445,7 @@ const hubFaqs = [
 
 const hub = {
   title: "Compare coding agents, MCP servers and agent skills (tested)",
-  desc: fit(`Compare Claude Code, Codex, Cursor, Grok Build and Pi, plus browser, database, security and docs add-ons, from SkillMaxx nightly tests on ${dateLabel}.`),
+  desc: fit(`Compare Claude Code, Codex, Cursor, Grok Build and Pi, plus Git, search, workspace, cloud, memory and testing stacks, from SkillMaxx nightly tests on ${dateLabel}.`),
   faqs: hubFaqs,
   ld: [
     faqLd(hubFaqs),
@@ -343,11 +455,31 @@ const hub = {
 
 // Live slices used by the AEO guides so those pages never hard-code nightly counts.
 const mcpSkills = skills.filter(s => MCP.has(s.type));
-const claudeMcp = { pass: [], needs_key: [], broken: [], pending: [], flaky: [] };
-for (const s of mcpSkills) {
-  const v = statusOf(s.slug, "claude_code");
-  if (v && claudeMcp[v]) claudeMcp[v].push(s);
-}
+const bucketFor = agent => {
+  const by = { pass: [], needs_key: [], broken: [], pending: [], flaky: [] };
+  for (const s of mcpSkills) {
+    const v = statusOf(s.slug, agent);
+    if (v && by[v]) by[v].push(s);
+  }
+  return by;
+};
+const mcpGuideStats = agent => {
+  const by = bucketFor(agent);
+  const tested = Object.values(by).reduce((n, x) => n + x.length, 0);
+  return {
+    tested,
+    pass: by.pass.length,
+    needsKey: by.needs_key.length,
+    broken: by.broken.length,
+    pending: by.pending.length + by.flaky.length,
+    rate: rateOf(by.pass.length, tested),
+    passItems: by.pass.slice().sort(byName),
+    keyItems: by.needs_key.slice().sort(byName),
+    brokenItems: by.broken.slice().sort(byName),
+    pendingItems: [...by.pending, ...by.flaky].sort(byName)
+  };
+};
+const claudeMcp = bucketFor("claude_code");
 const claudeMcpTested = Object.values(claudeMcp).reduce((n, x) => n + x.length, 0);
 
 const codexBy = { plugin: { pass: [], needs_key: [], fail: [] }, skill: { pass: [], needs_key: [], fail: [] }, mcp: { pass: [], needs_key: [], fail: [] } };
@@ -359,6 +491,36 @@ for (const s of skills) {
   if (v === "pass") codexBy[bucket].pass.push(s);
   else if (v === "needs_key") codexBy[bucket].needs_key.push(s);
   else codexBy[bucket].fail.push(s);
+}
+
+const rankedMcp = mcpSkills.map(s => {
+  const testedAgents = A.filter(a => statusOf(s.slug, a));
+  const passedAgents = testedAgents.filter(a => statusOf(s.slug, a) === "pass");
+  const keyedAgents = testedAgents.filter(a => statusOf(s.slug, a) === "needs_key");
+  return {
+    s,
+    slug: s.slug,
+    name: s.name,
+    typeLabel: s.typeLabel,
+    catLabel: s.catLabel,
+    category: s.category,
+    tested: testedAgents.length,
+    passed: passedAgents.length,
+    keyed: keyedAgents.length,
+    rate: rateOf(passedAgents.length, testedAgents.length),
+    passNames: passedAgents.map(a => NAME[a]),
+    keyNames: keyedAgents.map(a => NAME[a])
+  };
+}).filter(i => i.tested).sort((x, y) => y.passed - x.passed || y.rate - x.rate || byName(x, y));
+
+const authItems = skills.filter(s => A.some(a => statusOf(s.slug, a) === "needs_key")).sort(byName);
+const authMcp = authItems.filter(s => MCP.has(s.type));
+let catalogPass = 0, catalogTested = 0, catalogKey = 0, catalogBroken = 0;
+for (const r of LR.rows || []) {
+  catalogTested++;
+  if (r.st === "pass") catalogPass++;
+  else if (r.st === "needs_key") catalogKey++;
+  else if (r.st === "broken") catalogBroken++;
 }
 
 const guides = {
@@ -373,6 +535,31 @@ const guides = {
     keyItems: claudeMcp.needs_key.slice().sort(byName),
     brokenItems: claudeMcp.broken.slice().sort(byName),
     pendingItems: [...claudeMcp.pending, ...claudeMcp.flaky].sort(byName)
+  },
+  cursorMcp: mcpGuideStats("cursor"),
+  cursorAgent: agentByKey.cursor,
+  bestMcp: {
+    items: rankedMcp,
+    passing: rankedMcp.filter(i => i.passed),
+    top: rankedMcp.filter(i => i.passed).slice(0, 12),
+    mcpCount: mcpSkills.length,
+    testedCount: rankedMcp.length
+  },
+  auth: {
+    items: authItems,
+    mcpItems: authMcp,
+    catalogKey,
+    catalogTested,
+    catalogPass,
+    catalogBroken
+  },
+  submit: {
+    catalog: skills.length,
+    tested: catalogTested,
+    pass: catalogPass,
+    needsKey: catalogKey,
+    broken: catalogBroken,
+    mcpCount: mcpSkills.length
   },
   codex: {
     plugins: { pass: codexBy.plugin.pass.length, needsKey: codexBy.plugin.needs_key.length, fail: codexBy.plugin.fail.length, tested: codexBy.plugin.pass.length + codexBy.plugin.needs_key.length + codexBy.plugin.fail.length },

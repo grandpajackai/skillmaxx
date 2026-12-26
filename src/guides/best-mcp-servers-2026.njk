@@ -1,0 +1,34 @@
+---
+layout: base.njk
+title: "Best verified MCP servers in 2026 (nightly install tests)"
+permalink: /guides/best-mcp-servers-2026/
+ogType: article
+lastmodRun: true
+desc: "Best verified MCP servers in 2026, ranked by SkillMaxx nightly pass rates across Claude Code, Codex, Grok Build, Cursor and Pi."
+---
+{% set g = compare.guides.bestMcp %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Best MCP servers 2026","item":site.url+"/guides/best-mcp-servers-2026/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Best MCP servers 2026</p>
+<h1 class="ph">Best verified MCP servers in 2026</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">This ranking uses last night's real install tests, not a vendor list. On {{ compare.dateLabel }} SkillMaxx tested {{ g.testedCount }} MCP servers across Claude Code, Codex, Grok Build, Cursor and Pi. {{ g.passing.length }} installed and loaded in at least one agent. Rank is agents passed, then pass rate among agents tested.</p>
+<h2>Which MCP servers are verified in 2026?</h2>
+<p class="answer">On {{ compare.dateLabel }}, {{ g.passing.length }} of {{ g.testedCount }} MCP servers in the SkillMaxx catalog installed and loaded in at least one of the five coding agents we test. A pass means the server connected in a keyless sandbox. Requires API key / OAuth is not a Failed result. This is an install-and-load ranking, not a claim that every tool on a server is the best at its job.</p>
+<h2>Live ranking by agents passed</h2>
+<p>Servers are ordered by how many of Claude Code, Codex, Grok Build, Cursor and Pi they passed on {{ compare.dateLabel }}, then by pass rate. A hosted server that needs sign-in can show 0 passes and a Requires API key / OAuth count. That is not a Failed result. Open a row for install commands and the dated log.</p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>MCP server</th><th>Agents passed</th><th>Tested</th><th>Pass rate</th><th>Requires API key / OAuth</th><th>Category</th></tr></thead><tbody>
+{% for i in g['items'] %}<tr><th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a>{% if i.slug == "browserless" %} <span class="spon">Founding Sponsor</span>{% endif %}<small>{{ i.typeLabel }}</small></th><td data-label="Agents passed">{{ i.passed }}</td><td data-label="Tested">{{ i.tested }}</td><td data-label="Pass rate">{{ i.rate }}%</td><td data-label="Requires API key / OAuth">{{ i.keyed }}</td><td data-label="Category">{{ i.catLabel }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Browse verified MCP servers by category</h2>
+<p class="related-links"><a href="/best/mcp-servers/">All MCP servers →</a><a href="/best/which-mcp-servers-install-cleanly/">Which MCP servers install cleanly →</a><a href="/compare/git-github-mcps/">Git and GitHub MCPs →</a><a href="/compare/search-web-scraping-mcps/">Search and scraping MCPs →</a><a href="/compare/productivity-slack-notion-mcps/">Workspace MCPs →</a><a href="/compare/cloud-devops-mcps/">Cloud and DevOps MCPs →</a><a href="/compare/ai-memory-rag-mcps/">Memory and RAG MCPs →</a><a href="/compare/testing-qa-mcps/">Testing and QA MCPs →</a><a href="/compare/browser-automation-mcps/">Browser automation MCPs →</a><a href="/compare/database-mcps/">Database MCPs →</a></p>
+{% set faqs = [
+ {q:"What are the best verified MCP servers in 2026?", a:"On " + compare.dateLabel + ", SkillMaxx ranked MCP servers by how many of Claude Code, Codex, Grok Build, Cursor and Pi they passed in a keyless sandbox. " + g.passing.length + " of " + g.testedCount + " tested MCP servers installed and loaded in at least one agent. Open this page for the live table."},
+ {q:"How does SkillMaxx rank MCP servers?", a:"Rank is agents passed on the latest nightly run, then pass rate among agents tested. We only test a server in an agent when we have an install path, so sample sizes differ. A pass means install and load, not that every tool was exercised."},
+ {q:"Does Requires API key / OAuth mean an MCP server failed?", a:"No. Our sandbox has no accounts or keys. When a server stops at authentication, SkillMaxx labels the result Requires API key / OAuth. That is not a Failed install."},
+ {q:"Where can I browse MCP servers by category?", a:"Use the category links on this page, including Git and GitHub, search and scraping, workspace tools, cloud and DevOps, memory and RAG, testing, browser automation, and databases. Each comparison table uses the same nightly run."}
+] %}{% set art = {headline:"Best verified MCP servers in 2026", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/guides/cursor-mcp-setup/">Cursor MCP setup →</a><a href="/guides/best-mcp-servers-cursor/">MCP servers that work in Cursor →</a><a href="/best/mcp-servers/">MCP server leaderboard →</a><a href="/matrix/">Compatibility matrix →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this ranking useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a server is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Verified" here means install and load in a sandbox with no credentials. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
