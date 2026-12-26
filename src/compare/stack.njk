@@ -18,11 +18,14 @@ eleventyComputed:
 <div class="card static" style="margin:20px 0">
 <p class="muted"><span class="spon">Founding Sponsor</span></p>
 <h2 class="h3">{{ s.sponsor.name }}</h2>
-<p>Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. The hosted MCP needs a Browserless account (OAuth or an API token). On {{ compare.dateLabel }} our keyless sandbox recorded that as <span class="st needs_key">Requires API key / OAuth</span>.</p>
+<p>Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. The hosted MCP needs a Browserless account (OAuth or an API token).{% if s.sponsorRow %} On {{ compare.dateLabel }}:{% for c in s.sponsorRow.cells %}{% if c.st == "needs_key" %} {{ c.name }} <span class="st needs_key">Requires API key / OAuth</span>.{% elif c.st == "pass" %} {{ c.name }} <span class="st tested">Tested ✓</span>.{% elif c.st %} {{ c.name }} <span class="st {{ c.ui }}">{{ c.label }}</span>.{% endif %}{% endfor %}{% endif %}</p>
 <p><a href="/skills/browserless/">Browserless MCP listing and install commands →</a></p>
 </div>
 {% endif %}
 {% if s.puppeteerNote %}<p>Puppeteer is not in the SkillMaxx catalog yet, so this page does not invent a Puppeteer result. If you want it tested, <a href="/submit/">submit the tool</a>.</p>{% endif %}
+{% if s.catalogNote %}<p>{{ s.catalogNote }} If you want one tested, <a href="/submit/">submit the tool</a>.</p>{% endif %}
+{% if s.takeaways.length %}<h2>Takeaways</h2>
+<ul>{% for t in s.takeaways %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
 <h2>Which {{ s.noun }} install in each agent?</h2>
 <p>Rows are listed A–Z. This is not a ranking. A pass means the add-on installed and loaded in a keyless sandbox on {{ compare.dateLabel }}.</p>
 <div class="tw"><table class="matrix cmp"><thead><tr><th>Add-on</th>{% for a in site.agents %}<th>{{ a | agentName }}</th>{% endfor %}</tr></thead><tbody>
