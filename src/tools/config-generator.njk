@@ -25,10 +25,12 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
 .cg-page .agentpick .ag{font-size:13px}
 .cg-sel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .cg-sel li{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b2);border-radius:99px;padding:4px 8px 4px 12px;font-size:13px}
-.cg-sel button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:2px 6px;min-height:28px}
+.cg-sel button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:8px 10px;min-width:44px;min-height:44px}
 .cg-sel button:hover{color:var(--a)}
 .cg-page .code{margin-top:8px}
 .cg-page .code code{white-space:pre;display:block;max-width:100%;overflow:auto;max-height:52vh}
+.cg-page #cg-extra{white-space:pre-wrap;overflow-wrap:anywhere}
+.cg-page [hidden]{display:none!important}
 .cg-env{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:12px}
 .cg-env h3{margin:0 0 8px;font-size:15px;color:#FBBF24}
 .cg-env ul{margin:0;padding-left:18px}
@@ -36,6 +38,9 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
 .cg-env code{font-size:12px}
 .cg-file{margin:8px 0 0}
 .cg-page .pick small .st{margin-left:4px}
+.cg-page .faq{margin-top:28px}
+.cg-page .preset-row .btn,.cg-page .stack-actions .btn,.cg-page .stack-actions .btn.ghost{min-height:44px}
+.cg-page .mbar input[type=checkbox]{width:22px;height:22px}
 @media (max-width:960px){.cg-page .tool-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.cg-page .agentpick .ag{width:100%}}
 </style>
@@ -94,7 +99,7 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
   <section class="card static tool-panel" aria-labelledby="cg-step3">
     <h2 class="h3" id="cg-step3">3. Live generated config</h2>
     <p class="muted" id="cg-out-label">Claude Code .mcp.json</p>
-    <p class="cg-file muted" id="cg-file">Download filename: .mcp.json</p>
+    <p class="cg-file muted" id="cg-file">Download filename: .mcp.json. Claude Code reads this file from the project root. If the browser saves mcp.json, rename it to .mcp.json.</p>
     <div class="code codeblock"><code id="cg-out">{
   "mcpServers": {}
 }</code><button class="copy" type="button" id="cg-copy">Copy</button></div>
@@ -152,7 +157,7 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
   };
   var PRESETS = {
     web: ["browser-devtools-mcp", "mcp-fetch", "mozilla-firefox-devtools-mcp"],
-    fullstack: ["mcp-git", "cyanheads-git-mcp-server", "yawlabs-postgres-mcp"],
+    fullstack: ["github", "mcp-git", "yawlabs-postgres-mcp"],
     zerokey: ["mcp-git", "mcp-memory", "mcp-fetch", "mcp-time", "browser-devtools-mcp"]
   };
   var ENV_HINTS = {
@@ -322,7 +327,8 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
   }
 
   function uniqueName(base, used, slug) {
-    var name = base || slug;
+    var generic = { mcp: 1, server: 1, mcp_server: 1, "mcp-server": 1 };
+    var name = (!base || generic[String(base).toLowerCase()]) ? slug.replace(/[^A-Za-z0-9_-]+/g, "-") : base;
     if (!used[name]) { used[name] = slug; return name; }
     var alt = slug.replace(/[^A-Za-z0-9_-]+/g, "-");
     if (!used[alt]) { used[alt] = slug; return alt; }
@@ -393,7 +399,9 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
     var meta = AGENT_FILE[a];
     var servers = pack.servers;
     $("#cg-out-label").textContent = meta.label;
-    $("#cg-file").textContent = "Download filename: " + meta.file;
+    $("#cg-file").textContent = a === "claude_code"
+      ? "Download filename: .mcp.json. Claude Code reads this file from the project root. If the browser saves mcp.json, rename it to .mcp.json."
+      : "Download filename: " + meta.file;
     if (!pack.items.length) {
       outputText = a === "codex" ? "# Select add-ons to generate config.toml\n" : a === "pi" ? "#!/usr/bin/env bash\n# Select add-ons to generate a Pi install script.\n" : '{\n  "mcpServers": {}\n}\n';
       extraText = "";
@@ -490,7 +498,7 @@ desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 4
       if (!visible(s)) return false;
       if (c && s.c !== c) return false;
       if (!t) return true;
-      return (s.n || "").toLowerCase().indexOf(t) >= 0 || (s.s || "").indexOf(t) >= 0 || (s.cl || "").toLowerCase().indexOf(t) >= 0 || (s.d || "").toLowerCase().indexOf(t) >= 0;
+      return (s.n || "").toLowerCase().indexOf(t) >= 0 || (s.s || "").indexOf(t) >= 0 || (s.cl || "").toLowerCase().indexOf(t) >= 0 || (s.tl || "").toLowerCase().indexOf(t) >= 0;
     });
     $("#cg-n").textContent = hits.length + " shown · " + DATA.skills.length + " catalog add-ons";
     $("#cg-list").innerHTML = hits.map(function (s) {
