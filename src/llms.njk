@@ -10,10 +10,26 @@ How we test: we pull add-ons from public lists (official Claude Code, Codex and 
 
 Statuses: "Tested" = installed and loaded by our harness in a sandbox with no credentials; "Verified from docs" = an official source documents the install; "Requires API key / OAuth" = the keyless sandbox stopped at authentication; "Failed" = the hands-on check didn't pass; "Not yet tested" = no docs or test yet.
 
+## Major hubs
+- [Skills directory]({{ site.url }}/skills/): every listed skill, plugin and MCP server with install commands and nightly results for Claude Code, Codex, Grok Build, Cursor and Pi
+- [Agent hubs]({{ site.url }}/agents/): Claude Code, Codex, Grok Build, Cursor and Pi hubs with live pass rates, install commands and troubleshooting
+- [Categories]({{ site.url }}/categories/): install-tested category landings with pass counts, auth-gated add-ons, and listing links
+- [Starter stacks]({{ site.url }}/stacks/): role-based verified stacks built from last night's sandbox results
+- [Compare]({{ site.url }}/compare/): agent head-to-heads and category stack comparisons from the latest nightly run
+- [Guides]({{ site.url }}/guides/): install, debug, migrate and audit guides for MCP servers and agent skills
+- [Tools]({{ site.url }}/tools/): stack builder, MCP config validator, error decoder, migration checker, live README badges, and embed generator
+- [Reliability trends]({{ site.url }}/trends/): nightly pass-rate time series, per-agent stability, longest 100% pass streaks, and latest-vs-prior movers
+- [Changelog]({{ site.url }}/changelog/): recoveries, regressions, newly added add-ons, and auth-gated changes versus the previous night and ~7 days prior
+- [Maintainers]({{ site.url }}/maintainers/): listing lookup, live README badge kit, nightly 5-agent install proof, and labeled sponsor options
+- [Public JSON API]({{ site.url }}/api/): free unauthenticated static endpoints generated from the latest nightly run
+- [RSS feed]({{ site.url }}/feed.xml): RSS 2.0 feed of nightly reports and newsletter issues
+- [Media kit]({{ site.url }}/media-kit/): logos, audience notes, and sponsor placement facts
+- [Advertise]({{ site.url }}/advertise/): labeled sponsor placements; money never changes a test result
+
 ## Key pages
 - [Directory home]({{ site.url }}/): search all skills and filter by agent
 - [Compatibility matrix]({{ site.url }}/matrix/): every skill × 5 agents
-- [Tools]({{ site.url }}/tools/): stack builder, README badges, MCP config validator, and MCP error decoder
+- [Tools]({{ site.url }}/tools/): stack builder, MCP config validator, error decoder, migration checker, README badges, and embed generator
 - [MCP Config Validator & Converter]({{ site.url }}/tools/mcp-validator/): paste mcp.json, Claude Desktop, Cursor or Codex config.toml, validate locally, match nightly results, and convert between agents
 - [Agent Migration & Compatibility Checker]({{ site.url }}/tools/migration-checker/): pick a from-agent and to-agent, check which MCP servers and skills still install, and read pair pass counts from the latest nightly run
 - [MCP Error Decoder]({{ site.url }}/tools/error-decoder/): paste a Claude Code, Codex, Cursor, Grok Build or Pi install error and get the failure class, harness fixes, and nightly SkillMaxx examples

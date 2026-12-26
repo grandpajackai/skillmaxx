@@ -573,7 +573,7 @@ url = "https://mcp.browserless.io/mcp"
       }).join("");
       return `<article class="matchcard" data-slug="${esc(s.s)}">
         <h3 class="h3"><a href="${esc(s.href)}">${esc(s.n)}</a></h3>
-        <p class="muted">Matched on ${esc(hit.why.join(", "))} · ${s.p}/5 passing last night${LOOKUP.date ? " (" + esc(LOOKUP.date) + ")" : ""}</p>
+        <p class="muted">Matched on ${esc(hit.why.join(", "))} · ${s.p}/${s.r || 0} passing last night${LOOKUP.date ? " (" + esc(LOOKUP.date) + ")" : ""}</p>
         <ul class="agentbreak">${rows}</ul>
         <p class="matchlinks"><a href="${esc(s.href)}">Open /skills/${esc(s.s)}/</a> · <a href="${esc(s.badge)}">Badge generator</a></p>
       </article>`;
