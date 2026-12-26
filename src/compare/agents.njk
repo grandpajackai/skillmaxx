@@ -21,7 +21,7 @@ eleventyComputed:
 <h3>{{ k.h1 }}</h3>
 <ul>{% for p in k.perAgent %}<li>{% if p.href %}<a href="{{ p.href }}">{{ k.noun }} in {{ p.name }}</a>{% else %}{{ k.noun }} in {{ p.name }}{% endif %}: {{ p.n }} of {{ p.t }} passed ({{ p.rate }}%)</li>{% endfor %}</ul>
 {% endfor %}{% endif %}
-<p class="related-links">{% for k in seo.kinds %}<a href="/best/{{ k.slug }}/">{{ k.h1 }} →</a>{% endfor %}<a href="/works-in/">What works in each agent →</a><a href="/best/">Best by category →</a><a href="/reports/latest/">Latest nightly report →</a></p>
+<p class="related-links"><a href="/compare/">All comparisons →</a>{% for p in compare.pairs %}<a href="/compare/{{ p.slug }}/">{{ p.h1 }} →</a>{% endfor %}{% for k in seo.kinds %}<a href="/best/{{ k.slug }}/">{{ k.h1 }} →</a>{% endfor %}<a href="/works-in/">What works in each agent →</a><a href="/best/">Best by category →</a><a href="/reports/latest/">Latest nightly report →</a></p>
 <section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in seo.compare.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
 <p class="muted">"Installed" means it installs and loads in a sandbox with no credentials. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
 {% for l in seo.compare.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}

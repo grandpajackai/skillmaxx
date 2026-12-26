@@ -1,0 +1,51 @@
+---
+layout: base.njk
+title: "How to migrate skills and MCP configs between Claude Code, Codex and Cursor"
+permalink: /guides/migrate-agent-skills/
+ogType: article
+lastmodRun: true
+desc: "How to migrate skills and MCP configs between Claude Code, Codex and Cursor: what transfers and what you must reinstall."
+---
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Migrate agent skills","item":site.url+"/guides/migrate-agent-skills/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Migrate agent skills</p>
+<h1 class="ph">How to migrate skills and MCP configs between Claude Code, Codex and Cursor</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">Marketplace plugins usually stay inside one agent's store. Standalone Agent Skills and MCP servers travel further, but each agent still wants its own config file and install command. On {{ compare.dateLabel }}, Claude Code passed {{ compare.agents[0].pass }} of {{ compare.agents[0].tested }} tests, Codex {{ compare.agents[1].pass }} of {{ compare.agents[1].tested }}, and Cursor {{ compare.agents[3].pass }} of {{ compare.agents[3].tested }}.</p>
+<h2>What actually transfers between Claude Code, Codex and Cursor?</h2>
+<p class="answer">Standalone Agent Skills (a SKILL.md folder installed with <code>npx skills add</code>) and standard MCP servers are the portable pieces. Marketplace plugins are agent-specific: a Claude Code plugin command will not install in Codex or Cursor. Cursor's CLI has no plugin installer, so Cursor gets MCP servers and standalone skills in our tests, not plugins.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Add-on type</th><th>Claude Code</th><th>Codex</th><th>Cursor</th></tr></thead><tbody>
+<tr><th scope="row">Marketplace plugin</th><td><code>/plugin install name@marketplace</code></td><td><code>codex plugin add name@marketplace</code></td><td>No plugin installer in the Cursor CLI we test</td></tr>
+<tr><th scope="row">Standalone skill</th><td><code>npx skills add … -a claude-code</code></td><td><code>npx skills add … -a codex</code></td><td><code>npx skills add … -a cursor</code></td></tr>
+<tr><th scope="row">MCP server</th><td><code>claude mcp add</code></td><td><code>codex mcp add</code> or <code>~/.codex/config.toml</code></td><td><code>~/.cursor/mcp.json</code></td></tr>
+</tbody></table></div>
+<h2>How do I move MCP servers to another agent?</h2>
+<p class="answer">Copy the server's launch command or remote URL, then add it with the destination agent's MCP command. Do not copy Claude Code's plugin cache into Cursor. After the move, run the destination agent's health check and confirm the server connects. SkillMaxx pages list the command for each agent we test.</p>
+<ol>
+<li>Open the add-on's SkillMaxx page and copy the install line for the destination agent.</li>
+<li>Claude Code: <code>claude mcp add</code>, then <code>claude mcp list</code> must say Connected.</li>
+<li>Codex: <code>codex mcp add</code>, or the <code>~/.codex/config.toml</code> block on the listing. Codex must list the server as enabled.</li>
+<li>Cursor: add an <code>mcpServers</code> entry in <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in the project), then reload MCP.</li>
+<li>If the server needs a key, add it in the destination config. Our sandbox will show <span class="st needs_key">Requires API key / OAuth</span> until you do.</li>
+</ol>
+<h2>How do I move standalone skills?</h2>
+<p class="answer">Re-run the skills CLI with the destination agent flag. The skill files can live in a shared folder, but each agent still has to list the skill. Cursor is the weaker check in our harness: its CLI cannot list skills without signing in, so we confirm the SKILL.md landed in <code>~/.agents/skills</code>.</p>
+<p>Example:</p>
+<p><code>npx skills add marmicode/skills --skill angular-testing -g -a cursor</code></p>
+<h2>What should I check after migrating?</h2>
+<ul>
+<li>The destination agent lists the add-on as installed, enabled or connected.</li>
+<li>The SkillMaxx page for that add-on shows a pass, or Requires API key / OAuth if it needs your credentials.</li>
+<li>Head-to-head pages show add-ons that passed in one agent and not the other: <a href="/compare/claude-code-vs-codex/">Claude Code vs Codex</a>, <a href="/compare/claude-code-vs-cursor/">Claude Code vs Cursor</a>, <a href="/compare/codex-vs-cursor/">Codex vs Cursor</a>.</li>
+<li>The <a href="/matrix/">compatibility matrix</a> is the full skill × agent grid.</li>
+</ul>
+{% set faqs = [
+ {q:"Can I copy Claude Code plugins into Codex or Cursor?", a:"Marketplace plugins are agent-specific. A Claude Code /plugin install command will not install in Codex or Cursor. Use the destination agent's plugin command where one exists. Cursor's CLI has no plugin installer in our tests."},
+ {q:"Do MCP servers transfer between Claude Code, Codex and Cursor?", a:"The server itself usually can, but each agent wants its own config. Claude Code uses claude mcp add, Codex uses codex mcp add or ~/.codex/config.toml, and Cursor uses ~/.cursor/mcp.json. Copy the launch command or URL, then run the destination health check."},
+ {q:"How do I migrate a standalone Agent Skill?", a:"Re-run npx skills add with the destination agent flag, for example -a codex or -a cursor. Then confirm the agent lists the skill. SkillMaxx tests standalone skills in all five agents."},
+ {q:"Where can I see which add-ons work in both agents?", a:"Open a SkillMaxx head-to-head page such as Claude Code vs Cursor, or the compatibility matrix. Those pages use the latest nightly install test."}
+] %}{% set art = {headline:"How to migrate skills and MCP configs between Claude Code, Codex and Cursor", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/compare/">Compare agents →</a><a href="/guides/claude-code-mcp/">Claude Code MCP guide →</a><a href="/guides/codex-skills/">Codex skills guide →</a><a href="/guides/best-mcp-servers-cursor/">Cursor MCP guide →</a><a href="/matrix/">Compatibility matrix →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a migration step is wrong for your agent version, <a href="mailto:skillmaxx@gilventures.ai?subject=Migrate%20guide%20feedback">tell us</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Pass" means install and load only. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

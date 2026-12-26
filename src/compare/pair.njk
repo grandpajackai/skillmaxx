@@ -1,0 +1,57 @@
+---
+layout: base.njk
+pagination: {data: compare.pairs, size: 1, alias: p}
+permalink: "/compare/{{ p.slug }}/"
+ogType: article
+lastmodRun: true
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ p.title }}"
+  desc: "{{ p.desc }}"
+---
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/compare/">Compare</a> › {{ p.h1 }}</p>
+<h1 class="ph">{{ p.h1 }}: which add-ons install in each agent?</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="answer">{{ p.faqs[0].a }}</p>
+<h2>Live pass counts for {{ p.a.name }} and {{ p.b.name }}</h2>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Agent</th><th>Passed</th><th>Tested</th><th>Pass rate</th><th>Requires API key / OAuth</th><th>Failed (2 nights)</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/works-in/{{ p.a.slug }}/">{{ p.a.name }}</a></th><td data-label="Passed">{{ p.a.pass }}</td><td data-label="Tested">{{ p.a.tested }}</td><td data-label="Pass rate">{{ p.a.rate }}%</td><td data-label="Requires API key / OAuth">{{ p.a.needsKey }}</td><td data-label="Failed (2 nights)">{{ p.a.broken }}</td></tr>
+<tr><th scope="row"><a href="/works-in/{{ p.b.slug }}/">{{ p.b.name }}</a></th><td data-label="Passed">{{ p.b.pass }}</td><td data-label="Tested">{{ p.b.tested }}</td><td data-label="Pass rate">{{ p.b.rate }}%</td><td data-label="Requires API key / OAuth">{{ p.b.needsKey }}</td><td data-label="Failed (2 nights)">{{ p.b.broken }}</td></tr>
+</tbody></table></div>
+<p>These totals cover every add-on we tested in that agent on {{ compare.dateLabel }}. Sample sizes differ because we only test an add-on where we have an install path. The head-to-head below uses only the {{ p.overlap }} add-ons tested in both agents: {{ p.overlapAPass }} passed in {{ p.a.name }}, {{ p.overlapBPass }} passed in {{ p.b.name }}, and {{ p.bothPass }} passed in both.</p>
+<h2>Which add-ons pass in {{ p.a.name }} but not in {{ p.b.name }}?</h2>
+{% if p.aOnly.length %}<p class="answer">On {{ compare.dateLabel }}, {{ p.aOnly.length }} add-on{% if p.aOnly.length != 1 %}s{% endif %} passed in {{ p.a.name }} and did not pass in {{ p.b.name }}.{% if p.aAuth.length %} Auth-gated results are listed separately.{% endif %}</p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Add-on</th><th>Type</th><th>{{ p.b.name }} result</th></tr></thead><tbody>
+{% for x in p.aOnly %}<tr><th scope="row"><a href="/skills/{{ x.s.slug }}/">{{ x.s.name }}</a></th><td data-label="Type">{{ x.s.typeLabel }}</td><td data-label="{{ p.b.name }} result">{% if x.other == "needs_key" %}<span class="st needs_key">Requires API key / OAuth</span>{% elif x.other == "broken" %}<span class="st failed">✕ Failed</span>{% else %}{{ x.otherLabel }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="answer">On {{ compare.dateLabel }}, no add-on that passed in {{ p.a.name }} failed in {{ p.b.name }} among the {{ p.overlap }} add-ons tested in both.</p>{% endif %}
+{% if p.aAuth.length %}<h3>Passed in {{ p.a.name }}, requires API key / OAuth in {{ p.b.name }} ({{ p.aAuth.length }})</h3>
+<p>These stopped at authentication in {{ p.b.name }}. That is not a Failed install.</p>
+<ul>{% for s in p.aAuth %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+<h2>Which add-ons pass in {{ p.b.name }} but not in {{ p.a.name }}?</h2>
+{% if p.bOnly.length %}<p class="answer">On {{ compare.dateLabel }}, {{ p.bOnly.length }} add-on{% if p.bOnly.length != 1 %}s{% endif %} passed in {{ p.b.name }} and did not pass in {{ p.a.name }}.{% if p.bAuth.length %} Auth-gated results are listed separately.{% endif %}</p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Add-on</th><th>Type</th><th>{{ p.a.name }} result</th></tr></thead><tbody>
+{% for x in p.bOnly %}<tr><th scope="row"><a href="/skills/{{ x.s.slug }}/">{{ x.s.name }}</a></th><td data-label="Type">{{ x.s.typeLabel }}</td><td data-label="{{ p.a.name }} result">{% if x.other == "needs_key" %}<span class="st needs_key">Requires API key / OAuth</span>{% elif x.other == "broken" %}<span class="st failed">✕ Failed</span>{% else %}{{ x.otherLabel }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="answer">On {{ compare.dateLabel }}, no add-on that passed in {{ p.b.name }} failed in {{ p.a.name }} among the {{ p.overlap }} add-ons tested in both.</p>{% endif %}
+{% if p.bAuth.length %}<h3>Passed in {{ p.b.name }}, requires API key / OAuth in {{ p.a.name }} ({{ p.bAuth.length }})</h3>
+<p>These stopped at authentication in {{ p.a.name }}. That is not a Failed install.</p>
+<ul>{% for s in p.bAuth %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+<h2>Category-by-category pass rates</h2>
+<p>Pass rates below use only add-ons tested in both agents on {{ compare.dateLabel }}.</p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Category</th><th>{{ p.a.name }} passed</th><th>{{ p.a.name }} rate</th><th>{{ p.b.name }} passed</th><th>{{ p.b.name }} rate</th></tr></thead><tbody>
+{% for c in p.cats %}<tr><th scope="row">{{ c.label }}</th><td data-label="{{ p.a.name }} passed">{{ c.aPass }} of {{ c.aTested }}</td><td data-label="{{ p.a.name }} rate">{{ c.aRate }}%</td><td data-label="{{ p.b.name }} passed">{{ c.bPass }} of {{ c.bTested }}</td><td data-label="{{ p.b.name }} rate">{{ c.bRate }}%</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>How we compare {{ p.a.name }} and {{ p.b.name }}</h2>
+<ul>
+<li>Every night we run the real install command in each agent's CLI in a throwaway sandbox with no accounts or API keys, then check that the add-on loads.</li>
+<li>A pass means install and load only. We do not run your prompts or score feature quality.</li>
+<li><span class="st needs_key">Requires API key / OAuth</span> means the keyless sandbox stopped at authentication. We never show that result as Failed.</li>
+<li>We call an install Failed only after two failing nights. One bad night is pending; flip-flops are flaky. See <a href="/guides/flaky-vs-broken/">flaky vs broken</a>.</li>
+<li>We only test an add-on in an agent when we have an install path, so {{ p.a.name }} ({{ p.a.tested }} tests) and {{ p.b.name }} ({{ p.b.tested }} tests) are not the same sample.</li>
+</ul>
+<p class="related-links"><a href="/compare/">All comparisons →</a><a href="/compare/agents/">Five-agent scorecard →</a><a href="/matrix/">Compatibility matrix →</a>{% for o in p.others %}<a href="/compare/{{ o.slug }}/">{{ o.h1 }} →</a>{% endfor %}</p>
+<section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in p.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+<p class="muted">Found a wrong result? <a href="mailto:skillmaxx@gilventures.ai?subject=Compare%20feedback">Tell us</a> and we'll rerun it. See <a href="/how-we-test/">how we test</a>.</p></div>
+{% for l in p.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+{% include "nlembed.njk" %}

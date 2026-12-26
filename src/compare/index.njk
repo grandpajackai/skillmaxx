@@ -1,0 +1,30 @@
+---
+layout: base.njk
+permalink: /compare/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ compare.hub.title }}"
+  desc: "{{ compare.hub.desc }}"
+---
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › Compare</p>
+<h1 class="ph">Compare coding agents and add-on stacks</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="answer">{{ compare.hub.faqs[0].a }}</p>
+<h2>Which coding agent installs the most add-ons?</h2>
+<p>Start with the five-agent scorecard, then open a head-to-head if you are choosing between two agents.</p>
+<p class="related-links"><a href="/compare/agents/">Which coding agent installs the most add-ons? →</a><a href="/matrix/">Compatibility matrix →</a><a href="/works-in/">What works in each agent →</a></p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Agent</th><th>Passed</th><th>Tested</th><th>Pass rate</th><th>Requires API key / OAuth</th><th>Failed (2 nights)</th></tr></thead><tbody>
+{% for g in compare.agents %}<tr><th scope="row"><a href="/works-in/{{ g.slug }}/">{{ g.name }}</a></th><td data-label="Passed">{{ g.pass }}</td><td data-label="Tested">{{ g.tested }}</td><td data-label="Pass rate">{{ g.rate }}%</td><td data-label="Requires API key / OAuth">{{ g.needsKey }}</td><td data-label="Failed (2 nights)">{{ g.broken }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>We only test an add-on in an agent when we have an install path for that pair, so the tested counts are not the same size. A higher pass rate on a smaller sample is not a claim that the agent is more reliable overall.</p>
+<h2>Agent head-to-head comparisons</h2>
+<p>Each page uses the same nightly run. It shows live pass counts, auth-gated results, add-ons that passed in one agent and not the other, and a category-by-category table.</p>
+<ul>{% for p in compare.pairs %}<li><a href="/compare/{{ p.slug }}/">{{ p.h1 }}</a>: {{ p.a.pass }} of {{ p.a.tested }} vs {{ p.b.pass }} of {{ p.b.tested }} on {{ compare.dateLabel }}; {{ p.overlap }} add-ons tested in both</li>{% endfor %}</ul>
+<h2>Category and stack comparisons</h2>
+<ul>{% for s in compare.stacks %}<li><a href="/compare/{{ s.slug }}/">{{ s.h1 }}</a>: {{ s.passing.length }} of {{ s.items.length }} installed in at least one agent</li>{% endfor %}</ul>
+<p class="related-links"><a href="/best/">Best by category →</a><a href="/guides/">Guides →</a><a href="/reports/latest/">Latest nightly report →</a><a href="/how-we-test/">How we test →</a></p>
+<section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in compare.hub.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+<p class="muted">"Installed" means it installs and loads in a sandbox with no credentials. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+{% for l in compare.hub.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+{% include "nlembed.njk" %}

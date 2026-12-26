@@ -1,0 +1,52 @@
+---
+layout: base.njk
+title: "How to install and debug Agent Skills and plugins in Codex"
+permalink: /guides/codex-skills/
+ogType: article
+lastmodRun: true
+desc: "How to install and debug Agent Skills and plugins in OpenAI Codex, with live nightly pass and fail counts from SkillMaxx."
+---
+{% set g = compare.guides.codex %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Codex skills","item":site.url+"/guides/codex-skills/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Codex skills</p>
+<h1 class="ph">How to install and debug Agent Skills and plugins in OpenAI Codex</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">Codex installs marketplace plugins with <code>codex plugin add</code> and standalone Agent Skills with <code>npx skills add</code>. On {{ compare.dateLabel }} Codex passed {{ g.agent.pass }} of {{ g.agent.tested }} install tests ({{ g.agent.rate }}%): {{ g.plugins.pass }} of {{ g.plugins.tested }} plugins and {{ g.skills.pass }} of {{ g.skills.tested }} standalone skills.</p>
+<h2>How do I install a plugin in Codex?</h2>
+<p class="answer">Add the plugin from the marketplace Codex already knows, in the form <code>codex plugin add name@marketplace</code>. SkillMaxx pages show the Codex command we tested. After install, Codex has to list the plugin as installed and enabled.</p>
+<p>Example from the catalog:</p>
+<p><code>codex plugin add sentry@openai-curated</code></p>
+<p>Official docs: <a href="https://developers.openai.com/codex/plugins" rel="noopener">Codex plugins</a>.</p>
+<h2>How do I install a standalone Agent Skill in Codex?</h2>
+<p class="answer">Standalone skills are a SKILL.md folder on GitHub. Install them with the skills CLI: <code>npx skills add &lt;repo&gt; --skill &lt;name&gt; -g -a codex</code>. We then check that the skill appears in the prompt Codex renders with <code>codex debug prompt-input</code>.</p>
+<p>Example from the catalog:</p>
+<p><code>npx skills add marmicode/skills --skill angular-testing -g -a codex</code></p>
+<h2>How many Codex plugins and skills passed?</h2>
+<p class="answer">On {{ compare.dateLabel }}, {{ g.plugins.pass }} of {{ g.plugins.tested }} Codex plugins and {{ g.skills.pass }} of {{ g.skills.tested }} standalone skills installed and loaded in our keyless sandbox. {{ g.agent.needsKey }} Codex results overall required an API key or OAuth, and {{ g.agent.broken }} failed two nights running. MCP servers are a separate path: {{ g.mcp.pass }} of {{ g.mcp.tested }} connected.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Type</th><th>Passed</th><th>Tested</th><th>Requires API key / OAuth</th><th>Did not pass</th></tr></thead><tbody>
+<tr><th scope="row">Plugins</th><td>{{ g.plugins.pass }}</td><td>{{ g.plugins.tested }}</td><td>{{ g.plugins.needsKey }}</td><td>{{ g.plugins.fail }}</td></tr>
+<tr><th scope="row">Standalone skills</th><td>{{ g.skills.pass }}</td><td>{{ g.skills.tested }}</td><td>{{ g.skills.needsKey }}</td><td>{{ g.skills.fail }}</td></tr>
+<tr><th scope="row">MCP servers</th><td>{{ g.mcp.pass }}</td><td>{{ g.mcp.tested }}</td><td>{{ g.mcp.needsKey }}</td><td>{{ g.mcp.fail }}</td></tr>
+</tbody></table></div>
+<h2>How do I debug a Codex skill or plugin that did not load?</h2>
+<p class="answer">Confirm the install command matches the listing, then ask Codex what it loaded. Plugins must show as installed and enabled. Standalone skills must appear in <code>codex debug prompt-input</code>. If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed.</p>
+<ol>
+<li>Check the Codex CLI version: <code>codex --version</code>.</li>
+<li>Re-run the exact command from the SkillMaxx page. Marketplace names matter: <code>name@marketplace</code>.</li>
+<li>For a standalone skill, confirm the SKILL.md landed where Codex reads skills, then run <code>codex debug prompt-input</code>.</li>
+<li>For MCP, Codex must list the server as enabled. Our harness then does the MCP handshake, because the CLI has no MCP health check without signing in.</li>
+<li>Open the add-on's SkillMaxx page for the dated log excerpt. One bad night is pending; two failing nights is Failed.</li>
+</ol>
+{% if g.skills.items.length %}<h2>Standalone skills tested in Codex ({{ g.skills.tested }})</h2>
+<ul>{% for s in g.skills.items %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>{% endif %}
+{% set faqs = [
+ {q:"How do I install a plugin in OpenAI Codex?", a:"Run codex plugin add with the plugin and marketplace, for example codex plugin add sentry@openai-curated. SkillMaxx pages show the Codex command we tested. After install, Codex has to list the plugin as installed and enabled."},
+ {q:"How do I install a standalone Agent Skill in Codex?", a:"Use the skills CLI: npx skills add with the repo, --skill name, -g and -a codex. SkillMaxx then checks that the skill appears in the prompt Codex renders with codex debug prompt-input."},
+ {q:"How many Codex plugins and skills passed the latest test?", a:"On " + compare.dateLabel + ", " + g.plugins.pass + " of " + g.plugins.tested + " Codex plugins and " + g.skills.pass + " of " + g.skills.tested + " standalone skills installed and loaded in SkillMaxx's keyless sandbox."},
+ {q:"Why did a Codex skill or plugin fail?", a:"Usual causes are a marketplace name mismatch, a skill that did not land where Codex reads it, a missing API key or OAuth sign-in, or an upstream install error. The SkillMaxx page for that add-on has the log excerpt."}
+] %}{% set art = {headline:"How to install and debug Agent Skills and plugins in OpenAI Codex", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/works-in/codex/">What works in Codex →</a><a href="/compare/claude-code-vs-codex/">Claude Code vs Codex →</a><a href="/guides/migrate-agent-skills/">Migrate skills and MCP configs →</a><a href="/matrix/">Compatibility matrix →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Passed" means install and load only. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

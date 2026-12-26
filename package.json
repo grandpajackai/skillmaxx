@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "eleventy",
     "test": "node --test intake/contract.test.mjs intake/worker.test.mjs"
   },
   "keywords": [],
