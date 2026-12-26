@@ -1,16 +1,16 @@
 ---
 layout: base.njk
-title: "SkillMaxx tools: agent picker, stack builder, MCP validator"
+title: "SkillMaxx tools: nine free browser helpers for agents"
 permalink: /tools/
 lastmodRun: true
-desc: "Seven free SkillMaxx tools: agent picker, stack builder, MCP config validator, error decoder, migration checker, live README badges, and embed generator."
+desc: "Nine free SkillMaxx browser tools: agent picker, stack builder, comparator, config generator, MCP validator, error decoder, and badges."
 ---
 {% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
 <script type="application/ld+json">{{ crumbLd | json | safe }}</script>
 <div class="wrap">
   <p class="crumbs"><a href="/">SkillMaxx</a> / Tools</p>
   <h1 class="ph">Tools</h1>
-  <p class="lead">Seven interactive helpers built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <p class="lead">Nine free browser tools built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
   <nav class="toolquick" aria-label="Related hubs">
     <a href="/maintainers/">Maintainers</a>
     <a href="/stacks/">Starter stacks</a>
@@ -53,6 +53,16 @@ desc: "Seven free SkillMaxx tools: agent picker, stack builder, MCP config valid
       <h2 class="h3">README Table, HTML Card &amp; GitHub Action Generator</h2>
       <p>Pick add-ons or paste mcp.json, then copy a README table, HTML badge strip, or GitHub Action.</p>
       <p><a class="btn" href="/tools/embed/">Open embed generator</a></p>
+    </article>
+    <article class="card static">
+      <h2 class="h3">Side-by-Side Add-on Comparator</h2>
+      <p>Compare 2–4 add-ons across Claude Code, Codex, Grok Build, Cursor and Pi, then share the matrix with a ?skills= link.</p>
+      <p><a class="btn" href="/tools/compare/">Open comparator</a></p>
+    </article>
+    <article class="card static">
+      <h2 class="h3">Multi-Agent MCP &amp; Skill Config Generator</h2>
+      <p>Generate .mcp.json, .cursor/mcp.json, config.toml, Grok Build JSON, or a Pi install script from catalog add-ons.</p>
+      <p><a class="btn" href="/tools/config-generator/">Open config generator</a></p>
     </article>
   </div>
   <p class="muted" style="margin-top:24px">Also useful: <a href="/matrix/">compatibility matrix</a>, <a href="/reports/latest/">last night's report</a>, and <a href="/submit/">tell us what to test next</a>.</p>

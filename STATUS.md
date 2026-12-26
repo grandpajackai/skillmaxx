@@ -64,6 +64,7 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · Commercial stack comparisons:** Added 6 `/compare/` commercial-intent stack pages from live catalog and nightly pass counts, with side-by-side comparator links.
+- **2026-12-26 · Cursor agent · Unified 9-tool hub:** Added `/tools/compare/` and `/tools/config-generator/` cards so `/tools/` lists all 9 free browser tools, and listed both URLs in llms.txt.
 - **2026-12-26 · Cursor agent · Multi-agent config generator:** Added `/tools/config-generator/` — client-side Claude Code, Cursor, Codex, Grok Build and Pi configs from the 466-add-on nightly catalog.
 - **2026-12-26 · Cursor agent · Add-on comparator and homepage discovery:** Added `/tools/compare/` for 2–4 add-on side-by-side nightly matrices and a compact homepage Explore SkillMaxx strip.
 - **2026-12-26 · Cursor agent · SEO/AEO sitemap, llms.txt, tools hub and meta audit:** Confirmed Wave 5 hubs in sitemap.xml, added them to llms.txt, listed the agent picker on `/tools/`, and added leaderboard, benchmarks, use cases and sponsors to the footer.
