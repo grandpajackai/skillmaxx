@@ -1,0 +1,544 @@
+---
+permalink: /tools/embed/embed.js
+eleventyExcludeFromCollections: true
+---
+{% raw %}
+(() => {
+  const root = document.querySelector("[data-tool=embed]");
+  if (!root) return;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const SITE = "https://skillmaxx.gilventures.ai";
+  const MAX = 12;
+  const AGENT_SLUG = { claude_code: "claude-code", codex: "codex", grok_build: "grok-build", cursor: "cursor", pi: "pi" };
+  const SLUG_AGENT = Object.fromEntries(Object.entries(AGENT_SLUG).map(([k, v]) => [v, k]));
+  const AGENT_NAME = { claude_code: "Claude Code", codex: "Codex", grok_build: "Grok Build", cursor: "Cursor", pi: "Pi" };
+  const STATUS = {
+    passed: "Tested ✓",
+    tested: "Tested ✓",
+    needs_key: "Requires API key / OAuth",
+    failed: "Failed",
+    not_applicable: "Not tested in this agent",
+    documented: "Verified from docs",
+    unknown: "Not yet tested",
+  };
+  const PRESETS = {
+    browser: ["playwright", "chrome-devtools-mcp", "browserless", "firecrawl", "context7", "microsoft-docs"],
+    mcp: ["mcp-fetch", "mcp-filesystem", "mcp-git", "mcp-memory", "browserless", "browser-devtools-mcp"],
+  };
+  const SAMPLE_MCP = `{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "browserless": {
+      "url": "https://mcp.browserless.io/mcp"
+    }
+  }
+}`;
+
+  const base = window.SMX_BASE || "";
+  let ITEMS = [];
+  let LOOKUP = [];
+  let selected = [];
+  let runDate = null;
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function toastCopy(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = "Copied ✓";
+      const toast = $(".toast");
+      if (toast) {
+        toast.hidden = false;
+        clearTimeout(toastCopy.t);
+        toastCopy.t = setTimeout(() => { toast.hidden = true; }, 1400);
+      }
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    };
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done).catch(done);
+  }
+
+  function agent() {
+    return ($("input[name=em-agent]:checked") || {}).value || "claude_code";
+  }
+
+  function failMode() {
+    return ($("#em-failmode") || {}).value === "warn" ? "warn" : "fail";
+  }
+
+  function bySlug(slug) {
+    return ITEMS.find((s) => s.slug === slug);
+  }
+
+  function statusOf(item, a) {
+    if (!item) return "unknown";
+    const st = (item.agents && item.agents[a]) || "unknown";
+    if (st === "tested" || st === "pass") return "passed";
+    return st;
+  }
+
+  function badgeUrl(slug) {
+    return SITE + "/badges/" + slug + ".svg";
+  }
+
+  function pageUrl(slug) {
+    return SITE + "/skills/" + slug + "/";
+  }
+
+  function selectedItems() {
+    return selected.map(bySlug).filter(Boolean);
+  }
+
+  function writeUrl() {
+    const u = new URL(location.href);
+    if (selected.length) u.searchParams.set("skills", selected.join(","));
+    else u.searchParams.delete("skills");
+    u.searchParams.set("agent", AGENT_SLUG[agent()] || "claude-code");
+    history.replaceState(null, "", u.pathname + "?" + u.searchParams.toString());
+  }
+
+  function renderList() {
+    const q = ($("#em-q").value || "").toLowerCase().trim();
+    let hits = ITEMS.filter((s) => !q || s.name.toLowerCase().includes(q) || s.slug.includes(q) || (s.category || "").toLowerCase().includes(q) || (s.kind || "").includes(q));
+    hits = hits.slice(0, 50);
+    $("#em-n").textContent = ITEMS.length
+      ? (q ? hits.length + " shown of " + ITEMS.length + " catalog add-ons" : ITEMS.length + " catalog add-ons")
+      : "Could not load the catalog JSON.";
+    $("#em-list").innerHTML = hits.map((s) => {
+      const on = selected.includes(s.slug);
+      const st = statusOf(s, agent());
+      return `<li><button type="button" class="pick${on ? " on" : ""}" data-slug="${esc(s.slug)}" aria-selected="${on ? "true" : "false"}"><b>${esc(s.name)}</b><small>${esc(s.kind || "")} · ${esc(s.category || "")} · ${esc(STATUS[st] || st)}</small></button></li>`;
+    }).join("") || "<li class=muted>No matches</li>";
+  }
+
+  function renderSelected() {
+    const items = selectedItems();
+    if (!items.length) {
+      $("#em-sum").textContent = "Nothing selected yet. Pick 1–12 add-ons to generate embeds.";
+      $("#em-selected").innerHTML = "";
+      return;
+    }
+    const a = agent();
+    const pass = items.filter((s) => statusOf(s, a) === "passed").length;
+    const keyn = items.filter((s) => statusOf(s, a) === "needs_key").length;
+    const failed = items.filter((s) => statusOf(s, a) === "failed").length;
+    let t = items.length + " of " + MAX + " selected. " + pass + " passed last night in " + (AGENT_NAME[a] || a);
+    if (keyn) t += "; " + keyn + " require" + (keyn === 1 ? "s" : "") + " an API key / OAuth";
+    if (failed) t += "; " + failed + " failed";
+    t += ".";
+    if (runDate) t += " Run date " + runDate + ".";
+    $("#em-sum").textContent = t;
+    $("#em-selected").innerHTML = items.map((s) => `<li><span>${esc(s.name)}</span><button type="button" data-remove="${esc(s.slug)}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join("");
+  }
+
+  function markdown() {
+    const items = selectedItems();
+    if (!items.length) return "Select 1–12 add-ons to generate Markdown.";
+    const rows = items.map((s) => `| ${s.name.replace(/\|/g, "\\|")} | ![SkillMaxx](${badgeUrl(s.slug)}) | [${s.name.replace(/\|/g, "\\|")}](${pageUrl(s.slug)}) |`);
+    return [
+      "| Add-on | SkillMaxx | Listing |",
+      "| --- | --- | --- |",
+      ...rows,
+      "",
+      "Nightly install data by [SkillMaxx](https://skillmaxx.gilventures.ai/)",
+      "",
+    ].join("\n");
+  }
+
+  function markdownPreview() {
+    const items = selectedItems();
+    if (!items.length) return '<p class="muted">Select at least one add-on to preview the table.</p>';
+    const rows = items.map((s) => `<tr><td>${esc(s.name)}</td><td><a href="${esc(pageUrl(s.slug))}"><img src="/badges/${esc(s.slug)}.svg" alt="SkillMaxx ${esc(s.name)}" height="20"></a></td><td><a href="/skills/${esc(s.slug)}/">${esc(s.name)}</a></td></tr>`).join("");
+    return `<table><thead><tr><th>Add-on</th><th>SkillMaxx</th><th>Listing</th></tr></thead><tbody>${rows}</tbody></table><p class="embed-foot">Nightly install data by <a href="https://skillmaxx.gilventures.ai/">SkillMaxx</a></p>`;
+  }
+
+  function htmlSnippet() {
+    const items = selectedItems();
+    if (!items.length) return "Select 1–12 add-ons to generate HTML.";
+    const links = items.map((s) => `    <a href="${pageUrl(s.slug)}"><img src="${badgeUrl(s.slug)}" alt="SkillMaxx: ${s.name.replace(/"/g, "&quot;")}" height="20"> ${s.name.replace(/</g, "&lt;")}</a>`).join("\n");
+    return [
+      '<div class="skillmaxx-status" style="font:14px/1.4 system-ui,sans-serif">',
+      '  <p style="margin:0 0 8px"><strong>SkillMaxx nightly status</strong></p>',
+      '  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">',
+      links,
+      "  </div>",
+      '  <p style="margin:8px 0 0;font-size:12px;color:#666">Nightly install data by <a href="https://skillmaxx.gilventures.ai/">SkillMaxx</a></p>',
+      "</div>",
+      "",
+    ].join("\n");
+  }
+
+  function htmlPreview() {
+    const items = selectedItems();
+    if (!items.length) return '<p class="muted">Select at least one add-on to preview the card.</p>';
+    const links = items.map((s) => `<a href="/skills/${esc(s.slug)}/"><img src="/badges/${esc(s.slug)}.svg" alt="SkillMaxx: ${esc(s.name)}" height="20"> ${esc(s.name)}</a>`).join("");
+    return `<div class="embed-card"><h3>SkillMaxx nightly status</h3><div class="embed-strip">${links}</div><p class="embed-foot">Nightly install data by <a href="https://skillmaxx.gilventures.ai/">SkillMaxx</a></p></div>`;
+  }
+
+  function yamlQuote(s) {
+    return '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+  }
+
+  function workflowYaml() {
+    const items = selectedItems();
+    if (!items.length) return "Select 1–12 add-ons to generate YAML.";
+    const slugs = items.map((s) => s.slug).join(",");
+    const a = agent();
+    const fail = failMode() === "fail";
+    const script = [
+      "const fs = require('fs');",
+      "const catalogPath = process.env.SKILLMAXX_CATALOG;",
+      "const agent = process.env.SKILLMAXX_AGENT;",
+      "const failOnFailed = process.env.SKILLMAXX_FAIL_ON_FAILED === '1';",
+      "const wanted = String(process.env.SKILLMAXX_SLUGS || '').split(',').map((s) => s.trim()).filter(Boolean);",
+      "const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));",
+      "const items = catalog.items || [];",
+      "const bySlug = Object.fromEntries(items.map((s) => [s.slug, s]));",
+      "function norm(s) { return String(s || '').toLowerCase().replace(/^@/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }",
+      "const byNorm = {};",
+      "for (const s of items) { byNorm[norm(s.slug)] = s; byNorm[norm(s.name)] = s; }",
+      "function readMcpJson() {",
+      "  const candidates = ['mcp.json', '.mcp.json', '.cursor/mcp.json', 'mcp/mcp.json'];",
+      "  for (const p of candidates) {",
+      "    if (!fs.existsSync(p)) continue;",
+      "    try {",
+      "      const obj = JSON.parse(fs.readFileSync(p, 'utf8'));",
+      "      const servers = (obj && (obj.mcpServers || obj.servers || obj.mcp_servers)) || {};",
+      "      return { path: p, names: Object.keys(servers), servers };",
+      "    } catch (err) {",
+      "      console.log('::warning file=' + p + '::Could not parse mcp.json: ' + err.message);",
+      "    }",
+      "  }",
+      "  return null;",
+      "}",
+      "const slugs = new Set(wanted);",
+      "const mcp = readMcpJson();",
+      "if (mcp) {",
+      "  console.log('Read ' + mcp.path + ' (' + mcp.names.length + ' servers).');",
+      "  for (const name of mcp.names) {",
+      "    const hit = bySlug[name] || byNorm[norm(name)];",
+      "    if (hit) slugs.add(hit.slug);",
+      "    else console.log('::warning::No SkillMaxx catalog match for mcp.json server ' + name);",
+      "  }",
+      "}",
+      "if (!slugs.size) {",
+      "  console.log('::error::No SkillMaxx slugs to check. Select add-ons in the generator or add mcp.json.');",
+      "  process.exit(1);",
+      "}",
+      "let failed = 0;",
+      "let warned = 0;",
+      "for (const slug of slugs) {",
+      "  const row = bySlug[slug];",
+      "  if (!row) {",
+      "    console.log('::warning::Unknown SkillMaxx slug: ' + slug);",
+      "    warned++;",
+      "    continue;",
+      "  }",
+      "  const st = (row.agents && row.agents[agent]) || 'not_applicable';",
+      "  const label = row.name + ' (' + slug + ') in ' + agent + ': ' + st;",
+      "  if (st === 'needs_key') {",
+      "    console.log('::warning::Requires API key / OAuth — ' + label);",
+      "    warned++;",
+      "  } else if (st === 'failed') {",
+      "    console.log((failOnFailed ? '::error::' : '::warning::') + 'Nightly install failed — ' + label);",
+      "    failed++;",
+      "  } else if (st === 'passed') {",
+      "    console.log('OK ' + label);",
+      "  } else {",
+      "    console.log('::notice::' + label);",
+      "  }",
+      "}",
+      "console.log('SkillMaxx run ' + (catalog.run_date || 'unknown') + ': ' + slugs.size + ' checked, ' + failed + ' failed, ' + warned + ' warnings.');",
+      "if (failOnFailed && failed) process.exit(1);",
+    ].join("\n");
+
+    return [
+      "# Generated by https://skillmaxx.gilventures.ai/tools/embed/",
+      "# Zero external packages. Zero API keys. Uses the public static SkillMaxx JSON.",
+      "name: SkillMaxx nightly check",
+      "on:",
+      "  schedule:",
+      '    - cron: "17 8 * * 1"',
+      "  pull_request:",
+      "    paths:",
+      '      - "mcp.json"',
+      '      - "**/mcp.json"',
+      '      - ".mcp.json"',
+      '      - ".cursor/mcp.json"',
+      "  workflow_dispatch:",
+      "permissions:",
+      "  contents: read",
+      "jobs:",
+      "  skillmaxx-check:",
+      "    runs-on: ubuntu-latest",
+      "    steps:",
+      "      - uses: actions/checkout@v4",
+      "      - name: Fetch SkillMaxx catalog",
+      "        run: curl -fsSL https://skillmaxx.gilventures.ai/api/skills.json -o \"$RUNNER_TEMP/skillmaxx-skills.json\"",
+      "      - name: Check selected add-ons",
+      "        env:",
+      "          SKILLMAXX_CATALOG: ${{ runner.temp }}/skillmaxx-skills.json",
+      "          SKILLMAXX_AGENT: " + a,
+      "          SKILLMAXX_SLUGS: " + yamlQuote(slugs),
+      "          SKILLMAXX_FAIL_ON_FAILED: " + (fail ? '"1"' : '"0"'),
+      "        run: |",
+      "          node <<'NODE'",
+      ...script.split("\n").map((line) => "          " + line),
+      "          NODE",
+      "",
+    ].join("\n");
+  }
+
+  function renderOutputs() {
+    $("#em-md").textContent = markdown();
+    $("#em-md-preview").innerHTML = markdownPreview();
+    $("#em-yml").textContent = workflowYaml();
+    $("#em-html").textContent = htmlSnippet();
+    $("#em-html-preview").innerHTML = htmlPreview();
+  }
+
+  function refresh() {
+    renderList();
+    renderSelected();
+    renderOutputs();
+    writeUrl();
+  }
+
+  function setSelected(slugs, note) {
+    const next = [];
+    for (const slug of slugs) {
+      if (!bySlug(slug) || next.includes(slug)) continue;
+      next.push(slug);
+      if (next.length >= MAX) break;
+    }
+    selected = next;
+    if (note) $("#em-match-note").textContent = note;
+    refresh();
+  }
+
+  function toggle(slug) {
+    if (!bySlug(slug)) return;
+    if (selected.includes(slug)) selected = selected.filter((s) => s !== slug);
+    else if (selected.length >= MAX) {
+      $("#em-sum").textContent = "You can select at most 12 add-ons.";
+      return;
+    } else selected = selected.concat(slug);
+    refresh();
+  }
+
+  function extractServers(obj) {
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return {};
+    if (obj.mcpServers && typeof obj.mcpServers === "object") return obj.mcpServers;
+    if (obj.servers && typeof obj.servers === "object") return obj.servers;
+    if (obj.mcp_servers && typeof obj.mcp_servers === "object") return obj.mcp_servers;
+    return {};
+  }
+
+  function tokensFromServer(name, spec) {
+    const keys = new Set([String(name || "").toLowerCase()]);
+    const packages = new Set();
+    const hosts = new Set();
+    const urls = new Set();
+    const args = Array.isArray(spec && spec.args) ? spec.args.map(String) : [];
+    for (const a of args) {
+      const clean = a.replace(/@[\d^~*].*$/, "").toLowerCase();
+      if (clean && !clean.startsWith("-") && !clean.startsWith("/")) packages.add(clean);
+    }
+    if (spec && spec.url) {
+      urls.add(String(spec.url).toLowerCase());
+      try { hosts.add(new URL(spec.url).hostname.replace(/^www\./, "").toLowerCase()); } catch {}
+    }
+    const blob = [spec && spec.command, ...args, spec && spec.url].filter(Boolean).join(" ");
+    const npx = blob.match(/\b(?:npx|uvx)\s+(?:-y\s+|--yes\s+)?(@?[A-Za-z0-9._/-]+)/);
+    if (npx) packages.add(npx[1].toLowerCase());
+    return { keys, packages, hosts, urls };
+  }
+
+  function scoreMatch(serverName, spec, skill) {
+    const t = tokensFromServer(serverName, spec || {});
+    let score = 0;
+    const keyHit = [...t.keys].find((k) => (skill.keys || []).includes(k) || k === skill.s);
+    if (keyHit) score += 8;
+    const pkgHit = [...t.packages].find((p) => (skill.pkg || []).includes(p) || (skill.pkg || []).some((sp) => sp.endsWith("/" + p) || p.endsWith("/" + sp)));
+    if (pkgHit) score += 10;
+    const urlHit = [...t.urls].find((u) => (skill.urls || []).some((su) => u.includes(su) || su.includes(u)));
+    if (urlHit) score += 9;
+    const hostHit = [...t.hosts].find((h) => (skill.hosts || []).includes(h) && h !== "github.com" && h !== "www.npmjs.com" && h !== "npmjs.com");
+    if (hostHit) score += 6;
+    if (!LOOKUP.length) {
+      const n = String(serverName || "").toLowerCase();
+      if (n === skill.s || n === String(skill.n || "").toLowerCase()) score += 8;
+    }
+    return score;
+  }
+
+  function matchSkill(serverName, spec) {
+    const pool = LOOKUP.length ? LOOKUP : ITEMS.map((s) => ({ s: s.slug, n: s.name, keys: [s.slug, s.name.toLowerCase()], pkg: [], hosts: [], urls: [] }));
+    let best = null;
+    for (const skill of pool) {
+      const score = scoreMatch(serverName, spec, skill);
+      if (score <= 0) continue;
+      if (!best || score > best.score) best = { skill, score };
+    }
+    return best && best.score >= 6 ? best.skill : null;
+  }
+
+  function matchMcp() {
+    const raw = ($("#em-mcp").value || "").trim();
+    if (!raw) {
+      $("#em-match-note").textContent = "Paste an mcp.json file first.";
+      return;
+    }
+    let obj;
+    try { obj = JSON.parse(raw); }
+    catch (err) {
+      $("#em-match-note").textContent = "Could not parse JSON: " + err.message;
+      return;
+    }
+    const servers = extractServers(obj);
+    const names = Object.keys(servers);
+    if (!names.length) {
+      $("#em-match-note").textContent = "No mcpServers object found in that JSON.";
+      return;
+    }
+    const matched = [];
+    const missed = [];
+    for (const name of names) {
+      const hit = matchSkill(name, servers[name] || {});
+      if (hit) matched.push(hit.s);
+      else missed.push(name);
+    }
+    const unique = [...new Set(matched)];
+    setSelected(unique, "Matched " + unique.length + " catalog add-on" + (unique.length === 1 ? "" : "s") + (missed.length ? ". No match for: " + missed.join(", ") : ".") + (unique.length > MAX ? " Showing the first 12." : ""));
+  }
+
+  function showTab(id) {
+    const tabs = [
+      ["em-tab-md", "em-panel-md"],
+      ["em-tab-yml", "em-panel-yml"],
+      ["em-tab-html", "em-panel-html"],
+    ];
+    for (const [tab, panel] of tabs) {
+      const on = tab === id;
+      $("#" + tab).setAttribute("aria-selected", on ? "true" : "false");
+      $("#" + panel).hidden = !on;
+    }
+  }
+
+  function downloadYaml() {
+    const text = workflowYaml();
+    if (!selectedItems().length) return;
+    const blob = new Blob([text], { type: "text/yaml;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "skillmaxx-check.yml";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  async function loadJson(path) {
+    const r = await fetch(base + path);
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  }
+
+  function normalizeCatalog(api, cat) {
+    const apiItems = (api && api.items) || [];
+    const apiBy = Object.fromEntries(apiItems.map((s) => [s.slug, s]));
+    runDate = (api && api.run_date) || (cat && cat.date) || null;
+    if (cat && Array.isArray(cat.skills) && cat.skills.length) {
+      return cat.skills.map((s) => {
+        const live = apiBy[s.s] || {};
+        const agents = {};
+        for (const a of Object.keys(AGENT_NAME)) {
+          if (live.agents && live.agents[a]) agents[a] = live.agents[a];
+          else {
+            const st = (s.e || {})[a];
+            agents[a] = st === "tested" ? "passed" : (st || "unknown");
+          }
+        }
+        return {
+          slug: s.s,
+          name: s.n,
+          category: s.cl || s.c || "",
+          kind: s.tl || s.t || "",
+          agents,
+        };
+      });
+    }
+    return apiItems.map((s) => ({
+      slug: s.slug,
+      name: s.name,
+      category: s.category || "",
+      kind: s.kind || "",
+      agents: s.agents || {},
+    }));
+  }
+
+  async function boot() {
+    let api = null;
+    let cat = null;
+    let lookup = null;
+    try { api = await loadJson("/api/skills.json"); } catch {}
+    try { cat = await loadJson("/tools/catalog.json"); } catch {}
+    try { lookup = await loadJson("/tools/mcp-lookup.json"); } catch {}
+    ITEMS = normalizeCatalog(api, cat);
+    LOOKUP = (lookup && lookup.skills) || [];
+    if (!ITEMS.length) {
+      $("#em-n").textContent = "Could not load /api/skills.json or /tools/catalog.json.";
+      return;
+    }
+
+    const p = new URLSearchParams(location.search);
+    const wantAgent = p.get("agent");
+    const agentId = SLUG_AGENT[wantAgent] || (AGENT_NAME[wantAgent] ? wantAgent : "");
+    if (agentId) {
+      const radio = $(`input[name=em-agent][value="${agentId}"]`);
+      if (radio) radio.checked = true;
+    }
+    const raw = p.get("skills") || "";
+    const fromUrl = raw.split(",").map((s) => s.trim()).filter((s) => bySlug(s)).slice(0, MAX);
+    selected = fromUrl.length ? fromUrl : PRESETS.browser.filter((s) => bySlug(s)).slice(0, MAX);
+
+    $("#em-q").addEventListener("input", renderList);
+    $("#em-list").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-slug]");
+      if (b) toggle(b.dataset.slug);
+    });
+    $("#em-selected").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-remove]");
+      if (b) toggle(b.dataset.remove);
+    });
+    $("#em-clear").addEventListener("click", () => { selected = []; $("#em-match-note").textContent = ""; refresh(); });
+    $("#em-preset-browser").addEventListener("click", () => setSelected(PRESETS.browser, "Loaded Popular Browser & Docs Stack."));
+    $("#em-preset-mcp").addEventListener("click", () => setSelected(PRESETS.mcp.filter((s) => bySlug(s)), "Loaded Top Passing MCPs."));
+    $("#em-match").addEventListener("click", matchMcp);
+    $("#em-sample").addEventListener("click", () => { $("#em-mcp").value = SAMPLE_MCP; matchMcp(); });
+    $$("input[name=em-agent]").forEach((r) => r.addEventListener("change", refresh));
+    $("#em-failmode").addEventListener("change", refresh);
+    $("#em-tab-md").addEventListener("click", () => showTab("em-tab-md"));
+    $("#em-tab-yml").addEventListener("click", () => showTab("em-tab-yml"));
+    $("#em-tab-html").addEventListener("click", () => showTab("em-tab-html"));
+    $("#em-copy-md").addEventListener("click", (e) => toastCopy($("#em-md").textContent, e.currentTarget));
+    $("#em-copy-yml").addEventListener("click", (e) => toastCopy($("#em-yml").textContent, e.currentTarget));
+    $("#em-copy-html").addEventListener("click", (e) => toastCopy($("#em-html").textContent, e.currentTarget));
+    $("#em-download-yml").addEventListener("click", downloadYaml);
+    refresh();
+  }
+
+  boot();
+})();
+{% endraw %}

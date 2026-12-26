@@ -1,0 +1,135 @@
+---
+layout: base.njk
+title: "Maintainers portal: nightly 5-agent install proof and README badges"
+permalink: /maintainers/
+lastmodRun: true
+desc: "Look up your SkillMaxx listing, copy a live README badge, and see last night's Claude Code, Codex, Grok Build, Cursor and Pi install results."
+---
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SkillMaxx Maintainers Portal","description":{{ desc | json | safe }},"url":"{{ site.url }}/maintainers/","isAccessibleForFree":true,"dateModified":"{{ seo.date or site.checked }}","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"Maintainers","item":"{{ site.url }}/maintainers/"}]}</script>
+<style>
+.maint-hero{padding-top:48px;padding-bottom:8px}
+.maint-hero h1{font-size:40px;line-height:46px;margin:16px 0 12px;max-width:18em}
+.maint-hero .sub{max-width:46rem}
+.maint-kpis{margin-top:8px}
+.maint-lookup{margin:28px 0 8px}
+.maint-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.maint-quick .pl{margin:0}
+.maint-out[hidden],.maint-empty[hidden],.maint-next[hidden]{display:none}
+.maint-out .code{flex-direction:column;align-items:stretch}
+.maint-out .code code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.maint-out .code .copy{align-self:flex-start}
+.maint-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.maint-pill{display:inline-flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--b);border-radius:99px;padding:6px 10px 6px 12px;font-size:13px}
+.maint-pill .st{margin:0}
+.maint-next{display:grid;gap:12px;margin-top:16px}
+.maint-next .card{cursor:default}
+.maint-next .card:hover{transform:none}
+.maint-next .btn{align-self:flex-start;position:relative;z-index:2}
+.maint-why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
+.maint-why .card p{flex:1}
+.maint-why .btn,.maint-cta .btn{align-self:flex-start}
+.maint-cta{margin:18px 0 8px;border-color:rgba(198,244,50,.28);background:linear-gradient(180deg,rgba(198,244,50,.05),var(--s))}
+.maint-cta .maint-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.maint-missing{margin:28px 0 8px}
+@media (max-width:960px){.maint-why{grid-template-columns:1fr}.maint-hero h1{font-size:32px;line-height:38px}}
+@media (max-width:640px){.maint-hero{padding-top:28px}.maint-hero h1{font-size:28px;line-height:34px}.maint-pill{width:100%;justify-content:space-between;border-radius:12px}}
+</style>
+<div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / Maintainers</p>
+  <section class="maint-hero" aria-labelledby="maint-h">
+    <span class="eyebrow"><i class="live"></i>For add-on creators · last run {{ testing.runDate }}</span>
+    <h1 id="maint-h" class="ph" style="margin-top:16px">Built an MCP server or AI agent skill? Check how it installs across 5 agents every night.</h1>
+    <p class="sub">SkillMaxx re-runs the real install of every listed add-on in Claude Code, Codex, Grok Build, Cursor and Pi. Look up your listing, copy a live README badge, and see last night's result before developers do.</p>
+  </section>
+  <section class="stats maint-kpis" aria-label="Latest nightly run">
+    <div><b>{{ skills.length }}</b><span>add-ons in the catalog</span></div>
+    <div><b>5</b><span>coding agents tested every night</span></div>
+    <div><b>{{ testing.total }}</b><span>nightly installs in the latest run</span></div>
+    <div><b>{{ testing.runDate }}</b><span>latest nightly run</span></div>
+  </section>
+
+  <section class="maint-lookup" aria-labelledby="lookup-h" data-maintainers>
+    <h2 id="lookup-h" class="sh">Look up your listing and grab the badge kit</h2>
+    <p class="lead">Search any of the {{ skills.length }} cataloged add-ons. Results, status pills and badge snippets come from last night's run{% if testing.runDate %} ({{ testing.runDate }}){% endif %}. The lookup runs in your browser from <a href="/api/skills.json"><code>/api/skills.json</code></a>.</p>
+    <div class="tool-grid">
+      <section class="card static tool-panel">
+        <h3 class="h3">Find your add-on</h3>
+        <label class="tl" for="mt-q">Search the catalog</label>
+        <input id="mt-q" type="search" placeholder="Name or slug, e.g. browserless" autocomplete="off">
+        <div class="maint-quick" role="group" aria-label="Example listings">
+          <span class="pl">Try</span>
+          {% for slug in ["browserless","playwright","context7","supabase"] %}
+          {% set hit = skills | where("slug", slug) %}
+          {% if hit.length %}<button class="btn ghost sm" type="button" data-quick="{{ slug }}">{{ hit[0].name }}</button>{% endif %}
+          {% endfor %}
+        </div>
+        <p class="muted" id="mt-n"></p>
+        <ul class="picklist" id="mt-list" role="listbox" aria-label="Matching skills"></ul>
+      </section>
+      <section class="card static tool-panel maint-out" id="mt-out" hidden>
+        <h3 class="h3" id="mt-name">Listing</h3>
+        <p class="muted" id="mt-meta"></p>
+        <p><a id="mt-page" href="#">Open the SkillMaxx listing →</a></p>
+        <h3 class="h3" style="margin-top:18px">Last night, by agent</h3>
+        <div class="maint-pills" id="mt-pills" aria-live="polite"></div>
+        <p class="muted">Amber <span class="st needs_key">Requires API key / OAuth</span> means the keyless sandbox stopped at authentication. That result is never labeled Failed.</p>
+        <h3 class="h3" style="margin-top:18px">README badge</h3>
+        <p class="badge-preview"><img id="mt-img" alt="" width="180" height="20"></p>
+        <h3 class="h3" style="margin-top:18px">Markdown README badge</h3>
+        <div class="code"><code id="mt-md"></code><button class="copy" type="button">Copy Markdown</button></div>
+        <h3 class="h3" style="margin-top:18px">HTML badge</h3>
+        <div class="code"><code id="mt-html"></code><button class="copy" type="button">Copy HTML</button></div>
+        <div class="maint-next" id="mt-next"></div>
+      </section>
+      <section class="card static tool-panel maint-empty" id="mt-empty">
+        <h3 class="h3">Badge kit preview</h3>
+        <p class="muted">Pick a listing to see per-agent status, the live <code>/badges/&lt;slug&gt;.svg</code> file, and one-click Markdown and HTML snippets that link back to <code>/skills/&lt;slug&gt;/</code>.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="maint-missing card static" aria-labelledby="missing-h">
+    <h2 id="missing-h" class="h3">Not listed yet?</h2>
+    <p>If your MCP server or Agent Skill is missing from the catalog, send the public source. Listing is free. We check the source and, where we can, sandbox-test the install.</p>
+    <p class="maint-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0">
+      <a class="btn" href="/submit/">Submit a new MCP server or skill</a>
+      <a class="btn ghost" href="/guides/submit-skill-to-skillmaxx/">How to get verified on SkillMaxx</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h" class="sh">Why maintainers embed SkillMaxx badges</h2>
+    <div class="maint-why">
+      <article class="card static">
+        <h3 class="h3">Nightly 5-agent proof</h3>
+        <p>Every listed add-on is install-tested in Claude Code, Codex, Grok Build, Cursor and Pi. The badge and listing show last night's result, including Requires API key / OAuth when the sandbox stopped at authentication.</p>
+        <p><a href="/how-we-test/">How we test →</a></p>
+      </article>
+      <article class="card static">
+        <h3 class="h3">Zero-config SVG badges</h3>
+        <p>Each listing has a static SVG at <code>/badges/&lt;slug&gt;.svg</code>. Copy Markdown or HTML, drop it in the README, and the image links back to the SkillMaxx page. No third-party badge service.</p>
+        <p><a href="/tools/badge-generator/">Open the badge generator →</a></p>
+      </article>
+      <article class="card static">
+        <h3 class="h3">Sponsor Spotlight placements</h3>
+        <p>Want a labeled Sponsor Spotlight and newsletter feature in front of AI agent developers? Preview packages, then read the media kit. Paid placements never change a test result.</p>
+        <p><a href="/advertise/">Advertise →</a> · <a href="/media-kit/">Media kit →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card static maint-cta" aria-labelledby="sponsor-h">
+    <h2 id="sponsor-h" class="h3">Sponsor / Stand Out</h2>
+    <p>Want a Sponsor Spotlight &amp; newsletter feature in front of AI agent developers? Preview a labeled placement, then use the media kit for the current offer. Money never changes a test result.</p>
+    <div class="maint-actions">
+      <a class="btn" href="/advertise/#sponsor-estimator">Preview sponsor placements</a>
+      <a class="btn ghost" href="/media-kit/">Open the media kit</a>
+    </div>
+  </section>
+</div>
+{% set nlid = "newsletter" %}
+{% set nlh = "Get the weekly SkillMaxx install scorecard" %}
+{% set nlp = "Which skills broke, which new MCPs actually pass, and which listings maintainers are watching. Free, every Tuesday." %}
+{% include "newsletter-cta.njk" %}
+<script src="/assets/maintainers.js" defer></script>
