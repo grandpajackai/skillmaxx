@@ -64,6 +64,7 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · agent hubs + skill meta:** Added `/agents/` and five harness hubs from nightly data; skill meta descriptions are complete 120–155 character sentences, with Home → Skills → skill BreadcrumbList JSON-LD.
+- **2026-12-26 · Cursor agent · MCP Config Validator & Converter:** Added `/tools/mcp-validator/` — local JSON/TOML checks, SkillMaxx nightly matching, and Claude/Cursor/Codex conversion.
 - **2026-12-26 · Cursor agent · Tools hub, live SVG badges, stack builder:** Added `/tools/`, `/tools/stack-builder/`, `/tools/badge-generator/`, per-skill `/badges/<slug>.svg` from nightly data, and upgraded `/badge/` to the interactive generator.
 - **2026-12-26 · Cursor agent · conversion funnels:** Added the /advertise/ sponsor placement estimator, skill-page maintainer callout, auth-timeout note, and contextual newsletter CTA.
 - **2026-12-22 · Cursor agent · Skill BreadcrumbList JSON-LD:** Paginated `/skills/<slug>/` pages reused the first skill's nested `BreadcrumbList` JSON-LD (`42crunch API Security Testing`) on 465 of 466 pages. Skill `SoftwareApplication` and `BreadcrumbList` are now built in the template body; `review/check_built_site.py` fails if either block does not match that page's skill name and URL.
