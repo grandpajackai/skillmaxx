@@ -64,6 +64,8 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · Agent migration checker:** Added `/tools/migration-checker/` — client-side from→to reports, paste detection, verified alternatives, and pair counts from nightly data.
+- **2026-12-26 · Cursor agent · Nightly reliability changelog:** Added `/changelog/` and `/api/changelog.json` from the real nightly snapshots, with 24h and 7-day recoveries, regressions, and newly added add-ons.
+- **2026-12-26 · Cursor agent · MCP Error Decoder:** Added `/tools/error-decoder/` — client-side diagnosis of 8 MCP/install failure classes with harness fixes and nightly SkillMaxx examples.
 - **2026-12-26 · Cursor agent · Programmatic SEO Wave 2:** Added 6 `/compare/` stack pages and 4 `/guides/` AEO pages from live nightly data.
 - **2026-12-26 · Cursor agent · Category SEO/AEO landings:** Added `/categories/` and `/categories/<slug>/` from live nightly data, with footer and llms.txt links.
 - **2026-12-26 · Cursor agent · Historical reliability trends dashboard:** Added `/trends/` and `/api/trends.json` from the real nightly snapshots, with SVG pass-rate charts, streaks, and latest-vs-prior movers.
