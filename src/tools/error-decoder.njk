@@ -1,0 +1,94 @@
+---
+layout: base.njk
+title: "MCP and Agent Skill error decoder"
+permalink: /tools/error-decoder/
+lastmodRun: true
+desc: "Paste a Claude Code, Codex, Cursor, Grok Build or Pi MCP error. Get the failure class, root cause, harness fixes, and last night's matching add-ons."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"MCP Error Decoder","item":site.url + "/tools/error-decoder/"}]} %}
+{% set faqs = [
+ {q:"Does this MCP error decoder send my log to a server?", a:"No. Pattern matching, harness fix steps, and SkillMaxx nightly examples all run in your browser. Nothing is uploaded."},
+ {q:"Which agents does the decoder cover?", a:"Claude Code, OpenAI Codex, Cursor, Grok Build, and Pi. Each diagnosis includes copyable commands for those five harnesses."},
+ {q:"Why are API key errors shown in amber?", a:"SkillMaxx sandboxes run with no credentials. If an install stopped at an API key or OAuth prompt, the status is Requires API key / OAuth, not Failed."},
+ {q:"Can I share a diagnosis?", a:"Yes. Use ?pattern=timeout, ?pattern=auth, ?pattern=enoent, ?pattern=stdio, ?pattern=eacces, ?pattern=module, ?pattern=syntax, or ?pattern=network."},
+ {q:"Where do the live examples come from?", a:"Each error class lists real add-ons from the latest SkillMaxx nightly run, with links to /skills/<slug>/ and the recorded status."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP and Agent Skill Error Decoder","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/error-decoder/","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<div class="wrap" data-tool="error-decoder">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / MCP Error Decoder</p>
+  <h1 class="ph">MCP &amp; Agent Skill Error Decoder</h1>
+  <p class="lead">Paste a CLI, install, or runtime error from Claude Code, Codex, Cursor, Grok Build, or Pi. The decoder names the failure class, explains the root cause, and gives harness-specific fix steps. Live examples come from SkillMaxx nightly results{% if errorDecoder.date %} ({{ errorDecoder.date }}){% endif %}.</p>
+  <p class="localnote" id="ed-local">Runs locally in your browser; nothing is sent to a server.</p>
+
+  <div class="preset-row" role="group" aria-label="Common error patterns">
+    {% for p in errorDecoder.patterns %}
+    <button class="btn ghost sm ed-chip" type="button" data-pattern="{{ p.id }}">{{ p.chip }}</button>
+    {% endfor %}
+  </div>
+
+  <label class="tl" for="ed-input">Error snippet</label>
+  <textarea id="ed-input" class="mv-input ed-input" spellcheck="false" rows="10" placeholder="Paste an install or MCP error from Claude Code, Codex, Cursor, Grok Build, or Pi…"></textarea>
+  <div class="stack-actions">
+    <button class="btn" type="button" id="ed-decode">Decode error</button>
+    <button class="btn ghost" type="button" id="ed-clear">Clear</button>
+    <button class="btn ghost" type="button" id="ed-share">Copy shareable link</button>
+  </div>
+  <p class="muted" id="ed-status">Choose a chip or paste a log. Share with <code>?pattern=timeout</code> and the other pattern ids.</p>
+
+  <section class="card static tool-panel" id="ed-result" hidden>
+    <p class="ed-kicker" id="ed-class-label">Failure class</p>
+    <h2 class="h3" id="ed-class"></h2>
+    <p id="ed-cause"></p>
+    <div class="fmtpick ed-tabs" role="tablist" aria-label="Harness fix steps">
+      {% for a in errorDecoder.agents %}
+      <button class="ag ed-tab" type="button" role="tab" data-agent="{{ a.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ a.name }}</button>
+      {% endfor %}
+    </div>
+    <div id="ed-fixes"></div>
+    <h3 class="h3" style="margin-top:18px">Live SkillMaxx nightly examples</h3>
+    <p class="muted" id="ed-ex-note">Requires API key / OAuth stays amber. Failed is reserved for installs that did not pass for another reason.</p>
+    <ul class="ed-examples" id="ed-examples"></ul>
+  </section>
+
+  <section class="ed-seo" aria-labelledby="ed-seo-h">
+    <h2 id="ed-seo-h">Eight MCP and Agent Skill failure classes</h2>
+    <p>These sections are static HTML so search engines and AI crawlers can index every pattern. Use the chips above to diagnose a pasted log against the same classes.</p>
+    {% for p in errorDecoder.patterns %}
+    <article class="card static tool-panel ed-pattern" id="{{ p.id }}">
+      <h3 class="h3">{{ p.title }}</h3>
+      <p>{{ p.cause }}</p>
+      <p class="muted">Sample: <code>{{ p.sample | replace("\n", " · ") }}</code></p>
+      <p><a href="/tools/error-decoder/?pattern={{ p.id }}">Open this pattern in the decoder</a></p>
+      {% if p.examples.length %}
+      <h4 class="ed-exh">Nightly examples{% if errorDecoder.date %} from {{ errorDecoder.date }}{% endif %}</h4>
+      <ul class="ed-examples">
+        {% for ex in p.examples %}
+        <li>
+          <a href="{{ ex.href }}">{{ ex.name }}</a>
+          <span class="st {{ ex.status }}">{{ ex.label }}</span>
+          <span class="muted">{{ ex.agentName }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">Last night's run recorded no add-on whose log matched this class. The decoder still recognizes the pattern in pasted errors.</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="muted">Pass means install and load in a clean sandbox. See <a href="/how-we-test/">how we test</a> or validate a config with the <a href="/tools/mcp-validator/">MCP validator</a>.</p>
+</div>
+<script type="application/json" id="ed-data">{{ errorDecoder.json | safe }}</script>
+{% include "newsletter-cta.njk" %}
+<script src="/assets/error-decoder.js" defer></script>

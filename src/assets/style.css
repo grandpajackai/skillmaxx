@@ -311,3 +311,20 @@ h2.h3{font-size:17px;margin:0 0 8px}
 .matchlinks{margin:10px 0 0;font-size:14px}
 #mv-convert .btn.ghost.on,#mv-convert .btn.ghost[aria-pressed=true]{border-color:var(--a);color:var(--a)!important}
 #mv-results,#mv-catalog,#mv-convert{margin-top:16px}
+/* tools: MCP error decoder */
+.ed-input{min-height:180px}
+.ed-chip.on,.ed-tab[aria-selected=true]{border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)!important}
+.ed-kicker{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin:0 0 6px}
+.ed-tabs{margin:14px 0 8px}
+.ed-tabs .ed-tab{cursor:pointer;background:var(--s2);color:var(--t);border:1px solid var(--b2);border-radius:99px;padding:8px 12px;font:inherit;min-height:40px}
+.ed-fix{margin:12px 0 0}
+.ed-fix p{margin:0 0 8px}
+.ed-examples{list-style:none;margin:10px 0 0;padding:0}
+.ed-examples li{padding:10px 0;border-bottom:1px solid var(--b);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ed-examples li:last-child{border:0}
+.ed-log{flex:1 0 100%;margin:4px 0 0;font:12px/18px var(--mono)}
+.ed-seo{margin-top:36px}
+.ed-pattern{margin-top:16px}
+.ed-exh{font-size:14px;margin:14px 0 0}
+#ed-result{margin-top:16px}
+@media (max-width:390px){.ed-chip,.ed-tab{width:100%;justify-content:center}}

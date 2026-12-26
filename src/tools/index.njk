@@ -1,9 +1,9 @@
 ---
 layout: base.njk
-title: "SkillMaxx tools: stack builder, MCP validator, badges"
+title: "SkillMaxx tools: stack builder, MCP validator, error decoder"
 permalink: /tools/
 lastmodRun: true
-desc: "Free SkillMaxx tools: build a verified agent stack, validate and convert MCP configs, generate a live README badge, and read last night's report."
+desc: "Free SkillMaxx tools: stack builder, MCP validator, error decoder, live README badges, and last night's sandbox install report."
 ---
 {% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
 <script type="application/ld+json">{{ crumbLd | json | safe }}</script>
@@ -26,6 +26,11 @@ desc: "Free SkillMaxx tools: build a verified agent stack, validate and convert 
       <h2 class="h3">MCP Config Validator &amp; Converter</h2>
       <p>Paste <code>mcp.json</code>, Claude Desktop, Cursor or Codex <code>config.toml</code>. Validate locally, match last night's SkillMaxx results, and convert between agents.</p>
       <p><a class="btn" href="/tools/mcp-validator/">Open MCP validator</a></p>
+    </article>
+    <article class="card static">
+      <h2 class="h3">MCP Error Decoder</h2>
+      <p>Paste a Claude Code, Codex, Cursor, Grok Build or Pi install error. Get the failure class, harness fix steps, and last night's matching SkillMaxx add-ons.</p>
+      <p><a class="btn" href="/tools/error-decoder/">Open error decoder</a></p>
     </article>
     <article class="card static">
       <h2 class="h3">Compatibility matrix</h2>
