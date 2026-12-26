@@ -1,0 +1,71 @@
+---
+layout: base.njk
+title: "How to fix MCP server connection, timeout and auth errors"
+permalink: /guides/fix-mcp-connection-errors/
+ogType: article
+lastmodRun: true
+desc: "How to fix MCP connection, timeout and auth errors using SkillMaxx nightly failure categories, the error decoder and MCP validator."
+---
+{% set f = guides.failureById %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Fix MCP connection errors","item":site.url+"/guides/fix-mcp-connection-errors/"}]} %}
+{% set howto = {"@context":"https://schema.org","@type":"HowTo","name":"How to fix common MCP server connection, timeout and auth errors","description":"Read the MCP error, match it to ENOENT, HTTP 401 or missing API key, timeout or stdio crash, then validate the config and rerun the handshake.","step":[{"@type":"HowToStep","position":1,"name":"Read the error class","text":"ENOENT or command not found is a missing runtime or PATH. HTTP 401 or a missing API key is authentication. A timeout or connection closed is a hung or crashed stdio process."},{"@type":"HowToStep","position":2,"name":"Reproduce the launch command","text":"Run the same npx, uvx or binary command in a terminal. A missing PATH, a slow first download, or a crash on start is obvious outside the agent."},{"@type":"HowToStep","position":3,"name":"Validate the config and retry","text":"Paste mcp.json or config.toml into the SkillMaxx MCP Config Validator, add credentials if the result is Requires API key / OAuth, then rerun the agent health check."}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Fix MCP connection errors</p>
+<h1 class="ph">How to fix common MCP server connection, timeout and auth errors</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ guides.date }}</a></p>
+<p class="lead">Most MCP failures in our nightly runs fall into a few classes: <code>ENOENT</code> or a missing <code>npx</code> path, HTTP 401 or a missing API key, a timeout, or a stdio crash. On {{ guides.dateLabel }} the error decoder classified last night's non-pass logs into those buckets. Requires API key / OAuth stays amber. It is never labeled Failed.</p>
+<h2>How do I fix an MCP server that will not connect?</h2>
+<p class="answer">Read the log and match the failure class. Missing <code>npx</code>, <code>uvx</code> or <code>node</code> is ENOENT. HTTP 401 or a missing key is authentication. A hang is a timeout. Connection closed is a stdio crash. Paste the error into the <a href="/tools/error-decoder/">MCP Error Decoder</a>, then check the config with the <a href="/tools/mcp-validator/">MCP Config Validator</a>.</p>
+{% if f.enoent %}<h2>How do I fix ENOENT, npx path and command-not-found errors?</h2>
+<p class="answer">{{ f.enoent.cause }} On {{ guides.dateLabel }}, {{ f.enoent.exampleCount }} add-on{{ '' if f.enoent.exampleCount == 1 else 's' }} matched this class in last night's logs.</p>
+<ol>
+<li>Run <code>which node npx uvx</code> in the same environment the agent uses.</li>
+<li>GUI apps often start with a smaller PATH than your terminal. Launch the agent from a terminal once, or put an absolute command path in the config.</li>
+<li>If the server command is <code>uvx</code>, install uv and confirm <code>uvx --version</code>.</li>
+<li>Retry the agent health check after the runtime is on PATH.</li>
+</ol>
+{% if f.enoent.examples.length %}<p>Examples from the {{ guides.dateLabel }} run:</p>
+<ul>{% for s in f.enoent.examples %}<li><a href="{{ s.href }}">{{ s.name }}</a> · {{ s.agentName }}{% if s.status == "needs_key" %} <span class="st needs_key">Requires API key / OAuth</span>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endif %}
+{% if f.auth %}<h2>How do I fix HTTP 401 and missing API key errors?</h2>
+<p class="answer">{{ f.auth.cause }} On {{ guides.dateLabel }}, {{ f.auth.exampleCount }} add-on{{ '' if f.auth.exampleCount == 1 else 's' }} matched this class. SkillMaxx labels those results <span class="st needs_key">Requires API key / OAuth</span>, not Failed.</p>
+<ol>
+<li>Export the key in the shell that launches the agent, or put the env name in the MCP config.</li>
+<li>Prefer OAuth when the vendor offers it. See <a href="/guides/mcp-auth-api-keys/">handling API keys and OAuth</a>.</li>
+<li>Restart the agent so it inherits the new environment.</li>
+<li>A 401 after you added a key usually means the token is wrong, expired, or missing a scope.</li>
+</ol>
+{% if f.auth.examples.length %}<p>Auth-gated examples from the {{ guides.dateLabel }} run:</p>
+<ul>{% for s in f.auth.examples %}<li><a href="{{ s.href }}">{{ s.name }}</a> · {{ s.agentName }} <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}{% endif %}
+{% if f.timeout %}<h2>How do I fix MCP timeout errors?</h2>
+<p class="answer">{{ f.timeout.cause }} On {{ guides.dateLabel }}, {{ f.timeout.exampleCount }} add-on{{ '' if f.timeout.exampleCount == 1 else 's' }} matched this class.</p>
+<ol>
+<li>Run the same MCP command in a terminal. If <code>npx</code> is still downloading, wait for it to finish, then retry.</li>
+<li>A server that waits on a TTY prompt will hang the handshake. Pass the required args in the config.</li>
+<li>Confirm the agent still lists the server, then rerun the health check.</li>
+</ol>
+{% if f.timeout.examples.length %}<p>Timeout examples from the {{ guides.dateLabel }} run:</p>
+<ul>{% for s in f.timeout.examples %}<li><a href="{{ s.href }}">{{ s.name }}</a> · {{ s.agentName }}{% if s.status == "needs_key" %} <span class="st needs_key">Requires API key / OAuth</span>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endif %}
+{% if f.stdio %}<h2>How do I fix connection closed and stdio crashes?</h2>
+<p class="answer">{{ f.stdio.cause }} On {{ guides.dateLabel }}, {{ f.stdio.exampleCount }} add-on{{ '' if f.stdio.exampleCount == 1 else 's' }} matched this class.</p>
+<ol>
+<li>Reproduce the crash by running the exact MCP command in a terminal.</li>
+<li>Keep stdout for JSON-RPC only. Banners and logs belong on stderr.</li>
+<li>If the package needs a subcommand such as <code>stdio</code>, add it to the args.</li>
+<li>If the log asks for an API key, treat the result as Requires API key / OAuth.</li>
+</ol>
+{% if f.stdio.examples.length %}<p>Stdio examples from the {{ guides.dateLabel }} run:</p>
+<ul>{% for s in f.stdio.examples %}<li><a href="{{ s.href }}">{{ s.name }}</a> · {{ s.agentName }}{% if s.status == "needs_key" %} <span class="st needs_key">Requires API key / OAuth</span>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endif %}
+<h2>Where can I decode an error and validate the config?</h2>
+<p class="answer">Paste the log into the <a href="/tools/error-decoder/">MCP Error Decoder</a> for the failure class, harness fixes and last night's matching add-ons. Paste <code>mcp.json</code> or Codex <code>config.toml</code> into the <a href="/tools/mcp-validator/">MCP Config Validator</a> to check syntax and match SkillMaxx nightly results. Parsing stays in your browser.</p>
+<p>Setup pages for each agent: <a href="/guides/claude-code-mcp-setup/">Claude Code</a>, <a href="/guides/cursor-mcp-setup/">Cursor</a>, <a href="/guides/codex-mcp-setup/">Codex</a>. One bad night is pending; two failing nights is Failed. See <a href="/guides/flaky-vs-broken/">flaky vs broken</a>.</p>
+{% set faqs = [
+ {q:"How do I fix an MCP server that will not connect?", a:"Read the log and match the failure class. ENOENT or command not found is a missing runtime or PATH. HTTP 401 or a missing API key is authentication. A timeout or connection closed is a hung or crashed stdio process. Then validate the config and rerun the agent health check."},
+ {q:"Does HTTP 401 mean the MCP server failed?", a:"No. Our sandbox has no accounts or keys. When the log shows a missing API key, HTTP 401 or an OAuth sign-in, SkillMaxx labels the result Requires API key / OAuth. That is not a Failed install."},
+ {q:"What does spawn npx ENOENT mean for an MCP server?", a:"The agent tried to start npx, uvx, node or another binary that is not on PATH. GUI apps often have a smaller PATH than your terminal. Confirm the runtime with which, then retry."},
+ {q:"Where can I paste an MCP error or config file?", a:"Paste the log into the SkillMaxx MCP Error Decoder at /tools/error-decoder/. Paste mcp.json or config.toml into the MCP Config Validator at /tools/mcp-validator/."}
+] %}{% set art = {headline:"How to fix common MCP server connection, timeout and auth errors", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/tools/error-decoder/">MCP Error Decoder →</a><a href="/tools/mcp-validator/">MCP Config Validator →</a><a href="/guides/mcp-auth-api-keys/">MCP API keys and OAuth →</a><a href="/guides/claude-code-mcp/">Claude Code MCP debug guide →</a><a href="/how-we-test/">How we test →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>.</p></div>
+{% include "faq.njk" %}
+<p class="muted">Requires API key / OAuth is not Failed. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
+<script type="application/ld+json">{{ howto | json | safe }}</script>
