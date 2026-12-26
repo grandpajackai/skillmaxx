@@ -63,6 +63,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- **2026-12-26 · Cursor agent · Programmatic SEO Wave 2:** Added 6 `/compare/` stack pages and 4 `/guides/` AEO pages from live nightly data.
 - **2026-12-26 · Cursor agent · Category SEO/AEO landings:** Added `/categories/` and `/categories/<slug>/` from live nightly data, with footer and llms.txt links.
 - **2026-12-26 · Cursor agent · Historical reliability trends dashboard:** Added `/trends/` and `/api/trends.json` from the real nightly snapshots, with SVG pass-rate charts, streaks, and latest-vs-prior movers.
 - **2026-12-26 · Cursor agent · agent hubs + skill meta:** Added `/agents/` and five harness hubs from nightly data; skill meta descriptions are complete 120–155 character sentences, with Home → Skills → skill BreadcrumbList JSON-LD.

@@ -22,6 +22,7 @@ eleventyComputed:
 <p>Each page uses the same nightly run. It shows live pass counts, auth-gated results, add-ons that passed in one agent and not the other, and a category-by-category table.</p>
 <ul>{% for p in compare.pairs %}<li><a href="/compare/{{ p.slug }}/">{{ p.h1 }}</a>: {{ p.a.pass }} of {{ p.a.tested }} vs {{ p.b.pass }} of {{ p.b.tested }} on {{ compare.dateLabel }}; {{ p.overlap }} add-ons tested in both</li>{% endfor %}</ul>
 <h2>Category and stack comparisons</h2>
+<p>Each stack page lists matching add-ons A–Z with last night's pass, Requires API key / OAuth, or Failed result in every agent we could test.</p>
 <ul>{% for s in compare.stacks %}<li><a href="/compare/{{ s.slug }}/">{{ s.h1 }}</a>: {{ s.passing.length }} of {{ s.items.length }} installed in at least one agent</li>{% endfor %}</ul>
 <p class="related-links"><a href="/best/">Best by category →</a><a href="/guides/">Guides →</a><a href="/reports/latest/">Latest nightly report →</a><a href="/how-we-test/">How we test →</a></p>
 <section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in compare.hub.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
