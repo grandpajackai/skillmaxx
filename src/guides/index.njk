@@ -7,19 +7,26 @@ desc: "SkillMaxx guides for installing, debugging, securing and migrating agent 
 ---
 {% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"}]} %}
 {% set faqs = [
- {q:"What SkillMaxx guides are available?", a:"This hub lists install and debug guides for Claude Code MCP servers, Codex skills and plugins, Cursor MCP servers and Grok Build, plus Cursor MCP setup, a 2026 verified MCP ranking, API key and OAuth handling, how to submit a skill, a security checklist, a migration guide, and how we label flaky vs broken installs."},
+ {q:"What SkillMaxx guides are available?", a:"This hub lists MCP setup guides for Claude Code, Cursor and Codex, plus install and debug guides, a connection-error fixer, a zero-API-key list, a 2026 verified MCP ranking, API key and OAuth handling, how to submit a skill, a security checklist, a migration guide, and how we label flaky vs broken installs."},
  {q:"Are the numbers in these guides live?", a:"Guides that quote pass, fail or API-key counts read the latest nightly install test. A pass means the add-on installed and loaded in a keyless sandbox. Requires API key / OAuth is not a Failed result."},
- {q:"Where should I start if an install failed?", a:"Open the add-on's SkillMaxx page for the log excerpt, then use the guide for your agent. If a result looks wrong, tell us and we will rerun it."}
+ {q:"Where should I start if an install failed?", a:"Open the add-on's SkillMaxx page for the log excerpt, then use the connection-error guide or the guide for your agent. If a result looks wrong, tell us and we will rerun it."}
 ] %}
 <div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › Guides</p>
 <h1 class="ph">Guides for agent skills, plugins and MCP servers</h1>
 <p class="lead">Short, practical pages for installing, debugging, securing and moving add-ons between Claude Code, Codex, Cursor, Grok Build and Pi. Numbers come from the latest nightly run{% if compare.date %} ({{ compare.dateLabel }}){% endif %}.</p>
+<h2>MCP setup</h2>
+<ul>
+<li><a href="/guides/claude-code-mcp-setup/">How to set up MCP servers in Claude Code</a>: <code>.mcp.json</code> format, scope, env vars, and top nightly-verified Claude Code MCPs.</li>
+<li><a href="/guides/cursor-mcp-setup/">How to configure MCP servers in Cursor</a>: <code>.cursor/mcp.json</code>, project vs global config, and top nightly-verified Cursor MCPs.</li>
+<li><a href="/guides/codex-mcp-setup/">OpenAI Codex CLI MCP setup guide</a>: <code>~/.codex/config.toml</code> TOML format and top nightly-verified Codex add-ons.</li>
+<li><a href="/guides/fix-mcp-connection-errors/">How to fix common MCP server connection, timeout and auth errors</a>: ENOENT, HTTP 401, timeouts and stdio crashes from nightly runs.</li>
+<li><a href="/guides/free-mcp-servers-no-api-key/">Best free MCP servers and Agent Skills with zero API keys</a>: add-ons that passed last night with no API key or OAuth.</li>
+</ul>
 <h2>Install and debug</h2>
 <ul>
 <li><a href="/guides/claude-code-mcp/">How to install and debug MCP servers in Claude Code</a>: live Claude Code MCP pass, fail and auth-gated counts, plus the commands we actually run.</li>
 <li><a href="/guides/codex-skills/">How to install and debug Agent Skills and plugins in OpenAI Codex</a>: marketplace plugins, standalone skills, and how we check Codex loaded them.</li>
 <li><a href="/guides/best-mcp-servers-cursor/">Best MCP servers that actually work in Cursor</a>: which servers connected in a real Cursor CLI sandbox.</li>
-<li><a href="/guides/cursor-mcp-setup/">How to set up and verify MCP servers in Cursor</a>: copyable mcp.json, the MCP validator, and live Cursor nightly pass stats.</li>
 <li><a href="/guides/what-installs-in-grok-build/">What actually installs in Grok Build</a>: xAI marketplace plugins and Claude Code plugins loaded through Grok.</li>
 <li><a href="/guides/best-mcp-servers-2026/">Best verified MCP servers in 2026</a>: live ranking by nightly pass rates across all five harnesses.</li>
 </ul>
