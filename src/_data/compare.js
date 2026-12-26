@@ -539,7 +539,9 @@ const stacks = [...STACK_DEFS, ...COMMERCIAL_DEFS].map(def => {
   if (def.sponsorSlug) {
     takeaways.push("Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result.");
   }
-  const desc = fit(`${passing.length} of ${items.length} ${def.noun} installed in at least one coding agent on ${dateLabel}. Nightly SkillMaxx comparison.`);
+  const desc = fit(def.commercial
+    ? `${def.h1}: ${passing.length} of ${items.length} installed in at least one coding agent on ${dateLabel}.`
+    : `${passing.length} of ${items.length} ${def.noun} installed in at least one coding agent on ${dateLabel}. Nightly SkillMaxx comparison.`);
   const compareHref = pickCompare(items, def.comparePrefer);
   return {
     ...def,
