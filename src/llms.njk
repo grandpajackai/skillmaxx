@@ -19,12 +19,14 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 - [Is it safe to install today?]({{ site.url }}/reports/latest/): always-current nightly results with a per-agent lookup for every add-on. Statuses: pass, needs your API key (failed only for lack of credentials), pending (one bad night, re-checked), broken (failed two nights running), flaky (flip-flopping). Latest run {{ reports[0].date }}: {{ reports[0].pass }}/{{ reports[0].total }} passed, {{ reports[0].needs_key }} need a key, {{ reports[0].broken }} broken, {{ reports[0].pending }} pending
 - [Weekly install scorecards]({{ site.url }}/reports/week/): pass-rate trend chart and agent reliability ranking per ISO week{% if weeks.length %}; latest week {{ weeks[0].key }}, most reliable agent {{ weeks[0].ranking[0].name }} ({{ weeks[0].ranking[0].rate }}%){% endif %}. The free weekly newsletter (Tuesdays) carries this scorecard
 - [Daily report archive]({{ site.url }}/reports/): dated nightly pages (web only, not emailed, not indexed; use /reports/latest/ for the current answer)
+- [Historical reliability trends]({{ site.url }}/trends/): nightly pass-rate time series, per-agent stability, longest 100% pass streaks, and latest-vs-prior movers. Machine-readable series: {{ site.url }}/api/trends.json
 - [How it works]({{ site.url }}/how-it-works/): methodology and status definitions
 - [Machine-readable index]({{ site.url }}/index.json): all skills as JSON
 - [Public JSON API]({{ site.url }}/api/): free unauthenticated static endpoints generated from the latest nightly run
 - [API summary]({{ site.url }}/api/summary.json): latest run date, totals, per-agent breakdown, and links
 - [API skills catalog]({{ site.url }}/api/skills.json): every tested add-on with per-agent status (needs_key is auth-gated, never failed)
 - [API agent stats]({{ site.url }}/api/agents.json): per-harness pass rates and top passing slugs
+- [API trends]({{ site.url }}/api/trends.json): historical daily pass rates, per-agent series, reliable add-ons, and latest movers
 - [Full add-on index for LLMs]({{ site.url }}/llms-full.txt): one line per add-on with its install-test status in each agent
 - [RSS feed]({{ site.url }}/feed.xml): RSS 2.0 feed of nightly reports and newsletter issues
 
