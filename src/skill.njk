@@ -48,12 +48,36 @@ eleventyComputed:
   {% if s.install[a] %}<div class="code"><code>{{ s.install[a] }}</code><button class="copy" type="button">Copy</button></div>{% else %}<div class="none"><p><b>No official {{ a|agentName }} instructions yet.</b> We haven't found docs saying this works in {{ a|agentName }}.</p><a href="/submit/">Know it works? Tell us →</a></div>{% endif %}
   {% if t %}<div class="testres {{ t.ui or t.status }}"><p><b>{% if t.ui=='pass' or t.status=='pass' %}Tested ✓{% elif t.ui=='needs_key' or s.eff[a]=='needs_key' %}Requires API key / OAuth{% else %}Failed{% endif %}</b> on {{ t.at|day }}: {% if t.status=='pass' %}installed and loaded in a throwaway sandbox with no credentials.{% elif t.ui=='needs_key' or s.eff[a]=='needs_key' %}the keyless sandbox stopped at authentication. Add your API key or complete OAuth sign-in and it should connect. This is not a broken install.{% else %}the install or load check didn't pass in our sandbox. It may need an account, API key or extra setup.{% endif %}</p>
    {% if a=='codex' %}<p class="muted">Tested from a local mirror of the official openai/plugins marketplace, because the CLI reserves the official name for signed-in users.</p>{% endif %}{% if a=='pi' %}<p class="muted">Pi has no plugin system. This checks that Pi installs the repo as a package and finds its skills. Hooks don't load in Pi. MCP servers are tested separately with Pi's built-in MCP.</p>{% endif %}
+   {% if (t.ui=='needs_key' or s.eff[a]=='needs_key') and t.log and ('TIMEOUT after 300s' in t.log) %}<p class="authnote">Sandbox has no API key configured — the client waited for interactive OAuth/credentials until timeout.</p>{% endif %}
    <details><summary>Log excerpt</summary><pre>{{ t.log }}</pre></details>
    {% if t.history.length %}<div class="hist" aria-label="Test history">{% for h in t.history %}<span class="hd {{ h.ui or h.status }}" title="{{ h.at|day }}: {{ 'Tested ✓' if (h.ui or h.status)=='pass' else ('Requires API key / OAuth' if (h.ui or h.status)=='needs_key' else 'Failed') }}"></span>{% endfor %}<span class="muted">{{ t.history.length }} run{{ 's' if t.history.length>1 }}, latest {{ t.at|day }}</span></div>{% endif %}</div>
   {% elif s.install[a] %}<p class="foot">{% if s.compatibility[a]=='documented' %}Checked against official docs on {{ site.checked }}. Hands-on test not available for this agent yet.{% else %}This command follows {{ a|agentName }}'s general MCP setup format but hasn't been confirmed for this package. Check its README first.{% endif %}</p>{% endif %}
  </div>{% endfor %}
 </section>
 {% if s.notesHtml %}<section class="setupnotes" aria-labelledby="setuph"><h2 id="setuph" class="h3">Setup &amp; Auth Notes</h2><div class="setupnotes-body">{{ s.notesHtml | safe }}</div></section>{% endif %}
+<aside class="maint" aria-labelledby="maint-h">
+<h2 id="maint-h">Maintain this tool?</h2>
+<p>If this listing is yours, three small things help. A README badge, a rerun if we got it wrong, or a labeled Founding Sponsor slot. Money never changes a test result.</p>
+<div class="maint-actions">
+<div class="maint-act">
+<h3>Add your live SkillMaxx badge to your README</h3>
+<p>Live preview of the badge for this listing. If the image is missing, the rest of the box still works.</p>
+<div class="maint-badge"><img src="/badges/{{ s.slug }}.svg" alt="SkillMaxx badge for {{ s.name }}" width="178" height="20" onerror="this.hidden=true"></div>
+<div class="code"><code id="badge-md">[![SkillMaxx]({{ site.url }}/badges/{{ s.slug }}.svg)]({{ site.url }}/skills/{{ s.slug }}/)</code><button class="copy" type="button">Copy Markdown badge</button></div>
+<p class="muted" style="margin-top:8px"><a href="/tools/badge-generator/?skill={{ s.slug }}">Open the badge generator →</a></p>
+</div>
+<div class="maint-act">
+<h3>Request a free rerun or report an auth-gated classification</h3>
+<p>If a result looks wrong, or this should say Requires API key / OAuth, tell us and we'll rerun it.</p>
+<p><a href="/submit/?skill={{ s.slug }}&amp;reason=rerun">Request a rerun on /submit/ →</a> · <a href="https://github.com/grandpajackai/skillmaxx/issues/new?title={{ ('Rerun or auth-gated classification: ' + s.slug) | urlencode }}&amp;body={{ ('Skill slug: ' + s.slug + '\nPage: ' + site.url + '/skills/' + s.slug + '/\nWhat looks wrong:\n') | urlencode }}" rel="noopener">Open a GitHub issue →</a></p>
+</div>
+<div class="maint-act">
+<h3>Feature this listing as a Founding Sponsor</h3>
+<p>Labeled placement only. Test results stay independent.</p>
+<p><a href="/advertise/#sponsor-estimator">Preview Founding Sponsor packages →</a></p>
+</div>
+</div>
+</aside>
 </div>
 <aside class="compat"><h2>Compatibility</h2><ul>{% for a in site.agents %}<li><span><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</span>{{ status(s.eff[a]) }}</li>{% endfor %}</ul>
 <p class="muted">Before installing, check the source repo: skills, plugins and MCP servers can run code and reach your accounts.</p></aside>
@@ -69,5 +93,4 @@ eleventyComputed:
 {% if meta.relatedCat.length %}<h2 class="sh">Related skills in {{ s.catLabel }}</h2><ul class="linklist">{% for r in meta.relatedCat %}<li><a href="/skills/{{ r.slug }}/">{{ r.name }}</a> <span class="muted">{{ r.typeLabel }}{% if r.testedCount %} · tested in {{ r.testedCount }} of 5{% endif %}</span></li>{% endfor %}</ul>{% if meta.catHref %}<p class="related-links"><a href="{{ meta.catHref }}">All {{ s.catLabel }} add-ons →</a></p>{% endif %}{% endif %}
 {% if meta.sameAgent.length %}<h2 class="sh">More add-ons that passed in the same agents</h2><ul class="linklist">{% for r in meta.sameAgent %}<li><a href="/skills/{{ r.slug }}/">{{ r.name }}</a> <span class="muted">{{ r.catLabel }}</span></li>{% endfor %}</ul>{% endif %}
 </div>
-{% set nlh = "Get the weekly install scorecard" %}{% set nlp = "What broke, what's flaky, what's safe to install across Claude Code, Codex, Grok Build, Cursor and Pi. Free, every Tuesday." %}
-{% include "nlembed.njk" %}
+{% include "newsletter-cta.njk" %}

@@ -12,3 +12,4 @@ eleventyComputed:
 <div class="callout" role="note"><p>{{ g.why }}</p></div>
 <p>We don't publish numbers from a run that didn't finish or that we know is wrong, and we don't backfill missed nights.{% if g.kind == "no_valid_run" %} This night is listed under <a href="/reports/#no-valid-run">no valid run</a>.{% else %} This night is listed under <a href="/reports/#no-report">no report</a>.{% endif %}</p>
 <p>{% if g.prev %}Previous report: <a href="/reports/{{ g.prev }}/">{{ g.prev }}</a>. {% endif %}{% if g.next %}Next report: <a href="/reports/{{ g.next }}/">{{ g.next }}</a>. {% endif %}Current answer: <a href="/reports/latest/">today's report</a>. <a href="/how-we-test/">How we test</a></p></div>
+{% include "newsletter-cta.njk" %}

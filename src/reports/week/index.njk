@@ -9,5 +9,6 @@ desc: "Weekly SkillMaxx scorecards: pass-rate trend, agent reliability, confirme
 <div class="tw"><table class="matrix"><thead><tr><th>Week</th><th>Runs</th><th>Pass rate (last night)</th><th>Confirmed broke</th><th>Really fixed</th><th>Flaky</th><th>Top agent</th></tr></thead><tbody>
 {% for w in weeks %}<tr><th scope="row"><a href="/reports/week/{{ w.key }}/">{{ w.key }}</a></th><td>{{ w.runs }}</td><td class="tok">{{ w.trend[w.trend.length-1].rate }}%</td><td>{{ w.broke_n }}</td><td>{{ w.fixed_n }}</td><td>{{ w.flaky_n }}</td><td>{{ w.ranking[0].name }}</td></tr>{% endfor %}</tbody></table></div>
 <p class="muted"><a href="/reports/latest/">Is your tool safe to install today?</a> · <a href="/reports/">Daily archive</a></p></div>
+{% include "newsletter-cta.njk" %}
 {% set il = [] %}{% for w in weeks %}{% set il = (il.push({"@type":"ListItem","position":loop.index,"url":site.url + "/reports/week/" + w.key + "/","name":"Install scorecard week " + w.key}), il) %}{% endfor %}
 {% set jsonld = {"@context":"https://schema.org","@type":"ItemList","name":"SkillMaxx weekly install scorecards","itemListElement":il} %}
