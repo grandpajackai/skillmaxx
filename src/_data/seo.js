@@ -152,7 +152,34 @@ for(const s of skills){const x=answers[s.slug];if(!x)continue;
 const ogFor=n=>fs.existsSync(new URL(`../assets/og/${n}.png`,import.meta.url))?`/assets/og/${n}.png`:"";
 for(const c of categories)c.og=ogFor(`best-${c.slug}`);for(const k of kinds)k.og=ogFor(`best-${k.slug}`);compare.og=ogFor("compare-agents");
 
-const fitDesc=t=>{let s=String(t||"").replace(/\s+/g," ").trim();if(!s)s="SkillMaxx install-tests agent skills, plugins and MCP servers in Claude Code, Codex, Grok Build, Cursor and Pi.";if(s.length>155){let cut=s.slice(0,152);const sp=cut.lastIndexOf(" ");if(sp>=117)cut=cut.slice(0,sp);s=cut.replace(/[.,;:\-]+$/,"")+"...";if(s.length>155)s=s.slice(0,155)}const pad=" Nightly results on SkillMaxx.";while(s.length<120){if(s.length+pad.length<=155)s+=pad;else{s=(s+pad).slice(0,155);break}}return s};
+const clipWords=(t,max)=>{let s=String(t||"").replace(/\s+/g," ").trim();if(s.length<=max)return s;let cut=s.slice(0,max);const sp=cut.lastIndexOf(" ");if(sp>=Math.max(24,Math.floor(max*0.55)))cut=cut.slice(0,sp);return cut.replace(/[.,;:!?-]+$/,"").trim()};
+const firstSentence=t=>{const s=String(t||"").replace(/\s+/g," ").trim();const m=s.match(/^(.+?[.!?])(?:\s|$)/);return (m?m[1]:s).replace(/[.!?]+$/,"").trim()};
+const fitDesc=t=>{let s=String(t||"").replace(/\s+/g," ").trim();if(!s)s="SkillMaxx install-tests agent skills, plugins and MCP servers in Claude Code, Codex, Grok Build, Cursor and Pi.";s=s.replace(/\u2026/g,"").replace(/\.{3,}/g,"").replace(/\s+/g," ").trim();if(s.length>155)s=clipWords(s,155);if(s.length>155)s=s.slice(0,155).replace(/\s+\S*$/,"").trim();const pads=[" Nightly results on SkillMaxx."," See how we test."," Updated after each nightly run."];let i=0;while(s.length<120&&i<12){const p=pads[i%pads.length];if(s.length+p.length<=155)s+=p;else break;i++}if(s.length<120){const extra=" SkillMaxx nightly install tests.";if(s.length+extra.length<=155)s+=extra}if(s&&!/[.!?]$/.test(s)&&s.length<155)s+=".";if(s.length>155)s=clipWords(s,155);return s};
+const KIND={Plugin:"a plugin","MCP server":"an MCP server","MCP (npm)":"an npm MCP server","Agent Skill":"an Agent Skill"};
+const skillDesc=(s,ans,passed,needs,failed)=>{
+  const kind=KIND[s.typeLabel]||`a ${(s.typeLabel||"add-on").toLowerCase()}`;
+  const n=ans?ans.rows.length:0;
+  let outcome="Install commands are checked against official docs.";
+  if(ans){
+    if(passed.length)outcome=`Passed nightly install tests on ${passed.length} of ${n} coding agents.`;
+    else if(needs.length)outcome=`Nightly tests require an API key or OAuth on ${needs.length} of ${n} coding agents.`;
+    else outcome=`Did not pass nightly install tests on ${failed.length||n} coding agents.`;
+  }
+  let lead=`${s.name} is ${kind}`;
+  if(s.catLabel&&!/mcp/i.test(s.catLabel))lead+=` for ${s.catLabel}`;
+  lead+=".";
+  let purpose=firstSentence(s.description).replace(/[—–-]+$/,"").trim();
+  if(purpose&&purpose.toLowerCase()===String(s.name||"").toLowerCase())purpose="";
+  let desc=`${lead} ${outcome}`;
+  if(purpose){
+    const room=155-lead.length-outcome.length-2;
+    if(purpose.length<=room){
+      if(!/[.!?]$/.test(purpose))purpose+=".";
+      desc=`${lead} ${purpose} ${outcome}`;
+    }
+  }
+  return fitDesc(desc);
+};
 const catByKey=Object.fromEntries(categories.map(c=>[c.key,c]));
 const skillMeta={};
 for(const s of skills){
@@ -160,22 +187,7 @@ for(const s of skills){
   const passed=ans?ans.rows.filter(r=>r.st==="pass").map(r=>r.name):[];
   const needs=ans?ans.rows.filter(r=>r.st==="needs_key").map(r=>r.name):[];
   const failed=ans?ans.rows.filter(r=>!["pass","needs_key"].includes(r.st)).map(r=>r.name):[];
-  const short=(s.description||"").replace(/\s+/g," ").trim();
-  let result="Install commands checked against official docs.";
-  if(ans){
-    if(passed.length)result=`Nightly tests: passed in ${passed.length} of ${ans.rows.length} agents.`;
-    else if(needs.length)result=`Nightly tests: requires API key / OAuth in ${needs.length} of ${ans.rows.length} agents.`;
-    else result=`Nightly tests: did not pass in ${failed.length||ans.rows.length} agents.`;
-  }
-  const head=`${s.name}: ${s.typeLabel} in ${s.catLabel}.`;
-  let desc=`${head} ${result}`;
-  if(short){
-    const room=155-head.length-result.length-2;
-    if(room>=24){
-      let mid=short.length>room?short.slice(0,room-3).replace(/\s+\S*$/,"")+"...":short;
-      desc=`${head} ${mid} ${result}`;
-    }
-  }
+  const desc=skillDesc(s,ans,passed,needs,failed);
   const relatedCat=skills.filter(x=>x.slug!==s.slug&&x.category===s.category).sort((a,b)=>b.testedCount-a.testedCount||a.name.localeCompare(b.name)).slice(0,8);
   const agentKeys=s.tested;
   const sameAgent=skills.filter(x=>x.slug!==s.slug&&agentKeys.some(a=>x.eff[a]==="tested")).sort((a,b)=>b.testedCount-a.testedCount||a.name.localeCompare(b.name)).slice(0,8);
@@ -192,13 +204,129 @@ for(const s of skills){
   }else{
     summary=`${s.name} is listed as a ${s.typeLabel.toLowerCase()} in ${s.catLabel}. SkillMaxx has not published a nightly install result for it yet; the page shows the documented install commands we could verify.`;
   }
-  skillMeta[s.slug]={desc:fitDesc(desc),summary,relatedCat,sameAgent,catHref:cat?`/best/${cat.slug}/`:"/best/",catLabel:s.catLabel};
+  skillMeta[s.slug]={desc,summary,relatedCat,sameAgent,catHref:cat?`/best/${cat.slug}/`:"/best/",catLabel:s.catLabel};
 }
+{const seen=new Map();for(const s of skills){const m=skillMeta[s.slug];let d=m.desc;if(seen.has(d)){const tag=` Catalog slug ${s.slug}.`;d=fitDesc((d.replace(/[.]$/,"")+tag).slice(0,155))}seen.set(d,s.slug);m.desc=d}}
 for(const g of agents)g.desc=fitDesc(`${g.pass} of ${g.tested} agent add-ons installed and loaded in ${g.name} in our clean-sandbox test on ${dateLabel}. Full list, failures, and why.`);
 for(const c of categories)c.desc=fitDesc(`${c.passing.length} ${c.noun} installed in Claude Code, Codex, Grok Build, Cursor or Pi on ${dateLabel}, ranked by agents passed.`);
 for(const k of kinds)k.desc=fitDesc(`${k.passing.length} of ${k.items.length} ${k.noun} installed in at least one of Claude Code, Codex, Grok Build, Cursor or Pi on ${dateLabel}. Ranked by agents passed.`);
 for(const t of agentTypes)t.desc=fitDesc(`${t.pass} of ${t.tested} ${t.noun} installed and loaded in ${t.agentName} on ${dateLabel} (${t.rate}%). Ranked by GitHub stars from nightly tests.`);
 for(const t of catAgents)t.desc=fitDesc(`${t.pass} of ${t.tested} ${t.noun} installed and loaded in ${t.agentName} on ${dateLabel} (${t.rate}%). Ranked by GitHub stars from nightly tests.`);
 compare.desc=fitDesc(`Nightly install-test counts for Claude Code, Codex, Grok Build, Cursor and Pi on ${dateLabel}: how many skills, plugins and MCP servers installed in each agent, with sample sizes.`);
-export default {date,dateLabel,answers,agents,categories,kinds,agentTypes,catAgents,compare,agentSlug:SLUG,skillMeta,fitDesc};
+
+// Per-agent SEO/AEO hubs (/agents/ + /agents/<slug>/). Numbers come from the same nightly rows as /works-in/.
+const slim=s=>({slug:s.slug,name:s.name,type:s.type,typeLabel:s.typeLabel,catLabel:s.catLabel,stars:s.meta.stars||0,text:(s.name+" "+s.catLabel+" "+(s.typeLabel||"")+" "+(s.description||"")).toLowerCase()});
+const byStars=(x,y)=>(y.stars-x.stars)||x.name.localeCompare(y.name);
+const pairSlug=(a,b)=>{const i=A.indexOf(a),j=A.indexOf(b);return i<j?`${SLUG[a]}-vs-${SLUG[b]}`:`${SLUG[b]}-vs-${SLUG[a]}`};
+const HUB={
+  claude_code:{
+    cheat:[
+      {label:"Marketplace plugin",cmd:"/plugin install name@claude-plugins-official"},
+      {label:"CLI plugin install (what our harness runs)",cmd:"claude plugin install name@claude-plugins-official"},
+      {label:"Local MCP server",cmd:"claude mcp add git -- uvx mcp-server-git"},
+      {label:"Remote HTTP MCP server",cmd:"claude mcp add --transport http browserless https://mcp.browserless.io/mcp"},
+      {label:"Standalone Agent Skill",cmd:"npx skills add marmicode/skills --skill angular-testing -g -a claude-code"}
+    ],
+    tips:[
+      "Confirm the CLI with claude --version, then list plugins with claude plugin list. A plugin counts as loaded when it shows as enabled.",
+      "For MCP servers, run claude mcp list. Connected is the health check we use.",
+      "If the log mentions a key, token, 401 or OAuth, add credentials. That result is Requires API key / OAuth, not Failed.",
+      "Standalone skills must appear in the skills list Claude Code reports at startup.",
+      "If a command uses npx or uvx, run that command once in a terminal so a missing runtime is obvious."
+    ],
+    guides:[{href:"/guides/claude-code-mcp/",label:"Install and debug MCP servers in Claude Code"},{href:"/guides/migrate-agent-skills/",label:"Migrate skills and MCP configs"},{href:"/guides/mcp-security-checklist/",label:"MCP security checklist"},{href:"/guides/",label:"All guides"}]
+  },
+  codex:{
+    cheat:[
+      {label:"Marketplace plugin",cmd:"codex plugin add sentry@openai-curated"},
+      {label:"Standalone Agent Skill",cmd:"npx skills add marmicode/skills --skill angular-testing -g -a codex"},
+      {label:"Local MCP server",cmd:"codex mcp add git -- uvx mcp-server-git"},
+      {label:"Remote HTTP MCP server",cmd:"codex mcp add browserless --url https://mcp.browserless.io/mcp"}
+    ],
+    tips:[
+      "Marketplace names matter: use name@marketplace, for example sentry@openai-curated. Our sandbox tests a local mirror of openai/plugins because the CLI reserves the official name for signed-in users.",
+      "After install, Codex has to list the plugin as installed and enabled.",
+      "Standalone skills must appear in the prompt Codex renders with codex debug prompt-input.",
+      "Codex MCP: the CLI has no MCP health check without signing in. Codex must list the server as enabled; our harness then does the MCP handshake.",
+      "If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed."
+    ],
+    guides:[{href:"/guides/codex-skills/",label:"Install and debug Agent Skills and plugins in Codex"},{href:"/guides/migrate-agent-skills/",label:"Migrate skills and MCP configs"},{href:"/guides/",label:"All guides"}]
+  },
+  grok_build:{
+    cheat:[
+      {label:"xAI marketplace plugin",cmd:"grok plugin install axiom --trust"},
+      {label:"Pin an ambiguous plugin name",cmd:"grok plugin install name@xai-org/plugin-marketplace --trust"},
+      {label:"Claude Code plugin through Grok",cmd:"grok plugin install name@claude-plugins-official --trust"},
+      {label:"Local MCP server",cmd:"grok mcp add git -- uvx mcp-server-git"},
+      {label:"Standalone Agent Skill",cmd:"npx skills add marmicode/skills --skill angular-testing -g -a grok"}
+    ],
+    tips:[
+      "Grok Build documents support for Claude Code marketplaces. Most Claude Code plugins we tested installed through it. Claude Code LSP plugins did not.",
+      "When the same plugin name exists in more than one marketplace, pin it with name@marketplace. We saw this with auth0, grafana-mcp, postman and pr-review-toolkit. Confirmed qualifiers include xai-org/plugin-marketplace and claude-plugins-official.",
+      "After install, grok plugin list must show the plugin. For MCP, grok mcp doctor must complete the handshake.",
+      "Standalone skills must be listed by grok inspect under Skills.",
+      "If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed."
+    ],
+    guides:[{href:"/guides/what-installs-in-grok-build/",label:"What actually installs in Grok Build"},{href:"/guides/mcp-security-checklist/",label:"MCP security checklist"},{href:"/guides/",label:"All guides"}]
+  },
+  cursor:{
+    cheat:[
+      {label:"MCP server in user config",cmd:"~/.cursor/mcp.json → {\"mcpServers\":{\"git\":{\"command\":\"uvx\",\"args\":[\"mcp-server-git\"]}}}"},
+      {label:"Standalone Agent Skill",cmd:"npx skills add marmicode/skills --skill angular-testing -g -a cursor"}
+    ],
+    tips:[
+      "Cursor's CLI has no plugin installer, so we test MCP servers and standalone skills, not marketplace plugins.",
+      "Add MCP servers under mcpServers in ~/.cursor/mcp.json (global) or .cursor/mcp.json in the project, then reload MCP settings.",
+      "Our harness writes ~/.cursor/mcp.json, runs cursor-agent mcp enable, then cursor-agent mcp list must say ready.",
+      "Cursor cannot list skills without signing in. We check that the SKILL.md landed in ~/.agents/skills, a folder the Cursor CLI reads. That is a weaker check than in the other four agents.",
+      "If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed."
+    ],
+    guides:[{href:"/guides/best-mcp-servers-cursor/",label:"Best MCP servers that actually work in Cursor"},{href:"/guides/migrate-agent-skills/",label:"Migrate skills and MCP configs"},{href:"/guides/",label:"All guides"}]
+  },
+  pi:{
+    cheat:[
+      {label:"Plugin GitHub repo as a Pi package",cmd:"pi install git:github.com/owner/repo"},
+      {label:"Local MCP server",cmd:"pi mcp add git -- uvx mcp-server-git"},
+      {label:"Standalone Agent Skill",cmd:"npx skills add marmicode/skills --skill angular-testing -g -a pi"}
+    ],
+    tips:[
+      "Pi has no plugin marketplace installer. Our harness installs the plugin's GitHub repo as a Pi package with pi install git:github.com/owner/repo, then checks that Pi lists it and finds skills.",
+      "Hooks don't load in Pi.",
+      "MCP servers use Pi's built-in MCP. pi mcp list must say connected.",
+      "Standalone skills must be listed by Pi's RPC get_commands as skill:<name>.",
+      "If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed."
+    ],
+    guides:[{href:"/guides/flaky-vs-broken/",label:"Flaky vs broken installs"},{href:"/guides/mcp-security-checklist/",label:"MCP security checklist"},{href:"/guides/",label:"All guides"}]
+  }
+};
+const hubs=agents.map(g=>{
+  const passItems=skills.filter(s=>st[`${s.slug}|${g.key}`]==="pass").map(slim).sort(byStars);
+  const keyItems=(g.needsKey||[]).map(slim).sort(byStars);
+  const failItems=[...(g.broken||[]),...(g.pending||[])].map(slim).sort(byStars);
+  const failing=g.tested-g.pass-g.needsKey.length;
+  const compares=A.filter(x=>x!==g.key).map(x=>({slug:pairSlug(g.key,x),label:`${NAME[g.key]} vs ${NAME[x]}`}));
+  const meta=HUB[g.key];
+  const u=`/agents/${g.slug}/`;
+  const title=`${g.name} add-ons that install: nightly pass rate, commands and fixes`;
+  const desc=fitDesc(`${g.name} passed ${g.pass} of ${g.tested} SkillMaxx install tests on ${dateLabel} (${g.rate}%). ${g.needsKey.length} need an API key or OAuth. Commands and fixes.`);
+  const faqs=[
+    {q:`What is the ${g.name} pass rate on SkillMaxx?`,a:`In SkillMaxx's nightly install test on ${dateLabel}, ${g.pass} of ${g.tested} add-ons we tested in ${g.name} (${g.rate}%) installed and loaded in a clean sandbox with no credentials. ${g.needsKey.length} required an API key or OAuth, and ${failing} did not pass.`},
+    {q:`Does Requires API key / OAuth mean an add-on failed in ${g.name}?`,a:`No. Our sandbox has no accounts or keys. When ${g.name} stops at authentication, SkillMaxx labels the result Requires API key / OAuth. Add your key or complete sign-in and it should connect. We never show that result as Failed.`},
+    {q:`How do I install an add-on in ${g.name}?`,a:`Use the ${g.name} command on the add-on's SkillMaxx page. This hub lists the install patterns our harness actually runs, then the health check that has to pass.`},
+    {q:`How does SkillMaxx test add-ons in ${g.name}?`,a:`Every night we run the real install command in ${g.name}'s CLI in a throwaway sandbox, then check that the add-on loads. A failure is retried once, and something is called broken only after two failing nights.`}
+  ];
+  return {...g,failing,passItems,keyItems,failItems,compares,cheat:meta.cheat,tips:meta.tips,guides:meta.guides,title,desc,faqs,
+    ld:[dataset(`${g.name} add-on hub (SkillMaxx nightly install tests)`,`Nightly pass, auth-gated and fail counts for skills, plugins and MCP servers in ${g.name}.`,u),itemList(`Add-ons that installed in ${g.name} on ${dateLabel}`,passItems),faqLd(faqs),crumbs([["Home","/"],["Agents","/agents/"],[g.name,u]])]};
+});
+const agentsHub={
+  title:"Coding agent hubs: Claude Code, Codex, Grok Build, Cursor and Pi",
+  desc:fitDesc(`Nightly install-test hubs for Claude Code, Codex, Grok Build, Cursor and Pi. Last run ${dateLabel}: pass rates, API-key results, commands and fixes.`),
+  faqs:[
+    {q:"What are the SkillMaxx agent hubs?",a:`Each hub is a live landing page for one coding agent. It shows last night's pass rate, passing add-ons, auth-gated tools, install commands and troubleshooting, using the ${dateLabel} nightly run.`},
+    {q:"How many add-ons passed in each agent?",a:agents.map(g=>`${g.name}: ${g.pass} of ${g.tested} passed (${g.rate}%), ${g.needsKey.length} need an API key or OAuth, ${g.tested-g.pass-g.needsKey.length} did not pass`).join(". ")+"."},
+    {q:"Does Requires API key / OAuth mean Failed?",a:"No. Requires API key / OAuth means the keyless sandbox stopped at authentication. Add your key or complete sign-in. Failed is reserved for installs that did not pass for another reason."}
+  ]
+};
+agentsHub.ld=[faqLd(agentsHub.faqs),crumbs([["Home","/"],["Agents","/agents/"]]),dataset("Coding-agent install hubs (SkillMaxx nightly tests)",`Per-agent nightly pass rates and install notes for Claude Code, Codex, Grok Build, Cursor and Pi on ${dateLabel}.`,"/agents/")];
+export default {date,dateLabel,answers,agents,categories,kinds,agentTypes,catAgents,compare,agentSlug:SLUG,skillMeta,fitDesc,hubs,agentsHub};
 

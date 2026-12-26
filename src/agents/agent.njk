@@ -1,0 +1,51 @@
+---
+layout: base.njk
+pagination: {data: seo.hubs, size: 1, alias: g}
+permalink: "/agents/{{ g.slug }}/"
+ogType: article
+lastmodRun: true
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ g.title }}"
+  desc: "{{ g.desc }}"
+---
+<div class="wrap prose"><p class="muted"><a href="/">Home</a> › <a href="/agents/">Agents</a> › {{ g.name }}</p>
+<h1 class="ph">{{ g.name }} skills, plugins and MCP servers that install</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ seo.date }}</a></p>
+<p class="answer">As of {{ seo.dateLabel }}, <b>{{ g.pass }} of {{ g.tested }}</b> add-ons we tested in {{ g.name }} ({{ g.rate }}%) installed and loaded in a clean sandbox with no accounts or API keys. <span class="st needs_key">{{ g.needsKey.length }} require an API key or OAuth</span>, and {{ g.failing }} did not pass. These counts update after every nightly run.</p>
+{% if testing.versions[g.key] %}<p class="muted">Agent version tested: <code>{{ testing.versions[g.key] }}</code>, last run {{ seo.date }}.</p>{% endif %}
+<div class="hubstats hubstats-one" aria-label="{{ g.name }} nightly counts">
+<div class="hubstat"><span>Pass rate</span><b>{{ g.rate }}%</b></div>
+<div class="hubstat"><span>Total tested</span><b>{{ g.tested }}</b></div>
+<div class="hubstat"><span>Passing</span><b class="tok">{{ g.pass }}</b></div>
+<div class="hubstat needs_key"><span>Requires API key / OAuth</span><b>{{ g.needsKey.length }}</b></div>
+<div class="hubstat"><span>Did not pass</span><b>{{ g.failing }}</b></div>
+</div>
+<h2>Passing add-ons for {{ g.name }} ({{ g.passItems.length }})</h2>
+<p>These installed and loaded in {{ g.name }} on {{ seo.dateLabel }}. Search or filter the list, then open a listing for the install command and log excerpt.</p>
+<div class="hubfilter">
+<label class="sr" for="hubq">Search passing add-ons</label>
+<input id="hubq" type="search" placeholder="Search passing add-ons…" autocomplete="off">
+<label class="sr" for="hubtype">Filter by type</label>
+<select id="hubtype"><option value="">All types</option><option value="plugin">Plugins</option><option value="skill">Agent Skills</option><option value="mcp-server">Reference MCP servers</option><option value="npm-mcp-package">npm MCP servers</option></select>
+<span class="muted" id="hubn">{{ g.passItems.length }} shown</span>
+</div>
+<div class="tw"><table class="matrix" id="hubpass"><thead><tr><th>Add-on</th><th>Type</th><th>Category</th><th>Stars</th></tr></thead><tbody>
+{% for s in g.passItems %}<tr data-type="{{ s.type }}" data-text="{{ s.text }}"><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td><td>{{ s.catLabel }}</td><td>{% if s.stars %}★ {{ s.stars | kfmt }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if g.keyItems.length %}<h2>Auth-gated tools that work with an API key ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless {{ g.name }} sandbox on {{ seo.dateLabel }}. Add your API key or complete OAuth and they should connect. This is <span class="st needs_key">Requires API key / OAuth</span>, not Failed.</p>
+<ul class="hubkeys">{% for s in g.keyItems %}<li data-text="{{ s.text }}"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span> <span class="muted">{{ s.typeLabel }} · {{ s.catLabel }}</span></li>{% endfor %}</ul>{% endif %}
+<h2>{{ g.name }} install command cheat sheet</h2>
+<p>These are the install patterns SkillMaxx documents and runs. Each listing page has the exact command for that add-on.</p>
+{% for c in g.cheat %}<p class="muted" style="margin:14px 0 6px">{{ c.label }}</p><div class="code"><code>{{ c.cmd }}</code><button class="copy" type="button">Copy</button></div>{% endfor %}
+<h2>Troubleshooting {{ g.name }} installs</h2>
+<ol>{% for t in g.tips %}<li>{{ t }}</li>{% endfor %}</ol>
+<p>One bad night is pending. Two failing nights is Failed. See <a href="/guides/flaky-vs-broken/">flaky vs broken installs</a> and <a href="/how-we-test/">how we test</a>.</p>
+<h2>Compare {{ g.name }} with other agents</h2>
+<p class="related-links">{% for c in g.compares %}<a href="/compare/{{ c.slug }}/">{{ c.label }} →</a>{% endfor %}<a href="/compare/">All comparisons →</a><a href="/works-in/{{ g.slug }}/">Full {{ g.name }} results →</a></p>
+<h2>Guides</h2>
+<ul>{% for x in g.guides %}<li><a href="{{ x.href }}">{{ x.label }}</a></li>{% endfor %}</ul>
+<section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in g.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+<p class="muted">"Passed" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+{% for l in g.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}

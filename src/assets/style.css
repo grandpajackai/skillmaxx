@@ -275,6 +275,20 @@ h2.h3{font-size:17px;margin:0 0 8px}
 .maint-badge img{height:20px;width:auto;background:transparent}
 .maint .code{margin-top:8px}
 .authnote{margin:10px 0 0;padding:8px 10px;border-radius:8px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);color:#FBBF24;font-size:13px}
+.hubstats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.hubstat{display:flex;flex-direction:column;gap:4px;background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px;text-decoration:none;color:inherit}
+.hubstat:hover{border-color:var(--b2);color:inherit}
+.hubstat b{font:600 22px var(--mono);font-variant-numeric:tabular-nums}
+.hubstat span,.hubstat-name{color:var(--m);font-size:13px}
+.hubstat-name{display:flex;align-items:center;gap:7px;color:var(--t);font-weight:600}
+.hubstat .needs_key,.hubstat.needs_key b,.hubstat.needs_key span{color:#FBBF24}
+.hubstats-one .hubstat{pointer-events:none}
+.hubfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.hubfilter input,.hubfilter select{background:var(--s);color:var(--t);border:1px solid var(--b2);border-radius:9px;padding:8px 12px;font:inherit;min-height:40px}
+.hubfilter input{flex:1;min-width:180px}
+.hubkeys{padding-left:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:760px){.hubstats{grid-template-columns:1fr 1fr}}
 .nlcta .news{margin:40px 0}
 @media (max-width:760px){.est-fields,.est-grid{grid-template-columns:1fr}}
 /* tools: MCP config validator */

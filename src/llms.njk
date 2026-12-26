@@ -28,6 +28,10 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 - [Full add-on index for LLMs]({{ site.url }}/llms-full.txt): one line per add-on with its install-test status in each agent
 - [RSS feed]({{ site.url }}/feed.xml): RSS 2.0 feed of nightly reports and newsletter issues
 
+## Agent hubs (updated nightly, last run {{ seo.date }})
+- [Coding agent hubs]({{ site.url }}/agents/): Claude Code, Codex, Grok Build, Cursor and Pi, with live pass rates, install commands and troubleshooting
+{% for g in seo.hubs %}- [{{ g.name }} hub]({{ site.url }}/agents/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} require API key / OAuth, {{ g.failing }} did not pass
+{% endfor %}
 ## What works in each agent (updated nightly, last run {{ seo.date }})
 {% for g in seo.agents %}- [Which skills, plugins and MCP servers work in {{ g.name }}?]({{ site.url }}/works-in/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} need an API key, {{ g.broken.length }} failed
 {% endfor %}
