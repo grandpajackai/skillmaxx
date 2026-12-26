@@ -61,7 +61,7 @@ desc: "We install each skill, plugin and MCP server in Claude Code, Codex, Grok 
 <section class="wrap"><div class="rowh"><h2 class="sh">What works in your agent?</h2><a href="/works-in/">All agents →</a></div>
 <p class="related-links">{% for g in seo.agents %}<a href="/works-in/{{ g.slug }}/">{{ g.name }}: {{ g.pass }} of {{ g.tested }} pass →</a>{% endfor %}</p>
 <p class="related-links">{% for c in seo.categories %}<a href="/best/{{ c.slug }}/">Best {{ c.noun }} →</a>{% endfor %}</p>
-<p class="related-links">{% for k in seo.kinds %}<a href="/best/{{ k.slug }}/">{{ k.h1 }} →</a>{% endfor %}<a href="/compare/agents/">Compare agents →</a></p></section>
+<p class="related-links">{% for k in seo.kinds %}<a href="/best/{{ k.slug }}/">{{ k.h1 }} →</a>{% endfor %}<a href="/compare/">Compare →</a><a href="/compare/agents/">Compare agents →</a><a href="/guides/">Guides →</a></p></section>
 <section class="wrap" id="all-skills">
  <div class="rowh"><h2 class="sh">All {{ skills.length }} skills</h2><a href="/matrix/">Compatibility matrix →</a></div>
  <p class="muted">Every listing has its own page with the install command and the latest nightly result. This list is in the HTML so crawlers and readers can reach every skill without using search.</p>

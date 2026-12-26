@@ -102,7 +102,8 @@ footer{border-top:1px solid var(--b);margin-top:64px;padding:40px 0 24px}.fgrid{
 .hero>*,.dgrid>*,.grid>*{min-width:0}.code code{min-width:0}
 .mnav{display:none}
 @media(max-width:960px){.mnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 16px;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);order:-1}.mnav a{flex:none;font-size:14px;color:var(--t);text-decoration:none;padding:10px 14px;border:1px solid var(--b);border-radius:99px;min-height:44px;box-sizing:border-box}}
-@media(max-width:640px){.matrix tr{display:grid;grid-template-columns:repeat(5,1fr)}.matrix tbody th{grid-column:1/-1}.matrix td{flex-direction:column;align-items:center;gap:4px;font-size:12px;padding:10px 4px;text-align:center}.matrix td::before{font-size:11px}}
+@media(max-width:640px){.matrix tr{display:grid;grid-template-columns:repeat(5,1fr)}.matrix tbody th{grid-column:1/-1}.matrix td{flex-direction:column;align-items:center;gap:4px;font-size:12px;padding:10px 4px;text-align:center}.matrix td::before{font-size:11px}
+.matrix.cmp tr{display:block}.matrix.cmp td{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:10px 12px;text-align:right}.matrix.cmp td::before{font-size:12px;text-align:left}}
 .e404{text-align:center;padding:120px 0}.e404 h1{font-size:72px;font-family:var(--mono);color:var(--a)}
 .pl{white-space:nowrap}
 @media(max-width:960px){.mnav a{padding:11px 14px;font-size:13px;line-height:1}}

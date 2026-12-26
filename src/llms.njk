@@ -34,11 +34,22 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 {% endfor %}{% for t in seo.catAgents %}- [{{ t.h1 }}]({{ site.url }}/best/{{ t.slug }}/): {{ t.pass }} of {{ t.tested }} passed in {{ t.agentName }} ({{ t.rate }}%)
 {% endfor %}- [Which coding agent installs the most add-ons?]({{ site.url }}/compare/agents/)
 
+## Compare agents and stacks (updated nightly, last run {{ compare.date }})
+- [Compare hub]({{ site.url }}/compare/): agent head-to-heads and category comparisons
+{% for p in compare.pairs %}- [{{ p.h1 }}]({{ site.url }}/compare/{{ p.slug }}/): {{ p.a.pass }} of {{ p.a.tested }} vs {{ p.b.pass }} of {{ p.b.tested }}; {{ p.overlap }} add-ons tested in both
+{% endfor %}{% for s in compare.stacks %}- [{{ s.h1 }}]({{ site.url }}/compare/{{ s.slug }}/): {{ s.passing.length }} of {{ s.items.length }} installed in at least one agent
+{% endfor %}
 Every add-on page (/skills/<slug>/) opens with a dated answer to "Does <name> work in <agent>?".
 
 ## Guides
+- [All guides]({{ site.url }}/guides/)
 - [Best MCP servers that actually work in Cursor]({{ site.url }}/guides/best-mcp-servers-cursor/)
 - [What actually installs in Grok Build]({{ site.url }}/guides/what-installs-in-grok-build/)
+- [How to install and debug MCP servers in Claude Code]({{ site.url }}/guides/claude-code-mcp/)
+- [How to install and debug Agent Skills and plugins in Codex]({{ site.url }}/guides/codex-skills/)
+- [How to audit AI agent skills and MCP servers before installing]({{ site.url }}/guides/mcp-security-checklist/)
+- [How to migrate skills and MCP configs between Claude Code, Codex and Cursor]({{ site.url }}/guides/migrate-agent-skills/)
+- [Flaky vs broken installs]({{ site.url }}/guides/flaky-vs-broken/)
 
 ## Newsletter
 - [SkillMaxx Weekly archive]({{ site.url }}/newsletter/)
