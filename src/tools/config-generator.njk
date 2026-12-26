@@ -1,0 +1,557 @@
+---
+layout: base.njk
+title: "Multi-agent MCP and skill config generator"
+permalink: /tools/config-generator/
+lastmodRun: true
+desc: "Generate Claude Code, Cursor, Codex, Grok Build and Pi MCP configs from 466 catalog add-ons and last night's SkillMaxx install tests."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"Config generator","item":site.url + "/tools/config-generator/"}]} %}
+{% set faqs = [
+ {q:"Does this config generator send my selection to a server?", a:"No. Agent choice, catalog search, config rendering, copy and download all run in your browser. SkillMaxx only serves this static page with nightly catalog data embedded at build time."},
+ {q:"Which files can I generate?", a:"Claude Code .mcp.json, Cursor .cursor/mcp.json, Codex ~/.codex/config.toml, Grok Build mcpServers JSON, and a Pi CLI install script. Plugin and Agent Skill install commands are included from the catalog when the selected agent publishes them."},
+ {q:"Why is Requires API key / OAuth shown in amber?", a:"SkillMaxx sandboxes run with no credentials. If an install stopped at an API key or OAuth prompt, that status is Requires API key / OAuth, not Failed. The generator lists the environment variables to export."},
+ {q:"Where do the install commands come from?", a:"Every command, package name and remote URL is the listing's real install metadata from the SkillMaxx catalog, filtered by last night's pass, needs-key or fail result for the selected agent."},
+ {q:"How do I double-check a generated config?", a:"Copy or download the file, then paste it into the MCP Config Validator at /tools/mcp-validator/ to check JSON or TOML syntax and match servers to nightly SkillMaxx results."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillMaxx Multi-Agent MCP and Skill Config Generator","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/config-generator/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.cg-page{min-width:0}
+.cg-page .tool-grid{align-items:start}
+.cg-steps{display:grid;gap:16px;margin:18px 0}
+.cg-page .agentpick .ag{font-size:13px}
+.cg-sel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.cg-sel li{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b2);border-radius:99px;padding:4px 8px 4px 12px;font-size:13px}
+.cg-sel button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:2px 6px;min-height:28px}
+.cg-sel button:hover{color:var(--a)}
+.cg-page .code{margin-top:8px}
+.cg-page .code code{white-space:pre;display:block;max-width:100%;overflow:auto;max-height:52vh}
+.cg-env{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:12px}
+.cg-env h3{margin:0 0 8px;font-size:15px;color:#FBBF24}
+.cg-env ul{margin:0;padding-left:18px}
+.cg-env li{margin:6px 0;color:var(--t)}
+.cg-env code{font-size:12px}
+.cg-file{margin:8px 0 0}
+.cg-page .pick small .st{margin-left:4px}
+@media (max-width:960px){.cg-page .tool-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.cg-page .agentpick .ag{width:100%}}
+</style>
+<div class="wrap cg-page" data-tool="config-generator">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Config generator</p>
+  <h1 class="ph">Multi-agent MCP &amp; skill config generator</h1>
+  <p class="lead">Pick Claude Code, Cursor, Codex, Grok Build or Pi, select catalog add-ons that SkillMaxx install-tested, and copy a ready <code>.mcp.json</code>, <code>config.toml</code> or Pi install script. Commands and nightly statuses come from the live {{ skills.length }}-add-on catalog{% if latestRows.date %} ({{ latestRows.date }} run){% endif %}.</p>
+  <p class="localnote" id="cg-local">Runs locally in your browser from SkillMaxx nightly catalog data. Nothing is sent to a server.</p>
+  <p class="ltb"><a href="/how-we-test/" class="tag tok">{{ skills.length }} catalog add-ons</a>{% if latestRows.date %} · last tested {{ latestRows.date }}{% endif %}</p>
+
+  <section class="card static tool-panel" aria-labelledby="cg-step1">
+    <h2 class="h3" id="cg-step1">1. Select target agent</h2>
+    <p class="muted">Each agent writes a different file. Switching agents regenerates the output from the same catalog install metadata.</p>
+    <fieldset class="agentpick" id="cg-agents">
+      <legend class="sr">Target agent</legend>
+      <label class="ag"><input type="radio" name="cg-agent" value="claude_code" checked> Claude Code (.mcp.json)</label>
+      <label class="ag"><input type="radio" name="cg-agent" value="cursor"> Cursor (.cursor/mcp.json)</label>
+      <label class="ag"><input type="radio" name="cg-agent" value="codex"> Codex (~/.codex/config.toml)</label>
+      <label class="ag"><input type="radio" name="cg-agent" value="grok_build"> Grok Build (mcpServers JSON)</label>
+      <label class="ag"><input type="radio" name="cg-agent" value="pi"> Pi (CLI install script)</label>
+    </fieldset>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="cg-step2">
+    <h2 class="h3" id="cg-step2">2. Pick verified add-ons</h2>
+    <p class="muted">Search all {{ skills.length }} catalog listings, filter by category, or start from a preset built from real SkillMaxx slugs. <span class="st needs_key">Requires API key / OAuth</span> stays amber. It is never labeled Failed.</p>
+    <div class="preset-row" role="group" aria-label="Quick-start presets">
+      <button class="btn ghost sm" type="button" id="cg-preset-web" data-preset="web">Web &amp; Browser Dev</button>
+      <button class="btn ghost sm" type="button" id="cg-preset-fullstack" data-preset="fullstack">Full-Stack GitHub + DB</button>
+      <button class="btn ghost sm" type="button" id="cg-preset-zerokey" data-preset="zerokey">Zero-Key Free Starter</button>
+    </div>
+    <div class="mbar">
+      <input id="cg-q" type="search" placeholder="Search name, slug or category…" aria-label="Search add-ons" autocomplete="off">
+      <label>Category
+        <select id="cg-cat"><option value="">All categories</option></select>
+      </label>
+      <label><input type="checkbox" id="cg-pass" checked> Show only passing on selected agent</label>
+      <span class="muted" id="cg-n">{{ skills.length }} catalog add-ons</span>
+    </div>
+    <div class="tool-grid stack-grid">
+      <div>
+        <p class="tl">Catalog</p>
+        <ul class="picklist tall" id="cg-list" role="listbox" aria-label="Catalog add-ons"></ul>
+      </div>
+      <div>
+        <p class="tl">Selected add-ons</p>
+        <p class="compat-sum" id="cg-sum">Nothing selected yet. Pick add-ons or use a preset.</p>
+        <ul class="cg-sel" id="cg-selected"></ul>
+        <div class="stack-actions">
+          <button class="btn ghost sm" type="button" id="cg-clear">Clear selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="cg-step3">
+    <h2 class="h3" id="cg-step3">3. Live generated config</h2>
+    <p class="muted" id="cg-out-label">Claude Code .mcp.json</p>
+    <p class="cg-file muted" id="cg-file">Download filename: .mcp.json</p>
+    <div class="code codeblock"><code id="cg-out">{
+  "mcpServers": {}
+}</code><button class="copy" type="button" id="cg-copy">Copy</button></div>
+    <div class="stack-actions">
+      <button class="btn" type="button" id="cg-copy-btn">1-click Copy</button>
+      <button class="btn ghost" type="button" id="cg-download">1-click Download file</button>
+      <a class="btn ghost" href="/tools/mcp-validator/">Validate with MCP validator</a>
+    </div>
+    <div class="cg-env" id="cg-env" hidden>
+      <h3>Environment Variables Needed</h3>
+      <p class="muted">These selected add-ons stopped at API key / OAuth in the SkillMaxx sandbox. Export the placeholders before you start the agent. Requires API key / OAuth is not a Failed result.</p>
+      <ul id="cg-env-list"></ul>
+    </div>
+    <p class="muted" id="cg-extra-note" hidden></p>
+    <div class="code codeblock" id="cg-extra-wrap" hidden><code id="cg-extra"></code><button class="copy" type="button" id="cg-copy-extra">Copy</button></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="muted">Pass means install and load in a clean sandbox. See <a href="/how-we-test/">how we test</a> or double-check a file in the <a href="/tools/mcp-validator/">MCP Config Validator</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script type="application/json" id="cg-data">{
+  "date": {{ latestRows.date | json | safe }},
+  "addons": {{ skills.length }},
+  "agents": [
+    {% for a in site.agents %}{"id":{{ a | json | safe }},"name":{{ site.agentNames[a] | json | safe }},"color":{{ site.agentColor[a] | json | safe }}}{% if not loop.last %},{% endif %}{% endfor %}
+  ],
+  "skills": [
+  {% for s in skills %}
+    {"s":{{ s.slug | json | safe }},"n":{{ s.name | json | safe }},"d":{{ s.description | json | safe }},"c":{{ s.category | json | safe }},"cl":{{ s.catLabel | json | safe }},"t":{{ s.type | json | safe }},"tl":{{ s.typeLabel | json | safe }},"i":{{ s.install | json | replace("<", "\\u003c") | safe }},"e":{{ s.eff | json | safe }},"o":{{ (s.notes or "") | json | replace("<", "\\u003c") | safe }}}{% if not loop.last %},{% endif %}
+  {% endfor %}
+  ]
+}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById("cg-data").textContent);
+  var STATUS = {
+    tested: "Tested ✓",
+    needs_key: "Requires API key / OAuth",
+    failed: "✕ Failed",
+    documented: "Verified from docs",
+    unknown: "Not yet tested"
+  };
+  var AGENT_FILE = {
+    claude_code: { label: "Claude Code .mcp.json", file: ".mcp.json", mime: "application/json" },
+    cursor: { label: "Cursor .cursor/mcp.json", file: "mcp.json", mime: "application/json" },
+    codex: { label: "Codex ~/.codex/config.toml", file: "config.toml", mime: "text/plain" },
+    grok_build: { label: "Grok Build mcpServers JSON", file: "mcp.json", mime: "application/json" },
+    pi: { label: "Pi CLI install script", file: "install-skills.sh", mime: "text/x-shellscript" }
+  };
+  var PRESETS = {
+    web: ["browser-devtools-mcp", "mcp-fetch", "mozilla-firefox-devtools-mcp"],
+    fullstack: ["mcp-git", "cyanheads-git-mcp-server", "yawlabs-postgres-mcp"],
+    zerokey: ["mcp-git", "mcp-memory", "mcp-fetch", "mcp-time", "browser-devtools-mcp"]
+  };
+  var ENV_HINTS = {
+    "postman-postman-mcp-server": ["POSTMAN_API_KEY"],
+    "zereight-mcp-gitlab": ["GITLAB_PERSONAL_ACCESS_TOKEN"],
+    "taazkareem-clickup-mcp-server": ["CLICKUP_API_KEY", "CLICKUP_TEAM_ID"],
+    "currents-mcp": ["CURRENTS_API_KEY"],
+    "browserless": ["BROWSERLESS_TOKEN"],
+    "xainvault": ["XAINVAULT_ACCESS_KEY"],
+    "superagnt": ["SUPERAGNT_OAUTH"]
+  };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var selected = [];
+  var outputText = "";
+  var extraText = "";
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function agent() {
+    var el = $("input[name=cg-agent]:checked");
+    return (el && el.value) || "claude_code";
+  }
+  function agentMeta() {
+    var id = agent();
+    return DATA.agents.filter(function (a) { return a.id === id; })[0] || DATA.agents[0];
+  }
+  function skillBySlug(slug) {
+    return DATA.skills.filter(function (s) { return s.s === slug; })[0] || null;
+  }
+  function statusOf(skill) {
+    return (skill.e && skill.e[agent()]) || "unknown";
+  }
+  function statusClass(st) {
+    if (st === "tested") return "tested";
+    if (st === "needs_key") return "needs_key";
+    if (st === "failed") return "failed";
+    if (st === "documented") return "documented";
+    return "unknown";
+  }
+  function toastCopy(text, btn) {
+    var done = function () {
+      if (!btn) return;
+      var prev = btn.textContent;
+      btn.textContent = "Copied ✓";
+      var toast = $(".toast");
+      if (toast) {
+        toast.hidden = false;
+        clearTimeout(toastCopy.t);
+        toastCopy.t = setTimeout(function () { toast.hidden = true; }, 1400);
+      }
+      setTimeout(function () { btn.textContent = prev; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      done();
+    }
+  }
+  function downloadFile(name, text, mime) {
+    var blob = new Blob([text], { type: mime || "text/plain" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+  }
+
+  function parseTomlSnippet(cmd) {
+    var m = String(cmd || "").match(/\[mcp_servers\.([A-Za-z0-9_.-]+)\]([\s\S]*)/);
+    if (!m) return null;
+    var body = m[2] || "";
+    var spec = {};
+    var url = body.match(/\burl\s*=\s*"([^"]+)"/);
+    var command = body.match(/\bcommand\s*=\s*"([^"]+)"/);
+    var args = body.match(/\bargs\s*=\s*\[([^\]]*)\]/);
+    if (url) spec.url = url[1];
+    if (command) spec.command = command[1];
+    if (args) {
+      spec.args = [];
+      args[1].replace(/"([^"]*)"/g, function (_, v) { spec.args.push(v); return _; });
+    }
+    var headers = body.match(/\b(?:http_)?headers\s*=\s*\{([^}]*)\}/);
+    if (headers) {
+      spec.headers = {};
+      headers[1].replace(/"([^"]+)"\s*=\s*"([^"]*)"/g, function (_, k, v) { spec.headers[k] = v; return _; });
+    }
+    return { name: m[1], spec: spec };
+  }
+
+  function parseMcp(cmd) {
+    if (!cmd) return null;
+    var jsonMatch = String(cmd).match(/\{[\s\S]*"mcpServers"[\s\S]*\}/);
+    if (jsonMatch) {
+      try {
+        var obj = JSON.parse(jsonMatch[0]);
+        var servers = obj.mcpServers || {};
+        var name = Object.keys(servers)[0];
+        if (name) return { name: name, spec: servers[name] };
+      } catch (e) {}
+    }
+    var toml = parseTomlSnippet(cmd);
+    if (toml) return toml;
+    var header = String(cmd).match(/--header\s+"([^":]+):\s*([^"]+)"/i);
+    var urlHttp = String(cmd).match(/mcp add(?:\s+--[^\s]+(?:\s+[^\s-]+)?)*\s+(\S+)\s+(https?:\/\/\S+)/i);
+    if (urlHttp) {
+      var specUrl = { url: urlHttp[2].replace(/[.,;]+$/, "") };
+      if (header) specUrl.headers = {};
+      if (header) specUrl.headers[header[1]] = header[2];
+      return { name: urlHttp[1], spec: specUrl };
+    }
+    var urlFlag = String(cmd).match(/mcp add\s+(\S+)\s+--url\s+(\S+)/i);
+    if (urlFlag) {
+      var specFlag = { url: urlFlag[2].replace(/[.,;]+$/, "") };
+      if (header) specFlag.headers = {};
+      if (header) specFlag.headers[header[1]] = header[2];
+      return { name: urlFlag[1], spec: specFlag };
+    }
+    var dashed = String(cmd).match(/mcp add\s+(\S+)\s+--\s+(.+)$/i);
+    if (dashed) {
+      var parts = dashed[2].trim().split(/\s+/);
+      return { name: dashed[1], spec: { command: parts[0], args: parts.slice(1) } };
+    }
+    return null;
+  }
+
+  function parseSkill(skill) {
+    var inst = skill.i || {};
+    var order = [agent(), "cursor", "claude_code", "codex", "grok_build", "pi"];
+    for (var i = 0; i < order.length; i++) {
+      var parsed = parseMcp(inst[order[i]]);
+      if (parsed) return parsed;
+    }
+    return null;
+  }
+
+  function envNames(skill) {
+    var names = [];
+    var blob = [skill.o || "", skill.d || ""].concat(Object.keys(skill.i || {}).map(function (k) { return skill.i[k] || ""; })).join("\n");
+    blob.replace(/\$\{?([A-Z][A-Z0-9_]{2,})\}?/g, function (_, n) { if (names.indexOf(n) < 0) names.push(n); return _; });
+    blob.replace(/\b([A-Z][A-Z0-9_]*(?:API_KEY|ACCESS_KEY|TOKEN|SECRET|PAT))\b/g, function (_, n) { if (names.indexOf(n) < 0) names.push(n); return _; });
+    (ENV_HINTS[skill.s] || []).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
+    if (!names.length && statusOf(skill) === "needs_key") names.push("YOUR_API_KEY_HERE");
+    return names;
+  }
+
+  function applyKeyPlaceholders(skill, spec) {
+    if (statusOf(skill) !== "needs_key" || !spec) return spec;
+    var next = JSON.parse(JSON.stringify(spec));
+    var vars = envNames(skill).filter(function (n) { return n !== "YOUR_API_KEY_HERE" && n !== "SUPERAGNT_OAUTH"; });
+    if (next.command && !next.env && vars.length) {
+      next.env = {};
+      vars.forEach(function (n) { next.env[n] = "YOUR_API_KEY_HERE"; });
+    }
+    if (next.url && vars.length && !next.headers) {
+      next.headers = {};
+      if (skill.s === "xainvault") next.headers["X-API-Key"] = "YOUR_API_KEY_HERE";
+      else next.headers.Authorization = "Bearer YOUR_API_KEY_HERE";
+    }
+    return next;
+  }
+
+  function uniqueName(base, used, slug) {
+    var name = base || slug;
+    if (!used[name]) { used[name] = slug; return name; }
+    var alt = slug.replace(/[^A-Za-z0-9_-]+/g, "-");
+    if (!used[alt]) { used[alt] = slug; return alt; }
+    var i = 2;
+    while (used[alt + "-" + i]) i++;
+    used[alt + "-" + i] = slug;
+    return alt + "-" + i;
+  }
+
+  function tomlEscape(s) {
+    return '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+  }
+  function tomlKey(name) {
+    return /^[A-Za-z0-9_-]+$/.test(name) ? name : tomlEscape(name);
+  }
+  function toJson(servers) {
+    return JSON.stringify({ mcpServers: servers }, null, 2) + "\n";
+  }
+  function toToml(servers, comments) {
+    var chunks = [];
+    if (comments && comments.length) chunks.push(comments.join("\n"));
+    Object.keys(servers).forEach(function (name) {
+      var spec = servers[name];
+      var lines = ["[mcp_servers." + tomlKey(name) + "]"];
+      if (spec.command) lines.push("command = " + tomlEscape(spec.command));
+      if (Array.isArray(spec.args)) lines.push("args = [" + spec.args.map(tomlEscape).join(", ") + "]");
+      if (spec.url) lines.push("url = " + tomlEscape(spec.url));
+      if (spec.type) lines.push("type = " + tomlEscape(spec.type));
+      if (spec.env && Object.keys(spec.env).length) {
+        lines.push("env = { " + Object.keys(spec.env).map(function (k) { return k + " = " + tomlEscape(spec.env[k]); }).join(", ") + " }");
+      }
+      var headers = spec.headers || spec.http_headers;
+      if (headers && Object.keys(headers).length) {
+        lines.push("http_headers = { " + Object.keys(headers).map(function (k) { return tomlEscape(k) + " = " + tomlEscape(headers[k]); }).join(", ") + " }");
+      }
+      chunks.push(lines.join("\n"));
+    });
+    return (chunks.join("\n\n") || "# Select MCP servers to generate config.toml") + "\n";
+  }
+
+  function collect() {
+    var items = selected.map(skillBySlug).filter(Boolean);
+    var used = {};
+    var servers = {};
+    var extras = [];
+    var keyed = [];
+    items.forEach(function (skill) {
+      var st = statusOf(skill);
+      if (st === "needs_key") keyed.push(skill);
+      var parsed = parseSkill(skill);
+      var cmd = (skill.i || {})[agent()];
+      if (parsed && (skill.t === "mcp-server" || skill.t === "npm-mcp-package" || parsed.spec.command || parsed.spec.url)) {
+        var name = uniqueName(parsed.name, used, skill.s);
+        servers[name] = applyKeyPlaceholders(skill, parsed.spec);
+      } else if (cmd) {
+        extras.push("# " + skill.n + " (" + skill.s + ") — " + (STATUS[st] || st));
+        extras.push(cmd);
+      } else {
+        extras.push("# " + skill.n + " (" + skill.s + "): no official " + agentMeta().name + " install command on the listing.");
+      }
+    });
+    return { items: items, servers: servers, extras: extras, keyed: keyed };
+  }
+
+  function renderOutput() {
+    var pack = collect();
+    var a = agent();
+    var meta = AGENT_FILE[a];
+    var servers = pack.servers;
+    $("#cg-out-label").textContent = meta.label;
+    $("#cg-file").textContent = "Download filename: " + meta.file;
+    if (!pack.items.length) {
+      outputText = a === "codex" ? "# Select add-ons to generate config.toml\n" : a === "pi" ? "#!/usr/bin/env bash\n# Select add-ons to generate a Pi install script.\n" : '{\n  "mcpServers": {}\n}\n';
+      extraText = "";
+    } else if (a === "pi") {
+      var lines = ["#!/usr/bin/env bash", "set -euo pipefail", "# SkillMaxx Pi install script from catalog metadata" + (DATA.date ? " (" + DATA.date + ")" : "")];
+      pack.items.forEach(function (skill) {
+        var cmd = (skill.i || {}).pi;
+        lines.push("");
+        lines.push("# " + skill.n + " (" + skill.s + ") — " + (STATUS[statusOf(skill)] || statusOf(skill)));
+        lines.push(cmd || "# No official Pi install command on the listing.");
+        if (statusOf(skill) === "needs_key") {
+          envNames(skill).forEach(function (n) {
+            if (n === "SUPERAGNT_OAUTH") lines.push("# Complete SuperAGNT OAuth in the Pi session after install.");
+            else lines.push("export " + n + '="YOUR_API_KEY_HERE"');
+          });
+        }
+      });
+      outputText = lines.join("\n") + "\n";
+      extraText = "";
+    } else if (a === "codex") {
+      var comments = ["# SkillMaxx Codex config from catalog metadata" + (DATA.date ? " (" + DATA.date + ")" : "")];
+      pack.extras.forEach(function (line) { comments.push(line.charAt(0) === "#" ? line : "# " + line); });
+      outputText = toToml(servers, comments);
+      extraText = "";
+    } else {
+      outputText = toJson(servers);
+      extraText = pack.extras.length ? pack.extras.join("\n") + "\n" : "";
+    }
+    $("#cg-out").textContent = outputText;
+    var extraWrap = $("#cg-extra-wrap");
+    var extraNote = $("#cg-extra-note");
+    if (extraText) {
+      extraWrap.hidden = false;
+      extraNote.hidden = false;
+      extraNote.textContent = "These selected add-ons are plugins or Agent Skills, so they are listed as catalog install commands beside the MCP file.";
+      $("#cg-extra").textContent = extraText;
+    } else {
+      extraWrap.hidden = true;
+      extraNote.hidden = true;
+      $("#cg-extra").textContent = "";
+    }
+    renderEnv(pack.keyed);
+    renderSummary(pack.items);
+  }
+
+  function renderEnv(keyed) {
+    var box = $("#cg-env");
+    var list = $("#cg-env-list");
+    if (!keyed.length) {
+      box.hidden = true;
+      list.innerHTML = "";
+      return;
+    }
+    box.hidden = false;
+    list.innerHTML = keyed.map(function (skill) {
+      var vars = envNames(skill);
+      var bits = vars.map(function (n) {
+        if (n === "SUPERAGNT_OAUTH") return "complete SuperAGNT OAuth in the agent";
+        return "<code>export " + esc(n) + '="YOUR_API_KEY_HERE"</code>';
+      }).join(" · ");
+      return "<li><b>" + esc(skill.n) + "</b> · <span class=\"st needs_key\">Requires API key / OAuth</span><br>" + bits + "</li>";
+    }).join("");
+  }
+
+  function renderSummary(items) {
+    if (!items.length) {
+      $("#cg-sum").textContent = "Nothing selected yet. Pick add-ons or use a preset.";
+      $("#cg-selected").innerHTML = "";
+      return;
+    }
+    var pass = items.filter(function (s) { return statusOf(s) === "tested"; }).length;
+    var keyn = items.filter(function (s) { return statusOf(s) === "needs_key"; }).length;
+    var failed = items.filter(function (s) { return statusOf(s) === "failed"; }).length;
+    var t = pass + " of " + items.length + " selected add-on" + (items.length === 1 ? "" : "s") + " passed last night in " + agentMeta().name;
+    if (keyn) t += "; " + keyn + " require" + (keyn === 1 ? "s" : "") + " API key / OAuth";
+    if (failed) t += "; " + failed + " failed in " + agentMeta().name;
+    t += ".";
+    if (DATA.date) t += " Run date " + DATA.date + ".";
+    $("#cg-sum").textContent = t;
+    $("#cg-selected").innerHTML = items.map(function (s) {
+      return "<li><span>" + esc(s.n) + '</span> <span class="st ' + statusClass(statusOf(s)) + '">' + esc(STATUS[statusOf(s)] || statusOf(s)) + '</span><button type="button" data-remove="' + esc(s.s) + '" aria-label="Remove ' + esc(s.n) + '">×</button></li>';
+    }).join("");
+  }
+
+  function visible(skill) {
+    if ($("#cg-pass").checked) return statusOf(skill) === "tested";
+    return true;
+  }
+
+  function renderList() {
+    var t = ($("#cg-q").value || "").toLowerCase().trim();
+    var c = $("#cg-cat").value;
+    var hits = DATA.skills.filter(function (s) {
+      if (!visible(s)) return false;
+      if (c && s.c !== c) return false;
+      if (!t) return true;
+      return (s.n || "").toLowerCase().indexOf(t) >= 0 || (s.s || "").indexOf(t) >= 0 || (s.cl || "").toLowerCase().indexOf(t) >= 0 || (s.d || "").toLowerCase().indexOf(t) >= 0;
+    });
+    $("#cg-n").textContent = hits.length + " shown · " + DATA.skills.length + " catalog add-ons";
+    $("#cg-list").innerHTML = hits.map(function (s) {
+      var on = selected.indexOf(s.s) >= 0;
+      var st = statusOf(s);
+      return '<li><button type="button" class="pick' + (on ? " on" : "") + '" data-add="' + esc(s.s) + '"><b>' + esc(s.n) + "</b><small>" + esc(s.tl) + " · " + esc(s.cl) + ' · <span class="st ' + statusClass(st) + '">' + esc(STATUS[st] || st) + "</span></small></button></li>";
+    }).join("") || '<li class="muted">No add-ons match these filters.</li>';
+  }
+
+  function fillCats() {
+    var map = {};
+    DATA.skills.forEach(function (s) { map[s.c] = s.cl; });
+    var keys = Object.keys(map).sort(function (a, b) { return map[a].localeCompare(map[b]); });
+    $("#cg-cat").innerHTML = '<option value="">All categories</option>' + keys.map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(map[k]) + "</option>";
+    }).join("");
+  }
+
+  function refresh() {
+    renderList();
+    renderOutput();
+  }
+
+  function toggle(slug) {
+    if (!skillBySlug(slug)) return;
+    var i = selected.indexOf(slug);
+    if (i >= 0) selected.splice(i, 1);
+    else selected.push(slug);
+    refresh();
+  }
+
+  function applyPreset(id) {
+    selected = (PRESETS[id] || []).filter(function (slug) { return !!skillBySlug(slug); });
+    refresh();
+  }
+
+  fillCats();
+  $$("input[name=cg-agent]").forEach(function (r) { r.addEventListener("change", refresh); });
+  $("#cg-q").addEventListener("input", renderList);
+  $("#cg-cat").addEventListener("change", renderList);
+  $("#cg-pass").addEventListener("change", renderList);
+  $("#cg-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]");
+    if (b) toggle(b.getAttribute("data-add"));
+  });
+  $("#cg-selected").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-remove]");
+    if (b) toggle(b.getAttribute("data-remove"));
+  });
+  $("#cg-clear").addEventListener("click", function () { selected = []; refresh(); });
+  $$("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyPreset(btn.getAttribute("data-preset")); });
+  });
+  function copyMain(btn) { toastCopy(outputText, btn); }
+  $("#cg-copy").addEventListener("click", function (e) { copyMain(e.currentTarget); });
+  $("#cg-copy-btn").addEventListener("click", function (e) { copyMain(e.currentTarget); });
+  $("#cg-copy-extra").addEventListener("click", function (e) { toastCopy(extraText, e.currentTarget); });
+  $("#cg-download").addEventListener("click", function () {
+    var meta = AGENT_FILE[agent()];
+    downloadFile(meta.file, outputText, meta.mime);
+  });
+  refresh();
+})();
+</script>
