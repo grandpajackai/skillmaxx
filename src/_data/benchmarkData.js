@@ -130,23 +130,27 @@ function rowFrom(slug, agents) {
 }
 
 function barChart({ id, title, rows, valueKey, max, unit, colorFor }) {
-  const W = 920, rowH = 44, T = 12, L = 148, R = 86, B = 12;
+  // Stack the label above each bar so long names and exact values stay inside
+  // the viewBox on desktop and on a 390px phone.
+  const W = 400, rowH = 54, T = 6, L = 4, R = 4, B = 6;
   const H = T + B + rows.length * rowH;
-  const inner = W - L - R;
+  const valueW = 128;
+  const inner = W - L - R - valueW;
   const parts = [
     `<svg class="bm-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-labelledby="${id}-title ${id}-desc" xmlns="http://www.w3.org/2000/svg">`,
     `<title id="${id}-title">${esc(title)}</title>`,
-    `<desc id="${id}-desc">${esc(title)}. ${rows.map(r => `${r.label}: ${r[valueKey]}${unit || ""}`).join("; ")}.</desc>`
+    `<desc id="${id}-desc">${esc(title)}. ${rows.map(r => `${r.label}: ${r.display != null ? r.display : r[valueKey]}${unit || ""}`).join("; ")}.</desc>`
   ];
   rows.forEach((r, i) => {
     const y = T + i * rowH;
     const v = Number(r[valueKey]) || 0;
-    const w = max ? Math.max(v > 0 ? 2 : 0, inner * (v / max)) : 0;
+    const w = max ? Math.max(v > 0 ? 3 : 0, inner * (v / max)) : 0;
     const fill = colorFor ? colorFor(r) : "#C6F432";
-    parts.push(`<text x="${L - 12}" y="${y + 26}" text-anchor="end" fill="#EDEDEF" font-size="13">${esc(r.label)}</text>`);
-    parts.push(`<rect x="${L}" y="${y + 10}" width="${inner}" height="22" rx="6" fill="rgba(255,255,255,.06)"/>`);
-    parts.push(`<rect x="${L}" y="${y + 10}" width="${w.toFixed(1)}" height="22" rx="6" fill="${fill}"/>`);
-    parts.push(`<text x="${L + inner + 10}" y="${y + 26}" fill="#C6F432" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace">${esc(String(r.display != null ? r.display : v))}${esc(unit || "")}</text>`);
+    const value = `${r.display != null ? r.display : v}${unit || ""}`;
+    parts.push(`<text x="${L}" y="${y + 16}" fill="#EDEDEF" font-size="13">${esc(r.label)}</text>`);
+    parts.push(`<rect x="${L}" y="${y + 24}" width="${inner}" height="18" rx="6" fill="rgba(255,255,255,.06)"/>`);
+    parts.push(`<rect x="${L}" y="${y + 24}" width="${w.toFixed(1)}" height="18" rx="6" fill="${fill}"/>`);
+    parts.push(`<text x="${W - R}" y="${y + 38}" text-anchor="end" fill="#C6F432" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace">${esc(value)}</text>`);
   });
   parts.push("</svg>");
   return parts.join("");
