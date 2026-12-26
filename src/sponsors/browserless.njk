@@ -1,0 +1,123 @@
+---
+layout: base.njk
+title: "Browserless Founding Sponsor showcase on SkillMaxx"
+permalink: /sponsors/browserless/
+ogType: article
+ogImage: /assets/sponsors/browserless-showcase-1200x675.png
+desc: "See the Browserless Founding Sponsor placement on SkillMaxx: skill-page spotlight, amber API key status, live badge, and Issue 8."
+---
+{% set spots = sponsors.spotlights | where("slug", "browserless") %}
+{% set sp = spots[0] %}
+{% set hits = skills | where("slug", "browserless") %}
+{% set skill = hits[0] %}
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Sponsors","item":site.url + "/sponsors/"},{"@type":"ListItem","position":3,"name":"Browserless","item":site.url + "/sponsors/browserless/"}]} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<style>
+.fs-kicker{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin:0 0 8px}
+.fs-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start;margin:8px 0 22px}
+.fs-hero img.fs-art{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--b2)}
+.fs-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fs-steps{display:grid;gap:16px;margin:18px 0}
+.fs-step{padding:18px 20px}
+.fs-step h2{margin:0 0 8px}
+.fs-live{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fs-badge{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}
+.fs-badge img{height:20px;width:auto}
+.fs-cta{margin:22px 0 8px;border-color:rgba(198,244,50,.28);background:linear-gradient(180deg,rgba(198,244,50,.05),var(--s))}
+.fs-cta .fs-live{margin-top:14px}
+@media (max-width:860px){.fs-hero{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/sponsors/">Sponsors</a> / Browserless</p>
+  <p class="fs-kicker">Founding Sponsor</p>
+  <h1 class="ph">Browserless on SkillMaxx</h1>
+  <p class="lead">Browserless is a Founding Sponsor. This page walks the live placement end to end: the skill-page spotlight, the honest verification status, the newsletter feature, and category discovery. Paid placement never changes a test result.</p>
+
+  <div class="fs-hero">
+    <div>
+      <p>Browserless hosts headless browsers for automation and AI agents. Developers connecting Claude Code, Codex, Cursor, Grok Build or Pi can open the SkillMaxx listing, see the official install path, and decide with the nightly sandbox result in view.</p>
+      <div class="fs-pills">
+        <span class="nlsponsor-badge">Founding Sponsor</span>
+        <span class="st needs_key">Requires API key / OAuth</span>
+      </div>
+      <p class="muted">The amber status is the real nightly classification. The keyless sandbox stopped at authentication, which is not a Failed install. Add a Browserless API key or complete OAuth and the hosted MCP should connect.</p>
+      <div class="fs-live">
+        <a class="btn" href="/skills/browserless/">Open the live listing</a>
+        <a class="btn ghost" href="{{ sp.url }}" rel="noopener sponsored">Visit browserless.io</a>
+      </div>
+    </div>
+    {% if sp.graphic %}
+    <figure>
+      <img class="fs-art" src="{{ sp.graphic }}" alt="{{ sp.graphic_alt }}" width="1200" height="675" decoding="async">
+    </figure>
+    {% endif %}
+  </div>
+
+  <div class="fs-steps">
+    <section class="card static fs-step" aria-labelledby="fs-spot">
+      <p class="fs-kicker">1 · Skill page</p>
+      <h2 class="h3" id="fs-spot">Dedicated Sponsor Spotlight</h2>
+      <p>The Browserless listing carries a labeled Sponsor Spotlight with the Founding Sponsor badge, the partnership write-up, and a link back to SkillMaxx Weekly. The rest of the page still shows install commands and nightly results.</p>
+      {% if sp %}
+      <aside class="nlsponsor nlsponsor-branded skillspot" aria-label="Sponsor Spotlight" style="--sb:{{ sp.brand_color }}">
+        <div class="nlsponsor-top"><span class="nlsponsor-logo"><img src="{{ sp.logo }}" alt="Browserless logo" width="44" height="44"></span><span class="nlsponsor-badges"><span class="nlsponsor-kicker">{{ sp.kicker }}</span><span class="nlsponsor-badge">{{ sp.badge }}</span></span></div>
+        <p class="nlsponsor-name">{{ sp.name }}</p>
+        <p class="nlsponsor-copy">{{ sp.writeup }}</p>
+        <p class="skillspot-note">{{ sp.note }}</p>
+        <div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="{{ sp.url }}" rel="noopener sponsored">Visit {{ sp.link_text }} <span aria-hidden="true">&#8594;</span></a><a class="btn ghost" href="{{ sp.issue_url }}">{{ sp.issue_label }}</a></p><span class="nlsponsor-domain">{{ sp.link_text }}</span></div>
+      </aside>
+      {% endif %}
+      <div class="fs-live"><a class="btn" href="/skills/browserless/">View /skills/browserless/</a></div>
+    </section>
+
+    <section class="card static fs-step" aria-labelledby="fs-status">
+      <p class="fs-kicker">2 · Verification</p>
+      <h2 class="h3" id="fs-status">Transparent amber status and live badge</h2>
+      <p>SkillMaxx publishes the real sandbox outcome. Browserless MCP requires an account, so the listing shows the amber <span class="st needs_key">Requires API key / OAuth</span> pill. That is the same status developers see on the skill page, and the live badge reports it for READMEs.</p>
+      <div class="fs-badge">
+        <span class="st needs_key">Requires API key / OAuth</span>
+        <img src="/badges/browserless.svg" alt="SkillMaxx badge for Browserless MCP" width="178" height="20">
+      </div>
+      <div class="fs-live">
+        <a class="btn" href="/skills/browserless/">See the status on the listing</a>
+        <a class="btn ghost" href="/badges/browserless.svg">Open /badges/browserless.svg</a>
+      </div>
+    </section>
+
+    <section class="card static fs-step" aria-labelledby="fs-nl">
+      <p class="fs-kicker">3 · Newsletter</p>
+      <h2 class="h3" id="fs-nl">SkillMaxx Weekly Issue #8</h2>
+      <p>Issue #8 carries the Browserless Founding Sponsor feature in the same labeled block used for newsletter sponsors: logo, Founding Sponsor badge, partnership copy, listing link, and a visit CTA. The weekly scorecard stays independent of the placement.</p>
+      <aside class="nlsponsor nlsponsor-branded" aria-label="Sponsor" style="--sb:#818CF8">
+        <div class="nlsponsor-top"><span class="nlsponsor-logo"><img src="/assets/sponsors/browserless-mark.svg" alt="Browserless logo" width="44" height="44"></span><span class="nlsponsor-badges"><span class="nlsponsor-kicker">Sponsor</span><span class="nlsponsor-badge">Founding Sponsor</span></span></div>
+        <p class="nlsponsor-name">Browserless</p>
+        <p class="nlsponsor-copy">{{ sp.copy }}</p>
+        <p class="nlsponsor-links"><a href="/skills/browserless/">Browserless MCP listing</a> · paid placements never change test results.</p>
+        <div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="{{ sp.url }}" rel="noopener sponsored">Visit browserless.io <span aria-hidden="true">&#8594;</span></a></p><span class="nlsponsor-domain">browserless.io</span></div>
+      </aside>
+      <div class="fs-live"><a class="btn" href="/newsletter/issue-8/">Read /newsletter/issue-8/</a></div>
+    </section>
+
+    <section class="card static fs-step" aria-labelledby="fs-disc">
+      <p class="fs-kicker">4 · Discovery</p>
+      <h2 class="h3" id="fs-disc">Category pages keep the listing findable</h2>
+      <p>Developers browsing MCP servers see Browserless MCP with the Founding Sponsor label and the amber Requires API key / OAuth status. Category hubs and starter stacks are built from the same nightly catalog as the skill page, so the sponsorship stays visible without changing the result.</p>
+      <div class="fs-live">
+        <a class="btn" href="/categories/mcp-servers/">Open /categories/mcp-servers/</a>
+        <a class="btn ghost" href="/categories/">Browse /categories/</a>
+        <a class="btn ghost" href="/stacks/">Browse /stacks/</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="card static fs-cta" aria-labelledby="fs-q1">
+    <p class="fs-kicker">Q1 Founding Sponsor slot</p>
+    <h2 class="h3" id="fs-q1">Want this placement for your tool?</h2>
+    <p>Devtool founders and maintainers can preview a listing as a sponsor, then book a founding package. Founding seats left: <b>{{ sponsors.founding.cap - sponsors.founding.booked }}</b> of {{ sponsors.founding.cap }}. Every paid slot stays labeled, and test results stay independent.</p>
+    <div class="fs-live">
+      <a class="btn" href="/advertise/">Book on /advertise/</a>
+      <a class="btn ghost" href="/advertise/#sponsor-preview">Preview your listing as a sponsor</a>
+      <a class="btn ghost" href="/media-kit/">Open /media-kit/</a>
+    </div>
+  </section>
+</div>
