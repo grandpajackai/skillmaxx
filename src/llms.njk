@@ -20,12 +20,14 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 - [Is it safe to install today?]({{ site.url }}/reports/latest/): always-current nightly results with a per-agent lookup for every add-on. Statuses: pass, needs your API key (failed only for lack of credentials), pending (one bad night, re-checked), broken (failed two nights running), flaky (flip-flopping). Latest run {{ reports[0].date }}: {{ reports[0].pass }}/{{ reports[0].total }} passed, {{ reports[0].needs_key }} need a key, {{ reports[0].broken }} broken, {{ reports[0].pending }} pending
 - [Weekly install scorecards]({{ site.url }}/reports/week/): pass-rate trend chart and agent reliability ranking per ISO week{% if weeks.length %}; latest week {{ weeks[0].key }}, most reliable agent {{ weeks[0].ranking[0].name }} ({{ weeks[0].ranking[0].rate }}%){% endif %}. The free weekly newsletter (Tuesdays) carries this scorecard
 - [Daily report archive]({{ site.url }}/reports/): dated nightly pages (web only, not emailed, not indexed; use /reports/latest/ for the current answer)
+- [Historical reliability trends]({{ site.url }}/trends/): nightly pass-rate time series, per-agent stability, longest 100% pass streaks, and latest-vs-prior movers. Machine-readable series: {{ site.url }}/api/trends.json
 - [How it works]({{ site.url }}/how-it-works/): methodology and status definitions
 - [Machine-readable index]({{ site.url }}/index.json): all skills as JSON
 - [Public JSON API]({{ site.url }}/api/): free unauthenticated static endpoints generated from the latest nightly run
 - [API summary]({{ site.url }}/api/summary.json): latest run date, totals, per-agent breakdown, and links
 - [API skills catalog]({{ site.url }}/api/skills.json): every tested add-on with per-agent status (needs_key is auth-gated, never failed)
 - [API agent stats]({{ site.url }}/api/agents.json): per-harness pass rates and top passing slugs
+- [API trends]({{ site.url }}/api/trends.json): historical daily pass rates, per-agent series, reliable add-ons, and latest movers
 - [Full add-on index for LLMs]({{ site.url }}/llms-full.txt): one line per add-on with its install-test status in each agent
 - [RSS feed]({{ site.url }}/feed.xml): RSS 2.0 feed of nightly reports and newsletter issues
 
@@ -35,6 +37,10 @@ Statuses: "Tested" = installed and loaded by our harness in a sandbox with no cr
 {% endfor %}
 ## What works in each agent (updated nightly, last run {{ seo.date }})
 {% for g in seo.agents %}- [Which skills, plugins and MCP servers work in {{ g.name }}?]({{ site.url }}/works-in/{{ g.slug }}/): {{ g.pass }} of {{ g.tested }} passed ({{ g.rate }}%), {{ g.needsKey.length }} need an API key, {{ g.broken.length }} failed
+{% endfor %}
+## Categories (install-tested, last run {{ categories.date }})
+- [All categories]({{ site.url }}/categories/): {{ categories.list.length }} categories, {{ categories.totals.addons }} add-ons, {{ categories.totals.passing }} passed in at least one agent ({{ categories.totals.rate }}% of {{ categories.totals.installs }} installs)
+{% for c in categories.list %}- [{{ c.label | safe }}]({{ site.url }}/categories/{{ c.slug }}/): {{ c.passing }} of {{ c.addons }} passed; {{ c.authGated }} require an API key / OAuth; {{ c.installs }} install{{ '' if c.installs == 1 else 's' }} tested
 {% endfor %}
 ## Best add-ons by category (install-tested)
 {% for c in seo.categories %}- [Best {{ c.noun }}]({{ site.url }}/best/{{ c.slug }}/): {{ c.passing.length }} of {{ c.items.length }} passed in at least one agent; top: {% for i in c.passing.slice(0,3) %}{{ i.s.name }}{% if not loop.last %}, {% endif %}{% endfor %}
@@ -61,6 +67,10 @@ Every add-on page (/skills/<slug>/) opens with a dated answer to "Does <name> wo
 - [How to audit AI agent skills and MCP servers before installing]({{ site.url }}/guides/mcp-security-checklist/)
 - [How to migrate skills and MCP configs between Claude Code, Codex and Cursor]({{ site.url }}/guides/migrate-agent-skills/)
 - [Flaky vs broken installs]({{ site.url }}/guides/flaky-vs-broken/)
+- [How to set up and verify MCP servers in Cursor]({{ site.url }}/guides/cursor-mcp-setup/)
+- [Best verified MCP servers in 2026]({{ site.url }}/guides/best-mcp-servers-2026/)
+- [Handling API keys and OAuth safely in MCP servers]({{ site.url }}/guides/mcp-auth-api-keys/)
+- [How to get your MCP server or agent skill verified on SkillMaxx]({{ site.url }}/guides/submit-skill-to-skillmaxx/)
 
 ## Newsletter
 - [SkillMaxx Weekly archive]({{ site.url }}/newsletter/)

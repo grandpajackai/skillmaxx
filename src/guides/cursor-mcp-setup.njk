@@ -1,0 +1,66 @@
+---
+layout: base.njk
+title: "How to set up and verify MCP servers in Cursor"
+permalink: /guides/cursor-mcp-setup/
+ogType: article
+lastmodRun: true
+desc: "How to set up and verify MCP servers in Cursor with a copyable mcp.json, the SkillMaxx validator, and live nightly pass stats."
+---
+{% set g = compare.guides.cursorMcp %}
+{% set a = compare.guides.cursorAgent %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Cursor MCP setup","item":site.url+"/guides/cursor-mcp-setup/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Cursor MCP setup</p>
+<h1 class="ph">How to set up and verify MCP servers in Cursor</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">Cursor reads MCP servers from <code>~/.cursor/mcp.json</code> or a project <code>.cursor/mcp.json</code>. On {{ compare.dateLabel }} we tested {{ g.tested }} MCP servers in Cursor: <b>{{ g.pass }} passed</b> ({{ g.rate }}%), {{ g.needsKey }} required an API key or OAuth, and {{ g.broken }} failed two nights running. Across every add-on type, Cursor passed {{ a.pass }} of {{ a.tested }} install tests ({{ a.rate }}%).</p>
+<h2>How many MCP servers work in Cursor?</h2>
+<p class="answer">In SkillMaxx's nightly install test on {{ compare.dateLabel }}, {{ g.pass }} of {{ g.tested }} MCP servers we tested in Cursor connected and listed their tools in a clean sandbox with no credentials. {{ g.needsKey }} stopped at authentication and show as Requires API key / OAuth, not Failed. {{ g.broken }} failed two nights running.{% if g.pending %} {{ g.pending }} are pending or flaky and get re-checked.{% endif %}</p>
+<h2>How do I add an MCP server to Cursor?</h2>
+<p class="answer">Put the server under <code>mcpServers</code> in <code>~/.cursor/mcp.json</code> for every project, or in <code>.cursor/mcp.json</code> inside one repo. Use a local command plus args, or a remote URL. Then reload MCP settings and confirm Cursor reports the server ready.</p>
+<p>Copyable global <code>mcp.json</code> with the Git reference server we test:</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git"]
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+<p>Remote HTTP example for the hosted Browserless MCP (needs a Browserless account):</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "browserless": {
+      "url": "https://mcp.browserless.io/mcp"
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+<p>Paste the same file into the <a href="/tools/mcp-validator/">MCP Config Validator</a> to check JSON, match last night's SkillMaxx result, and convert the config for Claude Code or Codex. Official Cursor docs cover the same <code>mcpServers</code> shape.</p>
+<h2>How do I verify an MCP server in Cursor?</h2>
+<p class="answer">After a reload, Cursor has to report the server ready and list its tools. Our harness writes <code>~/.cursor/mcp.json</code>, runs <code>cursor-agent mcp enable</code>, then <code>cursor-agent mcp list</code> must say ready. If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed.</p>
+<ol>
+<li>Confirm you edited the file Cursor actually reads: global <code>~/.cursor/mcp.json</code> or project <code>.cursor/mcp.json</code>.</li>
+<li>Reload MCP settings, then check that the server is listed as ready.</li>
+<li>If the command uses <code>npx</code> or <code>uvx</code>, run that command once in a terminal so a missing runtime is obvious.</li>
+<li>If the server needs an account, add the env var or complete OAuth. See <a href="/guides/mcp-auth-api-keys/">handling API keys and OAuth in MCP servers</a>.</li>
+<li>Open the server's SkillMaxx page for the dated log excerpt from our run.</li>
+</ol>
+{% if g.keyItems.length %}<h2>Which Cursor MCP servers need an API key? ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless sandbox on {{ compare.dateLabel }}.</p>
+<ul>{% for s in g.keyItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% if g.brokenItems.length %}<h2>Which Cursor MCP servers failed two nights running? ({{ g.brokenItems.length }})</h2>
+<ul>{% for s in g.brokenItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>{% endif %}
+<h2>Connected in Cursor ✓ ({{ g.pass }})</h2>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in g.passItems %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% set faqs = [
+ {q:"How do I set up an MCP server in Cursor?", a:"Add the server under mcpServers in ~/.cursor/mcp.json or a project .cursor/mcp.json, with a command and args or a remote URL, then reload MCP settings and confirm Cursor reports the server ready."},
+ {q:"How many MCP servers work in Cursor?", a:"In SkillMaxx's nightly install test on " + compare.dateLabel + ", " + g.pass + " of " + g.tested + " MCP servers we tested in Cursor connected in a clean sandbox with no credentials. " + g.needsKey + " required an API key or OAuth, and " + g.broken + " failed two nights running."},
+ {q:"Where is the Cursor MCP config file?", a:"Cursor reads MCP servers from ~/.cursor/mcp.json for all projects and from .cursor/mcp.json inside a project for that project only. Both use an mcpServers object."},
+ {q:"How can I validate a Cursor mcp.json file?", a:"Paste the file into the SkillMaxx MCP Config Validator at /tools/mcp-validator/. Parsing runs in your browser. The tool checks JSON, matches SkillMaxx nightly results, and can convert the config for Claude Code or Codex."}
+] %}{% set art = {headline:"How to set up and verify MCP servers in Cursor", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/guides/best-mcp-servers-cursor/">Best MCP servers that work in Cursor →</a><a href="/tools/mcp-validator/">MCP Config Validator →</a><a href="/guides/mcp-auth-api-keys/">MCP API keys and OAuth →</a><a href="/compare/claude-code-vs-cursor/">Claude Code vs Cursor →</a><a href="/matrix/">Compatibility matrix →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Connected" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

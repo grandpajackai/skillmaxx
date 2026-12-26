@@ -64,6 +64,9 @@
 
 ## Session log
 - **2026-12-26 · Cursor agent · MCP Error Decoder:** Added `/tools/error-decoder/` — client-side diagnosis of 8 MCP/install failure classes with harness fixes and nightly SkillMaxx examples.
+- **2026-12-26 · Cursor agent · Programmatic SEO Wave 2:** Added 6 `/compare/` stack pages and 4 `/guides/` AEO pages from live nightly data.
+- **2026-12-26 · Cursor agent · Category SEO/AEO landings:** Added `/categories/` and `/categories/<slug>/` from live nightly data, with footer and llms.txt links.
+- **2026-12-26 · Cursor agent · Historical reliability trends dashboard:** Added `/trends/` and `/api/trends.json` from the real nightly snapshots, with SVG pass-rate charts, streaks, and latest-vs-prior movers.
 - **2026-12-26 · Cursor agent · agent hubs + skill meta:** Added `/agents/` and five harness hubs from nightly data; skill meta descriptions are complete 120–155 character sentences, with Home → Skills → skill BreadcrumbList JSON-LD.
 - **2026-12-26 · Cursor agent · MCP Config Validator & Converter:** Added `/tools/mcp-validator/` — local JSON/TOML checks, SkillMaxx nightly matching, and Claude/Cursor/Codex conversion.
 - **2026-12-26 · Cursor agent · Tools hub, live SVG badges, stack builder:** Added `/tools/`, `/tools/stack-builder/`, `/tools/badge-generator/`, per-skill `/badges/<slug>.svg` from nightly data, and upgraded `/badge/` to the interactive generator.
