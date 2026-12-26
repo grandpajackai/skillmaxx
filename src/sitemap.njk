@@ -35,6 +35,16 @@ eleventyExcludeFromCollections: true
 {%- if seo.compare %}
 <url><loc>{{ site.url }}/compare/agents/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- endif %}
+{%- if compare.pairs %}
+{%- for p in compare.pairs %}
+<url><loc>{{ site.url }}/compare/{{ p.slug }}/</loc>{% if compare.date %}<lastmod>{{ compare.date }}</lastmod>{% endif %}</url>
+{%- endfor %}
+{%- endif %}
+{%- if compare.stacks %}
+{%- for s in compare.stacks %}
+<url><loc>{{ site.url }}/compare/{{ s.slug }}/</loc>{% if compare.date %}<lastmod>{{ compare.date }}</lastmod>{% endif %}</url>
+{%- endfor %}
+{%- endif %}
 {%- if reports.length %}
 <url><loc>{{ site.url }}/reports/latest/</loc><lastmod>{{ reports[0].date }}</lastmod></url>
 {%- endif %}

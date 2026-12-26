@@ -1,0 +1,44 @@
+---
+layout: base.njk
+pagination: {data: compare.stacks, size: 1, alias: s}
+permalink: "/compare/{{ s.slug }}/"
+ogType: article
+lastmodRun: true
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ s.title }}"
+  desc: "{{ s.desc }}"
+---
+<div class="wrap"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/compare/">Compare</a> › {{ s.h1 }}</p>
+<h1 class="ph">{{ s.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="answer">{{ s.faqs[0].a }}</p>
+<p>{{ s.lead }}</p>
+{% if s.sponsor %}
+<div class="card static" style="margin:20px 0">
+<p class="muted"><span class="spon">Founding Sponsor</span></p>
+<h2 class="h3">{{ s.sponsor.name }}</h2>
+<p>Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. The hosted MCP needs a Browserless account (OAuth or an API token). On {{ compare.dateLabel }} our keyless sandbox recorded that as <span class="st needs_key">Requires API key / OAuth</span>.</p>
+<p><a href="/skills/browserless/">Browserless MCP listing and install commands →</a></p>
+</div>
+{% endif %}
+{% if s.puppeteerNote %}<p>Puppeteer is not in the SkillMaxx catalog yet, so this page does not invent a Puppeteer result. If you want it tested, <a href="/submit/">submit the tool</a>.</p>{% endif %}
+<h2>Which {{ s.noun }} install in each agent?</h2>
+<p>Rows are listed A–Z. This is not a ranking. A pass means the add-on installed and loaded in a keyless sandbox on {{ compare.dateLabel }}.</p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Add-on</th>{% for a in site.agents %}<th>{{ a | agentName }}</th>{% endfor %}</tr></thead><tbody>
+{% for i in s.items %}<tr><th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a>{% if i.sponsor %} <span class="spon">Founding Sponsor</span>{% endif %}<small>{{ i.typeLabel }}</small></th>{% for c in i.cells %}<td data-label="{{ c.name }}">{% if c.st == "pass" %}<span class="st tested">Tested ✓</span>{% elif c.st == "needs_key" %}<span class="st needs_key">Requires API key / OAuth</span>{% elif c.st == "broken" %}<span class="st failed">✕ Failed</span>{% elif c.st == "pending" %}Pending{% elif c.st == "flaky" %}Flaky{% else %}<span class="muted">Not tested</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+<h2>How do these {{ s.noun }} do in each agent?</h2>
+<ul>{% for p in s.perAgent %}<li><a href="/works-in/{{ p.slug }}/">{{ p.name }}</a>: {{ p.pass }} of {{ p.tested }} installed and loaded{% if p.needsKey %}, {{ p.needsKey }} require an API key / OAuth{% endif %}{% if p.broken %}, {{ p.broken }} failed two nights running{% endif %}</li>{% endfor %}</ul>
+<h2>Methodology</h2>
+<ul>
+<li>Every night we run the real install command in each agent's CLI in a throwaway sandbox with no credentials.</li>
+<li>A pass means install and load only. We do not run your prompts.</li>
+<li><span class="st needs_key">Requires API key / OAuth</span> is not a Failed result.</li>
+<li>We only test an add-on in an agent when we have an install path. See <a href="/how-we-test/">how we test</a>.</li>
+</ul>
+<p class="related-links"><a href="/compare/">All comparisons →</a><a href="/matrix/">Compatibility matrix →</a><a href="/best/">Best by category →</a>{% for o in s.others %}<a href="/compare/{{ o.slug }}/">{{ o.h1 }} →</a>{% endfor %}{% for p in compare.pairs %}<a href="/compare/{{ p.slug }}/">{{ p.h1 }} →</a>{% endfor %}</p>
+<section class="faq" aria-labelledby="faqh"><h2 id="faqh">FAQ</h2>{% for f in s.faqs %}<details open><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+<p class="muted">Found a wrong result? <a href="mailto:skillmaxx@gilventures.ai?subject=Compare%20feedback">Tell us</a> and we'll rerun it.</p></div>
+{% for l in s.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+{% include "nlembed.njk" %}
