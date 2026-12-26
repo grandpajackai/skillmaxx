@@ -5,7 +5,7 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in collections.all %}
-{%- if not p.url.startsWith("/skills/") and (not p.url.startsWith("/reports/") or p.url == "/reports/") and not p.url.startsWith("/assets/") and not p.data.noindex and p.url.endsWith("/") %}
+{%- if not p.url.startsWith("/skills/") and (not p.url.startsWith("/reports/") or p.url == "/reports/") and not p.url.startsWith("/assets/") and p.url != "/api/" and not p.data.noindex and p.url.endsWith("/") %}
 {%- set lm = "" %}
 {%- if (p.data.lastmodRun or p.url == "/" or p.url == "/matrix/" or p.url == "/how-we-test/") and seo.date %}
 {%- set lm = seo.date %}
@@ -48,6 +48,7 @@ eleventyExcludeFromCollections: true
 {%- if reports.length %}
 <url><loc>{{ site.url }}/reports/latest/</loc><lastmod>{{ reports[0].date }}</lastmod></url>
 {%- endif %}
+<url><loc>{{ site.url }}/api/</loc>{% if seo.date %}<lastmod>{{ seo.date }}</lastmod>{% endif %}</url>
 {%- if weeks.length %}
 <url><loc>{{ site.url }}/reports/week/</loc><lastmod>{{ weeks[0].last }}</lastmod></url>
 {%- endif %}
