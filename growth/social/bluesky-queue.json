@@ -290,6 +290,46 @@
       "images": [],
       "source": "grok-weekly-topup",
       "week": "2026-51"
+    },
+    {
+      "id": "weekly-2026-52-tue",
+      "due_at": "2026-12-29T19:30:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-52",
+      "text": "Last week we ran real installs of agent skills, plugins and MCP servers in 5 coding agents. The Dec 27 run: 1,077 of 1,218 passed (88.4%). 2 add-ons went from failing to passing and 4 broke. Scorecard: https://skillmaxx.gilventures.ai/reports/week/2026-52/"
+    },
+    {
+      "id": "weekly-2026-52-wed",
+      "text": "Install pass rate by agent last week: Claude Code 93.4%, Grok Build 92.9%, Codex 86.5%, Cursor 79.5%, Pi 72.3%. Each agent gets the add-ons it supports, so it's add-on readiness, not an agent ranking. https://skillmaxx.gilventures.ai/works-in/",
+      "due_at": "2026-12-30T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-52"
+    },
+    {
+      "id": "weekly-2026-52-fri",
+      "text": "16 agent add-ons passed some nights and failed others last week. One bad install isn't proof it's broken. Check the night-by-night history before you give up on one: https://skillmaxx.gilventures.ai/reports/",
+      "due_at": "2027-01-01T19:30:00-05:00",
+      "images": [],
+      "source": "buffer_weekly",
+      "week": "2026-52"
+    },
+    {
+      "id": "weekly-2026-52-sat",
+      "due_at": "2027-01-02T17:00:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-52",
+      "text": "29 installs in the Dec 27 run asked for an API key. We list those separately so a missing token never counts as broken. Why the sandbox has no keys: https://skillmaxx.gilventures.ai/how-we-test/"
+    },
+    {
+      "id": "weekly-2026-52-sun",
+      "due_at": "2027-01-03T18:15:00-05:00",
+      "images": [],
+      "source": "grok-weekly-topup",
+      "week": "2026-52",
+      "text": "Week of Dec 21 to 27: 2 add-ons went from failing to passing and 4 broke. The Dec 27 run: 1,077 of 1,218 installs passed (88.4%) in 5 coding agents. Is the night-by-night history useful to you? https://skillmaxx.gilventures.ai/reports/latest/"
     }
   ]
 }
