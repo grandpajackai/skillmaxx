@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: "How to get your MCP server or agent skill verified on SkillMaxx"
+permalink: /guides/submit-skill-to-skillmaxx/
+ogType: article
+lastmodRun: true
+desc: "How to submit an MCP server or agent skill to SkillMaxx, how nightly install testing works, and how to embed a live README badge."
+---
+{% set g = compare.guides.submit %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Submit a skill to SkillMaxx","item":site.url+"/guides/submit-skill-to-skillmaxx/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Submit a skill</p>
+<h1 class="ph">How to get your MCP server or agent skill verified on SkillMaxx</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">SkillMaxx lists {{ g.catalog }} skills, plugins and MCP servers and re-runs install tests every night. On {{ compare.dateLabel }} we recorded {{ g.pass }} passes out of {{ g.tested }} install tests. {{ g.needsKey }} results required an API key or OAuth. Listing is free. A pass is an install-and-load check, not a paid ranking.</p>
+<h2>How do I submit an MCP server or agent skill?</h2>
+<p class="answer">Open <a href="/submit/">the submit form</a>, send the name and source URL, and add install-doc links for each agent you support. We check the source and, where we can, sandbox-test the install. You do not need an account.</p>
+<ol>
+<li>Go to <a href="/submit/">/submit/</a> and enter the skill name and a public source URL.</li>
+<li>Add a one-line description and the category that fits.</li>
+<li>Paste official install-doc links for Claude Code, Codex, Grok Build, Cursor or Pi when you have them. Those links earn Verified from docs.</li>
+<li>Wait for the listing. Once the add-on is in the catalog, the nightly harness can install-test it.</li>
+</ol>
+<h2>How does nightly install testing work?</h2>
+<p class="answer">Every night we run the real install command in each agent's CLI in a throwaway sandbox with no credentials, then check that the add-on loads. A failure is retried once. We call something Failed only after two failing nights. Requires API key / OAuth is not Failed. See <a href="/how-we-test/">how we test</a>.</p>
+<ul>
+<li>Latest run {{ compare.dateLabel }}: {{ g.tested }} install tests, {{ g.pass }} passed, {{ g.needsKey }} required an API key or OAuth, {{ g.broken }} failed two nights running.</li>
+<li>The catalog currently includes {{ g.mcpCount }} MCP servers.</li>
+<li>Each skill page shows the dated log excerpt. If a result looks wrong, tell us and we will rerun it.</li>
+</ul>
+<h2>How do I embed a SkillMaxx README badge?</h2>
+<p class="answer">Each listed add-on has a live SVG at <code>/badges/&lt;slug&gt;.svg</code>. Open the <a href="/tools/badge-generator/">badge generator</a>, pick the skill, and copy the Markdown or HTML. The badge links back to the SkillMaxx page and shows last night's result.</p>
+<div class="code"><code>[![SkillMaxx](https://skillmaxx.gilventures.ai/badges/browserless.svg)](https://skillmaxx.gilventures.ai/skills/browserless/)</code><button class="copy" type="button">Copy Markdown badge</button></div>
+<p>Replace <code>browserless</code> with your slug after the listing is live. You can also deep-link the generator with <code>?skill=your-slug</code>.</p>
+<h2>How do Founding Sponsor placements work?</h2>
+<p class="answer">Sponsored placements are labeled and never change a test result. Founding Sponsor options, including category and newsletter slots, are on <a href="/advertise/">/advertise/</a>. Browserless is SkillMaxx's Founding Sponsor.</p>
+{% set faqs = [
+ {q:"How do I get my MCP server verified on SkillMaxx?", a:"Submit the name and source URL at /submit/, add official install-doc links for each agent you support, and wait for the listing. Once the add-on is in the catalog, SkillMaxx can install-test it in the nightly run."},
+ {q:"How does SkillMaxx nightly install testing work?", a:"Every night we run the real install command in each agent's CLI in a throwaway sandbox with no credentials, then check that the add-on loads. A failure is retried once. We call something Failed only after two failing nights. Requires API key / OAuth is not Failed."},
+ {q:"How do I add a SkillMaxx badge to my README?", a:"Open /tools/badge-generator/, pick the listed skill, and copy the Markdown or HTML. Each listing also has a live SVG at /badges/slug.svg that shows last night's result."},
+ {q:"Does paying for a Founding Sponsor slot change a test result?", a:"No. Sponsored placements are labeled and never change a pass, Requires API key / OAuth, or Failed result. See /advertise/ for Founding Sponsor options."}
+] %}{% set art = {headline:"How to get your MCP server or agent skill verified on SkillMaxx", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/submit/">Submit a skill →</a><a href="/tools/badge-generator/">Badge generator →</a><a href="/advertise/">Founding Sponsor options →</a><a href="/how-we-test/">How we test →</a><a href="/guides/best-mcp-servers-2026/">Best verified MCP servers in 2026 →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Ready to list a tool?</h2><p>Send the source URL on <a href="/submit/">/submit/</a>. If you want a labeled Founding Sponsor placement, start at <a href="/advertise/">/advertise/</a>.</p></div>
+{% include "faq.njk" %}
+<p class="muted">A SkillMaxx pass means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

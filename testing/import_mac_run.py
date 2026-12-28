@@ -17,6 +17,9 @@ appends testing/history.json (one entry per case per day, same as run_tests.py),
 and weekly_scorecard.py --write. The Eleventy build, PR and merge are left to the caller."""
 import json, os, sys, glob, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+from auth_status import apply_auth_status
 SCAN = "Couldn't scan every marketplace"
 NOUVX = ('Executable not found in $PATH: "uvx"', "spawn uvx ENOENT")  # sandbox image is missing uv (harness gap)
 DOCKER = "Docker (skillmaxx-sandbox:local, not privileged), fresh HOME, no credentials/API keys"
@@ -26,7 +29,7 @@ def main(argv):
         sys.exit(__doc__)
     path = argv[0]; check = "--check" in argv
     sha = argv[argv.index("--source-sha") + 1] if "--source-sha" in argv else None
-    run = json.load(open(path)); res = run.get("results") or []
+    run = json.load(open(path)); res = apply_auth_status(run.get("results") or [])
     date = os.path.basename(path)[:10]
     notes = json.load(open(os.path.join(ROOT, "src/_data/runNotes.json")))
     skills = {x["slug"] for x in json.load(open(os.path.join(ROOT, "data/skills.json")))["items"]}

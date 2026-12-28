@@ -1,0 +1,118 @@
+---
+layout: base.njk
+title: "MCP & Skill Pre-Install Audit"
+permalink: /tools/mcp-audit/
+lastmodRun: true
+desc: "Audit MCP servers and agent skills before install with SkillMaxx nightly results, API-key flags, and 7-day changelog stability."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"MCP and Skill Pre-Install Audit","item":site.url + "/tools/mcp-audit/"}]} %}
+{% set faqs = [
+ {q:"Does this pre-install audit send my config to a server?", a:"No. Search, .mcp.json parsing, catalog matching, and the Markdown summary all run in your browser. The page only fetches SkillMaxx public JSON files."},
+ {q:"Where do the pass and fail results come from?", a:"Live nightly statuses come from /api/skills.json. Pass scores use only the agents SkillMaxx actually tested for that add-on. Untested agents stay N/A and out of the denominator."},
+ {q:"Why is Requires API key / OAuth shown in amber?", a:"The sandbox has no credentials on purpose. If an install stopped at an API key or OAuth prompt, that is not a Failed result. Add your key and it should connect."},
+ {q:"How does batch .mcp.json matching work?", a:"Each server key, package in args, and remote URL is matched against the SkillMaxx catalog. Unlisted servers get a submit CTA at /submit/ so they can enter the nightly harness."},
+ {q:"Can I share an audit?", a:"Yes. Single add-on audits write ?skill=slug into the URL. Copy the shareable audit link, or copy the Markdown team approval summary for a PR, Jira ticket, or Slack channel."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP and Skill Pre-Install Audit","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/mcp-audit/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.ma-page{min-width:0}
+.ma-page .ph{margin-top:16px}
+.ma-modes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.ma-modes .btn.ghost.on,.ma-modes .btn.on{border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)!important}
+.ma-quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.ma-combo{position:relative;margin:12px 0}
+.ma-combo input[type=search]{width:100%}
+.ma-suggest{list-style:none;margin:6px 0 0;padding:0;max-height:280px;overflow:auto;border:1px solid var(--b);border-radius:10px;background:var(--s)}
+.ma-suggest li.muted{padding:12px;color:var(--m)}
+.ma-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:none;border:0;color:var(--t);text-align:left;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
+.ma-pick:hover,.ma-pick.on,.ma-pick.active{background:rgba(198,244,50,.08)}
+.ma-pick small{color:var(--m);font-size:12px}
+.ma-empty{border:1px dashed var(--b2);border-radius:12px;padding:22px;color:var(--m);margin-top:12px}
+.ma-card{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px;margin:12px 0 0;min-width:0}
+.ma-card.unlisted{border-style:dashed}
+.ma-cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start}
+.ma-card h3{font-size:18px;margin:0}
+.ma-h{font-size:14px;margin:16px 0 6px;color:var(--m);font-weight:600}
+.ma-ready.mixed{color:#FBBF24;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.1)}
+.ma-check{margin:0;padding-left:18px}
+.ma-check li{margin:8px 0}
+.ma-badge{display:block;height:20px;width:auto;margin-top:6px}
+.ma-stable{margin:0;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--s2)}
+.ma-stable.ok{border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+.ma-actions{margin-top:14px}
+.ma-page textarea.ma-input{width:100%;min-height:220px;background:var(--s);color:var(--t);border:1px solid var(--b2);border-radius:12px;padding:12px;font:13px/20px var(--mono);resize:vertical}
+.ma-err{color:#F87171;margin:10px 0 0}
+.ma-page [hidden]{display:none!important}
+.ma-page .faq{margin-top:28px}
+.ma-page .stack-actions .btn,.ma-page .ma-quick .btn,.ma-page .ma-modes .btn{min-height:44px}
+@media (max-width:640px){
+  .ma-page .ph{font-size:30px;line-height:36px}
+  .ma-cardhead{flex-direction:column}
+  .ma-page .stack-actions .btn{width:100%}
+}
+</style>
+<div class="wrap ma-page" data-tool="mcp-audit">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Pre-Install Audit</p>
+  <h1 class="ph">MCP &amp; Skill Pre-Install Audit</h1>
+  <p class="lead">Check an MCP server or agent skill before you add it to a repo or team config. Results come from live SkillMaxx nightly data in <a href="/api/skills.json"><code>/api/skills.json</code></a>, <a href="/api/trends.json"><code>/api/trends.json</code></a>, and <a href="/api/changelog.json"><code>/api/changelog.json</code></a>. Requires API key / OAuth stays amber, never Failed.</p>
+  <p class="localnote" id="ma-local">Runs locally in your browser. Nothing you paste is sent to a server.</p>
+  <p class="ltb"><a href="/how-we-test/" class="tag tok" id="ma-load">Loading nightly catalog…</a></p>
+
+  <div class="ma-modes" role="tablist" aria-label="Audit mode">
+    <button class="btn ghost sm on" type="button" role="tab" data-mode="single" aria-selected="true" id="ma-tab-single">Single Add-on Audit</button>
+    <button class="btn ghost sm" type="button" role="tab" data-mode="batch" aria-selected="false" id="ma-tab-batch">Batch .mcp.json / Config Audit</button>
+  </div>
+
+  <section class="card static tool-panel" id="ma-single" aria-labelledby="ma-tab-single">
+    <h2 class="h3">Single Add-on Audit</h2>
+    <p class="muted">Search all catalog add-ons, or start from a quick pick. Share links use <code>?skill=slug</code>.</p>
+    <div class="ma-quick" role="group" aria-label="Quick-pick examples">
+      <button class="btn ghost sm" type="button" data-quick="browserless">browserless</button>
+      <button class="btn ghost sm" type="button" data-quick="superpowers">superpowers</button>
+      <button class="btn ghost sm" type="button" data-quick="context7">context7</button>
+      <button class="btn ghost sm" type="button" data-quick="playwright">playwright</button>
+    </div>
+    <div class="ma-combo">
+      <label class="tl" for="ma-q">Search add-ons</label>
+      <input id="ma-q" type="search" placeholder="Search name or slug, e.g. browserless, context7…" aria-label="Search add-ons" aria-autocomplete="list" aria-controls="ma-suggest" autocomplete="off">
+      <p class="muted" id="ma-n"></p>
+      <ul class="ma-suggest" id="ma-suggest" role="listbox" aria-label="Matching add-ons" hidden></ul>
+    </div>
+    <div class="ma-empty" id="ma-empty">Search the catalog or pick an example to run a pre-install audit.</div>
+    <div id="ma-out" hidden></div>
+    <noscript>
+      <p class="muted">JavaScript is required for the interactive audit. Open a shareable example: <a href="/tools/mcp-audit/?skill=browserless">browserless</a>, <a href="/tools/mcp-audit/?skill=superpowers">superpowers</a>, <a href="/tools/mcp-audit/?skill=context7">context7</a>, <a href="/tools/mcp-audit/?skill=playwright">playwright</a>.</p>
+    </noscript>
+  </section>
+
+  <section class="card static tool-panel" id="ma-batch" aria-labelledby="ma-tab-batch" hidden>
+    <h2 class="h3">Batch .mcp.json / Config Audit</h2>
+    <p class="muted">Paste a <code>.mcp.json</code> or <code>.cursor/mcp.json</code> snippet. Each server key and package is matched to SkillMaxx and flagged Passing, Requires API key / OAuth, Mixed / Partial, Failing, or Unlisted.</p>
+    <div class="stack-actions">
+      <button class="btn ghost sm" type="button" id="ma-sample">Load sample .mcp.json</button>
+    </div>
+    <label class="tl" for="ma-json">MCP config</label>
+    <textarea id="ma-json" class="ma-input" spellcheck="false" rows="14" placeholder='Paste .mcp.json or .cursor/mcp.json here…'></textarea>
+    <div class="stack-actions">
+      <button class="btn" type="button" id="ma-audit">Audit config</button>
+      <button class="btn ghost" type="button" id="ma-clear">Clear</button>
+    </div>
+    <p class="ma-err" id="ma-batch-err" hidden></p>
+    <p class="compat-sum" id="ma-batch-sum">Paste a config or load the sample .mcp.json.</p>
+    <div id="ma-batch-out" hidden></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="muted">Pass means install and load in a clean sandbox. See <a href="/how-we-test/">how we test</a>, validate a file in the <a href="/tools/mcp-validator/">MCP Config Validator</a>, or submit an unlisted add-on at <a href="/submit/">/submit/</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script src="/assets/mcp-audit.js" defer></script>

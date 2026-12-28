@@ -18,7 +18,10 @@
       "badge": "Founding Sponsor",
       "logo": "/assets/sponsors/browserless-mark.svg",
       "brand_color": "#818CF8",
-      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp."
+      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp.",
+      "listing_url": "/skills/browserless/",
+      "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
+      "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly"
     },
     {
       "sponsor": "Browserless",
@@ -41,6 +44,9 @@
       "logo": "/assets/sponsors/browserless-mark.svg",
       "brand_color": "#818CF8",
       "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp.",
+      "listing_url": "/skills/browserless/",
+      "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
+      "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly",
       "complimentary": true
     }
   ]

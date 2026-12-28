@@ -1,0 +1,53 @@
+---
+layout: base.njk
+title: "How to install and debug MCP servers in Claude Code"
+permalink: /guides/claude-code-mcp/
+ogType: article
+lastmodRun: true
+desc: "How to install and debug MCP servers in Claude Code, with live nightly pass, fail and API-key counts from SkillMaxx tests."
+---
+{% set g = compare.guides.claudeMcp %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code MCP","item":site.url+"/guides/claude-code-mcp/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Claude Code MCP</p>
+<h1 class="ph">How to install and debug MCP servers in Claude Code</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">Claude Code talks to MCP servers with <code>claude mcp add</code>, then <code>claude mcp list</code> has to say Connected. On {{ compare.dateLabel }} we tested {{ g.tested }} MCP servers in Claude Code: <b>{{ g.pass }} passed</b> ({{ g.rate }}%), {{ g.needsKey }} required an API key or OAuth, and {{ g.broken }} failed two nights running.</p>
+<h2>How many MCP servers work in Claude Code?</h2>
+<p class="answer">In SkillMaxx's nightly install test on {{ compare.dateLabel }}, {{ g.pass }} of {{ g.tested }} MCP servers we tested in Claude Code installed and connected in a clean sandbox with no credentials. {{ g.needsKey }} stopped at authentication and show as Requires API key / OAuth, not Failed. {{ g.broken }} failed two nights running.{% if g.pending %} {{ g.pending }} are pending or flaky and get re-checked.{% endif %}</p>
+<h2>How do I install an MCP server in Claude Code?</h2>
+<p class="answer">Run <code>claude mcp add</code> with the server name and the command Claude Code should launch, or add a remote HTTP URL. Then run <code>claude mcp list</code> and confirm the server says Connected. Every SkillMaxx MCP page shows the Claude Code command we tested.</p>
+<p>Local stdio example, from the catalog:</p>
+<p><code>claude mcp add git -- uvx mcp-server-git</code></p>
+<p>Remote HTTP example:</p>
+<p><code>claude mcp add --transport http browserless https://mcp.browserless.io/mcp</code></p>
+<p>Then complete OAuth or add your token if the server needs an account. Official docs: <a href="https://docs.anthropic.com/en/docs/claude-code/mcp" rel="noopener">Claude Code MCP</a>.</p>
+<h2>How do I debug an MCP server that will not connect?</h2>
+<p class="answer">Start with <code>claude mcp list</code>. If the server is missing, the add command did not stick. If it is listed but not Connected, read the error: missing API key or OAuth, a bad command or path, a package that crashes on start, or a timeout. Open the server's SkillMaxx page for the log excerpt from our run.</p>
+<ol>
+<li>Confirm Claude Code is the CLI you think it is: <code>claude --version</code>.</li>
+<li>List servers: <code>claude mcp list</code>. Connected is the health check we use.</li>
+<li>If the log mentions a key, token, 401 or OAuth, add credentials. That is <span class="st needs_key">Requires API key / OAuth</span>, not a broken install.</li>
+<li>If the command uses <code>npx</code> or <code>uvx</code>, run that command once in a terminal so a missing runtime is obvious.</li>
+<li>Remove and re-add the server if the config drifted: check the name, args and env.</li>
+<li>Compare with another agent on the <a href="/matrix/">compatibility matrix</a>. If it fails everywhere, the server setup is the usual cause.</li>
+</ol>
+{% if g.keyItems.length %}<h2>Which Claude Code MCP servers need an API key? ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless sandbox on {{ compare.dateLabel }}.</p>
+<ul>{% for s in g.keyItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% if g.brokenItems.length %}<h2>Which Claude Code MCP servers failed two nights running? ({{ g.brokenItems.length }})</h2>
+<ul>{% for s in g.brokenItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>{% endif %}
+<h2>Connected in Claude Code ✓ ({{ g.pass }})</h2>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in g.passItems %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% set faqs = [
+ {q:"How do I install an MCP server in Claude Code?", a:"Run claude mcp add with the server name and launch command, or a remote HTTP URL, then run claude mcp list and confirm the server says Connected. SkillMaxx MCP pages show the Claude Code command we tested."},
+ {q:"How many MCP servers work in Claude Code?", a:"In SkillMaxx's nightly install test on " + compare.dateLabel + ", " + g.pass + " of " + g.tested + " MCP servers we tested in Claude Code installed and connected in a clean sandbox with no credentials. " + g.needsKey + " required an API key or OAuth, and " + g.broken + " failed two nights running."},
+ {q:"Why does an MCP server fail to connect in Claude Code?", a:"The usual causes are a missing API key or OAuth sign-in, a bad command or path, a package that crashes on start, or a timeout. Open the server's SkillMaxx page for the log excerpt from our run."},
+ {q:"Does Requires API key / OAuth mean the MCP server failed?", a:"No. Our sandbox has no accounts or keys. When Claude Code stops at authentication, SkillMaxx labels the result Requires API key / OAuth. Add your key or complete sign-in and it should connect."}
+] %}{% set art = {headline:"How to install and debug MCP servers in Claude Code", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/best/mcp-servers-for-claude-code/">MCP servers for Claude Code →</a><a href="/compare/claude-code-vs-cursor/">Claude Code vs Cursor →</a><a href="/guides/migrate-agent-skills/">Migrate skills and MCP configs →</a><a href="/guides/mcp-security-checklist/">MCP security checklist →</a><a href="/matrix/">Compatibility matrix →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Connected" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

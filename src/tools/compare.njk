@@ -1,0 +1,302 @@
+---
+layout: base.njk
+title: "Side-by-side add-on comparator from nightly tests"
+permalink: /tools/compare/
+lastmodRun: true
+desc: "Pick 2 to 4 catalog add-ons and compare nightly pass, Requires API key, Failed, or N/A results across Claude Code, Codex, Grok Build, Cursor and Pi."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"Add-on comparator","item":site.url + "/tools/compare/"}]} %}
+{% set faqs = [
+ {q:"Does this comparator send my selection to a server?", a:"No. Search, presets, the comparison matrix, and the shareable link all run in your browser from SkillMaxx nightly catalog data embedded at build time."},
+ {q:"How is the pass score calculated?", a:"The score is passing agents over agents we actually tested for that add-on. An add-on tested in four agents shows 4/4 passing when all four passed. Untested agents stay out of the denominator."},
+ {q:"Why is Requires API key / OAuth shown in amber?", a:"The sandbox has no credentials on purpose. If an install stopped at an API key or OAuth prompt, that is not a Failed result."},
+ {q:"Can I share a comparison?", a:"Yes. Selected slugs are written to the URL as ?skills=slug1,slug2,slug3. Copy the shareable comparison link and paste it on X, Hacker News, or Slack."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillMaxx Add-on Comparator","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/compare/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.cmp-page{min-width:0}
+.cmp-page .ph{margin-top:16px}
+.cmp-presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.cmp-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.cmp-toolbar input[type=search]{flex:1;min-width:220px}
+.cmp-layout{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.4fr);gap:16px;align-items:start;margin:8px 0 20px}
+.cmp-panel{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px;min-width:0}
+.cmp-panel h2{font-size:16px;margin:0 0 8px}
+.cmp-list{list-style:none;margin:10px 0 0;padding:0;max-height:420px;overflow:auto;border:1px solid var(--b);border-radius:10px}
+.cmp-list li{border-bottom:1px solid var(--b)}
+.cmp-list li:last-child{border:0}
+.cmp-list .muted,.cmp-list li.muted{padding:12px;color:var(--m)}
+.cmp-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:none;border:0;color:var(--t);text-align:left;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
+.cmp-pick:hover,.cmp-pick.on{background:rgba(198,244,50,.08)}
+.cmp-pick small{color:var(--m);font-size:12px}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.cmp-chips li{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b2);border-radius:99px;padding:4px 8px 4px 12px;font-size:13px}
+.cmp-chips button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:2px 6px;min-height:28px}
+.cmp-chips button:hover{color:var(--a)}
+.cmp-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.cmp-empty{border:1px dashed var(--b2);border-radius:12px;padding:22px;color:var(--m);margin-top:12px}
+.cmp-tablewrap{overflow:auto;border:1px solid var(--b);border-radius:14px;-webkit-overflow-scrolling:touch;margin-top:12px}
+.cmp-table{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;font-size:13px}
+.cmp-table th,.cmp-table td{padding:10px 12px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top;background:var(--bg)}
+.cmp-table thead th{background:var(--s);font-weight:500;position:sticky;top:0}
+.cmp-table tbody th{background:var(--s);font-weight:500;white-space:nowrap}
+.cmp-name{font-weight:600;text-decoration:none}
+.cmp-meta{display:block;color:var(--m);font-weight:400;font-size:12px;margin-top:2px}
+.cmp-badge{display:block;height:20px;width:auto;margin:8px 0}
+.cmp-cmd{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px var(--mono);color:#D9F99D}
+.cmp-score{font:600 13px var(--mono)}
+.cmp-auth{margin-top:6px}
+.cmp-note{margin:12px 0 0}
+@media (max-width:900px){
+  .cmp-layout{grid-template-columns:1fr}
+  .cmp-list{max-height:36vh}
+  .cmp-page .ph{font-size:30px;line-height:36px}
+}
+</style>
+<div class="wrap cmp-page" data-tool="compare">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Compare</p>
+  <h1 class="ph">Side-by-side add-on comparator</h1>
+  <p class="lead">Search the {{ skills.length }}-item catalog, pick 2 to 4 add-ons, and compare last night's install results across Claude Code, Codex, Grok Build, Cursor and Pi. Pass scores use only the agents we actually tested. Requires API key / OAuth stays amber.</p>
+  <p class="localnote">Runs locally in your browser from SkillMaxx nightly catalog data. Nothing is sent to a server.</p>
+  {% if testing.runDate %}<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ testing.runDate }}</a> · {{ skills.length }} catalog add-ons</p>{% endif %}
+
+  <section class="cmp-panel" aria-labelledby="cmp-presets-h">
+    <h2 id="cmp-presets-h">Preset comparisons</h2>
+    <p class="muted">One click loads a real catalog set. Every slug below exists in the current SkillMaxx directory.</p>
+    <div class="cmp-presets" role="group" aria-label="Preset comparisons">
+      <button class="btn ghost sm" type="button" data-preset="browserless,playwright,firecrawl,chrome-devtools-mcp">Browser automation</button>
+      <button class="btn ghost sm" type="button" data-preset="github,gitlab,mcp-git,gitkraken">Git / code</button>
+      <button class="btn ghost sm" type="button" data-preset="supabase,neon,mongodb,yawlabs-postgres-mcp">Databases</button>
+      <button class="btn ghost sm" type="button" data-preset="context7,exa,tavily,microsoft-docs">Docs / search</button>
+    </div>
+    <noscript>
+      <p class="muted">JavaScript is required for the interactive matrix. Open a preset: <a href="/tools/compare/?skills=browserless,playwright,firecrawl,chrome-devtools-mcp">Browser automation</a>, <a href="/tools/compare/?skills=github,gitlab,mcp-git,gitkraken">Git / code</a>, <a href="/tools/compare/?skills=supabase,neon,mongodb,yawlabs-postgres-mcp">Databases</a>, <a href="/tools/compare/?skills=context7,exa,tavily,microsoft-docs">Docs / search</a>.</p>
+    </noscript>
+  </section>
+
+  <div class="cmp-toolbar">
+    <input id="cmp-q" type="search" placeholder="Search {{ skills.length }} add-ons, e.g. browserless, postgres, github…" aria-label="Search add-ons">
+    <span class="muted" id="cmp-n">{{ skills.length }} listings</span>
+  </div>
+
+  <div class="cmp-layout">
+    <section class="cmp-panel" aria-labelledby="cmp-catalog-h">
+      <h2 id="cmp-catalog-h">Catalog</h2>
+      <p class="muted" id="cmp-pick-note">Select 2 to 4 add-ons. Click a selected row again to remove it.</p>
+      <ul class="cmp-list" id="cmp-list"></ul>
+    </section>
+    <section class="cmp-panel" aria-labelledby="cmp-sel-h">
+      <h2 id="cmp-sel-h">Selected add-ons</h2>
+      <p class="compat-sum" id="cmp-sum">Nothing selected yet. Pick a preset or search the catalog.</p>
+      <ul class="cmp-chips" id="cmp-chips"></ul>
+      <div class="cmp-actions">
+        <button class="btn sm" type="button" id="cmp-share" disabled>Copy shareable comparison link</button>
+        <button class="btn ghost sm" type="button" id="cmp-clear">Clear selection</button>
+      </div>
+      <div class="cmp-empty" id="cmp-empty">Choose at least two add-ons to open the side-by-side matrix.</div>
+      <div id="cmp-out" hidden>
+        <div class="cmp-tablewrap">
+          <table class="cmp-table" id="cmp-table">
+            <caption class="sr">Nightly install comparison</caption>
+            <thead id="cmp-head"></thead>
+            <tbody id="cmp-body"></tbody>
+          </table>
+        </div>
+        <p class="muted cmp-note">Pass means the add-on installed and loaded in a clean sandbox with no credentials. N/A means that agent was not in last night's tested set for this listing. Found a wrong result? Tell us and we will rerun it.</p>
+      </div>
+    </section>
+  </div>
+  <p class="muted">Share links use <code>?skills=slug1,slug2,slug3</code>. Also useful: <a href="/tools/stack-builder/">stack builder</a>, <a href="/matrix/">compatibility matrix</a>, and <a href="/leaderboard/">nightly leaderboard</a>.</p>
+</div>
+<script type="application/json" id="cmp-data">{
+  "date": {{ testing.runDate | json | safe }},
+  "url": {{ site.url | json | safe }},
+  "agents": [
+    {%- for a in site.agents %}
+    {"id":{{ a | json | safe }},"name":{{ a | agentName | json | safe }},"color":{{ site.agentColor[a] | json | safe }}}{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ],
+  "skills": [
+    {%- for s in skills %}
+    {"s":{{ s.slug | json | safe }},"n":{{ s.name | json | safe }},"c":{{ s.category | json | safe }},"cl":{{ s.catLabel | json | safe }},"t":{{ s.type | json | safe }},"tl":{{ s.typeLabel | json | safe }},"e":{{ s.eff | json | safe }},"i":{{ s.install | json | safe }},"p":{{ s.testedCount }}}{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("cmp-data").textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const STATUS = {
+    tested: { label: "Pass", cls: "tested" },
+    needs_key: { label: "Requires API key / OAuth", cls: "needs_key" },
+    failed: { label: "Failed", cls: "failed" },
+  };
+  const TESTED = new Set(["tested", "needs_key", "failed"]);
+  const bySlug = Object.fromEntries((DATA.skills || []).map((s) => [s.s, s]));
+  let selected = [];
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function ranCount(skill) {
+    return DATA.agents.filter((a) => TESTED.has((skill.e || {})[a.id])).length;
+  }
+
+  function passScore(skill) {
+    const ran = ranCount(skill);
+    if (!ran) return "Not tested";
+    return skill.p + "/" + ran + " passing";
+  }
+
+  function cellStatus(skill, agentId) {
+    const st = (skill.e || {})[agentId];
+    if (TESTED.has(st)) return STATUS[st];
+    return { label: "N/A", cls: "unknown" };
+  }
+
+  function needsAuth(skill) {
+    return DATA.agents.some((a) => (skill.e || {})[a.id] === "needs_key");
+  }
+
+  function installCmd(skill) {
+    const cmds = skill.i || {};
+    for (const a of DATA.agents) {
+      const v = cmds[a.id];
+      if (v) return v;
+    }
+    return "";
+  }
+
+  function parseSkills(raw) {
+    return String(raw || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s, i, arr) => s && bySlug[s] && arr.indexOf(s) === i)
+      .slice(0, 4);
+  }
+
+  function sharePath() {
+    return selected.length ? location.pathname + "?skills=" + selected.join(",") : location.pathname;
+  }
+
+  function syncUrl() {
+    history.replaceState(null, "", sharePath());
+  }
+
+  function toastCopy(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = "Copied ✓";
+      const toast = document.querySelector(".toast");
+      if (toast) {
+        toast.hidden = false;
+        clearTimeout(toastCopy.t);
+        toastCopy.t = setTimeout(() => { toast.hidden = true; }, 1400);
+      }
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    };
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done).catch(done);
+  }
+
+  function renderList() {
+    const q = ($("#cmp-q").value || "").toLowerCase().trim();
+    let hits = DATA.skills.filter((s) => !q || s.n.toLowerCase().includes(q) || s.s.includes(q) || (s.cl || "").toLowerCase().includes(q) || (s.tl || "").toLowerCase().includes(q));
+    const chosen = hits.filter((s) => selected.includes(s.s));
+    hits = [...chosen, ...hits.filter((s) => !selected.includes(s.s))].slice(0, 40);
+    $("#cmp-n").textContent = q ? hits.length + " shown" : DATA.skills.length + " listings";
+    $("#cmp-list").innerHTML = hits.map((s) => {
+      const on = selected.includes(s.s);
+      return `<li><button type="button" class="cmp-pick${on ? " on" : ""}" data-slug="${esc(s.s)}" aria-pressed="${on ? "true" : "false"}"><b>${esc(s.n)}</b><small>${esc(s.tl)} · ${esc(s.cl)} · ${esc(passScore(s))}</small></button></li>`;
+    }).join("") || "<li class=muted>No matches</li>";
+  }
+
+  function renderSelection() {
+    const chips = $("#cmp-chips");
+    const sum = $("#cmp-sum");
+    const share = $("#cmp-share");
+    const empty = $("#cmp-empty");
+    const out = $("#cmp-out");
+    chips.innerHTML = selected.map((slug) => {
+      const s = bySlug[slug];
+      return `<li>${esc(s.n)}<button type="button" data-remove="${esc(slug)}" aria-label="Remove ${esc(s.n)}">✕</button></li>`;
+    }).join("");
+    if (!selected.length) sum.textContent = "Nothing selected yet. Pick a preset or search the catalog.";
+    else if (selected.length === 1) sum.textContent = "1 add-on selected. Pick at least one more to compare.";
+    else sum.textContent = selected.length + " add-ons selected.";
+    share.disabled = selected.length < 2;
+    if (selected.length < 2) {
+      empty.hidden = false;
+      out.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    out.hidden = false;
+    const cols = selected.map((slug) => bySlug[slug]);
+    $("#cmp-head").innerHTML = "<tr><th>Field</th>" + cols.map((s) => `<th><a class="cmp-name" href="/skills/${esc(s.s)}/">${esc(s.n)}</a><span class="cmp-meta">${esc(s.tl)}</span></th>`).join("") + "</tr>";
+    const rows = [];
+    rows.push("<tr><th>Category</th>" + cols.map((s) => `<td>${esc(s.cl)}</td>`).join("") + "</tr>");
+    rows.push("<tr><th>Pass score</th>" + cols.map((s) => `<td class="cmp-score">${esc(passScore(s))}</td>`).join("") + "</tr>");
+    rows.push("<tr><th>Auth</th>" + cols.map((s) => needsAuth(s) ? `<td><span class="st needs_key cmp-auth">Requires API key / OAuth</span></td>` : `<td><span class="st unknown">No API key flagged</span></td>`).join("") + "</tr>");
+    for (const a of DATA.agents) {
+      rows.push(`<tr><th><i class="ad" style="--c:${esc(a.color)}"></i> ${esc(a.name)}</th>` + cols.map((s) => {
+        const st = cellStatus(s, a.id);
+        return `<td><span class="st ${st.cls}">${esc(st.label)}</span></td>`;
+      }).join("") + "</tr>");
+    }
+    rows.push("<tr><th>Install</th>" + cols.map((s) => {
+      const cmd = installCmd(s);
+      return `<td>${cmd ? `<code class="cmp-cmd" title="${esc(cmd)}">${esc(cmd)}</code>` : `<span class="muted">See listing</span>`}<div><a href="/skills/${esc(s.s)}/">Open /skills/${esc(s.s)}/</a></div></td>`;
+    }).join("") + "</tr>");
+    rows.push("<tr><th>Live badge</th>" + cols.map((s) => `<td><a href="/skills/${esc(s.s)}/"><img class="cmp-badge" src="/badges/${esc(s.s)}.svg" alt="SkillMaxx badge for ${esc(s.n)}" height="20"></a></td>`).join("") + "</tr>");
+    $("#cmp-body").innerHTML = rows.join("");
+  }
+
+  function setSelected(next, push) {
+    selected = next.filter((s, i, arr) => bySlug[s] && arr.indexOf(s) === i).slice(0, 4);
+    renderList();
+    renderSelection();
+    if (push !== false) syncUrl();
+  }
+
+  function toggle(slug) {
+    if (!bySlug[slug]) return;
+    if (selected.includes(slug)) setSelected(selected.filter((s) => s !== slug));
+    else if (selected.length >= 4) {
+      $("#cmp-pick-note").textContent = "You can compare up to 4 add-ons. Remove one to add another.";
+    } else setSelected(selected.concat(slug));
+  }
+
+  $("#cmp-q").addEventListener("input", renderList);
+  $("#cmp-list").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-slug]");
+    if (b) toggle(b.dataset.slug);
+  });
+  $("#cmp-chips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-remove]");
+    if (b) setSelected(selected.filter((s) => s !== b.dataset.remove));
+  });
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => setSelected(parseSkills(btn.dataset.preset)));
+  });
+  $("#cmp-clear").addEventListener("click", () => setSelected([]));
+  $("#cmp-share").addEventListener("click", () => {
+    if (selected.length < 2) return;
+    const u = new URL(location.href);
+    u.searchParams.set("skills", selected.join(","));
+    toastCopy(u.origin + sharePath(), $("#cmp-share"));
+  });
+
+  const start = parseSkills(new URLSearchParams(location.search).get("skills"));
+  setSelected(start, start.length > 0);
+  if (!start.length) {
+    renderList();
+    renderSelection();
+  }
+})();
+</script>

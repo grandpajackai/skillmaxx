@@ -1,0 +1,88 @@
+---
+layout: base.njk
+title: "How to Set Up MCP Servers and Skills in Pi (Nightly Compatibility Guide)"
+permalink: /guides/pi-mcp-setup/
+ogType: article
+lastmodRun: true
+desc: "How to set up MCP servers and skills in Pi with ~/.pi/agent/mcp.json, live nightly counts, and common install and auth pitfalls."
+---
+{% set g = guides.piMcp %}
+{% set a = guides.piAgent %}
+{% set sk = guides.piSkills %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Pi MCP setup","item":site.url+"/guides/pi-mcp-setup/"}]} %}
+{% set howto = {"@context":"https://schema.org","@type":"HowTo","name":"How to set up MCP servers and skills in Pi","description":"Add a Pi MCP server with pi mcp add or ~/.pi/agent/mcp.json, install a standalone skill, then confirm pi mcp list says connected.","step":[{"@type":"HowToStep","position":1,"name":"Add the MCP server","text":"Run pi mcp add with a local command, or write mcpServers in ~/.pi/agent/mcp.json. Use --local for a trusted project's .pi/mcp.json."},{"@type":"HowToStep","position":2,"name":"Install a standalone skill","text":"Run npx skills add with -a pi. Pi must list the skill as skill:name. Project skills load from .pi/skills or .agents/skills."},{"@type":"HowToStep","position":3,"name":"Verify the connection","text":"Run pi mcp list and confirm the server says connected. If the log asks for a key or OAuth, that is Requires API key / OAuth, not Failed."}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Pi MCP setup</p>
+<h1 class="ph">How to Set Up MCP Servers and Skills in Pi (Nightly Compatibility Guide)</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ guides.date }}</a></p>
+<p class="lead">Pi reads user MCP servers from <code>~/.pi/agent/mcp.json</code> and can add them with <code>pi mcp add</code>. Standalone skills install with <code>npx skills add</code>. On {{ guides.dateLabel }} we tested {{ g.tested }} MCP servers in Pi: <b>{{ g.pass }} passed</b> ({{ g.rate }}%), {{ g.needsKey }} required an API key or OAuth, and {{ g.failing }} did not pass. Across every add-on type, Pi passed {{ a.pass }} of {{ a.tested }} install tests ({{ a.rate }}%), with {{ a.needsKey }} Requires API key / OAuth and {{ a.failing }} failing.</p>
+<h2>How do I set up an MCP server in Pi?</h2>
+<p class="answer">Add the server with <code>pi mcp add NAME -- command</code>, or write it under <code>mcpServers</code> in <code>~/.pi/agent/mcp.json</code>. Use <code>--local</code> for a trusted project's <code>.pi/mcp.json</code>. Then run <code>pi mcp list</code> and confirm the server says connected. Pi 0.99 and later includes built-in MCP.</p>
+<h2>What does Pi mcp.json look like?</h2>
+<p>User file at <code>~/.pi/agent/mcp.json</code>. This is the Git reference server SkillMaxx install-tests:</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git"]
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+<p>Same server from the CLI, which is the command on the SkillMaxx listing:</p>
+<p><code>pi mcp add git -- uvx mcp-server-git</code></p>
+<p>Env vars belong in the JSON entry. Keep the secret in the environment Pi already loads:</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "example": {
+      "command": "npx",
+      "args": ["-y", "example-mcp"],
+      "env": {
+        "EXAMPLE_API_KEY": "${EXAMPLE_API_KEY}"
+      }
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+<p>Generate a Pi install script from last night's catalog with the <a href="/tools/config-generator/">config generator</a>. Official docs: <a href="https://docs.earendil.com/pi/latest/mcp" rel="noopener">Pi MCP servers</a>.</p>
+<h2>How do I install a standalone skill in Pi?</h2>
+<p class="answer">Install a SKILL.md folder with <code>npx skills add &lt;repo&gt; --skill &lt;name&gt; -g -a pi</code>. Pi must list the skill as <code>skill:&lt;name&gt;</code>. User skills can live in <code>~/.pi/agent/skills/</code> or <code>~/.agents/skills/</code>. On {{ guides.dateLabel }}, {{ sk.pass }} of {{ sk.tested }} standalone skills we tested in Pi loaded ({{ sk.rate }}%).</p>
+<p><code>npx skills add marmicode/skills --skill angular-testing -g -a pi</code></p>
+<p>Pi has no plugin marketplace installer. Our harness installs a plugin GitHub repo as a Pi package with <code>pi install git:github.com/owner/repo</code>, then checks that Pi lists it. Hooks do not load in Pi.</p>
+<h2>What install and auth pitfalls show up in Pi?</h2>
+<p class="answer">Most Pi misses in our nightly runs are a missing runtime, a project file that is not trusted yet, an old Pi without built-in MCP, or a server that stopped at an API key. Auth-gated results stay amber <span class="st needs_key">Requires API key / OAuth</span>. They are never labeled Failed.</p>
+<ol>
+<li>Confirm Pi is new enough for built-in MCP. SkillMaxx currently tests {% if guides.versions.pi %}<code>{{ guides.versions.pi }}</code>{% else %}the current Pi CLI{% endif %}.</li>
+<li>User servers belong in <code>~/.pi/agent/mcp.json</code>. Project <code>.pi/mcp.json</code> is read only after project trust is granted.</li>
+<li><code>pi mcp add</code> writes the file and does not connect. Run <code>pi mcp list</code> to check the server.</li>
+<li>If the command uses <code>npx</code> or <code>uvx</code>, run that command once in a terminal so a missing runtime is obvious.</li>
+<li>If the log mentions a key, token, 401 or OAuth, add credentials. That result is Requires API key / OAuth, not Failed. See <a href="/guides/mcp-auth-api-keys/">handling API keys and OAuth</a>.</li>
+<li>If the server still will not connect, paste the log into the <a href="/tools/error-decoder/">MCP Error Decoder</a> or follow <a href="/guides/fix-mcp-connection-errors/">how to fix MCP connection errors</a>.</li>
+</ol>
+<h2>How many MCP servers and skills work in Pi?</h2>
+<p class="answer">In SkillMaxx's nightly install test on {{ guides.dateLabel }}, {{ g.pass }} of {{ g.tested }} MCP servers we tested in Pi connected in a clean sandbox with no credentials. {{ g.needsKey }} stopped at authentication. {{ g.broken }} failed two nights running.{% if g.pending %} {{ g.pending }} are pending or flaky and get re-checked.{% endif %} Across every add-on type, Pi passed {{ a.pass }} of {{ a.tested }} ({{ a.rate }}%), with {{ a.needsKey }} Requires API key / OAuth and {{ a.failing }} failing. See the <a href="/agents/pi/">Pi agent hub</a>.</p>
+<p>Our nightly Pi MCP sample is local stdio servers. Remote HTTP MCP is documented by Pi, and we do not yet include those servers in the Pi nightly count.</p>
+{% if guides.piZeroMcp.length %}<h2>Top nightly-verified Pi MCP servers ({{ guides.piZeroMcp.length }})</h2>
+<p>These connected in Pi on {{ guides.dateLabel }}. Rank is agents passed across Claude Code, Codex, Grok Build, Cursor and Pi, then name.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in guides.piZeroMcp %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% if guides.piZeroSkills.length %}<h2>Top passing Pi Agent Skills ({{ guides.piZeroSkills.length }})</h2>
+<p>These standalone skills loaded in Pi on {{ guides.dateLabel }}.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Skill</th><th>Type</th></tr></thead><tbody>
+{% for s in guides.piZeroSkills %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% if g.keyItems.length %}<h2>Which Pi MCP servers need an API key? ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless sandbox on {{ guides.dateLabel }}.</p>
+<ul>{% for s in g.keyItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% if g.brokenItems.length %}<h2>Which Pi MCP servers failed two nights running? ({{ g.brokenItems.length }})</h2>
+<ul>{% for s in g.brokenItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>{% endif %}
+{% set faqs = [
+ {q:"How do I set up an MCP server in Pi?", a:"Add the server with pi mcp add NAME -- command, or write it under mcpServers in ~/.pi/agent/mcp.json. Then run pi mcp list and confirm the server says connected."},
+ {q:"How do I install a skill in Pi?", a:"Install a standalone skill with npx skills add repo --skill name -g -a pi. Pi must list the skill as skill:name. User skills can live in ~/.pi/agent/skills or ~/.agents/skills."},
+ {q:"How many MCP servers work in Pi?", a:"In SkillMaxx's nightly install test on " + guides.dateLabel + ", " + g.pass + " of " + g.tested + " MCP servers we tested in Pi connected in a clean sandbox with no credentials. " + g.needsKey + " required an API key or OAuth, and " + g.failing + " did not pass."},
+ {q:"Does Requires API key / OAuth mean a Pi install failed?", a:"No. Our sandbox has no accounts or keys. When Pi stops at authentication, SkillMaxx labels the result Requires API key / OAuth. That is not a Failed install."}
+] %}{% set art = {headline:"How to Set Up MCP Servers and Skills in Pi (Nightly Compatibility Guide)", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/agents/pi/">Pi agent hub →</a><a href="/tools/error-decoder/">MCP Error Decoder →</a><a href="/tools/config-generator/">Config generator →</a><a href="/guides/fix-mcp-connection-errors/">Fix MCP connection errors →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Connected" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
+<script type="application/ld+json">{{ howto | json | safe }}</script>

@@ -1,0 +1,71 @@
+---
+layout: base.njk
+title: "Claude Code vs Cursor vs Codex vs Grok Build vs Pi: 2026 MCP Install Reliability Comparison"
+permalink: /guides/claude-code-vs-cursor-vs-codex-mcp/
+ogType: article
+lastmodRun: true
+desc: "Compare Claude Code, Cursor, Codex, Grok Build and Pi MCP install reliability using live SkillMaxx nightly pass, key and fail counts."
+---
+{% set rows = guides.comparison %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Five-agent MCP comparison","item":site.url+"/guides/claude-code-vs-cursor-vs-codex-mcp/"}]} %}
+{% set howto = {"@context":"https://schema.org","@type":"HowTo","name":"How to compare MCP install reliability across Claude Code, Cursor, Codex, Grok Build and Pi","description":"Read last night's SkillMaxx pass, Requires API key / OAuth and fail counts for all five agents, then check config format and setup friction before you switch.","step":[{"@type":"HowToStep","position":1,"name":"Read the live counts","text":"Use the latest nightly pass rate, zero-config passes, amber Requires API key / OAuth counts, and failing counts. Sample sizes differ by agent."},{"@type":"HowToStep","position":2,"name":"Check config portability","text":"Claude Code, Cursor and Pi share JSON mcpServers. Codex and Grok Build use TOML mcp_servers tables."},{"@type":"HowToStep","position":3,"name":"Pick the next tool","text":"Use the agent picker, migration checker, leaderboard or benchmarks when you need a ranked list or a from-to move."}]} %}
+<style>
+.cmpcards{display:grid;gap:12px;margin:16px 0}
+.cmpcards article{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px 16px}
+.cmpcards h3{margin:0 0 8px;font-size:16px}
+.cmpcards p{margin:0 0 6px}
+.cmpcards p:last-child{margin:0}
+.guide-long td{white-space:normal}
+.guide-long th{white-space:nowrap}
+@media(max-width:640px){.guide-long.cmp td{align-items:flex-start}.guide-long.cmp td code{white-space:normal}}
+</style>
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Five-agent MCP comparison</p>
+<h1 class="ph">Claude Code vs Cursor vs Codex vs Grok Build vs Pi: 2026 MCP Install Reliability Comparison</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ guides.date }}</a></p>
+<p class="lead">This comparison uses last night's real SkillMaxx install tests, not a vendor ranking. On {{ guides.dateLabel }} we recorded pass, Requires API key / OAuth and fail counts for Claude Code, Cursor, Codex, Grok Build and Pi. Auth-gated results stay amber <span class="st needs_key">Requires API key / OAuth</span>. They are never labeled Failed. Sample sizes differ because we only test an add-on in an agent when we have an install path.</p>
+<h2>Which coding agent has the most reliable MCP installs?</h2>
+<p class="answer">On {{ guides.dateLabel }}, MCP pass rates in a keyless sandbox were {% for r in rows %}{{ r.name }} {{ r.mcp.pass }} of {{ r.mcp.tested }} ({{ r.mcp.rate }}%){% if not loop.last %}, {% endif %}{% endfor %}. Those MCP samples are not the same size, and a higher rate is not a quality ranking of the agent. Use the tables below for zero-config passes, amber key counts, failing counts, setup friction and config portability.</p>
+<h2>What were last night's MCP counts for all five agents?</h2>
+<p>Zero-config here means the MCP server installed and loaded with no API key or OAuth in the sandbox. Requires API key / OAuth is amber. Failing is every non-pass that is not auth-gated, including two-night Failed results plus pending or flaky re-checks.</p>
+<div class="tw"><table class="matrix cmp"><thead><tr><th>Agent</th><th>MCP tested</th><th>Zero-config pass</th><th>Pass rate</th><th>Requires API key / OAuth</th><th>Failing</th></tr></thead><tbody>
+{% for r in rows %}<tr><th scope="row"><a href="/agents/{{ r.slug }}/">{{ r.name }}</a></th><td data-label="MCP tested">{{ r.mcp.tested }}</td><td data-label="Zero-config pass">{{ r.mcp.pass }}</td><td data-label="Pass rate">{{ r.mcp.rate }}%</td><td data-label="Requires API key / OAuth"><span class="st needs_key">{{ r.mcp.needsKey }}</span></td><td data-label="Failing">{{ r.mcp.failing }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>How do all add-on types compare across the five agents?</h2>
+<p>These totals include plugins, standalone skills and MCP servers where that agent has an install path. Cursor's CLI has no plugin installer, so Cursor's sample is MCP servers and standalone skills.</p>
+<div class="tw"><table class="matrix cmp guide-long"><thead><tr><th>Agent</th><th>Tested</th><th>Passed</th><th>Pass rate</th><th>Requires API key / OAuth</th><th>Failing</th><th>Version</th></tr></thead><tbody>
+{% for r in rows %}<tr><th scope="row"><a href="/agents/{{ r.slug }}/">{{ r.name }}</a></th><td data-label="Tested">{{ r.all.tested }}</td><td data-label="Passed">{{ r.all.pass }}</td><td data-label="Pass rate">{{ r.all.rate }}%</td><td data-label="Requires API key / OAuth"><span class="st needs_key">{{ r.all.needsKey }}</span></td><td data-label="Failing">{{ r.all.failing }}</td><td data-label="Version">{% if r.version %}<code>{{ r.version }}</code>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>How much setup friction does each agent add?</h2>
+<p class="answer">Claude Code, Cursor and Pi take a JSON <code>mcpServers</code> object. Codex and Grok Build take TOML <code>[mcp_servers.name]</code> tables. Health checks also differ: Connected, ready, enabled, handshake OK, or connected. Copying a file without converting the format is the usual first-run miss.</p>
+<div class="cmpcards">
+{% for r in rows %}<article>
+<h3>{{ r.name }}</h3>
+<p><b>Config:</b> {{ r.setup.config }}</p>
+<p><b>Format:</b> {{ r.setup.format }}</p>
+<p><b>Health check:</b> {{ r.setup.health }}</p>
+<p><b>Setup friction:</b> {{ r.setup.friction }}</p>
+</article>{% endfor %}
+</div>
+<h2>Which MCP config files are portable?</h2>
+<p class="answer">Claude Code <code>.mcp.json</code>, Cursor <code>mcp.json</code> and Pi <code>~/.pi/agent/mcp.json</code> share the JSON <code>mcpServers</code> shape. Codex <code>~/.codex/config.toml</code> and Grok Build <code>~/.grok/config.toml</code> share TOML tables, with different file paths. Convert before you paste. The <a href="/tools/config-generator/">config generator</a> and <a href="/tools/mcp-validator/">MCP Config Validator</a> emit or convert those files from last night's catalog.</p>
+<div class="cmpcards">
+{% for r in rows %}<article>
+<h3>{{ r.name }}</h3>
+<p>{{ r.setup.portable }}</p>
+</article>{% endfor %}
+</div>
+<p>Setup pages: <a href="/guides/claude-code-mcp-setup/">Claude Code</a>, <a href="/guides/cursor-mcp-setup/">Cursor</a>, <a href="/guides/codex-mcp-setup/">Codex</a>, <a href="/guides/grok-build-mcp-setup/">Grok Build</a>, <a href="/guides/pi-mcp-setup/">Pi</a>.</p>
+<h2>Where should I go next?</h2>
+<p>Rank agents for your workflow with the <a href="/tools/agent-picker/">agent picker</a>. Check a from-to move with the <a href="/tools/migration-checker/">migration checker</a>. Read the nightly <a href="/leaderboard/">leaderboard</a> and <a href="/benchmarks/">2026 benchmark report</a>. Open every hub from <a href="/agents/">agent hubs</a>. Sponsor options are on <a href="/advertise/">advertise</a>.</p>
+{% set faqs = [
+ {q:"Which coding agent has the most reliable MCP installs?", a:"On " + guides.dateLabel + ", SkillMaxx recorded MCP pass rates of " + rows[0].mcp.rate + "% in " + rows[0].name + ", " + rows[1].mcp.rate + "% in " + rows[1].name + ", " + rows[2].mcp.rate + "% in " + rows[2].name + ", " + rows[3].mcp.rate + "% in " + rows[3].name + " and " + rows[4].mcp.rate + "% in " + rows[4].name + ". Sample sizes differ, so a higher rate is not a quality ranking of the agent."},
+ {q:"Does Requires API key / OAuth count as a failed MCP install?", a:"No. Our sandbox has no accounts or keys. When an install stops at authentication, SkillMaxx labels the result Requires API key / OAuth. That amber status is not Failed."},
+ {q:"Which MCP config files can I copy between agents?", a:"Claude Code, Cursor and Pi share JSON mcpServers. Codex and Grok Build use TOML [mcp_servers.name] tables. Convert the file before you paste it into a different agent."},
+ {q:"Where can I compare agents or plan a migration?", a:"Use the SkillMaxx agent picker at /tools/agent-picker/, the migration checker at /tools/migration-checker/, the leaderboard at /leaderboard/, the benchmarks report at /benchmarks/, and the agent hubs at /agents/."}
+] %}{% set art = {headline:"Claude Code vs Cursor vs Codex vs Grok Build vs Pi: 2026 MCP Install Reliability Comparison", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/tools/agent-picker/">Agent picker →</a><a href="/tools/migration-checker/">Migration checker →</a><a href="/benchmarks/">Benchmarks →</a><a href="/leaderboard/">Leaderboard →</a><a href="/agents/">Agent hubs →</a><a href="/advertise/">Advertise →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this comparison useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Pass" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
+<script type="application/ld+json">{{ howto | json | safe }}</script>

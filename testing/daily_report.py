@@ -12,14 +12,15 @@ Honest statuses for each install (slug x agent) tonight:
   broken     failed two nights in a row (the only thing we call "broke")
   flaky      status flip-flopped across the last 3 runs or only passed on retry. Never picked as the standout.
 Numbers come only from those files; a field with no data is left out."""
-import json, glob, os, re
+import json, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+from auth_status import keyed_slugs
 SITE = "https://skillmaxx.gilventures.ai"
 AG = ["claude_code", "codex", "grok_build", "cursor", "pi"]
 NAME = {"claude_code": "Claude Code", "codex": "Codex", "grok_build": "Grok Build", "cursor": "Cursor", "pi": "Pi"}
 POPULAR = 1000  # GitHub stars: a "popular tool" for big-event post drafts
-KEY = re.compile(r"api[_ -]?key|access[_ ]token|_token\b|\btoken (is )?(required|missing|not set)|environment variables?\b.{0,40}(not set|required|missing)|"
-                 r"(missing|invalid) (required )?environment|is not set|credentials?\b|unauthori[sz]ed|\b401\b|personal access token", re.I)
 rd = lambda p, d=None: json.load(open(os.path.join(ROOT, p))) if os.path.exists(os.path.join(ROOT, p)) else d
 items = {x["slug"]: x for x in rd("data/skills.json", {"items": []})["items"]}
 meta = rd("data/meta/meta.json", {})
@@ -36,8 +37,8 @@ def base_of(run):
 stars = lambda s: (meta.get(s) or {}).get("stars") or 0
 
 def keyed(run):
-    """slugs whose failure logs (any agent) say a key/token/credential is missing"""
-    return {r["slug"] for r in run["results"] if r["status"] == "fail" and KEY.search(r.get("log", "") + r.get("first_log", ""))}
+    """slugs whose failure logs (any agent) say a key/token/credential/OAuth login is missing"""
+    return keyed_slugs(run["results"])
 
 def classify(runs, i):
     cur = runs[i]; prev = runs[i - 1] if i else None; pp = runs[i - 2] if i > 1 else None
@@ -51,8 +52,8 @@ def classify(runs, i):
         k = (r["slug"], r["agent"]); v = r["status"]
         flaky = r.get("retry") == "pass" or (k in p_s and k in q_s and q_s[k] != p_s[k] and p_s[k] != v)
         if v == "pass": s = "pass"
-        elif r["slug"] in keys: s = "needs_key"
-        elif p.get(k) == "fail": s = "broken"
+        elif v == "needs_key" or r["slug"] in keys: s = "needs_key"
+        elif p.get(k) in ("fail", "needs_key"): s = "broken"
         else: s = "pending"
         rows[k] = {"s": s, "flaky": flaky}
     return rows, c, p_s, q_s, keys, p

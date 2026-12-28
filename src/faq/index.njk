@@ -1,0 +1,157 @@
+---
+layout: base.njk
+title: "SkillMaxx and MCP ecosystem FAQ"
+permalink: /faq/
+ogType: article
+lastmodRun: true
+desc: "Answers on SkillMaxx nightly tests, MCP config files, API key errors, live README badges, submissions, and sponsor placements."
+---
+{%- set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"FAQ","item":site.url + "/faq/"}]} -%}
+{%- set qa = [] -%}
+{%- for f in faq.items -%}
+{%- set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) -%}
+{%- endfor -%}
+{%- set faqLd = {"@context":"https://schema.org","@type":"FAQPage","name":faq.title,"description":desc,"url":site.url + "/faq/","mainEntity":qa} -%}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.faqhub .ph{margin-top:16px}
+.faq-lead{max-width:760px}
+.faq-toolbar{display:flex;flex-direction:column;gap:12px;margin:20px 0 8px}
+.faq-search{display:flex;align-items:center;gap:10px;background:var(--s);border:1px solid var(--b2);border-radius:12px;padding:0 14px;color:var(--m);max-width:640px}
+.faq-search:focus-within{border-color:var(--a);box-shadow:0 0 0 3px rgba(198,244,50,.12)}
+.faq-search input{flex:1;background:none;border:0;outline:0;color:var(--t);font:inherit;font-size:16px;padding:14px 0;min-width:0}
+.faq-pills{display:flex;flex-wrap:wrap;gap:8px}
+.faq-pill{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--b);border-radius:99px;background:var(--s);color:var(--t);font:500 13px Inter,sans-serif;cursor:pointer}
+.faq-pill:hover{border-color:var(--b2)}
+.faq-pill[aria-pressed=true]{border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)}
+.faq-count{margin:0 0 12px}
+.faq-empty{padding:18px;border:1px dashed var(--b2);border-radius:14px;color:var(--m)}
+.faq-group{margin:22px 0 8px}
+.faq-group[hidden]{display:none}
+.faq-group h2{font-size:22px;line-height:28px;margin:0 0 10px}
+.faq-card{scroll-margin-top:88px;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:4px 16px 4px;margin:8px 0}
+.faq-card[hidden]{display:none}
+.faq-card summary{cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;list-style:none}
+.faq-card summary::-webkit-details-marker{display:none}
+.faq-card summary h3{display:inline;font-size:16px;line-height:24px;margin:0;font-weight:600}
+.faq-anchor{flex:none;color:var(--m);text-decoration:none;font:500 13px var(--mono);padding:2px 0}
+.faq-anchor:hover{color:var(--a)}
+.faq-card .faq-a{margin:0 0 14px;color:var(--m);font-size:15px;line-height:24px}
+.faq-card .faq-a a{color:var(--doc)}
+.faq-card .faq-a a:hover{color:var(--a)}
+.faq-card[open]{border-color:var(--b2)}
+@media (max-width:640px){
+  .faqhub .ph{font-size:30px;line-height:36px}
+  .faq-search{max-width:none}
+  .faq-pill{min-height:44px}
+  .faq-card{padding:2px 14px}
+  .faq-card summary h3{font-size:15px;line-height:22px}
+}
+</style>
+<div class="wrap faqhub">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / FAQ</p>
+  <p class="eyebrow"><span class="live"></span> Nightly tests, MCP setup, badges, and sponsors{% if testing.runDate %} · last run {{ testing.runDate }}{% endif %}</p>
+  <h1 class="ph">{{ faq.h1 }}</h1>
+  <p class="lead faq-lead">{{ faq.lead }}</p>
+  <p class="muted">{{ faq.items.length }} questions · filter by category or search. Latest run{% if testing.runDate %} {{ testing.runDate }}{% endif %}: {{ testing.addons }} add-ons, {{ testing.total }} installs, {{ testing.pass }} passed. SkillMaxx is independent. Sponsored placements never change a status.</p>
+
+  <div class="faq-toolbar">
+    <label class="faq-search" for="faq-q">
+      <span class="sr">Search FAQ questions</span>
+      <input id="faq-q" type="search" placeholder="Search MCP, OAuth, badges, sponsors…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="faq-pills" role="group" aria-label="Filter by category">
+      <button class="faq-pill" type="button" data-cat="" aria-pressed="true">All</button>
+      {%- for c in faq.categories %}
+      <button class="faq-pill" type="button" data-cat="{{ c.id }}" aria-pressed="false">{{ c.label }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <p class="faq-count muted" id="faq-count" aria-live="polite">{{ faq.items.length }} questions shown</p>
+  <p class="faq-empty" id="faq-empty" hidden>No questions match that search and category.</p>
+
+  {%- for c in faq.categories %}
+  <section class="faq-group" data-cat="{{ c.id }}" aria-labelledby="faq-{{ c.id }}">
+    <h2 id="faq-{{ c.id }}">{{ c.label }}</h2>
+    {%- for f in faq.items %}
+    {%- if f.category == c.id %}
+    <details class="faq-card" id="{{ f.slug }}" data-cat="{{ f.category }}" data-text="{{ (f.q + ' ' + f.slug + ' ' + c.label + ' ' + f.a) | lower }}">
+      <summary>
+        <h3>{{ f.q }}</h3>
+        <a class="faq-anchor" href="#{{ f.slug }}" aria-label="Link to this question">#</a>
+      </summary>
+      <div class="faq-a">{{ f.html | safe }}</div>
+    </details>
+    {%- endif %}
+    {%- endfor %}
+  </section>
+  {%- endfor %}
+
+  <p class="related-links"><a href="/how-we-test/">How we test →</a><a href="/tools/">Tools →</a><a href="/maintainers/">Maintainers →</a><a href="/glossary/">Glossary →</a><a href="/benchmarks/">Benchmarks →</a><a href="/advertise/">Advertise →</a></p>
+  <p class="muted">A pass means install and load in a clean sandbox with no credentials. Requires API key / OAuth is not Failed. See <a href="/how-we-test/">how we test</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script>
+(function(){
+  var q = document.getElementById("faq-q");
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".faq-pill"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".faq-card"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".faq-group"));
+  var count = document.getElementById("faq-count");
+  var empty = document.getElementById("faq-empty");
+  var cat = "";
+  function apply(){
+    var needle = (q.value || "").toLowerCase().trim();
+    var words = needle ? needle.split(/\s+/) : [];
+    var shown = 0;
+    cards.forEach(function(el){
+      var text = el.getAttribute("data-text") || "";
+      var okCat = !cat || el.getAttribute("data-cat") === cat;
+      var okQ = words.every(function(w){ return text.indexOf(w) !== -1; });
+      var on = okCat && okQ;
+      el.hidden = !on;
+      if(on) shown++;
+    });
+    groups.forEach(function(g){
+      var any = Array.prototype.some.call(g.querySelectorAll(".faq-card"), function(el){ return !el.hidden; });
+      g.hidden = !any;
+    });
+    count.textContent = shown + (shown === 1 ? " question shown" : " questions shown");
+    empty.hidden = shown !== 0;
+  }
+  function openHash(){
+    var id = (location.hash || "").replace(/^#/, "");
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(el && el.tagName === "DETAILS"){
+      el.hidden = false;
+      el.open = true;
+      var group = el.closest(".faq-group");
+      if(group) group.hidden = false;
+      el.scrollIntoView({block:"start"});
+    }
+  }
+  q.addEventListener("input", apply);
+  pills.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      cat = btn.getAttribute("data-cat") || "";
+      pills.forEach(function(p){ p.setAttribute("aria-pressed", p === btn ? "true" : "false"); });
+      apply();
+    });
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest(".faq-anchor");
+    if(!a) return;
+    e.preventDefault();
+    var card = a.closest("details");
+    if(!card) return;
+    card.open = true;
+    if(history.replaceState) history.replaceState(null, "", "#" + card.id);
+    else location.hash = card.id;
+  });
+  addEventListener("hashchange", openHash);
+  openHash();
+})();
+</script>
