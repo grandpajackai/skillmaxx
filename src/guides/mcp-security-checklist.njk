@@ -1,0 +1,53 @@
+---
+layout: base.njk
+title: "How to audit AI agent skills and MCP servers before installing"
+permalink: /guides/mcp-security-checklist/
+ogType: article
+desc: "A practical checklist for auditing AI agent skills and MCP servers before install: sandbox, pin versions, static vs runtime."
+---
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"MCP security checklist","item":site.url+"/guides/mcp-security-checklist/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › MCP security checklist</p>
+<h1 class="ph">How to audit AI agent skills and MCP servers before installing</h1>
+<p class="lead">An agent skill or MCP server runs with the same reach you give the agent: files, network, and any keys in the environment. This checklist is what we would do before installing one on a machine that holds real work. It is not a substitute for the vendor's security docs.</p>
+<h2>What should I check before installing an agent skill or MCP server?</h2>
+<p class="answer">Read the source and install command, pin a version, try it in a throwaway sandbox with no production keys, and watch what it does at runtime. A SkillMaxx pass only means the add-on installed and loaded in our keyless sandbox. It is not a security audit.</p>
+<h2>Static checks (before you run anything)</h2>
+<ol>
+<li><b>Find the real source.</b> Prefer the vendor repo or official marketplace listing. Open the SkillMaxx page and follow the listing link. If the install command pulls a random gist or an unpinned <code>npx</code> latest, stop and pin it.</li>
+<li><b>Read the install command.</b> Note whether it runs a local binary, downloads a package, or points at a remote HTTP MCP. Remote servers send your prompts and tool results to someone else's host.</li>
+<li><b>Pin versions.</b> Use a tagged release, a lockfile, or an explicit package version. Avoid floating <code>latest</code> on a machine with credentials.</li>
+<li><b>List the permissions.</b> Which files, shells, browsers, or cloud APIs can it reach? An MCP tool that can write files or run commands is a different risk from a read-only docs lookup.</li>
+<li><b>Check secrets handling.</b> Keys belong in the agent's env or secret store, not in a committed config. Never paste a production token into a README example.</li>
+<li><b>Look at maintenance.</b> Recent commits, a license, and a way to report issues. Abandoned packages still install; they just stop getting fixes.</li>
+</ol>
+<h2>Sandbox checks (first run)</h2>
+<ol>
+<li><b>Use a throwaway environment.</b> Empty home folder, no production accounts, no API keys. That is how SkillMaxx tests. If the add-on cannot start without a key, you should see an auth error, not a silent fallback.</li>
+<li><b>Install with the agent's real command.</b> Claude Code: <code>claude mcp add</code> or <code>/plugin install</code>. Codex: <code>codex plugin add</code> or <code>npx skills add</code>. Cursor: <code>~/.cursor/mcp.json</code>. Then confirm the agent lists it as loaded.</li>
+<li><b>Watch the first start.</b> Unexpected network calls, a postinstall script, or a request for broader scopes than the README described are reasons to stop.</li>
+<li><b>Keep production keys out of the first run.</b> Add a scoped test key only after the process looks like the docs.</li>
+</ol>
+<h2>Static vs runtime: what each check can prove</h2>
+<div class="tw"><table class="matrix"><thead><tr><th>Check</th><th>What it can tell you</th><th>What it cannot tell you</th></tr></thead><tbody>
+<tr><th scope="row">Static (read the code and command)</th><td>Declared tools, install source, obvious secret handling, pinned vs floating versions</td><td>What the process actually does once the agent calls a tool</td></tr>
+<tr><th scope="row">Install test (SkillMaxx nightly)</th><td>Whether it installs and loads in a keyless sandbox</td><td>Whether every tool is safe, correct, or well scoped</td></tr>
+<tr><th scope="row">Runtime (your sandbox, then a scoped key)</th><td>Network calls, file access, tool list, errors on start</td><td>Future versions, unless you pin and re-check</td></tr>
+</tbody></table></div>
+<h2>After it is installed</h2>
+<ul>
+<li>Re-read the tool list the agent reports. Disable tools you do not need.</li>
+<li>Keep a note of the version you installed. Re-audit when you bump it.</li>
+<li>If SkillMaxx later marks the add-on Failed or flaky, treat that as a reason to re-check, not as a full security verdict. See <a href="/guides/flaky-vs-broken/">flaky vs broken</a>.</li>
+<li>Auth-gated servers show as <span class="st needs_key">Requires API key / OAuth</span>. Add the smallest key that works.</li>
+</ul>
+{% set faqs = [
+ {q:"How do I audit an MCP server before installing it?", a:"Read the source and install command, pin a version, list the permissions, then try it in a throwaway sandbox with no production keys. Watch the first start before you add a scoped test key."},
+ {q:"Does a SkillMaxx pass mean an MCP server is safe?", a:"No. A pass means the add-on installed and loaded in a clean sandbox with no credentials. It is not a security audit and it does not mean every tool was exercised."},
+ {q:"What is the difference between a static check and a runtime check?", a:"A static check reads the code, install command and declared tools before anything runs. A runtime check watches the process after install: network calls, file access, the tool list, and errors on start."},
+ {q:"Should I pin MCP server versions?", a:"Yes. Use a tagged release, a lockfile, or an explicit package version. Floating latest on a machine with credentials makes it hard to know what you actually ran."}
+] %}{% set art = {headline:"How to audit AI agent skills and MCP servers before installing", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/compare/code-security-skills/">Code security skills compared →</a><a href="/how-we-test/">How we test →</a><a href="/guides/claude-code-mcp/">Claude Code MCP guide →</a><a href="/matrix/">Compatibility matrix →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this checklist useful?</h2><p>We're a small, new project. If a step is missing, or you want a tool audited in the nightly install test, <a href="mailto:skillmaxx@gilventures.ai?subject=Security%20checklist%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>.</p></div>
+{% include "faq.njk" %}
+</div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

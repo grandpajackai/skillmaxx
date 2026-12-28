@@ -3850,5 +3850,14 @@
 "stars": 33,
 "updated": "2026-10-26T14:30:44.000Z",
 "readme": true
+},
+"browserless": {
+"slug": "browserless",
+"logo": "browserless.svg",
+"logo_src": "official Browserless mark",
+"repo": null,
+"stars": null,
+"updated": null,
+"readme": false
 }
 }

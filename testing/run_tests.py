@@ -7,6 +7,8 @@ Usage: run_tests.py [--agents claude_code,grok_build,...] [--limit N] [--jobs 6]
 """
 import json,shutil,re,subprocess,sys,os,datetime,argparse,concurrent.futures as cf,shlex
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);T=os.path.join(os.environ.get("SKILLMAXX_AGENTS","/workspace/agents"),"templates")
+if HERE not in sys.path: sys.path.insert(0,HERE)
+from auth_status import apply_auth_status, result_status
 SBX=os.path.join(HERE,"sbx.sh");ANSI=re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 # Qualifiers confirmed on Grok 1.0.77. "xAI Official" also works for the xAI git source;
 # the owner/repo form needs no shell quotes. The Claude source name is claude-plugins-official
@@ -230,7 +232,7 @@ def ver(cmd):
   except Exception: return "?"
 def run(c):
   r=run1(c);n=0
-  while r["status"]=="fail" and n<a.retry:  # retry a failed install once (or --retry times) in a fresh sandbox
+  while r["status"]=="fail" and n<a.retry:  # retry a failed install once (or --retry times); auth-required is not retried
     n+=1;r2=run1(c);r2["retry"]=r2["status"];r2["first_log"]=r["log"][-300:];r=r2
   return r
 def run1(c):
@@ -244,7 +246,8 @@ def run1(c):
     post=[l for l in o.split("---LIST",1)[1].splitlines() if l.strip()]
     hit=[l for l in post if it["type"]=="skill" or it["slug"].lower() in l.lower() or mcp_name(it) in l or "SKILL.md" in l or "Status" in l or "ready" in l or "tools" in l.lower() or "PROBE" in l or "handshake" in l or "enabled" in l or "✗" in l or "✘" in l or "error" in l.lower() or "failed" in l.lower() or "timed out" in l.lower()][:4]
     lines=pre+["$ verify:"]+(hit or post[-3:])
-  return {"slug":it["slug"],"agent":ag,"status":"pass" if ok else "fail","log":"\n".join(lines[-9:])[-700:]}
+  log="\n".join(lines[-9:])[-700:]
+  return {"slug":it["slug"],"agent":ag,"status":result_status(ok,log),"log":log}
 if __name__=="__main__":
   ap=argparse.ArgumentParser();ap.add_argument("--agents",default="claude_code,codex,grok_build,cursor,pi");ap.add_argument("--limit",type=int,default=0);ap.add_argument("--jobs",type=int,default=6);ap.add_argument("--only",default="");ap.add_argument("--timeout",type=int,default=300);ap.add_argument("--retry",type=int,default=0)
   a=ap.parse_args();AG=a.agents.split(",")
@@ -258,6 +261,7 @@ if __name__=="__main__":
     for i,r in enumerate(ex.map(run,cs)):
       res.append(r)
       if i%25==0: print(i,r["slug"],r["agent"],r["status"],file=sys.stderr,flush=True)
+  apply_auth_status(res)
   VERS={"claude_code":ver("claude --version"),"codex":ver("codex --version"),"grok_build":ver("grok --version"),"cursor":ver("cursor-agent --version"),"pi":"pi "+ver("pi --version")}
   os.makedirs(os.path.join(HERE,"results"),exist_ok=True)
   out={"run_at":today,"versions":VERS,"sandbox":("bubblewrap" if shutil.which("bwrap") else "Docker (skillmaxx-sandbox:local, not privileged)")+", fresh HOME, no credentials/API keys","results":res}

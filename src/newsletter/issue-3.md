@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "SkillMaxx #3: new agents, new baseline, and a bug that was ours"
-desc: "Issue #3 of SkillMaxx Weekly: all 5 agents moved to current versions on Nov 12 (863 of 1,070 installs passed on Nov 13), three nights skipped for a harness bug, and one more mistake of ours."
+desc: "Issue #3 of SkillMaxx Weekly: all 5 agents moved to current versions on Nov 12, three nights skipped for a harness bug of ours."
 permalink: /newsletter/issue-3/
 ogType: article
 issue: 3

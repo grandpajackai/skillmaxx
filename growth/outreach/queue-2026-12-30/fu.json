@@ -1,0 +1,90 @@
+[
+  {
+    "company": "Atomic Agents",
+    "to": "kenny@eigenwise.io",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-15",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "agent-postbox (Aethelgard Systems)",
+    "to": "marco@aethelgard-systems.de",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-15",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "ClaimIDX",
+    "to": "ahmitdarrow@gmail.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-15",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "Meilisearch",
+    "to": "clement@meilisearch.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-15",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "SurrealDB",
+    "to": "tobie@surrealdb.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-15",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "VoltAgent",
+    "to": "omeraplak@gmail.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-15",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "Sim",
+    "to": "walif6@gmail.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-16",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "OpenCode",
+    "to": "d@ironbay.co",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-16",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "Dokploy",
+    "to": "siumauricio@icloud.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-16",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "LocalAI",
+    "to": "mudler@localai.io",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-16",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  },
+  {
+    "company": "Logseq",
+    "to": "tiensonqin@gmail.com",
+    "purpose": "outreach_followup",
+    "kind": "fu1",
+    "first_touch": "first touch 2026-12-21",
+    "note": "fu1 queued by weekly pipeline run 2026-12-21"
+  }
+]

@@ -1,0 +1,46 @@
+---
+layout: base.njk
+permalink: /categories/
+ogType: website
+lastmodRun: true
+eleventyComputed:
+  title: "{{ categories.hub.title }}"
+  desc: "{{ categories.hub.desc }}"
+---
+<div class="wrap">
+<p class="crumbs"><a href="/">SkillMaxx</a> / Categories</p>
+<h1 class="ph">{{ categories.hub.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ categories.date }}</a></p>
+<p class="answer">{{ categories.list.length }} categories cover all {{ categories.totals.addons }} catalog add-ons. On {{ categories.dateLabel }}, {{ categories.totals.passing }} add-ons installed and loaded in at least one of Claude Code, Codex, Grok Build, Cursor or Pi ({{ categories.totals.passingInstalls }} of {{ categories.totals.installs }} installs, {{ categories.totals.rate }}%). {{ categories.totals.authGated }} add-ons required an API key or OAuth and are listed as auth-gated, not Failed.</p>
+<div class="stats catkpis">
+  <div><b>{{ categories.totals.addons }}</b><span>Add-ons</span></div>
+  <div><b>{{ categories.list.length }}</b><span>Categories</span></div>
+  <div><b>{{ categories.totals.rate }}%</b><span>Install pass rate</span></div>
+  <div><b>{{ categories.totals.authGated }}</b><span>Auth-gated add-ons</span></div>
+</div>
+<div class="catgrid">
+{% for c in categories.list %}
+<article class="card static catcard">
+  <div class="ch">
+    <div class="cn">
+      <h2 class="h3"><a href="/categories/{{ c.slug }}/">{{ c.label }}</a></h2>
+      <span class="meta2">{{ c.addons }} add-on{{ '' if c.addons == 1 else 's' }} · {{ c.installs }} installs tested</span>
+    </div>
+    <span class="cat-rate" title="{{ c.passingInstalls }} of {{ c.installs }} installs passed">{{ c.rate }}% pass</span>
+  </div>
+  <p>{{ c.description }}</p>
+  <p class="muted">{{ c.passing }} passed{% if c.authGated %} · <span class="st needs_key">{{ c.authGated }} require{{ '' if c.authGated != 1 else 's' }} API key / OAuth</span>{% endif %}{% if c.failing %} · {{ c.failing }} other{% endif %}</p>
+  {% if c.topPassing.length %}
+  <p class="cattop">Top passing: {% for t in c.topPassing %}<a href="/skills/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% else %}
+  <p class="cattop muted">No add-on in this category passed a keyless install on {{ categories.dateLabel }}.</p>
+  {% endif %}
+  <p><a class="btn sm" href="/categories/{{ c.slug }}/">Open {{ c.label }}</a></p>
+</article>
+{% endfor %}
+</div>
+<p class="related-links"><a href="/compare/">Compare agents and stacks →</a><a href="/tools/stack-builder/">Stack builder →</a><a href="/best/">Best by category →</a><a href="/matrix/">Compatibility matrix →</a><a href="/how-we-test/">How we test →</a></p>
+<p class="muted">A pass means the add-on installed and loaded in a clean sandbox with no credentials. Requires API key / OAuth is not a Failed result. See <a href="/how-we-test/">how we test</a>.</p>
+</div>
+{% for l in categories.hub.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+{% include "newsletter-cta.njk" %}

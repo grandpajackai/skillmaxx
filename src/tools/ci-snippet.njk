@@ -1,0 +1,193 @@
+---
+layout: base.njk
+title: "GitHub Actions & CI MCP Reliability Check Generator"
+permalink: /tools/ci-snippet/
+lastmodRun: true
+desc: "Generate a zero-dependency GitHub Actions YAML or bash CI check that queries SkillMaxx nightly JSON and flags broken MCP add-ons."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"CI MCP Reliability Check Generator","item":site.url + "/tools/ci-snippet/"}]} %}
+{% set faqs = [
+ {q:"Does this CI generator send my selection or mcp.json to a server?", a:"No. Agent choice, catalog search, mcp.json matching, YAML, the shell script, and the live preview all run in your browser. The page only fetches SkillMaxx public JSON."},
+ {q:"What does the GitHub Actions workflow actually check?", a:"The workflow uses curl and python3 on the GitHub-hosted runner to fetch https://skillmaxx.gilventures.ai/api/skills.json, then checks each selected slug for each selected agent. It writes a summary table with SkillMaxx listing links to the job summary."},
+ {q:"Does Requires API key / OAuth fail CI by default?", a:"No. The default policy treats needs_key as Warning / Info, because the SkillMaxx sandbox has no credentials. You can switch that policy to Fail CI if your team wants the job to stop on auth-gated installs."},
+ {q:"Do I need a SkillMaxx API key or a third-party GitHub Action?", a:"No. The generated workflow uses curl and python3, which are already on ubuntu-latest. There is no SkillMaxx API key, no npm install, and no third-party marketplace action."},
+ {q:"Can I share a generated check?", a:"Yes. Selected slugs and agents are written into the URL as ?skills=slug1,slug2&agents=claude_code,cursor. Copy that link to reopen the same CI snippet."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub Actions and CI MCP Reliability Check Generator","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/ci-snippet/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.ci-page{min-width:0}
+.ci-page .tool-grid{align-items:start}
+.ci-page .ph{margin-top:16px}
+.ci-sel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.ci-sel li{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b2);border-radius:99px;padding:4px 8px 4px 12px;font-size:13px}
+.ci-sel button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:8px 10px;min-width:44px;min-height:44px}
+.ci-sel button:hover{color:var(--a)}
+.ci-page .code{margin-top:8px}
+.ci-page .code code{white-space:pre;display:block;max-width:100%;overflow:auto;max-height:52vh}
+.ci-page [hidden]{display:none!important}
+.ci-page textarea.mv-input,.ci-page textarea{width:100%;min-height:140px;background:#050506;color:var(--t);border:1px solid var(--b2);border-radius:10px;padding:12px;font:13px var(--mono);resize:vertical}
+.ci-page .faq{margin-top:28px}
+.ci-page .preset-row .btn,.ci-page .stack-actions .btn,.ci-page .stack-actions .btn.ghost{min-height:44px}
+.ci-page .agentpick .ag{font-size:13px}
+.ci-page .mbar input[type=checkbox],.ci-page .fmtpick input[type=radio],.ci-page .agentpick input[type=checkbox]{width:22px;height:22px}
+.ci-page code,.ci-page .muted,.ci-page .lead,.ci-page p{overflow-wrap:break-word}
+.ci-page .ci-policy label{line-height:1.45}
+.ci-page .ltb .tag{display:inline-block;max-width:100%;white-space:normal;text-transform:none;line-height:1.4}
+.ci-page .localnote{max-width:100%;white-space:normal;border-radius:16px}
+.ci-tabs{margin-top:8px}
+.ci-tab{display:flex;align-items:center;gap:7px;background:none;border:0;border-bottom:2px solid transparent;color:var(--m);padding:10px 12px;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;min-height:44px}
+.ci-tab[aria-selected=true]{color:var(--t);border-bottom-color:var(--a)}
+.ci-panel[hidden]{display:none}
+.ci-preview{margin:12px 0;padding:16px;background:#050506;border:1px solid var(--b);border-radius:10px;overflow:auto}
+.ci-preview table{width:100%;border-collapse:collapse;font-size:14px}
+.ci-preview th,.ci-preview td{border-bottom:1px solid var(--b);padding:8px 10px;text-align:left;vertical-align:middle}
+.ci-preview a{color:var(--doc)}
+.ci-overall{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--s2)}
+.ci-overall.pass{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08);color:#4ADE80}
+.ci-overall.warn{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.1);color:#FBBF24}
+.ci-overall.fail{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.08);color:#F87171}
+.ci-policy{display:grid;gap:10px;margin:8px 0 0}
+.ci-policy label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--b);border-radius:10px;cursor:pointer}
+.ci-policy label:has(input:checked){border-color:var(--a);background:rgba(198,244,50,.08)}
+.ci-policy input{margin-top:4px;accent-color:#C6F432}
+.ci-note{margin:8px 0 0}
+.ci-err{color:#F87171;margin:10px 0 0}
+@media (max-width:960px){.ci-page .tool-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .ci-page .ph{font-size:30px;line-height:36px}
+  .ci-page .agentpick .ag{width:100%}
+  .ci-page .stack-actions .btn{width:100%}
+  .ci-preview{padding:12px}
+  .ci-preview table,.ci-preview thead,.ci-preview tbody,.ci-preview th,.ci-preview td,.ci-preview tr{display:block;width:100%}
+  .ci-preview thead{display:none}
+  .ci-preview tr{border:1px solid var(--b);border-radius:10px;padding:10px;margin:0 0 10px;background:var(--s)}
+  .ci-preview td{border:0;padding:4px 0}
+  .ci-preview td:nth-child(1)::before{content:"Add-on";display:block;color:var(--m);font-size:12px}
+  .ci-preview td:nth-child(2)::before{content:"Agent";display:block;color:var(--m);font-size:12px}
+  .ci-preview td:nth-child(3)::before{content:"Result";display:block;color:var(--m);font-size:12px}
+  .ci-preview td:nth-child(4)::before{content:"Listing";display:block;color:var(--m);font-size:12px}
+}
+</style>
+<div class="wrap ci-page" data-tool="ci-snippet">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / CI check generator</p>
+  <h1 class="ph">GitHub Actions &amp; CI MCP Reliability Check Generator</h1>
+  <p class="lead">Pick the agents and catalog add-ons your repo depends on, then copy a zero-dependency GitHub Actions workflow or a local bash check. Both query live SkillMaxx nightly results at <a href="/api/skills.json"><code>/api/skills.json</code></a> and warn before a broken upstream MCP package wastes developer time.</p>
+  <p class="localnote" id="ci-local">Runs locally in your browser from SkillMaxx nightly JSON. Nothing you paste is sent to a server.</p>
+  <p class="ltb"><a href="/how-we-test/" class="tag tok" id="ci-load">Loading nightly catalog…</a></p>
+
+  <section class="card static tool-panel" aria-labelledby="ci-step1">
+    <h2 class="h3" id="ci-step1">1. Select target agent(s)</h2>
+    <p class="muted">The generated check reports last night's install result for every selected agent. Claude Code and Cursor are selected by default.</p>
+    <fieldset class="agentpick" id="ci-agents">
+      <legend class="sr">Target agents</legend>
+      {% for a in site.agents %}
+      <label class="ag"><input type="checkbox" name="ci-agent" value="{{ a }}" {% if a == "claude_code" or a == "cursor" %}checked{% endif %}><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</label>
+      {% endfor %}
+    </fieldset>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="ci-step2">
+    <h2 class="h3" id="ci-step2">2. Select add-ons to guard</h2>
+    <p class="muted">Search all {{ skills.length }} catalog add-ons, start from a preset stack, or paste a <code>.mcp.json</code> to auto-extract matching SkillMaxx slugs. <span class="st needs_key">Requires API key / OAuth</span> stays amber unless you choose Fail CI.</p>
+    <div class="preset-row" role="group" aria-label="Quick-add preset stacks">
+      <button class="btn ghost sm" type="button" id="ci-preset-core" data-preset="core">Core Dev Stack</button>
+      <button class="btn ghost sm" type="button" id="ci-preset-browser" data-preset="browser">Browser &amp; QA Stack</button>
+      <button class="btn ghost sm" type="button" id="ci-preset-zerokey" data-preset="zerokey">Zero-Key MCP Stack</button>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <label class="tl" for="ci-q">Search the catalog</label>
+        <input id="ci-q" type="search" placeholder="Name, slug or category, e.g. playwright" autocomplete="off">
+        <p class="muted" id="ci-n">Loading catalog…</p>
+        <ul class="picklist tall" id="ci-list" role="listbox" aria-label="Matching add-ons"></ul>
+      </div>
+      <div>
+        <p class="tl">Selected add-ons</p>
+        <p class="compat-sum" id="ci-sum">Nothing selected yet. Pick add-ons, use a preset, or paste mcp.json.</p>
+        <ul class="ci-sel" id="ci-selected"></ul>
+        <div class="stack-actions">
+          <button class="btn ghost sm" type="button" id="ci-clear">Clear selection</button>
+        </div>
+        <h3 class="h3" style="margin-top:18px">Paste .mcp.json</h3>
+        <p class="muted">Claude Code, Claude Desktop or Cursor <code>mcp.json</code>. Matching catalog add-ons are selected automatically.</p>
+        <label class="tl" for="ci-mcp">mcp.json</label>
+        <textarea id="ci-mcp" class="mv-input" spellcheck="false" rows="8" placeholder='{"mcpServers":{"browserless":{"url":"https://mcp.browserless.io/mcp"}}}'></textarea>
+        <div class="stack-actions">
+          <button class="btn sm" type="button" id="ci-match">Match catalog add-ons</button>
+          <button class="btn ghost sm" type="button" id="ci-sample">Load sample mcp.json</button>
+        </div>
+        <p class="muted ci-note" id="ci-match-note"></p>
+        <p class="ci-err" id="ci-match-err" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card static tool-panel" aria-labelledby="ci-step3">
+    <h2 class="h3" id="ci-step3">3. Policy and schedule</h2>
+    <p class="muted">Requires API key / OAuth is not a Failed install. Keep it as a warning unless your team wants CI to stop until credentials are documented.</p>
+    <p class="tl">Treat <code>needs_key</code> (Requires API key / OAuth) as</p>
+    <div class="ci-policy" role="radiogroup" aria-label="needs_key policy">
+      <label><input type="radio" name="ci-key" value="warn" checked> Warning / Info (recommended — default)</label>
+      <label><input type="radio" name="ci-key" value="fail"> Fail CI</label>
+    </div>
+    <p class="tl" style="margin-top:16px">Trigger schedule</p>
+    <div class="ci-policy" role="radiogroup" aria-label="Trigger schedule">
+      <label><input type="radio" name="ci-schedule" value="pr-weekly" checked> On PRs touching .mcp.json + weekly Monday 9 AM UTC</label>
+      <label><input type="radio" name="ci-schedule" value="pr"> PRs only</label>
+      <label><input type="radio" name="ci-schedule" value="daily"> Daily cron</label>
+    </div>
+  </section>
+
+  <div class="tabs ci-tabs" role="tablist" aria-label="CI output formats">
+    <button class="ci-tab" type="button" role="tab" id="ci-tab-yml" aria-controls="ci-panel-yml" aria-selected="true">GitHub Actions YAML</button>
+    <button class="ci-tab" type="button" role="tab" id="ci-tab-sh" aria-controls="ci-panel-sh" aria-selected="false">Local / Pre-Commit Shell Script</button>
+    <button class="ci-tab" type="button" role="tab" id="ci-tab-live" aria-controls="ci-panel-live" aria-selected="false">Live Preview</button>
+  </div>
+
+  <section class="card static tool-panel ci-panel" id="ci-panel-yml" role="tabpanel" aria-labelledby="ci-tab-yml">
+    <h2 class="h3">GitHub Actions YAML</h2>
+    <p class="muted">Save as <code>.github/workflows/skillmaxx-mcp-check.yml</code>. The job uses <code>curl</code> and <code>python3</code> to fetch <code>https://skillmaxx.gilventures.ai/api/skills.json</code>, check the selected slugs across the selected agents, and write a summary table with SkillMaxx listing links to <code>$GITHUB_STEP_SUMMARY</code>. The job exits non-zero only on real failures.</p>
+    <div class="code codeblock"><code id="ci-yml">Select add-ons to generate YAML.</code><button class="copy" type="button" id="ci-copy-yml">Copy YAML</button></div>
+    <div class="stack-actions">
+      <button class="btn" type="button" id="ci-copy-yml-btn">1-click Copy YAML</button>
+      <button class="btn ghost" type="button" id="ci-download-yml">Download .yml file</button>
+      <button class="btn ghost" type="button" id="ci-copy-link">Copy shareable link</button>
+    </div>
+  </section>
+
+  <section class="card static tool-panel ci-panel" id="ci-panel-sh" role="tabpanel" aria-labelledby="ci-tab-sh" hidden>
+    <h2 class="h3">Local / Pre-Commit Shell Script</h2>
+    <p class="muted">Save as <code>scripts/check-mcp-health.sh</code> and run <code>bash scripts/check-mcp-health.sh</code>. The script uses the same curl + python3 check as the GitHub Actions workflow.</p>
+    <div class="code codeblock"><code id="ci-sh">Select add-ons to generate the shell script.</code><button class="copy" type="button" id="ci-copy-sh">Copy Script</button></div>
+    <div class="stack-actions">
+      <button class="btn" type="button" id="ci-copy-sh-btn">1-click Copy Script</button>
+      <button class="btn ghost" type="button" id="ci-download-sh">Download .sh file</button>
+    </div>
+  </section>
+
+  <section class="card static tool-panel ci-panel" id="ci-panel-live" role="tabpanel" aria-labelledby="ci-tab-live" hidden>
+    <h2 class="h3">Live Preview</h2>
+    <p class="muted">This runs the same check logic in your browser against <code>/api/skills.json</code>, so you can see today's CI output before you commit the workflow. Pass is green, Requires API key / OAuth is amber, Fail is red.</p>
+    <div class="ci-preview" id="ci-live"><p class="muted">Select at least one add-on and one agent to preview today's CI result.</p></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="related-links">
+    <a href="/tools/mcp-audit/">Pre-install audit →</a>
+    <a href="/tools/mcp-validator/">MCP Config Validator →</a>
+    <a href="/api/">Public API →</a>
+    <a href="/how-we-test/">How we test →</a>
+  </p>
+  <p class="muted">Pass means install and load in a clean sandbox. Requires API key / OAuth is amber, not Failed. See <a href="/how-we-test/">how we test</a> or inspect a listing on the <a href="/matrix/">compatibility matrix</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script src="/assets/ci-snippet.js" defer></script>

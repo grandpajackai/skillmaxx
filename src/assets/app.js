@@ -1,6 +1,6 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NAMES=window.SMX_AGENTS,KEY="smx-agent";let agent=localStorage.getItem(KEY)||"",INS=null;
-const toast=$(".toast");function copied(btn){btn.textContent="Copied ✓";toast.hidden=false;clearTimeout(copied.t);copied.t=setTimeout(()=>{toast.hidden=true;btn.textContent="Copy"},1400)}
+const toast=$(".toast");function copied(btn){const prev=btn.dataset.label||btn.textContent;btn.dataset.label=prev;btn.textContent="Copied ✓";toast.hidden=false;clearTimeout(copied.t);copied.t=setTimeout(()=>{toast.hidden=true;btn.textContent=prev},1400)}
 function copy(text,btn){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{}).finally(()=>copied(btn))}
 // picker + quick install
 function setAgent(a,persist=true){agent=a;if(persist){a?localStorage.setItem(KEY,a):localStorage.removeItem(KEY)}
@@ -44,12 +44,17 @@ setAgent(agent,false);if(filter)filter();
 // demo card
 const dd=$("#demodata");if(dd&&!matchMedia("(prefers-reduced-motion: reduce)").matches||dd){const d=JSON.parse(dd.textContent),order=Object.keys(NAMES);let i=0;
  const step=()=>{const a=order[i%order.length];$$(".dtabs span").forEach(s=>s.classList.toggle("on",s.dataset.a===a));$("#dcode").textContent=d.install[a]||`# No official ${NAMES[a]} instructions yet`;
-  $("#dst").innerHTML={tested:'<span class="st tested">Tested ✓</span>',failed:'<span class="st failed">✕ Failed</span>',documented:'<span class="st documented">✓ Verified from docs</span>'}[d.compat[a]]||'<span class="st unknown">Not yet tested</span>';i++};
+  $("#dst").innerHTML={tested:'<span class="st tested">Tested ✓</span>',failed:'<span class="st failed">✕ Failed</span>',needs_key:'<span class="st needs_key">Requires API key / OAuth</span>',documented:'<span class="st documented">✓ Verified from docs</span>'}[d.compat[a]]||'<span class="st unknown">Not yet tested</span>';i++};
  step();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(step,2200);}
 // matrix
 const mt=$(".matrix");if(mt&&$("#mq")){const rows=$$("tbody tr",mt),mq=$("#mq"),hu=$("#hideu"),a5=$("#all5");
  const run=()=>{const t=mq.value.toLowerCase();let n=0;rows.forEach(r=>{const ok=(!t||r.dataset.text.includes(t))&&(!hu.checked||!agent||r.dataset.docs.split(" ").includes(agent))&&(!a5.checked||r.dataset.n==="5");r.hidden=!ok;n+=ok});$("#mn").textContent=`${n} shown${hu.checked&&!agent?" (pick your agent on the home page to use 'hide')":""}`};
  if(agent)$$(`[data-a="${agent}"]`,mt).forEach(c=>c.classList.add("mine"));[mq,hu,a5].forEach(e=>e.addEventListener("input",run));run();}
+// agent hub table filter
+const hubq=$("#hubq"),hubtype=$("#hubtype"),hubpass=$("#hubpass");
+if(hubq&&hubpass){const rows=$$("tbody tr",hubpass),n=$("#hubn");
+ const run=()=>{const t=(hubq.value||"").toLowerCase().trim(),ty=hubtype?hubtype.value:"";let c=0;rows.forEach(r=>{const ok=(!t||(r.dataset.text||"").includes(t))&&(!ty||r.dataset.type===ty);r.hidden=!ok;if(ok)c++});if(n)n.textContent=`${c} shown`};
+ hubq.addEventListener("input",run);if(hubtype)hubtype.addEventListener("change",run);run();}
 // command palette
 const pal=$("#palette"),pq=$("#pq"),pr=$("#pr");let idx=null,sel=0,res=[];
 async function openPal(){if(!idx)idx=await (window.SMX_IDX_P||(window.SMX_IDX_P=fetch(window.SMX_INDEX_URL).then(r=>r.json())));pal.showModal();pq.value="";render();pq.focus()}

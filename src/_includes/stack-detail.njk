@@ -1,0 +1,84 @@
+{% from "macros.njk" import pill, logo %}
+{# JSON-LD is emitted here so each stack page keeps its own ItemList and BreadcrumbList. #}
+{% for l in stack.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+<style>
+.stacks-page .hubstats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.stacks-page .hubstat .st,.stacks-page .card .st{white-space:normal;max-width:100%;line-height:1.35}
+@media (max-width:420px){.stacks-page .hubstats{grid-template-columns:1fr}}
+</style>
+<div class="wrap stacks-page">
+<p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/stacks/">Starter stacks</a> / {{ stack.kicker }}</p>
+<h1 class="ph">{{ stack.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ stacks.date }}</a></p>
+<p class="answer">{{ stack.lead }} On {{ stacks.dateLabel }}, {{ stack.summary.passingInstalls }} of {{ stack.summary.installs }} install{{ '' if stack.summary.installs == 1 else 's' }} in this stack passed. {{ stack.summary.passing }} of {{ stack.count }} add-ons passed in at least one agent.{% if stack.summary.authGated %} {{ stack.summary.authGated }} add-on{{ '' if stack.summary.authGated == 1 else 's' }} recorded <span class="st needs_key">Requires API key / OAuth</span>, which is not Failed.{% endif %}</p>
+
+<h2 class="sh">Nightly verification summary</h2>
+<p>Run date {{ stacks.dateLabel }}. Counts below are this stack only. Sample sizes differ because we only test an add-on in agents that have an install path.</p>
+<div class="hubstats" role="list">
+{% for p in stack.summary.perAgent %}
+<div class="hubstat" role="listitem">
+<span class="hubstat-name"><i class="ad" style="--c:{{ site.agentColor[p.a] }}"></i>{{ p.name }}</span>
+<b>{{ p.pass }}</b>
+<span>{{ p.pass }} of {{ p.tested }} passed</span>
+{% if p.needsKey %}<span class="st needs_key">{{ p.needsKey }} require{{ 's' if p.needsKey == 1 else '' }} API key / OAuth</span>{% endif %}
+{% if p.failed %}<span>{{ p.failed }} did not pass</span>{% endif %}
+</div>
+{% endfor %}
+</div>
+
+{% if stack.sponsor %}
+<aside class="card static" aria-label="Founding Sponsor">
+<p class="muted"><span class="spon">Founding Sponsor</span></p>
+<h2 class="h3"><a href="/skills/{{ stack.sponsor.slug }}/">{{ stack.sponsor.name }}</a></h2>
+<p>Browserless is SkillMaxx's Founding Sponsor. The placement is labeled, and sponsorship never changes a test result. The hosted MCP needs a Browserless account (OAuth or an API token).</p>
+<p>{% for c in stack.sponsor.cells %}{% if c.raw == "needs_key" %}<span class="st needs_key">{{ c.name }}: Requires API key / OAuth</span> {% elif c.raw == "pass" %}<span class="st tested">{{ c.name }}: Tested ✓</span> {% elif c.raw %}<span class="st failed">{{ c.name }}: {{ c.label }}</span> {% else %}<span class="st unknown">{{ c.name }}: Not tested</span> {% endif %}{% endfor %}</p>
+<p><a href="/skills/browserless/">Browserless listing and catalog install commands →</a></p>
+</aside>
+{% endif %}
+
+{% for g in stack.groups %}
+<h2 class="sh">{{ g.role }}</h2>
+<div class="catgrid">
+{% for i in g.items %}
+<article class="card static catcard{% if i.sponsor %} sponsor{% endif %}">
+  <div class="ch">
+    {{ logo(i) }}
+    <div class="cn">
+      <h3><a href="/skills/{{ i.slug }}/">{{ i.name }}</a></h3>
+      <span class="meta2">{{ i.typeLabel }} · {{ i.catLabel }}</span>
+    </div>
+    {% if i.sponsor %}<span class="spon">Founding Sponsor</span>{% endif %}
+  </div>
+  <p>{{ i.why }}</p>
+  <div class="pills" role="img" aria-label="{% for c in i.cells %}{{ c.name }}: {{ c.label }}{% if not loop.last %}; {% endif %}{% endfor %}">{% for c in i.cells %}{{ pill(c.ui, c.a) }}{% endfor %}</div>
+  <p class="muted">{% for c in i.cells %}{% if c.raw == "needs_key" %}<span class="st needs_key">{{ c.name }}: Requires API key / OAuth</span> {% elif c.raw == "pass" %}<span class="st tested">{{ c.name }}: Tested ✓</span> {% elif c.raw %}<span class="st {{ c.ui }}">{{ c.name }}: {{ c.label }}</span> {% else %}<span class="muted">{{ c.name }}: Not tested</span> {% endif %}{% endfor %}</p>
+  <p><a href="/skills/{{ i.slug }}/">Open {{ i.name }} listing →</a></p>
+</article>
+{% endfor %}
+</div>
+{% endfor %}
+
+<h2 class="sh">One-click starter config</h2>
+<p>Commands and mcp.json snippets below are copied from each listing's catalog install fields. Plugins and Agent Skills stay as CLI commands. MCP servers are merged into mcp.json only when the catalog server key is unique.</p>
+<section class="installbox">
+  <div class="tabs" role="tablist">
+    <button role="tab" type="button" data-tab="claude" class="tab" aria-selected="true">Claude Code</button>
+    <button role="tab" type="button" data-tab="cursor" class="tab" aria-selected="false">Cursor mcp.json</button>
+    <button role="tab" type="button" data-tab="cli" class="tab" aria-selected="false">CLI commands</button>
+  </div>
+  <div class="panel2" role="tabpanel" data-panel="claude">
+    <div class="code codeblock"><code>{{ stack.configs.claude }}</code><button class="copy" type="button">Copy</button></div>
+  </div>
+  <div class="panel2" role="tabpanel" data-panel="cursor" hidden>
+    <div class="code codeblock"><code>{{ stack.configs.cursor }}</code><button class="copy" type="button">Copy</button></div>
+  </div>
+  <div class="panel2" role="tabpanel" data-panel="cli" hidden>
+    <div class="code codeblock"><code>{{ stack.configs.cli }}</code><button class="copy" type="button">Copy</button></div>
+  </div>
+</section>
+
+<p class="stack-actions"><a class="btn" href="{{ stack.builder }}">Customize this stack in the stack builder</a> <a class="btn ghost" href="/tools/mcp-validator/">Validate an MCP config</a></p>
+<p class="related-links"><a href="/stacks/">All starter stacks →</a><a href="/tools/stack-builder/">Stack builder →</a><a href="/tools/mcp-validator/">MCP validator →</a><a href="/how-we-test/">How we test →</a></p>
+<p class="muted">Found a wrong result? <a href="/submit/">Tell us</a> and we will rerun it.</p>
+</div>
+{% include "newsletter-cta.njk" %}

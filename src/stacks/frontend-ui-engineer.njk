@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /stacks/frontend-ui-engineer/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.bySlug['frontend-ui-engineer'].title | safe }}"
+  desc: "{{ stacks.bySlug['frontend-ui-engineer'].desc | safe }}"
+---
+{% set stack = stacks.bySlug['frontend-ui-engineer'] %}
+{% include "stack-detail.njk" %}

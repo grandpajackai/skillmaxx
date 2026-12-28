@@ -1,0 +1,279 @@
+---
+layout: base.njk
+title: "Interactive agent picker quiz from nightly tests"
+permalink: /tools/agent-picker/
+lastmodRun: true
+desc: "Answer four questions and rank Claude Code, Codex, Grok Build, Cursor and Pi using SkillMaxx nightly pass rates and category compatibility."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"Agent picker","item":site.url + "/tools/agent-picker/"}]} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillMaxx Agent Picker Quiz","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/agent-picker/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<style>
+.picker-page .qcard{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px;margin:12px 0}
+.picker-page .qcard h2{font-size:16px;margin:0 0 10px}
+.picker-page .opts{display:flex;flex-wrap:wrap;gap:8px}
+.picker-page .opts label{display:inline-flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--b);border-radius:99px;padding:8px 12px;cursor:pointer;min-height:40px}
+.picker-page .opts label:has(input:checked){border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)}
+.picker-page .opts input{accent-color:#C6F432}
+.picker-page .rank{display:grid;gap:10px;margin:16px 0}
+.picker-page .rank article{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px 16px}
+.picker-page .rank article.top{border-color:rgba(198,244,50,.45)}
+.picker-page .rank h3{font-size:18px;margin:0 0 6px}
+.picker-page .addons{display:grid;gap:8px;margin-top:10px}
+.picker-page .addons a{text-decoration:none}
+.picker-page .hubstats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+@media (max-width:420px){.picker-page .opts label{width:100%;border-radius:12px}}
+</style>
+<div class="wrap picker-page" data-tool="agent-picker">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Agent picker</p>
+  <h1 class="ph">Interactive agent picker quiz</h1>
+  <p class="lead">Four questions rank Claude Code, Codex, Grok Build, Cursor and Pi from last night's SkillMaxx install tests. Pass counts and rates below are the real nightly numbers. This page runs in your browser with no backend and no external API calls.</p>
+  <p class="localnote">Runs locally from SkillMaxx nightly JSON embedded at build time. Nothing is sent to a server.</p>
+  {% if useCases.picker.date %}<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ useCases.picker.date }}</a></p>{% endif %}
+
+  <div class="hubstats" role="list">
+  {% for p in useCases.picker.agents %}
+  <div class="hubstat" role="listitem">
+    <span class="hubstat-name"><i class="ad" style="--c:{{ p.color }}"></i><a href="/agents/{{ p.slug }}/">{{ p.name }}</a></span>
+    <b>{{ p.rate }}%</b>
+    <span>{{ p.pass }} of {{ p.tested }} passed</span>
+    {% if p.needsKey %}<span class="st needs_key">{{ p.needsKey }} require API key / OAuth</span>{% endif %}
+  </div>
+  {% endfor %}
+  </div>
+
+  <form id="ap-form">
+    <section class="qcard">
+      <h2>1. Primary workflow</h2>
+      <div class="opts" role="radiogroup" aria-label="Primary workflow">
+        <label><input type="radio" name="w" value="fullstack" required> Full-stack app dev</label>
+        <label><input type="radio" name="w" value="frontend"> Frontend/UI</label>
+        <label><input type="radio" name="w" value="backend"> Backend/Data</label>
+        <label><input type="radio" name="w" value="devops"> DevOps/Infra</label>
+        <label><input type="radio" name="w" value="security"> Security/Auditing</label>
+        <label><input type="radio" name="w" value="research"> General research/automation</label>
+      </div>
+    </section>
+    <section class="qcard">
+      <h2>2. Must-have add-on category</h2>
+      <div class="opts" role="radiogroup" aria-label="Must-have add-on category">
+        <label><input type="radio" name="addon" value="mcp" required> MCP servers</label>
+        <label><input type="radio" name="addon" value="browser"> Browser/Scraping</label>
+        <label><input type="radio" name="addon" value="git"> Git/GitHub</label>
+        <label><input type="radio" name="addon" value="database"> Databases</label>
+        <label><input type="radio" name="addon" value="docs"> Docs/RAG</label>
+        <label><input type="radio" name="addon" value="any"> Any</label>
+      </div>
+    </section>
+    <section class="qcard">
+      <h2>3. API key preference</h2>
+      <div class="opts" role="radiogroup" aria-label="API key preference">
+        <label><input type="radio" name="keys" value="free" required> Zero API keys / free only</label>
+        <label><input type="radio" name="keys" value="byok"> Happy to bring my own keys/OAuth</label>
+      </div>
+    </section>
+    <section class="qcard">
+      <h2>4. Environment preference</h2>
+      <div class="opts" role="radiogroup" aria-label="Environment preference">
+        <label><input type="radio" name="env" value="cli" required> Terminal/CLI</label>
+        <label><input type="radio" name="env" value="ide"> IDE/Editor</label>
+        <label><input type="radio" name="env" value="cloud"> Autonomous/Cloud</label>
+      </div>
+    </section>
+    <div class="stack-actions">
+      <button class="btn" type="submit">Rank agents from last night's tests</button>
+      <button class="btn ghost" type="button" id="ap-reset">Reset</button>
+    </div>
+  </form>
+
+  <section id="ap-results" hidden>
+    <h2 class="sh">Ranked agents</h2>
+    <p class="muted" id="ap-note"></p>
+    <div class="rank" id="ap-rank"></div>
+    <h2 class="sh">Top matching verified add-ons for the #1 agent</h2>
+    <p class="muted">These five listings matched your workflow and add-on category and passed last night in the recommended agent{% if useCases.picker.date %} ({{ useCases.picker.dateLabel }}){% endif %}. Auth-gated add-ons are labeled <span class="st needs_key">Requires API key / OAuth</span>.</p>
+    <div class="addons" id="ap-addons"></div>
+    <div class="stack-actions">
+      <button class="btn" type="button" id="ap-copy">Copy shareable result</button>
+      <a class="btn ghost" href="/stacks/">Open starter stacks</a>
+    </div>
+    <p class="muted" id="ap-share-status"></p>
+  </section>
+
+  <noscript>
+    <p>JavaScript is required to score the quiz. The nightly pass counts above are still the real {{ useCases.picker.dateLabel }} results.</p>
+  </noscript>
+  <p class="related-links"><a href="/agents/">Agent hubs →</a><a href="/stacks/">Starter stacks →</a><a href="/use-cases/">Use cases →</a><a href="/tools/stack-builder/">Stack builder →</a><a href="/how-we-test/">How we test →</a></p>
+  <p class="muted">A pass means install and load in a keyless sandbox. Requires API key / OAuth is not Failed. See <a href="/how-we-test/">how we test</a>.</p>
+</div>
+<script type="application/json" id="ap-data">{{ useCases.picker | json | safe }}</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById("ap-data").textContent);
+  var form = document.getElementById("ap-form");
+  var results = document.getElementById("ap-results");
+  var rankEl = document.getElementById("ap-rank");
+  var addonsEl = document.getElementById("ap-addons");
+  var noteEl = document.getElementById("ap-note");
+  var shareStatus = document.getElementById("ap-share-status");
+  var LABELS = {
+    w: {fullstack:"Full-stack app dev",frontend:"Frontend/UI",backend:"Backend/Data",devops:"DevOps/Infra",security:"Security/Auditing",research:"General research/automation"},
+    addon: {mcp:"MCP servers",browser:"Browser/Scraping",git:"Git/GitHub",database:"Databases",docs:"Docs/RAG",any:"Any"},
+    keys: {free:"Zero API keys / free only",byok:"Happy to bring my own keys/OAuth"},
+    env: {cli:"Terminal/CLI",ide:"IDE/Editor",cloud:"Autonomous/Cloud"}
+  };
+  function qs(){
+    var p = new URLSearchParams(location.search);
+    return {w:p.get("w"), addon:p.get("addon"), keys:p.get("keys"), env:p.get("env")};
+  }
+  function selected(){
+    var fd = new FormData(form);
+    return {w:fd.get("w"), addon:fd.get("addon"), keys:fd.get("keys"), env:fd.get("env")};
+  }
+  function apply(ans){
+    ["w","addon","keys","env"].forEach(function(k){
+      if(!ans[k]) return;
+      var el = form.querySelector('input[name="'+k+'"][value="'+ans[k]+'"]');
+      if(el) el.checked = true;
+    });
+  }
+  function rate(pass, tested){ return tested ? Math.round(pass * 1000 / tested) / 10 : 0; }
+  function matchesAddon(row, addon){
+    if(addon === "any") return true;
+    if(addon === "mcp") return !!row.mcp;
+    if(addon === "browser") return !!row.br;
+    if(addon === "git") return !!row.git;
+    if(addon === "database") return !!row.db;
+    if(addon === "docs") return !!row.docs;
+    return true;
+  }
+  function matchesWorkflow(row, w){
+    var cats = DATA.workflows[w] || [];
+    return cats.indexOf(row.c) !== -1;
+  }
+  function usable(row, agent, keys){
+    if(row.p.indexOf(agent) !== -1) return "pass";
+    if(keys === "byok" && row.k.indexOf(agent) !== -1) return "needs_key";
+    return null;
+  }
+  function scoreAgents(ans){
+    return DATA.agents.map(function(agent){
+      var cat = (DATA.catCompat[ans.w] || {})[agent.key] || {tested:0, pass:0, needsKey:0, rate:0};
+      var add = (DATA.addonCompat[ans.addon] || {})[agent.key] || {tested:0, pass:0, needsKey:0, rate:0};
+      var catPass = ans.keys === "free" ? cat.pass : cat.pass + cat.needsKey;
+      var addPass = ans.keys === "free" ? add.pass : add.pass + add.needsKey;
+      var catRate = rate(catPass, cat.tested);
+      var addRate = rate(addPass, add.tested);
+      var overall = agent.rate;
+      var envHit = (DATA.env[ans.env] || []).indexOf(agent.key) !== -1;
+      var score = 0.30 * overall + 0.40 * catRate + 0.30 * addRate + (envHit ? 5 : 0);
+      return {
+        agent: agent,
+        cat: cat,
+        add: add,
+        catRate: catRate,
+        addRate: addRate,
+        envHit: envHit,
+        score: Math.round(score * 10) / 10
+      };
+    }).sort(function(a,b){
+      return b.score - a.score || b.agent.pass - a.agent.pass || a.agent.name.localeCompare(b.agent.name);
+    });
+  }
+  function topAddons(ans, agentKey){
+    var matched = DATA.addons.filter(function(row){
+      if(!usable(row, agentKey, ans.keys)) return false;
+      if(ans.addon === "any") return matchesWorkflow(row, ans.w);
+      return matchesAddon(row, ans.addon);
+    });
+    var both = matched.filter(function(row){ return matchesWorkflow(row, ans.w) && matchesAddon(row, ans.addon); });
+    var pool = both.length >= 5 ? both : matched;
+    return pool.sort(function(a,b){
+      var ap = a.p.indexOf(agentKey) !== -1 ? 1 : 0;
+      var bp = b.p.indexOf(agentKey) !== -1 ? 1 : 0;
+      return bp - ap || b.p.length - a.p.length || a.n.localeCompare(b.n);
+    }).slice(0, 5);
+  }
+  function badge(row, agentKey){
+    if(row.p.indexOf(agentKey) !== -1) return '<span class="st tested">Tested ✓</span>';
+    if(row.k.indexOf(agentKey) !== -1) return '<span class="st needs_key">Requires API key / OAuth</span>';
+    return '<span class="st unknown">Not passed last night</span>';
+  }
+  function render(ans){
+    var ranked = scoreAgents(ans);
+    var top = ranked[0];
+    noteEl.textContent = "Scored from the " + DATA.dateLabel + " nightly run. Ranking blends each agent's overall pass rate with workflow and add-on category compatibility. Environment is a documented interface preference, not a separate install test." + (ans.env === "cloud" ? " SkillMaxx does not run a separate cloud-agent install test, so Autonomous/Cloud uses the same nightly CLI results." : "");
+    rankEl.innerHTML = ranked.map(function(row, i){
+      var a = row.agent;
+      return '<article class="'+(i===0?"top":"")+'">'
+        + '<h3>'+(i+1)+'. <a href="/agents/'+a.slug+'/">'+a.name+'</a></h3>'
+        + '<p><b>'+a.pass+' of '+a.tested+' passed</b> · '+a.rate+'% overall on '+DATA.dateLabel
+        + (a.needsKey ? ' · <span class="st needs_key">'+a.needsKey+' require API key / OAuth</span>' : '')
+        + '</p>'
+        + '<p class="muted">Workflow compatibility: '+row.cat.pass+' of '+row.cat.tested+' passed'
+        + (row.cat.needsKey ? ', '+row.cat.needsKey+' require API key / OAuth' : '')
+        + ' · Add-on category: '+row.add.pass+' of '+row.add.tested+' passed'
+        + (row.add.needsKey ? ', '+row.add.needsKey+' require API key / OAuth' : '')
+        + (row.envHit ? ' · Matches your environment preference' : '')
+        + '</p>'
+        + '<p><a href="/agents/'+a.slug+'/">Open '+a.name+' hub →</a> · <a href="/stacks/">Starter stacks →</a></p>'
+        + '</article>';
+    }).join("");
+    var picks = topAddons(ans, top.agent.key);
+    if(!picks.length){
+      addonsEl.innerHTML = '<p>No matching add-on passed last night for '+top.agent.name+' with these filters. Try Any, or allow API keys / OAuth.</p>';
+    } else {
+      addonsEl.innerHTML = picks.map(function(row){
+        return '<article class="card static"><div class="ch"><div class="cn"><h3><a href="/skills/'+row.s+'/">'+row.n+'</a></h3>'
+          + '<span class="meta2">'+row.p.length+' agent'+(row.p.length===1?"":"s")+' passed · '+badge(row, top.agent.key)+'</span></div></div>'
+          + '<p class="muted">Passed in: '+(row.p.length ? row.p.map(function(k){return DATA.agents.filter(function(a){return a.key===k})[0].name}).join(", ") : "none")
+          + (row.k.length ? ' · <span class="st needs_key">Requires API key / OAuth</span> in '+row.k.map(function(k){return DATA.agents.filter(function(a){return a.key===k})[0].name}).join(", ") : "")
+          + '</p></article>';
+      }).join("");
+    }
+    results.hidden = false;
+    var url = new URL(location.href);
+    url.searchParams.set("w", ans.w);
+    url.searchParams.set("addon", ans.addon);
+    url.searchParams.set("keys", ans.keys);
+    url.searchParams.set("env", ans.env);
+    history.replaceState(null, "", url.pathname + "?" + url.searchParams.toString());
+    results.dataset.share = [
+      "SkillMaxx agent picker (" + DATA.dateLabel + ")",
+      "Workflow: " + LABELS.w[ans.w],
+      "Add-ons: " + LABELS.addon[ans.addon],
+      "Keys: " + LABELS.keys[ans.keys],
+      "Environment: " + LABELS.env[ans.env],
+      "Recommended: " + top.agent.name + " (" + top.agent.pass + " of " + top.agent.tested + " passed, " + top.agent.rate + "%)",
+      ranked.map(function(r,i){return (i+1)+". "+r.agent.name+": "+r.agent.pass+"/"+r.agent.tested+" ("+r.agent.rate+"%)"}).join("\n"),
+      url.origin + url.pathname + "?" + url.searchParams.toString()
+    ].join("\n");
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ans = selected();
+    if(!ans.w || !ans.addon || !ans.keys || !ans.env) return;
+    render(ans);
+    results.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  document.getElementById("ap-reset").addEventListener("click", function(){
+    form.reset();
+    results.hidden = true;
+    history.replaceState(null, "", location.pathname);
+  });
+  document.getElementById("ap-copy").addEventListener("click", function(){
+    var text = results.dataset.share || location.href;
+    function done(){ shareStatus.textContent = "Copied shareable result."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ shareStatus.textContent = text; });
+    } else {
+      shareStatus.textContent = text;
+    }
+  });
+  var initial = qs();
+  if(initial.w && initial.addon && initial.keys && initial.env){
+    apply(initial);
+    render(selected());
+  }
+})();
+</script>

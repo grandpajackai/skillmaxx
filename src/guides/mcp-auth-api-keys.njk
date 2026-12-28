@@ -1,0 +1,51 @@
+---
+layout: base.njk
+title: "How to handle API keys and OAuth safely in MCP servers"
+permalink: /guides/mcp-auth-api-keys/
+ogType: article
+lastmodRun: true
+desc: "Why SkillMaxx marks auth-gated MCP servers as Requires API key / OAuth, plus env var best practices and the MCP config validator."
+---
+{% set g = compare.guides.auth %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"MCP API keys and OAuth","item":site.url+"/guides/mcp-auth-api-keys/"}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › MCP API keys and OAuth</p>
+<h1 class="ph">Handling API keys and OAuth safely in MCP servers</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ compare.date }}</a></p>
+<p class="lead">SkillMaxx tests every add-on in a throwaway sandbox with no accounts and no API keys. When a server stops at sign-in, we label that <span class="st needs_key">Requires API key / OAuth</span>. On {{ compare.dateLabel }}, {{ g.catalogKey }} of {{ g.catalogTested }} install tests needed credentials. {{ g.items.length }} add-ons required an API key or OAuth in at least one agent.</p>
+<h2>Why does SkillMaxx mark some MCP servers as Requires API key / OAuth?</h2>
+<p class="answer">Our sandbox has no credentials on purpose. If the log shows a missing API key, HTTP 401, or an OAuth sign-in, the install did not fail because the package is broken. It stopped at authentication. We show that as Requires API key / OAuth, in amber, never as Failed. Add your key or complete sign-in and the server should connect.</p>
+<h2>How should I store MCP API keys?</h2>
+<p class="answer">Put keys in the agent's env block or your OS secret store, not in a committed config, a screenshot, or a README example. Use the smallest scoped key that works. Rotate it if it leaks. Never paste a production token into chat.</p>
+<ol>
+<li><b>Keep secrets out of git.</b> <code>mcp.json</code> can name an env var. The value belongs in the environment Cursor, Claude Code or Codex already loads.</li>
+<li><b>Prefer OAuth when the vendor offers it.</b> A browser sign-in avoids copying a long-lived token into a file.</li>
+<li><b>Scope the key.</b> Read-only is enough for many search and docs servers. Do not reuse a production admin token for a coding agent.</li>
+<li><b>Use a test key first.</b> Confirm the server starts, then swap in the real scoped key.</li>
+<li><b>Validate the config locally.</b> Paste <code>mcp.json</code> into the <a href="/tools/mcp-validator/">MCP Config Validator</a>. Parsing stays in your browser. The tool flags likely secrets and matches SkillMaxx nightly results.</li>
+</ol>
+<p>Example env shape for a local server (placeholder values only):</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "example": {
+      "command": "npx",
+      "args": ["-y", "example-mcp"],
+      "env": {
+        "EXAMPLE_API_KEY": "replace-with-your-key"
+      }
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+{% if g.mcpItems.length %}<h2>Which MCP servers required an API key on the latest run? ({{ g.mcpItems.length }})</h2>
+<p>These stopped at authentication in at least one agent on {{ compare.dateLabel }}.</p>
+<ul>{% for s in g.mcpItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% set faqs = [
+ {q:"Why does SkillMaxx mark MCP servers as Requires API key / OAuth?", a:"Our sandbox has no accounts or API keys. When the log shows missing credentials, HTTP 401 or an OAuth sign-in, we label the result Requires API key / OAuth. That is not a Failed install."},
+ {q:"Does Requires API key / OAuth mean the MCP server is broken?", a:"No. It means the keyless sandbox stopped at authentication. Add your API key or complete OAuth sign-in and the server should connect."},
+ {q:"Where should MCP API keys live?", a:"Put keys in the agent env block or an OS secret store. Do not commit tokens to git, paste them into a README, or reuse a production admin key for a coding agent."},
+ {q:"Can the MCP Config Validator see my API keys?", a:"The SkillMaxx MCP Config Validator parses mcp.json in your browser. Nothing is sent to a SkillMaxx server. Still avoid pasting production secrets into any tool you do not trust."}
+] %}{% set art = {headline:"Handling API keys and OAuth safely in MCP servers", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/tools/mcp-validator/">MCP Config Validator →</a><a href="/guides/mcp-security-checklist/">MCP security checklist →</a><a href="/guides/cursor-mcp-setup/">Cursor MCP setup →</a><a href="/how-we-test/">How we test →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>.</p></div>
+{% include "faq.njk" %}
+<p class="muted">Requires API key / OAuth is not Failed. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>

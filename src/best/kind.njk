@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: true
 eleventyComputed:
   ogImage: "{{ k.og }}"
   title: "{{ k.title }}"
-  desc: "{{ k.passing.length }} of {{ k.items.length }} {{ k.noun }} installed in at least one of Claude Code, Codex, Grok Build, Cursor or Pi on {{ seo.dateLabel }}. Ranked by agents passed. Re-tested nightly."
+  desc: "{{ k.desc }}"
 ---
 <div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/best/">Best by category</a> › {{ k.h1 }}</p>
 <h1 class="ph">{{ k.h1 }}</h1>

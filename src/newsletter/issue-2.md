@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "SkillMaxx #2: we stopped crying wolf"
-desc: "Issue #2 of SkillMaxx Weekly: a two-night rule for \"broken\", MCP servers tested in all 5 agents, and the Oct 28 to Nov 3 scorecard (900 of 1,036 judgeable installs passed)."
+desc: "Issue #2 of SkillMaxx Weekly: a two-night rule for broken installs, MCP tests in all 5 agents, and the Oct 28 to Nov 3 scorecard."
 permalink: /newsletter/issue-2/
 ogType: article
 issue: 2

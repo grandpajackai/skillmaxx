@@ -1,0 +1,76 @@
+---
+layout: base.njk
+title: "How to set up MCP servers in Claude Code"
+permalink: /guides/claude-code-mcp-setup/
+ogType: article
+lastmodRun: true
+desc: "How to set up MCP servers in Claude Code with .mcp.json, scope and env vars, plus last night's SkillMaxx pass counts and tools."
+---
+{% set g = guides.claudeMcp %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code MCP setup","item":site.url+"/guides/claude-code-mcp-setup/"}]} %}
+{% set howto = {"@context":"https://schema.org","@type":"HowTo","name":"How to set up MCP servers in Claude Code","description":"Add a Claude Code MCP server with .mcp.json or claude mcp add, pick a scope, set env vars, then confirm the server is Connected.","step":[{"@type":"HowToStep","position":1,"name":"Choose project or user scope","text":"Put shared servers in the project .mcp.json. Use claude mcp add --scope user for servers that should follow you across repos."},{"@type":"HowToStep","position":2,"name":"Write the mcpServers entry","text":"Each server needs a command and args for a local stdio process, or a url for a remote HTTP server. Keep secrets in env, not in git."},{"@type":"HowToStep","position":3,"name":"Confirm Claude Code connected","text":"Run claude mcp list and confirm the server says Connected. If the log asks for a key or OAuth, that is Requires API key / OAuth, not Failed."}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Claude Code MCP setup</p>
+<h1 class="ph">How to set up MCP servers in Claude Code</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ guides.date }}</a></p>
+<p class="lead">Claude Code reads project MCP servers from <code>.mcp.json</code> and can also store user-scoped servers with <code>claude mcp add --scope user</code>. On {{ guides.dateLabel }} we tested {{ g.tested }} MCP servers in Claude Code: <b>{{ g.pass }} passed</b> ({{ g.rate }}%), {{ g.needsKey }} required an API key or OAuth, and {{ g.broken }} failed two nights running.</p>
+<h2>How do I set up an MCP server in Claude Code?</h2>
+<p class="answer">Add the server under <code>mcpServers</code> in the project <code>.mcp.json</code>, or run <code>claude mcp add</code> with a local command or a remote HTTP URL. Pick project, user or local scope, put secrets in env vars, then run <code>claude mcp list</code> and confirm the server says Connected.</p>
+<h2>What does a Claude Code .mcp.json file look like?</h2>
+<p>Project file at the repo root. This is the Git reference server SkillMaxx install-tests:</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git"]
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+<p>Same server from the CLI, which is the command on the SkillMaxx listing:</p>
+<p><code>claude mcp add git -- uvx mcp-server-git</code></p>
+<p>Remote HTTP example. Browserless needs a Browserless account, so our keyless sandbox labels it <span class="st needs_key">Requires API key / OAuth</span>:</p>
+<p><code>claude mcp add --transport http browserless https://mcp.browserless.io/mcp</code></p>
+<p>Generate a file from last night's catalog with the <a href="/tools/config-generator/">config generator</a>, then paste it into the <a href="/tools/mcp-validator/">MCP Config Validator</a>. Official docs: <a href="https://docs.anthropic.com/en/docs/claude-code/mcp" rel="noopener">Claude Code MCP</a>.</p>
+<h2>What is the difference between project, user and local scope?</h2>
+<p class="answer">Project scope lives in <code>.mcp.json</code> and is meant to be committed for that repo. User scope follows your Claude Code install across projects. Local scope stays on this machine for this project and is the default for <code>claude mcp add</code> without <code>--scope</code>.</p>
+<ul>
+<li><b>Project.</b> Lives in <code>.mcp.json</code> in the repo root. Use it for servers the whole team should share.</li>
+<li><b>User.</b> Added with <code>claude mcp add --scope user</code>. Use it for personal servers you want in every repo.</li>
+<li><b>Local.</b> Default <code>claude mcp add</code> for this project. Use it for a machine-only experiment you will not commit.</li>
+</ul>
+<h2>How should I pass environment variables?</h2>
+<p class="answer">Name the variable in the config and keep the secret in the environment Claude Code already loads. Do not commit tokens. SkillMaxx sandboxes have no keys, so auth-gated servers show as Requires API key / OAuth, never as Failed.</p>
+<div class="code"><code>{
+  "mcpServers": {
+    "example": {
+      "command": "npx",
+      "args": ["-y", "example-mcp"],
+      "env": {
+        "EXAMPLE_API_KEY": "${EXAMPLE_API_KEY}"
+      }
+    }
+  }
+}</code><button class="copy" type="button">Copy</button></div>
+<p>CLI form: <code>claude mcp add example --env EXAMPLE_API_KEY=$EXAMPLE_API_KEY -- npx -y example-mcp</code>. See <a href="/guides/mcp-auth-api-keys/">handling API keys and OAuth in MCP servers</a>.</p>
+<h2>How many MCP servers work in Claude Code?</h2>
+<p class="answer">In SkillMaxx's nightly install test on {{ guides.dateLabel }}, {{ g.pass }} of {{ g.tested }} MCP servers we tested in Claude Code installed and connected in a clean sandbox with no credentials. {{ g.needsKey }} stopped at authentication. {{ g.broken }} failed two nights running.{% if g.pending %} {{ g.pending }} are pending or flaky and get re-checked.{% endif %}</p>
+{% if g.top.length %}<h2>Top nightly-verified Claude Code MCP servers ({{ g.top.length }})</h2>
+<p>These connected in Claude Code on {{ guides.dateLabel }}. Rank is agents passed across Claude Code, Codex, Grok Build, Cursor and Pi, then name. Open a row for the install command and dated log.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in g.top %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>Full Claude Code MCP list: <a href="/guides/claude-code-mcp/">install and debug MCP servers in Claude Code</a>.</p>{% endif %}
+{% if g.keyItems.length %}<h2>Which Claude Code MCP servers need an API key? ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless sandbox on {{ guides.dateLabel }}.</p>
+<ul>{% for s in g.keyItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% set faqs = [
+ {q:"How do I set up an MCP server in Claude Code?", a:"Add the server under mcpServers in the project .mcp.json, or run claude mcp add with a local command or a remote HTTP URL. Then run claude mcp list and confirm the server says Connected."},
+ {q:"Where does Claude Code store MCP config?", a:"Project servers live in .mcp.json at the repo root. User-scoped servers are added with claude mcp add --scope user. Local scope is the default for claude mcp add and stays on this machine for this project."},
+ {q:"How many MCP servers work in Claude Code?", a:"In SkillMaxx's nightly install test on " + guides.dateLabel + ", " + g.pass + " of " + g.tested + " MCP servers we tested in Claude Code installed and connected in a clean sandbox with no credentials. " + g.needsKey + " required an API key or OAuth, and " + g.broken + " failed two nights running."},
+ {q:"How can I generate and validate a Claude Code .mcp.json file?", a:"Use the SkillMaxx config generator at /tools/config-generator/ to emit Claude Code .mcp.json from catalog add-ons, then paste the file into the MCP Config Validator at /tools/mcp-validator/."}
+] %}{% set art = {headline:"How to set up MCP servers in Claude Code", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/tools/config-generator/">Config generator →</a><a href="/tools/mcp-validator/">MCP Config Validator →</a><a href="/guides/claude-code-mcp/">Claude Code MCP debug guide →</a><a href="/guides/cursor-mcp-setup/">Cursor MCP setup →</a><a href="/guides/codex-mcp-setup/">Codex MCP setup →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Connected" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
+<script type="application/ld+json">{{ howto | json | safe }}</script>

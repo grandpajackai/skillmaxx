@@ -1,0 +1,86 @@
+---
+layout: base.njk
+pagination: {data: categories.list, size: 1, alias: c}
+permalink: "/categories/{{ c.slug }}/"
+ogType: article
+lastmodRun: true
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ c.title }}"
+  desc: "{{ c.desc }}"
+---
+{# JSON-LD is emitted in the template body so each paginated page keeps this category's CollectionPage and BreadcrumbList. #}
+{% for l in c.ld %}<script type="application/ld+json">{{ l | json | safe }}</script>{% endfor %}
+<div class="wrap">
+<p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/categories/">Categories</a> / {{ c.label }}</p>
+<h1 class="ph">{{ c.h1 }}</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ categories.date }}</a></p>
+<p class="answer">{{ c.description }} On {{ categories.dateLabel }}, {{ c.passing }} of {{ c.addons }} {{ c.noun }} installed and loaded in at least one coding agent. {{ c.passingInstalls }} of {{ c.installs }} install{{ '' if c.installs == 1 else 's' }} passed ({{ c.rate }}%). {{ c.authGated }} add-on{{ '' if c.authGated == 1 else 's' }} required an API key or OAuth; that result is auth-gated, not Failed.</p>
+<div class="stats catkpis">
+  <div><b>{{ c.addons }}</b><span>Add-ons</span></div>
+  <div><b>{{ c.installs }}</b><span>Installs tested</span></div>
+  <div><b>{{ c.passing }}</b><span>Passing add-ons</span></div>
+  <div><b>{{ c.rate }}%</b><span>Install pass rate</span></div>
+  <div><b{% if c.authGated %} class="amber"{% endif %}>{{ c.authGated }}</b><span>Auth-gated</span></div>
+  <div><b>{{ c.failing }}</b><span>Other add-ons</span></div>
+</div>
+<h2 class="sh">Compatibility by agent</h2>
+<p>Pass counts below are add-ons in this category that installed and loaded in that agent on {{ categories.dateLabel }}. Sample sizes differ because we only test an add-on where we have an install path.</p>
+<div class="heat catbars">
+{% for p in c.perAgent %}
+<div class="hrow2"><span class="hn"><i class="ad" style="--c:{{ site.agentColor[p.a] }}"></i><a href="/works-in/{{ p.slug }}/">{{ p.name }}</a></span><div class="bar" role="img" aria-label="{{ p.name }}: {{ p.pass }} of {{ p.tested }} passed"><i style="width:{{ p.rate }}%"></i></div><span class="hc">{{ p.pass }}/{{ p.tested }} · {{ p.rate }}%</span></div>
+{% endfor %}
+</div>
+<p class="muted">{% for p in c.perAgent %}{{ p.name }}: {{ p.pass }} passed{% if p.needsKey %}, <span class="st needs_key">{{ p.needsKey }} require API key / OAuth</span>{% endif %}{% if p.broken %}, {{ p.broken }} did not pass{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+
+<h2 class="sh">Verified passing add-ons</h2>
+{% if c.passingAddons.length %}
+<p>These {{ c.passingAddons.length }} {{ c.noun }} installed and loaded in at least one agent on {{ categories.dateLabel }}. Open a listing for install commands, or grab a badge / stack link.</p>
+<div class="tw"><table class="matrix cmp cattable"><thead><tr><th>Add-on</th><th>Type</th><th>Agents passed</th><th>Quick links</th></tr></thead><tbody>
+{% for i in c.passingAddons %}
+<tr>
+  <th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a>{% if i.sponsor %} <span class="spon">Founding Sponsor</span>{% endif %}</th>
+  <td data-label="Type">{{ i.typeLabel }}</td>
+  <td data-label="Agents passed" class="catcells">{% for cell in i.cells %}{% if cell.st == "pass" %}<span class="st tested" title="{{ cell.name }}: Tested ✓">{{ cell.name }}</span>{% elif cell.st == "needs_key" %}<span class="st needs_key" title="{{ cell.name }}: Requires API key / OAuth">{{ cell.name }}</span>{% elif cell.st %}<span class="st failed" title="{{ cell.name }}: {{ cell.label }}">{{ cell.name }}</span>{% endif %}{% endfor %}</td>
+  <td data-label="Quick links" class="catlinks"><a href="/tools/badge-generator/?skill={{ i.slug }}">Badge</a> · <a href="/tools/stack-builder/?skills={{ i.slug }}">Stack builder</a></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<p>No {{ c.noun }} passed a keyless install on {{ categories.dateLabel }}. Auth-gated and other results are listed below.</p>
+{% endif %}
+
+{% if c.authAddons.length %}
+<h2 class="sh">Auth-gated add-ons</h2>
+<p>These {{ c.authAddons.length }} {{ c.noun }} did not pass a keyless install because the sandbox stopped at authentication. Status is <span class="st needs_key">Requires API key / OAuth</span>, never Failed. Add your API key or complete OAuth sign-in and the add-on should connect.</p>
+<div class="tw"><table class="matrix cmp cattable"><thead><tr><th>Add-on</th><th>Type</th><th>Auth-gated in</th><th>Quick links</th></tr></thead><tbody>
+{% for i in c.authAddons %}
+<tr>
+  <th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a>{% if i.sponsor %} <span class="spon">Founding Sponsor</span>{% endif %}</th>
+  <td data-label="Type">{{ i.typeLabel }}</td>
+  <td data-label="Auth-gated in" class="catcells"><span class="st needs_key">Requires API key / OAuth</span>{% for cell in i.cells %}{% if cell.st == "needs_key" %}<span class="st needs_key" title="{{ cell.name }}: Requires API key / OAuth">{{ cell.name }}</span>{% elif cell.st %}<span class="st failed" title="{{ cell.name }}: {{ cell.label }}">{{ cell.name }}</span>{% endif %}{% endfor %}</td>
+  <td data-label="Quick links" class="catlinks"><a href="/tools/badge-generator/?skill={{ i.slug }}">Badge</a> · <a href="/skills/{{ i.slug }}/">Listing</a></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+{% if c.otherAddons.length %}
+<h2 class="sh">Other add-ons in {{ c.label }}</h2>
+<p>These {{ c.otherAddons.length }} {{ c.noun }} did not pass and were not classified as auth-gated on {{ categories.dateLabel }}. A Failed badge means the install or load check did not pass. Pending and flaky results are re-checked on the next nightly run.</p>
+<div class="tw"><table class="matrix cmp cattable"><thead><tr><th>Add-on</th><th>Type</th><th>Latest results</th></tr></thead><tbody>
+{% for i in c.otherAddons %}
+<tr>
+  <th scope="row"><a href="/skills/{{ i.slug }}/">{{ i.name }}</a>{% if i.sponsor %} <span class="spon">Founding Sponsor</span>{% endif %}</th>
+  <td data-label="Type">{{ i.typeLabel }}</td>
+  <td data-label="Latest results" class="catcells">{% for cell in i.cells %}{% if cell.st == "needs_key" %}<span class="st needs_key">{{ cell.name }}</span>{% elif cell.st %}<span class="st failed">{{ cell.name }}</span>{% else %}<span class="st unknown">{{ cell.name }}</span>{% endif %}{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+{% set bestHit = seo.categories | where("slug", c.slug) %}
+<p class="related-links"><a href="/categories/">All categories →</a><a href="/compare/">Compare →</a><a href="/tools/stack-builder/">Stack builder →</a>{% if bestHit.length %}<a href="/best/{{ c.slug }}/">Best {{ c.noun }} →</a>{% endif %}<a href="/matrix/">Compatibility matrix →</a>{% for o in categories.list %}{% if o.slug != c.slug %}<a href="/categories/{{ o.slug }}/">{{ o.label }} →</a>{% endif %}{% endfor %}</p>
+<p class="muted">A pass means install and load in a sandbox with no credentials. We do not run your prompts. See <a href="/how-we-test/">how we test</a>.</p>
+</div>
+{% include "newsletter-cta.njk" %}
