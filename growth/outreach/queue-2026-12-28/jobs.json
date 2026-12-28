@@ -1,0 +1,208 @@
+[
+  {
+    "company": "assistant-ui",
+    "to": "simon@assistant-ui.com",
+    "contact_name": "Simon Farshid",
+    "subject": "AI chat UI, in front of people building with agents",
+    "body": "Hi Simon,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nassistant-ui helps developers build AI chat interfaces, and our readers are developers choosing which agent tools and add-ons to install.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/assistant-ui/assistant-ui",
+    "hygiene": {
+      "checked_et": "2026-12-07",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named founder, published",
+      "source": "Simon Farshid (founder/CEO of assistant-ui; https://www.ycombinator.com/companies/assistant-ui lists him as Founder/CEO): his GitHub commit author email by login Yonom in https://github.com/assistant-ui/assistant-ui (Dec 8, 2026). MX assistant-ui.com = Google. Not in PIPELINE.csv, queues or suppression list.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "Excalidraw",
+    "to": "maielo.mv@gmail.com",
+    "contact_name": "Milos Vetesnik",
+    "subject": "diagrams, in front of people choosing agent tools",
+    "body": "Hi Milos,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nDiagram and whiteboard tools are showing up as agent add-ons, and our readers compare them by what actually installs in their coding agents.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/excalidraw/excalidraw",
+    "hygiene": {
+      "checked_et": "2026-12-07",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named founder, published",
+      "source": "Milos Vetesnik (co-founder of Excalidraw; GitHub profile bio 'co-founder @excalidraw'): his GitHub commit author email by login maielo in https://github.com/excalidraw/excalidraw (Nov 27, 2026). MX gmail.com ok. Not in PIPELINE.csv, queues or suppression list.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "Circleback",
+    "to": "alihaghani96@gmail.com",
+    "contact_name": "Ali Haghani",
+    "subject": "Circleback in our nightly install tests",
+    "body": "Hi Ali,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nThe Circleback plugin is in our directory (https://skillmaxx.gilventures.ai/skills/circleback/) and has passed in Claude Code and Grok Build in all 39 nightly runs since Oct 16; Pi is the odd one out, and we publish that too.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIf Pi should pass, send the install path and we'll rerun it.\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/circlebackai/claude-code-plugin",
+    "hygiene": {
+      "checked_et": "2026-12-07",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named founder, published",
+      "source": "Ali Haghani (co-founder & CEO of Circleback; https://www.ycombinator.com/companies/circleback lists Founder/CEO): his GitHub commit author email by login alihaghani in https://github.com/circlebackai/claude-code-plugin (Jul 10, 2026) and circlebackai/cursor-plugin. His GitHub profile also lists ali@haghani.me (forwarding MX). MX gmail.com ok. Not in PIPELINE.csv; on Brandon's Sales Nav LinkedIn list (queued 2026-11-30, not sent by email).",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    },
+    "note": "Also on Brandon's LinkedIn Sales Nav list (queued for Brandon 2026-11-30). If Brandon sends that LinkedIn note, skip one of the two channels."
+  },
+  {
+    "company": "GoVisit (inHotel)",
+    "to": "jan@inhotel.io",
+    "contact_name": "Jan Popovic",
+    "subject": "GoVisit passed every install test last night",
+    "body": "Hi Jan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nGoVisit's MCP server and skills are in our directory (https://skillmaxx.gilventures.ai/skills/govisit/), and every GoVisit install passed in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/inhotel-io/govisit-toolkit",
+    "hygiene": {
+      "checked_et": "2026-12-07",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named founder, published",
+      "source": "Jan Popovic (co-founder and CEO of inHotel, maker of GoVisit; https://www.inhotel.io/team/jan-popovic 'Co-Founder and CEO inHotel'): public email on his GitHub profile https://github.com/janpopovic and his commit author email in https://github.com/inhotel-io/govisit-toolkit (Dec 6, 2026). MX inhotel.io = Google. Not in PIPELINE.csv, queues or suppression list.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "IronBee DevTools",
+    "to": "serkanozal86@gmail.com",
+    "contact_name": "Serkan Özal",
+    "subject": "browser devtools for agents, in front of people installing agent tools",
+    "body": "Hi Serkan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nbrowser-devtools-mcp (https://skillmaxx.gilventures.ai/skills/browser-devtools-mcp/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/serkan-ozal",
+    "hygiene": {
+      "checked_et": "2026-12-21",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner/founder, published",
+      "source": "Serkan Özal (Founder @ IronBee; GitHub profile bio \"Founder @ IronBee | OpenTelemetry Maintainer | AWS Serverless Hero\"): public email on his GitHub profile https://github.com/serkan-ozal. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "cyanheads MCP servers",
+    "to": "casey@caseyjhand.com",
+    "contact_name": "Casey Hand",
+    "subject": "git and PubMed MCP servers, in front of people installing them",
+    "body": "Hi Casey,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nYour git MCP server (https://skillmaxx.gilventures.ai/skills/cyanheads-git-mcp-server/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/cyanheads",
+    "hygiene": {
+      "checked_et": "2026-12-21",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner/founder, published",
+      "source": "Casey Hand (author of the cyanheads MCP servers; npm author \"Casey Hand <casey@caseyjhand.com>\" on https://registry.npmjs.org/@cyanheads/git-mcp-server, same address public on his GitHub profile https://github.com/cyanheads). Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "mcpvault (bitbonsai)",
+    "to": "gh@bitbonsai.com",
+    "contact_name": "Mauricio Wolff",
+    "subject": "Obsidian vaults for agents, in front of people installing MCP servers",
+    "body": "Hi Mauricio,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nmcpvault (https://skillmaxx.gilventures.ai/skills/bitbonsai-mcpvault/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/bitbonsai",
+    "hygiene": {
+      "checked_et": "2026-12-21",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner/founder, published",
+      "source": "Mauricio Wolff (owner of the bitbonsai GitHub account, which publishes mcpvault; site https://bitbonsai.com describes \"bitbonsai studio\" and names Mauricio Wolff): email published on his GitHub profile https://github.com/bitbonsai and as npm maintainer of @bitbonsai/mcpvault. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "weather-mcp",
+    "to": "dangahagan@gmail.com",
+    "contact_name": "Dan Gahagan",
+    "subject": "weather data for agents, in front of people installing MCP servers",
+    "body": "Hi Dan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nweather-mcp (https://skillmaxx.gilventures.ai/skills/dangahagan-weather-mcp/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/weather-mcp/weather-mcp",
+    "hygiene": {
+      "checked_et": "2026-12-21",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner/founder, published",
+      "source": "Dan Gahagan (author/owner of weather-mcp; GitHub login dgahagan): his commit author email in https://github.com/weather-mcp/weather-mcp (all 40 recent commits). Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "next-ai-draw-io",
+    "to": "jdy.toh@gmail.com",
+    "contact_name": "Dayuan Jiang",
+    "subject": "draw.io diagrams from agents, in front of people installing MCP servers",
+    "body": "Hi Dayuan,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nThe next-ai-draw-io MCP server (https://skillmaxx.gilventures.ai/skills/next-ai-drawio-mcp-server/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "hygiene": {
+      "checked_et": "2026-12-21",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner/founder, published",
+      "source": "Dayuan Jiang (author/owner of DayuanJiang/next-ai-draw-io, ~37.6k stars; repo links his GitHub Sponsors page): his commit author email by login DayuanJiang in https://github.com/DayuanJiang/next-ai-draw-io. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "notion-mcp-server (awkoy)",
+    "to": "y.boikodevelop@gmail.com",
+    "contact_name": "Yaroslav Boiko",
+    "subject": "Notion for agents, in front of people installing MCP servers",
+    "body": "Hi Yaroslav,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nYour notion-mcp-server (https://skillmaxx.gilventures.ai/skills/notion-mcp-server/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/awkoy/notion-mcp-server",
+    "hygiene": {
+      "checked_et": "2026-12-21",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner/founder, published",
+      "source": "Yaroslav Boiko (owner of the awkoy account that publishes notion-mcp-server): public email on his GitHub profile https://github.com/awkoy and his commit author email in https://github.com/awkoy/notion-mcp-server. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
+      "rechecked_et": "2026-12-28 weekly: still unsent; Mac purposes.jsonl has no outreach_first for this address; domain MX present; not suppressed. Rescheduled because PR #269 never merged."
+    }
+  },
+  {
+    "company": "Rate API MCP (Vilgar)",
+    "to": "vigmkrtchyan@gmail.com",
+    "contact_name": "Vilgar Mkrtchyan",
+    "subject": "currency rates for agents, in front of people installing MCP servers",
+    "body": "Hi Vilgar,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nYour Rate API MCP server (https://skillmaxx.gilventures.ai/skills/rate-api-mcp/) is in our directory and passed in all five agents in last night's run.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/Vilgar",
+    "hygiene": {
+      "checked_et": "2026-12-28",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner, published",
+      "source": "Vilgar Mkrtchyan (owner of Vilgar/rate-api-mcp): public email on GitHub profile https://github.com/Vilgar. Commits use a GitHub noreply address, so the profile address is the published one. MX gmail.com present. Not in PIPELINE.csv, Mac purposes, or suppression."
+    }
+  },
+  {
+    "company": "MySQL MCP (Ben Borla)",
+    "to": "benborla@icloud.com",
+    "contact_name": "Ben Borla",
+    "subject": "MySQL for agents, in front of people installing MCP servers",
+    "body": "Hi Ben,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nYour MySQL MCP server (https://skillmaxx.gilventures.ai/skills/benborla29-mcp-server-mysql/) is in our directory. Last night it passed in Claude Code and Cursor, and did not pass in Codex, Grok Build, or Pi.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/benborla",
+    "hygiene": {
+      "checked_et": "2026-12-28",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner, published",
+      "source": "Ben Borla (owner of benborla/mcp-server-mysql): public email on GitHub profile https://github.com/benborla and his commit author email in that repo. MX icloud.com present. Not in PIPELINE.csv, Mac purposes, or suppression."
+    }
+  },
+  {
+    "company": "comfyui-mcp (Arthur Longbottom)",
+    "to": "art.longbottom.jr@gmail.com",
+    "contact_name": "Arthur R Longbottom",
+    "subject": "ComfyUI control for agents, in front of people installing MCP servers",
+    "body": "Hi Arthur,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests 466 agent skills, plugins and MCP servers every night across Claude Code, Codex, Grok Build, Cursor and Pi, and publishes the logs. A recent run: 1,078 of 1,247 installs passed. https://skillmaxx.gilventures.ai/reports/2026-12-28/\n\nYour comfyui-mcp server (https://skillmaxx.gilventures.ai/skills/comfyui-mcp/) is in our directory. Last night it passed in Codex, Cursor, and Pi, and did not pass in Claude Code or Grok Build.\n\nWould you take a founding newsletter sponsor line for $19? It's one labeled block, about 50 words and a link, in front of developers choosing what to install in their coding agents. We're early and small, hence the price, and money never changes a test result.\n\nFounding sponsors (the first 10) also get a written install deep-dive across all five agents — you can fact-check it; the results stay honest — plus one spotlight post on X, LinkedIn and Bluesky, and a Tested by SkillMaxx README badge.\n\nIs that useful, or noise?\n\nNot interested? Reply \"no thanks\" and I won't email again.\nGil Ventures LLC, 66 W Flagler St #900, Miami, FL 33130",
+    "purpose": "outreach_first",
+    "source": "https://github.com/artokun",
+    "hygiene": {
+      "checked_et": "2026-12-28",
+      "rule": "outreach-list-hygiene-and-bounce-recovery section A",
+      "result": "pass: named owner, published",
+      "source": "Arthur R Longbottom (owner of artokun/comfyui-mcp): public email on GitHub profile https://github.com/artokun and his commit author email in that repo. MX gmail.com present. Not in PIPELINE.csv, Mac purposes, or suppression."
+    }
+  }
+]

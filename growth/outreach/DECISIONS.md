@@ -18,3 +18,17 @@ One entry per pause, cleanup or restart of sponsor email. Newest at the bottom.
 - The Dec 10 9:15 AM ET pause was a false positive (Dec 12 auditor fix); it left 19 of 20 Dec 10 jobs plus 7 earlier gmail-address jobs unsent. Gmail/iCloud founders (CrewAI, Mastra, AnythingLLM, Ollama, Unsloth...) were also skipped as 'inbound from domain' because any gmail.com sender tripped the domain check. run_day.py now matches free-mail domains by exact address.
 - 26 jobs re-queued: Dec 14 (8), Dec 15 (9), Dec 16 (9), all outreach_first to named founders with hygiene sources. No new bounces since Dec 7. Cap unchanged (ramp cap 30).
 
+
+## 2026-12-21 - guard pause found by weekly pipeline run
+
+- 9:00 AM ET Mon Dec 21 the Mac send guard paused: auditor flagged message 1797659383277155300, "Welcome aboard, Founding Sponsor" to joel@joelgriffith.net, sent Sat Dec 19 12:49 AM ET outside the queue. Problems: duplicate_send, missing_opt_out_line, missing_postal_address, outside_window. Not a bounce (0 in 24h). Same pattern as the Dec 15 pause (Browserless welcome emails outside the queue).
+- Logseq first touch sent 9:00:15 AM ET before the pause. 4 restart jobs unsent.
+- pauses_7d = 2, so recovery.json says needs Brandon. Guard left paused; no resume by this run.
+- Fix to prevent repeats: manual sponsor/welcome emails from skillmaxx@ need the opt-out line and postal footer, and should go out inside 9 AM-5 PM ET weekdays, or the auditor should treat sponsor-fulfillment mail as a separate purpose.
+
+## 2026-12-28 - weekly pipeline re-verify of the unsent Dec 21 queues
+
+- PR #269 stayed open, so the Dec 22-28 queues never reached the Mac checkout on origin/master. Mac results for Dec 22-28 say queue empty, except Logseq first touch on Dec 21 9:00 AM ET.
+- Guard recovered Dec 25 4:15 PM ET and is not paused on Dec 28. recovery.json (updated Dec 25) still has needs_reverify=true and needs_coo_signoff=true. 0 bounces in the latest window. pauses_7d recorded as 1.
+- Re-verify (section A): 10 unsent first touches remain published owner addresses, not in purposes.jsonl. 57 fu1 addresses each have outreach_first and no follow-up. AgentOps final has outreach_first and fu1. MX present on every queued domain. Suppression list unchanged (Dec 7 hard bounces only).
+- Rescheduled onto Dec 28-30, plus 3 new verified owner first touches. Queue should stay off master until COO sign-off.
