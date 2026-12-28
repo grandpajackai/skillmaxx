@@ -1,7 +1,7 @@
 {
-  "generated_et": "2026-12-21 ~10:30 AM ET",
+  "generated_et": "2026-12-28 ~9:40 AM ET",
   "source": "growth/sponsors/PIPELINE.csv",
-  "why": "Weekly pipeline sync 2026-12-21: reconciled 51 rows the Mac had emailed Dec 7-21 from Target to Contacted, added 6 new verified owner Targets, queued follow-ups and first touches for Dec 22-28 (held while the Mac send guard is paused since 9:00 AM ET Dec 21). Owner dashboard Sales pipeline section should match these counts. LEADS is a full replacement for the canvas lead table (same column order). Founding sponsors booked: 1/10 (Browserless).",
+  "why": "Weekly pipeline sync 2026-12-28. Includes the Dec 21 reconcile from unmerged PR #269 (51 Target to Contacted, 6 owner Targets) plus 4 new Targets. Founding sponsors 1/10 (Browserless). Unsent queues from PR #269 rescheduled to Dec 28-30. Nothing sent from the box.",
   "columns": [
     "company",
     "who_they_are",
@@ -26,11 +26,11 @@
     "Bounced": 8,
     "opted-out": 1,
     "Contacted (unconfirmed)": 1,
-    "Target": 23,
+    "Target": 27,
     "Warm - inbound": 1,
     "Booked": 1
   },
-  "total": 256,
+  "total": 260,
   "LEADS": [
     [
       "Exa",
@@ -3359,6 +3359,58 @@
       "In directory: yes; best slot: Newsletter $19",
       "2026-12-21 weekly pipeline run. Yaroslav Boiko (owner of the awkoy account that publishes notion-mcp-server): public email on his GitHub profile https://github.com/awkoy and his commit author email in https://github.com/awkoy/notion-mcp-server. Not in PIPELINE.csv, queues, Mac sent ledger, Zoho Sent or suppression list; no inbound from the address or domain.",
       "queued first touch (see growth/outreach/queue-2026-12-23 or queue-2026-12-24)"
+    ],
+    [
+      "Rate API MCP (Vilgar)",
+      "Vilgar Mkrtchyan, owner of the Rate-API MCP server for currency rates.",
+      "https://github.com/Vilgar/rate-api-mcp",
+      "email",
+      "vigmkrtchyan@gmail.com",
+      "Target",
+      "",
+      "",
+      "Passed all 5 agents on 2026-12-28.",
+      "2026-12-28 weekly: published email on GitHub profile https://github.com/Vilgar. Queued as outreach_first for the Mac on 2026-12-28, not sent from the box. MX gmail.com present.",
+      ""
+    ],
+    [
+      "MySQL MCP (Ben Borla)",
+      "Ben Borla, owner of @benborla29/mcp-server-mysql.",
+      "https://github.com/benborla/mcp-server-mysql",
+      "email",
+      "benborla@icloud.com",
+      "Target",
+      "",
+      "",
+      "2026-12-28: pass Claude Code and Cursor; fail Codex, Grok Build, Pi.",
+      "2026-12-28 weekly: published email on GitHub profile https://github.com/benborla and commit author email. Queued as outreach_first for the Mac on 2026-12-28, not sent from the box. MX icloud.com present.",
+      ""
+    ],
+    [
+      "comfyui-mcp (Arthur Longbottom)",
+      "Arthur R Longbottom, owner of artokun/comfyui-mcp.",
+      "https://github.com/artokun/comfyui-mcp",
+      "email",
+      "art.longbottom.jr@gmail.com",
+      "Target",
+      "",
+      "",
+      "2026-12-28: pass Codex, Cursor, Pi; fail Claude Code and Grok Build.",
+      "2026-12-28 weekly: published email on GitHub profile https://github.com/artokun and commit author email. Queued as outreach_first for the Mac on 2026-12-28, not sent from the box. MX gmail.com present.",
+      ""
+    ],
+    [
+      "Blender Core (EL4CTEO)",
+      "EL4CTEO, owner of blender-skills. No separate personal name is published.",
+      "https://github.com/EL4CTEO/blender-skills",
+      "email",
+      "el4cteoreal@gmail.com",
+      "Target",
+      "",
+      "",
+      "Passed all 5 agents on 2026-12-28.",
+      "2026-12-28 weekly: published owner email on GitHub profile and commits, but no personal name, and \"Hi there\" is a blocked greeting. Not queued.",
+      ""
     ]
   ]
 }

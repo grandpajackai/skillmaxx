@@ -1,5 +1,7 @@
 # SkillMaxx — STATUS (single source of truth)
 
+- 2026-12-28 · Grok Bot · weekly sponsor pipeline: PR #269 (Dec 21 queues for Dec 22-28) is still open, so those queues never reached origin/master and the Mac reported queue empty after Logseq on Dec 21. Mac guard is not paused (recovered Dec 25 4:15 PM ET), but recovery.json still needs COO sign-off. Re-verified the unsent queue: 10 carried first touches still unsent, 57 fu1 still unsent, AgentOps final still unsent. Rescheduled them plus 3 new published owner first touches (Vilgar Mkrtchyan, Ben Borla, Arthur Longbottom) onto Dec 28 (13 first + 16 fu1), Dec 29 (30 fu1), Dec 30 (11 fu1 + AgentOps final). EL4CTEO logged as Target but not queued (no published personal name). PIPELINE.csv 260 rows: Contacted 201, Target 27, Replied 5, Booked 1 (founding sponsors 1/10). Stripe: no new successful sponsor charge since Browserless $19 on Dec 13; 0 subscriptions. Beehiiv active subscribers: 6. Zoho: no new sponsor reply since the Dec 19 StaticBox decline, already handled. Nothing sent from the box. Do not merge the queue onto master until the COO signs off.
+
 **Every agent reads this before starting and appends to the Session log when done.** See [COLLABORATING.md](COLLABORATING.md).
 
 ## Current state (as of 2026-11-08)

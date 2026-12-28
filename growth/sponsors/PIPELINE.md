@@ -20,6 +20,23 @@ Every booking gets a row here. Default founding lock = 6 months from first payme
 | Browserless (Joel Griffith, CEO; joel@browserless.io) | cus_VnqNIoZNwqBGIk | Newsletter sponsor, 1 issue ($19 one-time), issue of Sun Dec 20 / Mon Dec 21 | 2026-12-13 | $19 founding | 2027-06-13 | none | n/a | Booked/paid. Intake smx_f19a80d722342b090fec2aaa. Delivery plan: [browserless.md](browserless.md). |
 | 2026-11-12 | PickAPlugin | Aaron, hello@pickaplugin.com | n/a (link swap, not a paid slot) | Inbound email | Replied (swap accepted 2026-11-13) | Confirmation email not yet sent; proposed /how-we-test/ Related directories link. They link /reports/latest/. | | |
 
+
+## Snapshot (from PIPELINE.csv, 2026-12-28 weekly pipeline run)
+
+**Outbound email status:** Mac send guard not paused as of Dec 28 9:15 AM ET. recovery.json still asks for queue re-verify and COO sign-off. The Dec 21 queues in open PR #269 never merged, so the Mac has been queue-empty since Logseq on Dec 21. This week's rescheduled queues are on branch grokbot/sponsor-weekly-2026-12-28 and should not be merged until COO sign-off.
+
+| Stage | Count |
+|---|---|
+| Target | 27 |
+| Contacted | 201 |
+| Contacted (unconfirmed) | 1 |
+| Replied | 5 |
+| Warm - inbound | 1 |
+| Booked | 1 |
+| Total rows | 260 |
+
+Founding sponsors booked: **1 / 10** (Browserless).
+
 ## Lead log columns + routing (Brandon, 2026-10-27)
 
 PIPELINE.csv columns: company, who_they_are, website, contact_route (email/form/call-only/linkedin/x/inbound-email), contact_detail, status, date_contacted, outreach_sent, data_points, notes, next_follow_up.
