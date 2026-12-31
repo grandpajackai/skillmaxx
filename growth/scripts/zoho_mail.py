@@ -13,7 +13,11 @@ Usage:
   zoho_mail.py send --purpose P --to A --subject S (--body-file F | --body TEXT) [--html] [--cc C]
                     [--approval TEXT] [--intent I --inbound-file F] [--dry-run]
   zoho_mail.py reply MESSAGE_ID --purpose P --to A --subject S (--body-file F | --body TEXT) [--html] [--dry-run]
-       reply threads the message on MESSAGE_ID (a message in Inbox or Sent) via action=reply.
+       reply keeps MESSAGE_ID as the thread id. It POSTs a new message (no action=reply):
+       Zoho's reply action appends the quoted thread after the pre-send check. The
+       documented Send Email API has no In-Reply-To field and the reply API has no
+       flag to suppress quoting, so the body the guard checked is the body Zoho sends.
+       Threading uses the Re: subject the caller already set.
 
 Sending is an outside action: only send what Brandon approved.
 send() refuses to call the API while SKILLMAXX_POSTAL_ADDRESS is unset
@@ -138,11 +142,39 @@ def _gate():
     import guardlib
     return guardlib.email_gate()
 
+# Zoho's documented reply API (POST /messages/{id}, action=reply) has no parameter
+# to omit the quoted original. On 2026-12-31 that append happened after our
+# pre-send check. The documented Send Email API (POST /messages) has no
+# In-Reply-To / refHeader fields (those exist only on Save Draft). Replies
+# therefore go out as a new message with the same content the guard checked.
+ZOHO_REPLY_QUOTE_MARKER = "---- On Zoho reply path wrote ----"
+
+
+def body_zoho_will_send(body, reply_to_mid=None, action=None):
+    """Body Zoho will actually transmit.
+
+    A new-message POST sends `body` unchanged. If a caller still sets
+    action=reply, Zoho appends the quoted thread after this process returns,
+    so the guard must see a quote marker before send.
+    """
+    text = body or ""
+    if (action or "").lower() == "reply":
+        if ZOHO_REPLY_QUOTE_MARKER not in text:
+            text = text + "\n" + ZOHO_REPLY_QUOTE_MARKER + "\n"
+    return text
+
+
 def _raw_send(p, reply_to_mid, gate_pass):
-    """The one function that POSTs mail to Zoho. Refuses unless called by the gate."""
+    """The one function that POSTs mail to Zoho. Refuses unless called by the gate.
+
+    Always POST /messages. reply_to_mid is ignored here so a leftover action=reply
+    cannot make Zoho append quoted text after the guard check.
+    """
     if gate_pass is not _GATE_PASS:
         raise PermissionError("refused: raw Zoho send called outside the send guard")
-    path = f"/messages/{reply_to_mid}" if reply_to_mid else "/messages"
+    if (p or {}).get("action") == "reply":
+        raise PermissionError("refused: Zoho action=reply appends quoted thread after the send guard")
+    path = "/messages"
     st, j = call("POST", path, p, _gate_pass=gate_pass)
     if st != 200:
         raise ZohoSendError(st, j)
@@ -166,6 +198,8 @@ def send(to, subject, body, fmt="plaintext", cc=None, reply_to_mid=None, *, purp
          approval=None, intent=None, inbound_text=None, gate=None, now=None):
     """Send (or reply when reply_to_mid is set) through the send guard. purpose is required.
 
+    Replies are posted as a new message so Zoho cannot append a quoted thread after
+    the pre-send check. The guard runs on the body Zoho will send.
     Returns (http_status, json). Raises zoho_mail.Blocked when the guard holds the message.
     """
     _require_postal_address()
@@ -175,14 +209,14 @@ def send(to, subject, body, fmt="plaintext", cc=None, reply_to_mid=None, *, purp
         raise Blocked(["cc_needs_approved_oneoff"])
     if cc and any(recipient_kind(x) == "automated" for x in str(cc).split(",")):
         raise Blocked(["automated_inbox"])
-    msg = {"purpose": purpose, "to": to, "subject": subject, "body": body, "kind": "email"}
+    p = {"fromAddress": FROM, "toAddress": to, "subject": subject, "content": body, "mailFormat": fmt}
+    if cc: p["ccAddress"] = cc
+    # Do not set action=reply: Zoho would append the quoted thread after this check.
+    checked = body_zoho_will_send(body, reply_to_mid, p.get("action"))
+    msg = {"purpose": purpose, "to": to, "subject": subject, "body": checked, "kind": "email"}
     if approval: msg["approval"] = approval
     if intent: msg["intent"] = intent
     if inbound_text: msg["inbound_text"] = inbound_text
-    p = {"fromAddress": FROM, "toAddress": to, "subject": subject, "content": body, "mailFormat": fmt}
-    if cc: p["ccAddress"] = cc
-    if reply_to_mid:
-        p["action"] = "reply"
     g = gate or _gate()
     try:
         result = g.send(msg, lambda m: _raw_send(p, reply_to_mid, _GATE_PASS), now)
@@ -196,11 +230,17 @@ def reply(mid, to, subject, body, fmt="plaintext", cc=None, *, purpose, approval
     return send(to, subject, body, fmt, cc, reply_to_mid=mid, purpose=purpose, approval=approval,
                 intent=intent, inbound_text=inbound_text, gate=gate, now=now)
 
-def check(to, subject, body, *, purpose, approval=None, intent=None, inbound_text=None, gate=None, now=None):
-    """Dry run: the guard's problem codes for this message. Never contacts Zoho."""
+def check(to, subject, body, *, purpose, approval=None, intent=None, inbound_text=None, gate=None, now=None,
+          reply_to_mid=None, action=None):
+    """Dry run: the guard's problem codes for this message. Never contacts Zoho.
+
+    Pass reply_to_mid / action=reply only to simulate a Zoho reply POST; the check
+    then runs on the body Zoho would send, including an appended quote marker.
+    """
     if not purpose:
         return ["missing_purpose"]
-    msg = {"purpose": purpose, "to": to, "subject": subject, "body": body, "kind": "email",
+    checked = body_zoho_will_send(body, reply_to_mid, action)
+    msg = {"purpose": purpose, "to": to, "subject": subject, "body": checked, "kind": "email",
            "approval": approval or "", "intent": intent or "", "inbound_text": inbound_text or ""}
     return (gate or _gate()).check(msg, now)
 

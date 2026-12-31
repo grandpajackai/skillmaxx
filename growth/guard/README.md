@@ -6,7 +6,8 @@ Everything SkillMaxx sends by email or posts publicly goes through the shared se
 
 | Part | Where |
 |---|---|
-| Shared code | `growth/sendguard/`, vendored unchanged from launch-kit `sendguard/` (main, v1.0.0). Re-vendor, don't edit. |
+| Shared code | `growth/sendguard/`, vendored from launch-kit `sendguard/` (main, v1.0.0). Local patches: `recipient_kind` allowed role inboxes (2026-11-30); `QUOTE_RE` also matches Zoho's `---- On ... wrote ----` reply separator (2026-12-31). Re-vendor carefully. |
+| Threaded email replies | `zoho_mail.reply()` POSTs `/messages` as a new message (no `action=reply`). Zoho's reply action appends the quoted thread after the pre-send check; the documented Send Email API has no In-Reply-To field. The guard therefore checks the body Zoho will send. Threading uses the Re: subject. |
 | SkillMaxx wiring | `growth/guardlib.py` (email gate, social gate, combined status) |
 | Email rules | `growth/guard/sendguard.json` (kind email). Postal address injected at runtime from `growth/outreach/config.env` and matched exactly |
 | Social rules | `growth/guard/social.json` (kind post). Channels: `bluesky`, `buffer:x`, `buffer:linkedin` only |
@@ -16,7 +17,7 @@ Everything SkillMaxx sends by email or posts publicly goes through the shared se
 | Gate, weekly enqueue | `growth/scripts/buffer_weekly.py` `enqueue()` checks each Bluesky text at its due time |
 | Auditor (read-only) | end of every `growth/outreach/run_day.py` run: `sendguard.tick` reads the Zoho Sent folder and Inbox/Spam bounces (from `audit_from_et`, 2026-11-30) |
 | Pause switch | `~/.skillmaxx-guard/email/PAUSED` and `~/.skillmaxx-guard/social/PAUSED` (box: `/home/box/.skillmaxx-guard/`) |
-| Mistakes lists | `growth/guard/corpus.json` (email, 37 bad / 7 good), `growth/guard/corpus.social.json` (posts, 12 / 4). Real cases stay in `*.local.json` (gitignored) |
+| Mistakes lists | `growth/guard/corpus.json` (email, 41 bad / 10 good), `growth/guard/corpus.social.json` (posts, 12 / 4). Real cases stay in `*.local.json` (gitignored) |
 | Self-test | daily inside the run_day tick (box), and daily on the Mac via `growth/scripts/send_guard_mac.py` (also checks `com.gilventures.skillmaxx.nightly` is loaded) |
 | HQ status | `growth/guard/status.json` (counts only, written every run_day run, committed by the outreach routine). The Mac nightly's hourly watchdog writes `~/.local/share/skillmaxx/send-guard.json` and every `run_day.py` run on the Mac (queue-empty and outside-window runs too) rewrites it from the LIVE guard files (`send_guard_mac.py --live-guard-state`), so a cleared or new pause shows on HQ within one run, never from an old status.json |
 | Tests | `python3 growth/guard/test_guard.py` (no network; fake Zoho HTTP layer and clock) |

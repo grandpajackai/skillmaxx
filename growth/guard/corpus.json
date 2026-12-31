@@ -575,6 +575,20 @@
     "subject": "A founding sponsor slot for Example on SkillMaxx",
     "body": "Hi Example team,\n\nI'm Brandon. I run SkillMaxx, a free directory that install-tests agent skills, plugins and MCP servers nightly in Claude Code, Codex, Grok Build, Cursor and Pi (public logs: https://skillmaxx.gilventures.ai/reports/latest/). Last night 908 of 1094 installs passed.\n\nYour agent observability tool would sit well in front of people picking agent tools.\n\nHonest ask: would you take a founding Newsletter slot at $19/issue ($59/mo for 4)? Locked 6 months for the first 10 sponsors. Always labeled Sponsored; money never changes a test result.\n\nWe launched in Oct 2026, so the audience is small (hence the price). You'd get a monthly report with real numbers, even small ones.\n\nA one-line \"not now\" helps too.\n\nBrandon\nSkillMaxx · https://skillmaxx.gilventures.ai/advertise/\n\nP.S. If you'd like the weekly install results yourself, the SkillMaxx newsletter is free: https://skillmaxx.gilventures.ai/newsletter/\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n"
    }
+  },
+  {
+   "id": "smx-dec31-zoho-quoted-reply-separator",
+   "why": "Dec 31 2026: Zoho action=reply appended the recipient's earlier emails after the pre-send check, using a ---- On ... wrote ---- separator the old QUOTE_RE missed when the inner wrote: line was absent.",
+   "expect": [
+    "quoted_text"
+   ],
+   "message": {
+    "purpose": "approved_oneoff",
+    "approval": "Brandon: send this one-off reply, 12/31 8:45 AM",
+    "to": "alex@example.com",
+    "subject": "Re: A founding sponsor slot for Example on SkillMaxx",
+    "body": "Hi Alex,\n\nThanks for the note. Happy to send the media kit.\n\nBrandon\n\nNot interested? Reply \"no thanks\" and I won't email again.\n500 Sample Ave, Miami, FL 33101\n---- On Tue, 08 Dec 2026 02:02:58 -0500 Alex <alex@example.com> wrote ----\nEarlier message from the recipient.\n"
+   }
   }
  ],
  "good": [

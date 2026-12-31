@@ -873,8 +873,9 @@ class ThreadReplyQueueTests(unittest.TestCase):
         self.assertEqual(len(self.fake.posts), 1)
         method, path, body = self.fake.posts[0]
         self.assertEqual(method, "POST")
-        self.assertEqual(path, f"/messages/{self.sent_mid}")
-        self.assertEqual(body["action"], "reply")
+        self.assertEqual(path, "/messages")
+        self.assertNotEqual(body.get("action"), "reply")
+        self.assertNotIn("action", body)
         self.assertEqual(body["toAddress"], "andre@kinde.com")
         self.assertEqual(body["subject"], "Re: auth setup is where our agent installs stall")
         self.assertIn("CPM and CPC", body["content"])
@@ -960,6 +961,108 @@ class ThreadReplyQueueTests(unittest.TestCase):
         self.assertEqual(problems, [])
 
 
+# Exact Zoho separator from the Dec 31 2026 quoted_text pause, plus the inner wrote: line.
+ZOHO_QUOTE_SEP = "---- On Tue, 08 Dec 2026 02:02:58 -0500 Alex hello@cookiesforai.app> wrote ----"
+ZOHO_QUOTE_INNER = "On Wed, 2 Dec 2026 at 11:47, Alex <x> wrote:"
+ZOHO_QUOTED_THREAD = "\n" + ZOHO_QUOTE_SEP + "\n" + ZOHO_QUOTE_INNER + "\nHi, earlier note from the recipient.\n"
+
+
+class ZohoQuotedReplyTests(unittest.TestCase):
+    """Dec 31 2026: Zoho action=reply appended the recipient's earlier emails after the pre-send check."""
+
+    def setUp(self):
+        fresh_state()
+        self.approval = "Brandon: send this one-off reply, 12/31 8:45 AM"
+
+    def test_quote_re_matches_zoho_separator_and_keeps_existing_patterns(self):
+        from sendguard.rules import QUOTE_RE
+        self.assertIsNotNone(QUOTE_RE.search(ZOHO_QUOTE_SEP))
+        self.assertIsNotNone(QUOTE_RE.search("hello\n" + ZOHO_QUOTE_SEP + "\nmore"))
+        self.assertIsNotNone(QUOTE_RE.search(ZOHO_QUOTE_INNER))
+        self.assertIsNotNone(QUOTE_RE.search("On Fri, Nov 20, 2026 at 4:06 AM Brandon wrote:"))
+        self.assertIsNotNone(QUOTE_RE.search("> quoted line"))
+        self.assertIsNotNone(QUOTE_RE.search("----- Original Message -----"))
+        self.assertIsNotNone(QUOTE_RE.search("From: Alex <alex@example.com>\nSent: Tuesday"))
+        self.assertIsNone(QUOTE_RE.search(pitch()))
+        self.assertIsNone(QUOTE_RE.search("Thanks, I wrote a short note about the directory."))
+
+    def test_approved_oneoff_with_zoho_separator_is_quoted_text(self):
+        body = pitch("Alex") + ZOHO_QUOTED_THREAD
+        problems = z.check("alex@example.com", "Re: cookies", body, purpose="approved_oneoff",
+                           approval=self.approval, now=MON_10)
+        self.assertIn("quoted_text", problems)
+
+    def test_existing_wrote_colon_still_blocks_approved_oneoff(self):
+        body = pitch("Alex") + "\nOn Wed, 2 Dec 2026 at 11:47, Alex <alex@example.com> wrote:\nHi\n"
+        problems = z.check("alex@example.com", "Re: cookies", body, purpose="approved_oneoff",
+                           approval=self.approval, now=MON_10)
+        self.assertIn("quoted_text", problems)
+
+    def test_outreach_followup_may_still_carry_quoted_text(self):
+        body = pitch("Alex") + ZOHO_QUOTED_THREAD
+        problems = z.check("alex@example.com", "Re: A founding sponsor slot", body,
+                           purpose="outreach_followup", now=MON_10)
+        self.assertNotIn("quoted_text", problems)
+
+    def test_threaded_reply_posts_new_message_without_action_reply(self):
+        fake = FakeZoho()
+        body = pitch("Alex")
+        with mock.patch.object(z, "call", fake):
+            st, _ = z.reply("mid-original", "alex@example.com", "Re: A founding sponsor slot", body,
+                            purpose="approved_oneoff", approval=self.approval, now=MON_10)
+        self.assertEqual(st, 200)
+        self.assertEqual(len(fake.posts), 1)
+        method, path, posted = fake.posts[0]
+        self.assertEqual(method, "POST")
+        self.assertEqual(path, "/messages")
+        self.assertNotIn("action", posted)
+        self.assertEqual(posted["content"], body)
+        self.assertNotIn(ZOHO_QUOTE_SEP, posted["content"])
+
+    def test_threaded_reply_with_zoho_separator_is_held_before_post(self):
+        fake = FakeZoho()
+        body = pitch("Alex") + ZOHO_QUOTED_THREAD
+        with mock.patch.object(z, "call", fake):
+            with self.assertRaises(Blocked) as ctx:
+                z.reply("mid-original", "alex@example.com", "Re: A founding sponsor slot", body,
+                        purpose="approved_oneoff", approval=self.approval, now=MON_10)
+        self.assertIn("quoted_text", ctx.exception.problems)
+        self.assertEqual(fake.posts, [])
+
+    def test_action_reply_is_checked_as_if_zoho_will_append_quotes(self):
+        problems = z.check("alex@example.com", "Re: A founding sponsor slot", pitch("Alex"),
+                           purpose="approved_oneoff", approval=self.approval, now=MON_10,
+                           reply_to_mid="mid-original", action="reply")
+        self.assertIn("quoted_text", problems)
+        self.assertIn("quoted_text", z.check(
+            "alex@example.com", "Re: A founding sponsor slot", pitch("Alex"),
+            purpose="auto_reply", intent="interested", inbound_text="How does a slot work?",
+            now=MON_10, action="reply"))
+
+    def test_raw_send_refuses_action_reply(self):
+        with self.assertRaises(PermissionError):
+            z._raw_send({"toAddress": "alex@example.com", "action": "reply"}, "mid-original", z._GATE_PASS)
+
+    def test_auditor_trips_on_logged_approved_oneoff_with_zoho_separator(self):
+        """If a quoted Zoho reply still lands in Sent, the auditor must pause on quoted_text."""
+        from sendguard.auditor import run_audit
+        cfg = guardlib.email_config(inject_postal=False)
+        when = dt.datetime(2026, 12, 31, 8, 45, tzinfo=ET)
+        sent = [{
+            "id": "reply845",
+            "sent_at": when.isoformat(),
+            "purpose": "approved_oneoff",
+            "to": "alex@example.com",
+            "subject": "Re: A founding sponsor slot",
+            "body": pitch("Alex") + ZOHO_QUOTED_THREAD,
+            "approval": self.approval,
+            "logged": True,
+        }]
+        rep = run_audit(cfg, lambda since: sent, lambda since: [], when + dt.timedelta(minutes=15))
+        os.environ.pop("SENDGUARD_READONLY", None)
+        self.assertTrue(rep["tripped"], rep)
+        codes = {c for v in rep["violations"] for c in v["problems"]}
+        self.assertIn("quoted_text", codes)
 
 
 if __name__ == "__main__":
