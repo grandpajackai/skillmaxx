@@ -48,6 +48,84 @@
       "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
       "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly",
       "complimentary": true
+    },
+    {
+      "sponsor": "Browserless",
+      "label": "Sponsor",
+      "issue": 10,
+      "week": "2026-53",
+      "dates": [
+        "2027-01-03",
+        "2027-01-04"
+      ],
+      "copy": "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.",
+      "url": "https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026",
+      "link_text": "browserless.io",
+      "intake_id": "smx_f19a80d722342b090fec2aaa",
+      "plan": "once",
+      "amount_usd": 0,
+      "paid": null,
+      "note": "Internal: continuation of Browserless Founding Sponsor run through about Jan 18, 2027, approved by Brandon Dec 31, 2026. Same card, copy, logo and corrected link as issues #8 and #9.",
+      "badge": "Founding Sponsor",
+      "logo": "/assets/sponsors/browserless-mark.svg",
+      "brand_color": "#818CF8",
+      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp.",
+      "listing_url": "/skills/browserless/",
+      "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
+      "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly",
+      "complimentary": true
+    },
+    {
+      "sponsor": "Browserless",
+      "label": "Sponsor",
+      "issue": 11,
+      "week": "2027-01",
+      "dates": [
+        "2027-01-10",
+        "2027-01-11"
+      ],
+      "copy": "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.",
+      "url": "https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026",
+      "link_text": "browserless.io",
+      "intake_id": "smx_f19a80d722342b090fec2aaa",
+      "plan": "once",
+      "amount_usd": 0,
+      "paid": null,
+      "note": "Internal: continuation of Browserless Founding Sponsor run through about Jan 18, 2027, approved by Brandon Dec 31, 2026. Same card, copy, logo and corrected link as issues #8 and #9.",
+      "badge": "Founding Sponsor",
+      "logo": "/assets/sponsors/browserless-mark.svg",
+      "brand_color": "#818CF8",
+      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp.",
+      "listing_url": "/skills/browserless/",
+      "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
+      "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly",
+      "complimentary": true
+    },
+    {
+      "sponsor": "Browserless",
+      "label": "Sponsor",
+      "issue": 12,
+      "week": "2027-02",
+      "dates": [
+        "2027-01-17",
+        "2027-01-18"
+      ],
+      "copy": "Bring your own agent and library, or run ours. Stealth, CAPTCHA, residential proxies, and authenticated profiles that persist and scale to thousands. Your agent gets in, and gets it done.",
+      "url": "https://www.browserless.io/?utm_source=skillmaxx&utm_medium=sponsorship&utm_campaign=skillmaxx_sponsorship_2026",
+      "link_text": "browserless.io",
+      "intake_id": "smx_f19a80d722342b090fec2aaa",
+      "plan": "once",
+      "amount_usd": 0,
+      "paid": null,
+      "note": "Internal: continuation of Browserless Founding Sponsor run through about Jan 18, 2027, approved by Brandon Dec 31, 2026. Same card, copy, logo and corrected link as issues #8 and #9.",
+      "badge": "Founding Sponsor",
+      "logo": "/assets/sponsors/browserless-mark.svg",
+      "brand_color": "#818CF8",
+      "logo_source": "https://www.browserless.io/favicon.svg (official Browserless mark, SVG). Brand color #818CF8 sampled from the official logo https://www.browserless.io/browserless_logo.webp.",
+      "listing_url": "/skills/browserless/",
+      "graphic": "/assets/sponsors/browserless-showcase-1200x675.png",
+      "graphic_alt": "Browserless Founding Sponsor spotlight graphic for SkillMaxx Weekly",
+      "complimentary": true
     }
   ]
 }

@@ -65,6 +65,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- 2026-12-31 · Grok Bot · Browserless Founding Sponsor: added sponsor slots for issues #10, #11 and #12 (site Jan 3, Jan 10 and Jan 17, 2027), continuing the run through about Jan 18, 2027 as approved by Brandon; same copy, graphic and links as issues #8 and #9.
 - **2026-12-26 · Cursor agent · Final sprint discovery, 12-tool hub and SEO/AEO audit:** Listed all 12 free browser tools on `/tools/`, expanded llms.txt, and linked `/glossary/`, `/faq/` and `/security/` from the footer and homepage.
 - **2026-12-26 · Cursor agent · Grok Build, Pi and five-agent MCP guides:** Added `/guides/grok-build-mcp-setup/`, `/guides/pi-mcp-setup/` and `/guides/claude-code-vs-cursor-vs-codex-mcp/` from live nightly `_data`.
 - **2026-12-26 · Cursor agent · MCP Security and Auth Readiness Hub:** Added `/security/` with a live nightly auth snapshot, a 12-point client-side checklist, and Markdown sign-off from catalog data.
