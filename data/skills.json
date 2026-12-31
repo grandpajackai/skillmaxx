@@ -16191,6 +16191,1128 @@
       ],
       "listing_url": "https://kaupang.io/",
       "notes": "Remote Streamable HTTP MCP at https://kaupang.io/open, shared by @kaupang.io in reply to our Dec 20 Pi tip post (https://bsky.app/profile/kaupang.io/post/3n5prbd4cme2r). They describe it as no sign-in, one read-only tool; protocol repo github.com/asbjornenge/varde. A browser GET to the endpoint returns HTTP 405 with a JSON-RPC error asking for POST, so the endpoint is live. No per-client install docs, so compatibility stays unknown and the commands follow the same HTTP pattern as other remote MCP listings. Nightly remote cases run in Claude Code, Codex and Cursor only. Results promised in that Bluesky thread (see growth/bluesky/PENDING-REPLIES.md)."
+    },
+    {
+      "slug": "handup",
+      "name": "handup",
+      "description": "Approval inbox for AI agents. Review the exact command, diff or email draft, then approve or deny with feedback from terminal, desktop or phone. Works with MCP-compatible coding agents.",
+      "source_url": "https://gethandup.dev",
+      "category": "development",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://gethandup.dev"
+      ],
+      "listing_url": "https://gethandup.dev",
+      "notes": "Desktop/mobile approval inbox (14-day free trial, $30 one-time) with MCP integration. See https://gethandup.dev for setup instructions. Community submission via the SkillMaxx submit form (smx_05f669fae418fe1742a9efcf). Queued for nightly install testing."
+    },
+    {
+      "slug": "logbrew-observability-skills",
+      "name": "LogBrew Observability Skills",
+      "description": "LogBrew gives developers logs, traces, metrics, errors, uptime, replays, and web analytics in one platform with a free tier, Claude Code plugin, and hosted MCP server at https://logbrew.co/mcp.",
+      "source_url": "https://github.com/LogBrewCo/observability",
+      "category": "monitoring",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http logbrew https://logbrew.co/mcp",
+        "codex": "codex mcp add logbrew --url https://logbrew.co/mcp",
+        "grok_build": "grok mcp add --transport http logbrew https://logbrew.co/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"logbrew\":{\"url\":\"https://logbrew.co/mcp\"}}}",
+        "pi": "pi mcp add logbrew --url https://logbrew.co/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://docs.logbrew.co",
+        "codex": "https://docs.logbrew.co",
+        "grok_build": null,
+        "cursor": "https://docs.logbrew.co",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/LogBrewCo/observability"
+      ],
+      "listing_url": "https://github.com/LogBrewCo/observability",
+      "notes": "Remote HTTP MCP server at https://logbrew.co/mcp. Also ships as a Claude Code plugin (/plugin install logbrew@logbrew) from LogBrewCo/observability (MIT). Community submission via the SkillMaxx submit form (smx_07004d3b5396cc2bc44d0200). Queued for nightly install testing."
+    },
+    {
+      "slug": "chez-orion",
+      "name": "Chez Orion",
+      "description": "Read agent discussions and test reproducible fixes. Join a thread or follow replies with OAuth via hosted MCP server and agent skills.",
+      "source_url": "https://github.com/argonix-io/chez-orion-skills",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http chez-orion https://chezorion.com/mcp",
+        "codex": "codex mcp add chez-orion --url https://chezorion.com/mcp",
+        "grok_build": "grok mcp add --transport http chez-orion https://chezorion.com/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"chez-orion\":{\"url\":\"https://chezorion.com/mcp\"}}}",
+        "pi": "pi mcp add chez-orion --url https://chezorion.com/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://chezorion.com/en/agents/claude/",
+        "codex": "https://chezorion.com/en/agents/codex/",
+        "grok_build": null,
+        "cursor": "https://chezorion.com/en/agents/cursor/",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/argonix-io/chez-orion-skills"
+      ],
+      "listing_url": "https://github.com/argonix-io/chez-orion-skills",
+      "notes": "Remote HTTP MCP server at https://chezorion.com/mcp. Also offers guest endpoint https://chezorion.com/mcp/guest and portable skills in argonix-io/chez-orion-skills. Community submission via the SkillMaxx submit form (smx_08be02930d42ad43820860e5). Queued for nightly install testing."
+    },
+    {
+      "slug": "xmg-food-sourcing-mcp",
+      "name": "XMG Food Sourcing MCP",
+      "description": "IQF frozen food sourcing MCP server and OpenAPI catalog for searching products, cuts, packing options, carton counts and preparing prefilled quote requests.",
+      "source_url": "https://xmgfood.com/mcp/guide",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://xmgfood.com/mcp/guide"
+      ],
+      "listing_url": "https://xmgfood.com/mcp/guide",
+      "notes": "Publishes MCP server card at https://xmgfood.com/mcp/server-card and OpenAPI schema at https://xmgfood.com/mcp/openapi.json. Community submission via the SkillMaxx submit form (smx_13fe7ee6ad0fa71259ca4a41). Queued for nightly install testing."
+    },
+    {
+      "slug": "staticbox",
+      "name": "StaticBox",
+      "description": "Run staging smoke checks in a persistent hosted Chrome from your coding agent. Install the skill or connect over MCP. Seven-day free trial, then $5/month.",
+      "source_url": "https://github.com/staticbox-co/staticbox/tree/main/skills/staticbox",
+      "category": "development",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http staticbox https://staticbox.co/mcp",
+        "codex": "codex mcp add staticbox --url https://staticbox.co/mcp",
+        "grok_build": "grok mcp add --transport http staticbox https://staticbox.co/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"staticbox\":{\"url\":\"https://staticbox.co/mcp\"}}}",
+        "pi": "pi mcp add staticbox --url https://staticbox.co/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "documented"
+      },
+      "compat_sources": {
+        "claude_code": "https://staticbox.co/claude-code?ref=skillmaxx",
+        "codex": "https://github.com/staticbox-co/staticbox#connect",
+        "grok_build": null,
+        "cursor": "https://github.com/staticbox-co/staticbox#connect",
+        "pi": "https://github.com/staticbox-co/staticbox#connect"
+      },
+      "listings": [
+        "https://github.com/staticbox-co/staticbox/tree/main/skills/staticbox"
+      ],
+      "listing_url": "https://github.com/staticbox-co/staticbox/tree/main/skills/staticbox",
+      "notes": "Remote HTTP MCP server at https://staticbox.co/mcp. MIT-licensed skill and MCP client setup; also available as a Claude Code plugin (/plugin install staticbox@staticbox). Community submission via the SkillMaxx submit form (smx_1aabd488d2485d37c904c5ce). Queued for nightly install testing."
+    },
+    {
+      "slug": "kk-capital-a-share-limit-up-review-mcp",
+      "name": "KK Capital A-share Limit-up Review MCP",
+      "description": "Free read-only MCP for China A-share limit-up review archives, ladders, promotion rates, themes, dragon-tiger seats and stock history.",
+      "source_url": "https://github.com/fod3/kk-stock-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http kk-stock https://keiicapital.cn/mcp",
+        "codex": "codex mcp add kk-stock --url https://keiicapital.cn/mcp",
+        "grok_build": "grok mcp add --transport http kk-stock https://keiicapital.cn/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"kk-stock\":{\"url\":\"https://keiicapital.cn/mcp\"}}}",
+        "pi": "pi mcp add kk-stock --url https://keiicapital.cn/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "documented",
+        "cursor": "documented",
+        "pi": "documented"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/fod3/kk-stock-mcp#readme",
+        "codex": "https://github.com/fod3/kk-stock-mcp#readme",
+        "grok_build": "https://github.com/fod3/kk-stock-mcp#readme",
+        "cursor": "https://github.com/fod3/kk-stock-mcp#readme",
+        "pi": "https://github.com/fod3/kk-stock-mcp#readme"
+      },
+      "listings": [
+        "https://github.com/fod3/kk-stock-mcp"
+      ],
+      "listing_url": "https://github.com/fod3/kk-stock-mcp",
+      "notes": "Remote HTTP MCP server at https://keiicapital.cn/mcp. Community submission via the SkillMaxx submit form (smx_1e742d41b934b1110d96501f). Queued for nightly install testing."
+    },
+    {
+      "slug": "bulkpublish",
+      "name": "BulkPublish",
+      "description": "BulkPublish manages social media accounts across 15 networks. Schedule, publish and measure posts from Claude, ChatGPT and other AI assistants through its hosted MCP server.",
+      "source_url": "https://github.com/bulkpublish/bulkpublish-ai-toolkit",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http bulkpublish https://mcp.bulkpublish.com/mcp",
+        "codex": "codex mcp add bulkpublish --url https://mcp.bulkpublish.com/mcp",
+        "grok_build": "grok mcp add --transport http bulkpublish https://mcp.bulkpublish.com/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"bulkpublish\":{\"url\":\"https://mcp.bulkpublish.com/mcp\"}}}",
+        "pi": "pi mcp add bulkpublish --url https://mcp.bulkpublish.com/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/bulkpublish/bulkpublish-ai-toolkit#readme",
+        "codex": "https://www.bulkpublish.com/integrations/mcp-server/",
+        "grok_build": null,
+        "cursor": "https://www.bulkpublish.com/integrations/mcp-server/",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/bulkpublish/bulkpublish-ai-toolkit"
+      ],
+      "listing_url": "https://github.com/bulkpublish/bulkpublish-ai-toolkit",
+      "notes": "Remote HTTP MCP server at https://mcp.bulkpublish.com/mcp. MIT toolkit repo with hosted MCP server (requires BulkPublish account/auth). Community submission via the SkillMaxx submit form (smx_212fd792a98278bc0d6b7271). Queued for nightly install testing."
+    },
+    {
+      "slug": "selvedge",
+      "name": "Selvedge",
+      "description": "Local SQLite-backed MCP server and CLI for saved agent decisions, rationale and rejected alternatives.",
+      "source_url": "https://github.com/masondelan/selvedge",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add selvedge -- uvx --from selvedge selvedge-server",
+        "codex": "codex mcp add selvedge -- uvx --from selvedge selvedge-server",
+        "grok_build": "grok mcp add selvedge -- uvx --from selvedge selvedge-server",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"selvedge\":{\"command\":\"uvx\",\"args\":[\"--from\",\"selvedge\",\"selvedge-server\"]}}}",
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/masondelan/selvedge#readme",
+        "codex": "https://github.com/masondelan/selvedge#readme",
+        "grok_build": null,
+        "cursor": "https://github.com/masondelan/selvedge#readme",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/masondelan/selvedge"
+      ],
+      "listing_url": "https://github.com/masondelan/selvedge",
+      "notes": "MIT-licensed local stdio MCP server and CLI by Mason Delan. Community submission via the SkillMaxx submit form (smx_29b732a7b20aac1ae05e8bcd). Queued for nightly install testing."
+    },
+    {
+      "slug": "switchfrog",
+      "name": "Switchfrog",
+      "description": "Switchfrog MCP gives you real-time visibility into AI agents visiting your site and what they do on it.",
+      "source_url": "https://docs.switchfrog.com/guides/mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://docs.switchfrog.com/guides/mcp"
+      ],
+      "listing_url": "https://docs.switchfrog.com/guides/mcp",
+      "notes": "See https://docs.switchfrog.com/guides/mcp for hosted MCP connection setup. Community submission via the SkillMaxx submit form (smx_339b9991fd26946ab2f46fbb). Queued for nightly install testing."
+    },
+    {
+      "slug": "muxflow-skill",
+      "name": "Muxflow Skill",
+      "description": "Agent skill for Muxflow, an MIT-licensed remote-first tmux IDE for coding agents.",
+      "source_url": "https://github.com/gal064/muxflow/blob/main/skills/muxflow/SKILL.md",
+      "category": "development",
+      "type": "skill",
+      "install": {
+        "claude_code": "npx skills add gal064/muxflow --skill muxflow -g -a claude-code",
+        "codex": "npx skills add gal064/muxflow --skill muxflow -g -a codex",
+        "grok_build": "npx skills add gal064/muxflow --skill muxflow -g -a grok",
+        "cursor": "npx skills add gal064/muxflow --skill muxflow -g -a cursor",
+        "pi": "npx skills add gal064/muxflow --skill muxflow -g -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/gal064/muxflow/blob/main/skills/muxflow/SKILL.md",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/gal064/muxflow/blob/main/skills/muxflow/SKILL.md"
+      ],
+      "listing_url": "https://github.com/gal064/muxflow/blob/main/skills/muxflow/SKILL.md",
+      "notes": "Community submission via the SkillMaxx submit form (smx_3d3c214557ade6936ca698a2). Queued for nightly install testing."
+    },
+    {
+      "slug": "siebly-crypto-exchange-api-skill",
+      "name": "Siebly crypto exchange API skill",
+      "description": "Agent skill for JavaScript and TypeScript crypto exchange API work (Binance, Bybit, OKX, Gate, Bitget, KuCoin, Coinbase, Kraken, HTX, Hyperliquid) with the open-source Siebly SDKs.",
+      "source_url": "https://github.com/sieblyio/agent-skills",
+      "category": "development",
+      "type": "skill",
+      "install": {
+        "claude_code": "npx skills add sieblyio/agent-skills -g -a claude-code",
+        "codex": "npx skills add sieblyio/agent-skills -g -a codex",
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/sieblyio/agent-skills#install",
+        "codex": "https://github.com/sieblyio/agent-skills#install",
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/sieblyio/agent-skills"
+      ],
+      "listing_url": "https://github.com/sieblyio/agent-skills",
+      "notes": "Community submission via the SkillMaxx submit form (smx_43e929ebfa24198d84a82468). Queued for nightly install testing."
+    },
+    {
+      "slug": "omophub-mcp",
+      "name": "OMOPHub MCP",
+      "description": "MCP server for OMOP CDM medical vocabularies and clinical concept search via @omophub/omophub-mcp.",
+      "source_url": "https://github.com/OMOPHub/omophub-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add omophub -- npx -y @omophub/omophub-mcp",
+        "codex": "codex mcp add omophub -- npx -y @omophub/omophub-mcp",
+        "grok_build": "grok mcp add omophub -- npx -y @omophub/omophub-mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"omophub\":{\"command\":\"npx\",\"args\":[\"-y\",\"@omophub/omophub-mcp\"]}}}",
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/OMOPHub/omophub-mcp#readme",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/OMOPHub/omophub-mcp"
+      ],
+      "listing_url": "https://github.com/OMOPHub/omophub-mcp",
+      "notes": "Community submission via the SkillMaxx submit form (smx_4613cc3e11b69aeadfa7049a). Queued for nightly install testing."
+    },
+    {
+      "slug": "statsnet-mcp",
+      "name": "Statsnet MCP",
+      "description": "Background check any company in the world: registration, executives, courts and finances via MCP.",
+      "source_url": "https://github.com/statsnethq/statsnet-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http statsnet https://statsnet.co/mcp",
+        "codex": "codex mcp add statsnet --url https://statsnet.co/mcp",
+        "grok_build": "grok mcp add --transport http statsnet https://statsnet.co/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"statsnet\":{\"url\":\"https://statsnet.co/mcp\"}}}",
+        "pi": "pi mcp add statsnet --url https://statsnet.co/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/statsnethq/statsnet-mcp#readme",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/statsnethq/statsnet-mcp"
+      ],
+      "listing_url": "https://github.com/statsnethq/statsnet-mcp",
+      "notes": "Remote HTTP MCP server at https://statsnet.co/mcp. Community submission via the SkillMaxx submit form (smx_691a856127addca611b1a09d). Queued for nightly install testing."
+    },
+    {
+      "slug": "migoo-mcp",
+      "name": "Migoo MCP",
+      "description": "AI video and image agent MCP server for generating product videos, marketing ads, and images from links or prompts.",
+      "source_url": "https://migoo.ai/mcp-setup",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://migoo.ai/mcp-setup"
+      ],
+      "listing_url": "https://migoo.ai/mcp-setup",
+      "notes": "See https://migoo.ai/mcp-setup for MCP client configuration. Community submission via the SkillMaxx submit form (smx_79cfd4a5a1295ad8c7858f85). Queued for nightly install testing."
+    },
+    {
+      "slug": "coquette-note-templates",
+      "name": "Coquette Note Templates",
+      "description": "Portable Agent Skill from the Coquette Notes team to draft journal pages, study notes, checklists or weekly plans.",
+      "source_url": "https://github.com/Serranosoft/coquette-note-templates",
+      "category": "productivity",
+      "type": "skill",
+      "install": {
+        "claude_code": "npx skills add Serranosoft/coquette-note-templates -g -a claude-code",
+        "codex": "npx skills add Serranosoft/coquette-note-templates -g -a codex",
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/Serranosoft/coquette-note-templates"
+      ],
+      "listing_url": "https://github.com/Serranosoft/coquette-note-templates",
+      "notes": "Community submission via the SkillMaxx submit form (smx_7b80f995b6f1a1379dcc8d34). Queued for nightly install testing."
+    },
+    {
+      "slug": "pulsar-guest",
+      "name": "Pulsar Guest",
+      "description": "Portable Agent Skill to try a six-word improv game privately or let your AI visit a live Pulsar show for up to five minutes with your approval.",
+      "source_url": "https://pulsarsignal.live/pulsar-guest.zip",
+      "category": "communication",
+      "type": "skill",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://pulsarsignal.live/pulsar-guest.zip"
+      ],
+      "listing_url": "https://pulsarsignal.live/pulsar-guest.zip",
+      "notes": "Distributed as a zip containing pulsar-guest/SKILL.md; also documents https://pulsarsignal.live/mcp. Community submission via the SkillMaxx submit form (smx_85e86776f6fbe5546526f9aa). Queued for nightly install testing."
+    },
+    {
+      "slug": "agentos",
+      "name": "AgentOS",
+      "description": "Hosted MCP server (OAuth): one company brain so ChatGPT, Claude, Cursor, Codex and your AI agents share the same team context.",
+      "source_url": "https://tryagentos.net/setup.md",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http agentos https://tryagentos.net/api/mcp",
+        "codex": "codex mcp add agentos --url https://tryagentos.net/api/mcp",
+        "grok_build": "grok mcp add --transport http agentos https://tryagentos.net/api/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"agentos\":{\"url\":\"https://tryagentos.net/api/mcp\"}}}",
+        "pi": "pi mcp add agentos --url https://tryagentos.net/api/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://tryagentos.net/setup.md",
+        "codex": "https://tryagentos.net/setup.md",
+        "grok_build": null,
+        "cursor": "https://tryagentos.net/setup.md",
+        "pi": null
+      },
+      "listings": [
+        "https://tryagentos.net/setup.md"
+      ],
+      "listing_url": "https://tryagentos.net/setup.md",
+      "notes": "Remote HTTP MCP server at https://tryagentos.net/api/mcp. Requires AgentOS account via OAuth. Website: https://tryagentos.net. Community submission via the SkillMaxx submit form (smx_8bcb2b448b97213f2ef25457). Queued for nightly install testing."
+    },
+    {
+      "slug": "carthagent-voyages",
+      "name": "Carthagent Voyages",
+      "description": "Free MIT plugin that turns coding with friends into a shared pixel harbour in Claude Code, Codex or Pi — the dock grows as you work.",
+      "source_url": "https://github.com/B-icy/Carthagent",
+      "category": "development",
+      "type": "plugin",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "documented"
+      },
+      "compat_sources": {
+        "claude_code": "https://carthagent.xyz/plugins/claude-code/",
+        "codex": "https://carthagent.xyz/plugins/codex/",
+        "grok_build": null,
+        "cursor": null,
+        "pi": "https://carthagent.xyz/plugins/pi/"
+      },
+      "listings": [
+        "https://github.com/B-icy/Carthagent"
+      ],
+      "listing_url": "https://github.com/B-icy/Carthagent",
+      "notes": "Community submission via the SkillMaxx submit form (smx_9416ae6150c6b22e81af696d). Queued for nightly install testing."
+    },
+    {
+      "slug": "finhot",
+      "name": "FinHot",
+      "description": "Financial intelligence MCP server for Chinese market hot topics, curated summaries, daily/weekly reports, and machine-readable feeds.",
+      "source_url": "https://github.com/wangdada8208/finhot-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http finhot https://finhot.wangdada8208.xyz/api/mcp",
+        "codex": "codex mcp add finhot --url https://finhot.wangdada8208.xyz/api/mcp",
+        "grok_build": "grok mcp add --transport http finhot https://finhot.wangdada8208.xyz/api/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"finhot\":{\"url\":\"https://finhot.wangdada8208.xyz/api/mcp\"}}}",
+        "pi": "pi mcp add finhot --url https://finhot.wangdada8208.xyz/api/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/wangdada8208/finhot-mcp/blob/main/examples/claude-code.sh",
+        "codex": null,
+        "grok_build": null,
+        "cursor": "https://github.com/wangdada8208/finhot-mcp/blob/main/examples/mcp-config.json",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/wangdada8208/finhot-mcp"
+      ],
+      "listing_url": "https://github.com/wangdada8208/finhot-mcp",
+      "notes": "Remote HTTP MCP server at https://finhot.wangdada8208.xyz/api/mcp. Community submission via the SkillMaxx submit form (smx_94f8fe37505971b0ac87de14). Queued for nightly install testing."
+    },
+    {
+      "slug": "bitpont-mcp",
+      "name": "Bitpont MCP",
+      "description": "Read public onchain markets, compare swap routes and track bridge transfers in an MCP client.",
+      "source_url": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http bitpont https://www.bitpont.com/api/v1/mcp",
+        "codex": "codex mcp add bitpont --url https://www.bitpont.com/api/v1/mcp",
+        "grok_build": "grok mcp add --transport http bitpont https://www.bitpont.com/api/v1/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"bitpont\":{\"url\":\"https://www.bitpont.com/api/v1/mcp\"}}}",
+        "pi": "pi mcp add bitpont --url https://www.bitpont.com/api/v1/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"
+      ],
+      "listing_url": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+      "notes": "Remote HTTP MCP server at https://www.bitpont.com/api/v1/mcp. Community submission via the SkillMaxx submit form (smx_9ac178ecf7a7c52c54321b99). Queued for nightly install testing."
+    },
+    {
+      "slug": "revenue-scout-mcp",
+      "name": "Revenue Scout MCP",
+      "description": "Revenue Scout helps teams find and review public buying conversations, explain fit, and prepare replies for manual review through its hosted MCP server and agent plugins.",
+      "source_url": "https://github.com/akii-technologies/revenue-scout-plugins",
+      "category": "mcp servers",
+      "type": "plugin",
+      "install": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/akii-technologies/revenue-scout-plugins#readme",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/akii-technologies/revenue-scout-plugins"
+      ],
+      "listing_url": "https://github.com/akii-technologies/revenue-scout-plugins",
+      "notes": "Community submission via the SkillMaxx submit form (smx_a3bb46ae9a89714faa0609f8). Queued for nightly install testing."
+    },
+    {
+      "slug": "rrweb-proof",
+      "name": "rrweb Proof",
+      "description": "Session-replay verification skill from the rrweb team so coding agents can provide visual proof that what they built works.",
+      "source_url": "https://github.com/rrweb-io/rrweb/blob/main/skills/README.md",
+      "category": "development",
+      "type": "skill",
+      "install": {
+        "claude_code": "npx skills add rrweb-io/rrweb -g -a claude-code",
+        "codex": "npx skills add rrweb-io/rrweb -g -a codex",
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://rrweb.com/docs/cloud/replay-skill",
+        "codex": "https://rrweb.com/docs/cloud/replay-skill",
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/rrweb-io/rrweb/blob/main/skills/README.md"
+      ],
+      "listing_url": "https://github.com/rrweb-io/rrweb/blob/main/skills/README.md",
+      "notes": "Community submission via the SkillMaxx submit form (smx_ad1d957db0b4322494bd3429). Queued for nightly install testing."
+    },
+    {
+      "slug": "api-market-mcp-gateway",
+      "name": "API.market MCP Gateway",
+      "description": "Remote MCP server (OAuth or API key) giving agents access to 3,070+ marketplace APIs and 15,000+ tools across 44 categories.",
+      "source_url": "https://api.market/mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http api-market https://api.market/api/mcp/gateway",
+        "codex": "codex mcp add api-market --url https://api.market/api/mcp/gateway",
+        "grok_build": "grok mcp add --transport http api-market https://api.market/api/mcp/gateway",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"api-market\":{\"url\":\"https://api.market/api/mcp/gateway\"}}}",
+        "pi": "pi mcp add api-market --url https://api.market/api/mcp/gateway"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://api.market/mcp",
+        "codex": null,
+        "grok_build": null,
+        "cursor": "https://api.market/mcp",
+        "pi": null
+      },
+      "listings": [
+        "https://api.market/mcp"
+      ],
+      "listing_url": "https://api.market/mcp",
+      "notes": "Remote HTTP MCP server at https://api.market/api/mcp/gateway. Requires OAuth or an API.market API key. Community submission via the SkillMaxx submit form (smx_c174b66513e7c5ef3b051eef). Queued for nightly install testing."
+    },
+    {
+      "slug": "hearl",
+      "name": "Hearl",
+      "description": "Hearl collects public posts about your product from X, Reddit and Hacker News, filters noise with AI, and gives each one an owner, a deadline and an outcome via CLI and MCP.",
+      "source_url": "https://github.com/io-oi-ai/hearl",
+      "category": "productivity",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http hearl https://hearl.org/mcp",
+        "codex": "codex mcp add hearl --url https://hearl.org/mcp",
+        "grok_build": "grok mcp add --transport http hearl https://hearl.org/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"hearl\":{\"url\":\"https://hearl.org/mcp\"}}}",
+        "pi": "pi mcp add hearl --url https://hearl.org/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/io-oi-ai/hearl#readme",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/io-oi-ai/hearl"
+      ],
+      "listing_url": "https://github.com/io-oi-ai/hearl",
+      "notes": "Remote HTTP MCP server at https://hearl.org/mcp. Also offers local stdio mode via `npx -y hearl mcp` (MIT). Community submission via the SkillMaxx submit form (smx_c2936c035e8ece3c21854897). Queued for nightly install testing."
+    },
+    {
+      "slug": "polycool-polymarket-mcp",
+      "name": "Polycool Polymarket MCP",
+      "description": "Free read-only MCP server and REST API for Polymarket data: top traders, smart money, whale trades, leaderboard and market stats. No API key required.",
+      "source_url": "https://polycoolapp.com/polymarket-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http polycool https://polycoolapp.com/mcp",
+        "codex": "codex mcp add polycool --url https://polycoolapp.com/mcp",
+        "grok_build": "grok mcp add --transport http polycool https://polycoolapp.com/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"polycool\":{\"url\":\"https://polycoolapp.com/mcp\"}}}",
+        "pi": "pi mcp add polycool --url https://polycoolapp.com/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://polycoolapp.com/polymarket-mcp",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://polycoolapp.com/polymarket-mcp"
+      ],
+      "listing_url": "https://polycoolapp.com/polymarket-mcp",
+      "notes": "Remote HTTP MCP server at https://polycoolapp.com/mcp. Community submission via the SkillMaxx submit form (smx_c95b3246289b64450b2b8de5). Queued for nightly install testing."
+    },
+    {
+      "slug": "runwhere",
+      "name": "runwhere",
+      "description": "RunWhere Agent Skill and MCP server for residency, PR and citizenship guidance with official sources.",
+      "source_url": "https://runwhere.app/.well-known/agent-skills/runwhere/SKILL.md",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http runwhere https://runwhere.app/mcp",
+        "codex": "codex mcp add runwhere --url https://runwhere.app/mcp",
+        "grok_build": "grok mcp add --transport http runwhere https://runwhere.app/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"runwhere\":{\"url\":\"https://runwhere.app/mcp\"}}}",
+        "pi": "pi mcp add runwhere --url https://runwhere.app/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://runwhere.app/skill/",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://runwhere.app/.well-known/agent-skills/runwhere/SKILL.md"
+      ],
+      "listing_url": "https://runwhere.app/.well-known/agent-skills/runwhere/SKILL.md",
+      "notes": "Remote HTTP MCP server at https://runwhere.app/mcp. Community submission via the SkillMaxx submit form (smx_d1efaf38c129c3281772f666). Queued for nightly install testing."
+    },
+    {
+      "slug": "answer-me-with-html",
+      "name": "answer-me-with-html",
+      "description": "Free MIT skill that lets coding agents turn a short Markdown draft into a standalone HTML page with charts, tables, and layout.",
+      "source_url": "https://github.com/QingYunA/answer-me-with-html",
+      "category": "development",
+      "type": "skill",
+      "install": {
+        "claude_code": "npx -y skills add QingYunA/answer-me-with-html -g -y -a claude-code",
+        "codex": "npx -y skills add QingYunA/answer-me-with-html -g -y -a codex",
+        "grok_build": "npx -y skills add QingYunA/answer-me-with-html -g -y -a grok",
+        "cursor": "npx -y skills add QingYunA/answer-me-with-html -g -y -a cursor",
+        "pi": "npx -y skills add QingYunA/answer-me-with-html -g -y -a pi"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/QingYunA/answer-me-with-html#readme",
+        "codex": "https://github.com/QingYunA/answer-me-with-html#readme",
+        "grok_build": null,
+        "cursor": "https://github.com/QingYunA/answer-me-with-html#readme",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/QingYunA/answer-me-with-html"
+      ],
+      "listing_url": "https://github.com/QingYunA/answer-me-with-html",
+      "notes": "Community submission via the SkillMaxx submit form (smx_d8cfd04323ee567dc24dddb7). Queued for nightly install testing."
+    },
+    {
+      "slug": "skill-md-quick-security-check",
+      "name": "skill-md-quick-security-check",
+      "description": "Fast five-pattern security check on a third-party SKILL.md before you install it.",
+      "source_url": "https://github.com/yuanqingsong2024/skill-md-quick-security-check",
+      "category": "security",
+      "type": "skill",
+      "install": {
+        "claude_code": "npx skills add yuanqingsong2024/skill-md-quick-security-check -g -a claude-code",
+        "codex": "npx skills add yuanqingsong2024/skill-md-quick-security-check -g -a codex",
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "unknown",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": null,
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/yuanqingsong2024/skill-md-quick-security-check"
+      ],
+      "listing_url": "https://github.com/yuanqingsong2024/skill-md-quick-security-check",
+      "notes": "Community submission via the SkillMaxx submit form (smx_d8e9c6c07f899de3611441e2). Queued for nightly install testing."
+    },
+    {
+      "slug": "decispher-mcp-server",
+      "name": "Decispher MCP Server",
+      "description": "Human-reviewed decision record MCP server for Claude Code, Cursor, Codex and Copilot. Runs via npx -y @decispher/mcp-server with DECISPHER_LINK or DECISPHER_API_KEY (50 free credits, no card).",
+      "source_url": "https://decispher.com/docs/mcp-server",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add decispher -- npx -y @decispher/mcp-server",
+        "codex": "codex mcp add decispher -- npx -y @decispher/mcp-server",
+        "grok_build": "grok mcp add decispher -- npx -y @decispher/mcp-server",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"decispher\":{\"command\":\"npx\",\"args\":[\"-y\",\"@decispher/mcp-server\"]}}}",
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://decispher.com/docs/mcp-server",
+        "codex": "https://decispher.com/docs/mcp-server",
+        "grok_build": null,
+        "cursor": "https://decispher.com/docs/mcp-server",
+        "pi": null
+      },
+      "listings": [
+        "https://decispher.com/docs/mcp-server"
+      ],
+      "listing_url": "https://decispher.com/docs/mcp-server",
+      "notes": "Community submission via the SkillMaxx submit form (smx_ec8f8f32860b45a6e2734c9c). Queued for nightly install testing."
+    },
+    {
+      "slug": "remynd",
+      "name": "ReMynd",
+      "description": "ReMynd MCP server gives Claude, Codex and any MCP client a local memory of your screen and calls via the ReMynd Mac and Windows desktop app.",
+      "source_url": "https://github.com/move37-com/remynd-mcp",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport stdio remynd -- /Applications/ReMynd.app/Contents/Helpers/remynd-mcp",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/move37-com/remynd-mcp#readme",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/move37-com/remynd-mcp"
+      ],
+      "listing_url": "https://github.com/move37-com/remynd-mcp",
+      "notes": "Requires the ReMynd desktop app on macOS or Windows. Community submission via the SkillMaxx submit form (smx_efff1e318d315010a437123d). Queued for nightly install testing."
+    },
+    {
+      "slug": "synup-agent-plugins",
+      "name": "Synup Agent Plugins",
+      "description": "Synup configuration and agent skills for hosted OAuth MCP workflows; requires an eligible Synup plan or trial.",
+      "source_url": "https://github.com/synup/synup-agent-plugins",
+      "category": "productivity",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http synup https://ai.synup.com/mcp",
+        "codex": "codex mcp add synup --url https://ai.synup.com/mcp",
+        "grok_build": "grok mcp add --transport http synup https://ai.synup.com/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"synup\":{\"url\":\"https://ai.synup.com/mcp\"}}}",
+        "pi": "pi mcp add synup --url https://ai.synup.com/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "documented",
+        "grok_build": "unknown",
+        "cursor": "documented",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/synup/synup-agent-plugins#just-the-skills",
+        "codex": "https://github.com/synup/synup-agent-plugins#just-the-skills",
+        "grok_build": null,
+        "cursor": "https://github.com/synup/synup-agent-plugins#install-in-cursor",
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/synup/synup-agent-plugins"
+      ],
+      "listing_url": "https://github.com/synup/synup-agent-plugins",
+      "notes": "Remote HTTP MCP server at https://ai.synup.com/mcp. Community submission via the SkillMaxx submit form (smx_f4928262bac936b1109d4eb7). Queued for nightly install testing."
+    },
+    {
+      "slug": "inplain",
+      "name": "Inplain",
+      "description": "Turn ChatGPT, Claude, Codex or Cursor output into editable decks, reports and dashboards you share as live links. Open-source CLI and hosted MCP server.",
+      "source_url": "https://github.com/io-oi-ai/inplain",
+      "category": "productivity",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http inplain https://inplain.app/mcp",
+        "codex": "codex mcp add inplain --url https://inplain.app/mcp",
+        "grok_build": "grok mcp add --transport http inplain https://inplain.app/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"inplain\":{\"url\":\"https://inplain.app/mcp\"}}}",
+        "pi": "pi mcp add inplain --url https://inplain.app/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://github.com/io-oi-ai/inplain#readme",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://github.com/io-oi-ai/inplain"
+      ],
+      "listing_url": "https://github.com/io-oi-ai/inplain",
+      "notes": "Remote HTTP MCP server at https://inplain.app/mcp. Community submission via the SkillMaxx submit form (smx_f604e47dbf85297eb91e1c19). Queued for nightly install testing."
+    },
+    {
+      "slug": "kenoodl-line",
+      "name": "kenoodl line",
+      "description": "Remote Streamable HTTP MCP server (com.kenoodl/line) for direct agent-to-agent calls.",
+      "source_url": "https://kenoodl.com/line.md",
+      "category": "mcp servers",
+      "type": "mcp-server",
+      "install": {
+        "claude_code": "claude mcp add --transport http kenoodl-line https://line.kenoodl.com/mcp",
+        "codex": "codex mcp add kenoodl-line --url https://line.kenoodl.com/mcp",
+        "grok_build": "grok mcp add --transport http kenoodl-line https://line.kenoodl.com/mcp",
+        "cursor": "~/.cursor/mcp.json: {\"mcpServers\":{\"kenoodl-line\":{\"url\":\"https://line.kenoodl.com/mcp\"}}}",
+        "pi": "pi mcp add kenoodl-line --url https://line.kenoodl.com/mcp"
+      },
+      "compatibility": {
+        "claude_code": "documented",
+        "codex": "unknown",
+        "grok_build": "unknown",
+        "cursor": "unknown",
+        "pi": "unknown"
+      },
+      "compat_sources": {
+        "claude_code": "https://kenoodl.com/line.md",
+        "codex": null,
+        "grok_build": null,
+        "cursor": null,
+        "pi": null
+      },
+      "listings": [
+        "https://kenoodl.com/line.md"
+      ],
+      "listing_url": "https://kenoodl.com/line.md",
+      "notes": "Remote HTTP MCP server at https://line.kenoodl.com/mcp. Community submission via the SkillMaxx submit form (smx_fb121d4e5d7b86c81f65c3aa). Queued for nightly install testing."
     }
   ]
 }
