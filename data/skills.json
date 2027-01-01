@@ -16505,6 +16505,11 @@
       "source_url": "https://github.com/gal064/muxflow/blob/main/skills/muxflow/SKILL.md",
       "category": "development",
       "type": "skill",
+      "skill": {
+        "source": "gal064/muxflow",
+        "name": "muxflow",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
       "install": {
         "claude_code": "npx skills add gal064/muxflow --skill muxflow -g -a claude-code",
         "codex": "npx skills add gal064/muxflow --skill muxflow -g -a codex",
@@ -16539,6 +16544,11 @@
       "source_url": "https://github.com/sieblyio/agent-skills",
       "category": "development",
       "type": "skill",
+      "skill": {
+        "source": "sieblyio/agent-skills",
+        "name": "siebly-crypto-exchange-api",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
       "install": {
         "claude_code": "npx skills add sieblyio/agent-skills -g -a claude-code",
         "codex": "npx skills add sieblyio/agent-skills -g -a codex",
@@ -16675,6 +16685,11 @@
       "source_url": "https://github.com/Serranosoft/coquette-note-templates",
       "category": "productivity",
       "type": "skill",
+      "skill": {
+        "source": "Serranosoft/coquette-note-templates",
+        "name": "coquette-note-templates",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
       "install": {
         "claude_code": "npx skills add Serranosoft/coquette-note-templates -g -a claude-code",
         "codex": "npx skills add Serranosoft/coquette-note-templates -g -a codex",
@@ -16709,6 +16724,9 @@
       "source_url": "https://pulsarsignal.live/pulsar-guest.zip",
       "category": "communication",
       "type": "skill",
+      "skill": {
+        "untestable": "Distributed only as https://pulsarsignal.live/pulsar-guest.zip (contains pulsar-guest/SKILL.md). The nightly harness installs standalone skills with npx skills add <owner>/<repo>, which needs a git source."
+      },
       "install": {
         "claude_code": null,
         "codex": null,
@@ -16913,6 +16931,11 @@
       "source_url": "https://github.com/rrweb-io/rrweb/blob/main/skills/README.md",
       "category": "development",
       "type": "skill",
+      "skill": {
+        "source": "rrweb-io/rrweb",
+        "name": "rrweb-proof",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
       "install": {
         "claude_code": "npx skills add rrweb-io/rrweb -g -a claude-code",
         "codex": "npx skills add rrweb-io/rrweb -g -a codex",
@@ -17083,6 +17106,11 @@
       "source_url": "https://github.com/QingYunA/answer-me-with-html",
       "category": "development",
       "type": "skill",
+      "skill": {
+        "source": "QingYunA/answer-me-with-html",
+        "name": "answer-me-with-html",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
       "install": {
         "claude_code": "npx -y skills add QingYunA/answer-me-with-html -g -y -a claude-code",
         "codex": "npx -y skills add QingYunA/answer-me-with-html -g -y -a codex",

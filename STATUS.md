@@ -68,6 +68,7 @@
 5. Growth (see growth/): approve the skillmatic PR draft, paste newsletter #1 into Beehiiv, create a Cloudflare account for Web Analytics, approve the outreach drafts (growth/outreach/).
 
 ## Session log
+- 2027-01-01 · Cursor agent · Standalone skill harness sources: added verified `skill.source` / `skill.name` for muxflow-skill, siebly-crypto-exchange-api-skill, coquette-note-templates, rrweb-proof and answer-me-with-html; marked pulsar-guest untestable (zip-only, no git source); added `review/check_skill_sources.py` so a `type: skill` listing cannot skip the nightly harness without source/name or an untestable reason.
 - 2027-01-01 · Cursor agent · skill-md-quick-security-check listing: replaced the description with the maintainer's exact copy, added the missing `skill.source` / `skill.name` so the nightly harness install-tests it in Claude Code, Codex, Grok Build, Cursor and Pi, and kept the unconfirmed install note.
 - 2026-12-31 · Grok Bot · Browserless Founding Sponsor: new sponsor graphic without issue numbers and with a complete footer, used for issues #10, #11 and #12; issues #8 and #9 keep their original graphic.
 - 2026-12-31 · Grok Bot · Browserless Founding Sponsor: added sponsor slots for issues #10, #11 and #12 (site Jan 3, Jan 10 and Jan 17, 2027), continuing the run through about Jan 18, 2027 as approved by Brandon; same copy, graphic and links as issues #8 and #9.
