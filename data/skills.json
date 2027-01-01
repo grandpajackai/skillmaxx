@@ -17113,10 +17113,15 @@
     {
       "slug": "skill-md-quick-security-check",
       "name": "skill-md-quick-security-check",
-      "description": "Fast five-pattern security check on a third-party SKILL.md before you install it.",
+      "description": "Free five-pattern security check for any third-party SKILL.md, before your agent loads it: remote code piped into a shell, destructive commands, wildcard tool approvals, hidden Unicode, and credential access / data exfiltration. Returns a do-not-install / fix-first / safe-to-read-further result with line numbers. Mechanical checks only — passing all five is not a safety guarantee. MIT licensed.",
       "source_url": "https://github.com/yuanqingsong2024/skill-md-quick-security-check",
       "category": "security",
       "type": "skill",
+      "skill": {
+        "source": "yuanqingsong2024/skill-md-quick-security-check",
+        "name": "skill-md-quick-security-check",
+        "cli": "https://github.com/vercel-labs/skills"
+      },
       "install": {
         "claude_code": "npx skills add yuanqingsong2024/skill-md-quick-security-check -g -a claude-code",
         "codex": "npx skills add yuanqingsong2024/skill-md-quick-security-check -g -a codex",
