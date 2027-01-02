@@ -1,0 +1,17 @@
+{
+  "name": "skillmaxx-mcp",
+  "version": "1.0.0",
+  "description": "Zero-auth, read-only MCP server for SkillMaxx nightly install-test results",
+  "type": "module",
+  "bin": {
+    "skillmaxx-mcp": "./index.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node test.mjs"
+  },
+  "license": "ISC"
+}

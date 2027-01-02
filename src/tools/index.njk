@@ -1,12 +1,13 @@
 ---
 layout: base.njk
-title: "SkillMaxx tools: twelve free browser helpers for agents"
+title: "SkillMaxx tools: MCP server and twelve browser helpers"
 permalink: /tools/
 lastmodRun: true
-desc: "Twelve free SkillMaxx browser tools for MCP configs, nightly audits, CI checks, team install scripts, badges, and agent comparisons."
+desc: "SkillMaxx tools: MCP server plus twelve free browser helpers for configs, audits, CI checks, badges, stacks, and agent comparisons."
 ---
 {% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"}]} %}
 {% set tools = [
+  {name:"SkillMaxx MCP Server", url:"/mcp/"},
   {name:"Interactive Stack Builder", url:"/tools/stack-builder/"},
   {name:"Live Reliability Badge Generator", url:"/tools/badge-generator/"},
   {name:"MCP Config Validator & Converter", url:"/tools/mcp-validator/"},
@@ -28,8 +29,9 @@ desc: "Twelve free SkillMaxx browser tools for MCP configs, nightly audits, CI c
 <div class="wrap">
   <p class="crumbs"><a href="/">SkillMaxx</a> / Tools</p>
   <h1 class="ph">Tools</h1>
-  <p class="lead">Twelve free browser tools built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
+  <p class="lead">Query last night's results from the SkillMaxx MCP server, or use twelve free browser tools built on the same nightly sandbox results as the directory. Pass still means install and load in a clean sandbox with no API keys. If a number looks wrong, tell us and we will rerun it.</p>
   <nav class="toolquick" aria-label="Related hubs">
+    <a href="/mcp/">MCP server</a>
     <a href="/maintainers/">Maintainers</a>
     <a href="/stacks/">Starter stacks</a>
     <a href="/glossary/">Glossary</a>
@@ -40,6 +42,12 @@ desc: "Twelve free SkillMaxx browser tools for MCP configs, nightly audits, CI c
     <a href="/changelog/">Changelog</a>
   </nav>
   <div class="grid toolcards">
+    <article class="card static">
+      <p class="tooltags"><span class="tag">Zero auth</span><span class="tag">Nightly data</span></p>
+      <h2 class="h3">SkillMaxx MCP server</h2>
+      <p>Query last night's pass, Requires API key / OAuth, and fail results from Claude Code, Cursor, Codex or Grok Build. Read-only, Node.js 18+.</p>
+      <p><a class="btn" href="/mcp/">Set up the MCP server</a></p>
+    </article>
     <article class="card static">
       <p class="tooltags"><span class="tag">Client-side</span><span class="tag">Nightly data</span></p>
       <h2 class="h3">Interactive Stack Builder</h2>

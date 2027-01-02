@@ -1,0 +1,60 @@
+{
+  "run_date": "2026-12-25",
+  "run_at": "2026-12-25T02:00-05:00",
+  "totals": {
+    "addons": 4,
+    "installs_tested": 12,
+    "passed": 6,
+    "needs_key": 3,
+    "failed": 3
+  },
+  "agents": {
+    "Claude Code": {
+      "key": "claude_code",
+      "tested": 4,
+      "passed": 2,
+      "needs_key": 1,
+      "failed": 1,
+      "pass_rate": 50
+    },
+    "Codex": {
+      "key": "codex",
+      "tested": 3,
+      "passed": 1,
+      "needs_key": 1,
+      "failed": 1,
+      "pass_rate": 33.3
+    },
+    "Grok Build": {
+      "key": "grok_build",
+      "tested": 2,
+      "passed": 2,
+      "needs_key": 0,
+      "failed": 0,
+      "pass_rate": 100
+    },
+    "Cursor": {
+      "key": "cursor",
+      "tested": 2,
+      "passed": 1,
+      "needs_key": 1,
+      "failed": 0,
+      "pass_rate": 50
+    },
+    "Pi": {
+      "key": "pi",
+      "tested": 1,
+      "passed": 0,
+      "needs_key": 0,
+      "failed": 1,
+      "pass_rate": 0
+    }
+  },
+  "links": {
+    "skills": "http://skillmaxx.test/api/skills.json",
+    "agents": "http://skillmaxx.test/api/agents.json",
+    "llms": "http://skillmaxx.test/llms.txt",
+    "feed": "http://skillmaxx.test/feed.xml",
+    "docs": "http://skillmaxx.test/api/"
+  }
+}

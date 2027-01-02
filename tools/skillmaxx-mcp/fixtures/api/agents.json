@@ -1,0 +1,55 @@
+{
+  "run_date": "2026-12-25",
+  "agents": [
+    {
+      "key": "claude_code",
+      "name": "Claude Code",
+      "tested": 4,
+      "passed": 2,
+      "needs_key": 1,
+      "failed": 1,
+      "pass_rate": 50,
+      "top_passing": ["mcp-git", "filesystem"]
+    },
+    {
+      "key": "codex",
+      "name": "Codex",
+      "tested": 3,
+      "passed": 1,
+      "needs_key": 1,
+      "failed": 1,
+      "pass_rate": 33.3,
+      "top_passing": ["mcp-git"]
+    },
+    {
+      "key": "grok_build",
+      "name": "Grok Build",
+      "tested": 2,
+      "passed": 2,
+      "needs_key": 0,
+      "failed": 0,
+      "pass_rate": 100,
+      "top_passing": ["mcp-git", "filesystem"]
+    },
+    {
+      "key": "cursor",
+      "name": "Cursor",
+      "tested": 2,
+      "passed": 1,
+      "needs_key": 1,
+      "failed": 0,
+      "pass_rate": 50,
+      "top_passing": ["mcp-git"]
+    },
+    {
+      "key": "pi",
+      "name": "Pi",
+      "tested": 1,
+      "passed": 0,
+      "needs_key": 0,
+      "failed": 1,
+      "pass_rate": 0,
+      "top_passing": []
+    }
+  ]
+}

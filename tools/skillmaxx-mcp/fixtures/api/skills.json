@@ -1,0 +1,82 @@
+{
+  "run_date": "2026-12-25",
+  "count": 4,
+  "items": [
+    {
+      "slug": "browserless",
+      "name": "Browserless MCP",
+      "category": "mcp servers",
+      "kind": "mcp",
+      "url": "http://skillmaxx.test/skills/browserless/",
+      "badge_url": "http://skillmaxx.test/badges/browserless.svg",
+      "repo_url": null,
+      "pass_count": 0,
+      "tested_count": 3,
+      "needs_key_count": 3,
+      "agents": {
+        "claude_code": "needs_key",
+        "codex": "needs_key",
+        "grok_build": "not_applicable",
+        "cursor": "needs_key",
+        "pi": "not_applicable"
+      }
+    },
+    {
+      "slug": "mcp-git",
+      "name": "Git MCP",
+      "category": "mcp servers",
+      "kind": "mcp",
+      "url": "http://skillmaxx.test/skills/mcp-git/",
+      "badge_url": "http://skillmaxx.test/badges/mcp-git.svg",
+      "repo_url": "https://github.com/modelcontextprotocol/servers",
+      "pass_count": 4,
+      "tested_count": 4,
+      "needs_key_count": 0,
+      "agents": {
+        "claude_code": "passed",
+        "codex": "passed",
+        "grok_build": "passed",
+        "cursor": "passed",
+        "pi": "not_applicable"
+      }
+    },
+    {
+      "slug": "broken-plugin",
+      "name": "Broken Plugin",
+      "category": "development",
+      "kind": "skill",
+      "url": "http://skillmaxx.test/skills/broken-plugin/",
+      "badge_url": "http://skillmaxx.test/badges/broken-plugin.svg",
+      "repo_url": null,
+      "pass_count": 0,
+      "tested_count": 3,
+      "needs_key_count": 0,
+      "agents": {
+        "claude_code": "failed",
+        "codex": "failed",
+        "grok_build": "not_applicable",
+        "cursor": "not_applicable",
+        "pi": "failed"
+      }
+    },
+    {
+      "slug": "filesystem",
+      "name": "Filesystem MCP",
+      "category": "mcp servers",
+      "kind": "mcp",
+      "url": "http://skillmaxx.test/skills/filesystem/",
+      "badge_url": "http://skillmaxx.test/badges/filesystem.svg",
+      "repo_url": "https://github.com/modelcontextprotocol/servers",
+      "pass_count": 2,
+      "tested_count": 2,
+      "needs_key_count": 0,
+      "agents": {
+        "claude_code": "passed",
+        "codex": "not_applicable",
+        "grok_build": "passed",
+        "cursor": "not_applicable",
+        "pi": "not_applicable"
+      }
+    }
+  ]
+}
