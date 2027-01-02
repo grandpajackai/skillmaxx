@@ -75,7 +75,7 @@
       empty.hidden = true;
       out.hidden = false;
       $("#bg-name").textContent = s.n;
-      $("#bg-meta").textContent = `${s.tl} · ${s.cl} · ${s.b || (s.p + "/5 passing")} last night` + (CAT.date ? ` (${CAT.date})` : "");
+      $("#bg-meta").textContent = `${s.tl} · ${s.cl} · ${s.b || (s.p + "/" + (s.r || 0) + " passing")} last night` + (CAT.date ? ` (${CAT.date})` : "");
       const img = $("#bg-img");
       img.src = `/badges/${s.s}.svg`;
       img.alt = `SkillMaxx: ${s.b || s.n}`;

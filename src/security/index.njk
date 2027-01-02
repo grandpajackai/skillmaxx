@@ -1,0 +1,170 @@
+---
+layout: base.njk
+title: "MCP Security & Auth Readiness Hub"
+permalink: /security/
+ogType: article
+lastmodRun: true
+desc: "Review MCP security and auth before install with live SkillMaxx nightly results, a 12-point checklist, and Markdown sign-off."
+---
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"Security","item":"{{ site.url }}/security/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP Security and Auth Readiness Hub","description":{{ desc | json | safe }},"url":"{{ site.url }}/security/","isAccessibleForFree":true,"dateModified":"{{ security.date }}","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to review MCP security and auth readiness before install","description":"Use the live SkillMaxx nightly snapshot, pick an add-on, complete the pre-install checklist, and copy a Markdown sign-off for a PR, Jira ticket, or Slack thread.","step":[{"@type":"HowToStep","position":1,"name":"Read the live catalog snapshot","text":"Check how many add-ons passed a keyless install, how many stopped at Requires API key / OAuth, and how many failed installation on the latest nightly run."},{"@type":"HowToStep","position":2,"name":"Pick the add-on","text":"Search the SkillMaxx catalog or type a custom MCP server name and read last night's status in Claude Code, Cursor, Codex, Grok Build, and Pi."},{"@type":"HowToStep","position":3,"name":"Complete the 12-point checklist","text":"Review credential hygiene, transport and execution surface, and install plus maintainer verification. The readiness score updates in the browser."},{"@type":"HowToStep","position":4,"name":"Copy the Markdown sign-off","text":"Copy a PR, Jira, or Slack-ready summary with the live SkillMaxx status, checked items, and open items."}]}</script>
+<script type="application/ld+json">{{ security.itemListLd | json | safe }}</script>
+<style>
+.sec-page{min-width:0}
+.sec-page .ph{margin-top:16px}
+.sec-lead{max-width:760px}
+.sec-note{margin:16px 0 8px;padding:14px 16px;border:1px solid rgba(251,191,36,.35);border-radius:14px;background:rgba(251,191,36,.08)}
+.sec-note p{margin:0;color:var(--t)}
+.sec-kpis{margin-top:20px}
+.sec-installs{margin:12px 0 0}
+.sec-authlist{margin:18px 0 8px}
+.sec-authlist ul{margin:8px 0 0;padding-left:18px}
+.sec-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.sec-combo{margin:12px 0}
+.sec-combo input[type=search],.sec-combo input[type=text]{width:100%}
+.sec-list{list-style:none;margin:8px 0 0;padding:0;max-height:280px;overflow:auto;border:1px solid var(--b);border-radius:10px;background:var(--s)}
+.sec-list li.muted,.sec-list .muted{padding:12px;color:var(--m)}
+.sec-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:none;border:0;border-bottom:1px solid var(--b);color:var(--t);text-align:left;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
+.sec-list li:last-child .sec-pick{border-bottom:0}
+.sec-pick:hover,.sec-pick.on{background:rgba(198,244,50,.08)}
+.sec-pick small{color:var(--m);font-size:12px}
+.sec-status{margin-top:14px;padding:14px;border:1px solid var(--b);border-radius:12px;background:var(--s2)}
+.sec-status[hidden],.sec-custom[hidden]{display:none}
+.sec-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sec-groups{display:grid;gap:14px;margin:16px 0}
+.sec-group{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px}
+.sec-group h3{font-size:16px;margin:0 0 10px}
+.sec-check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;min-height:44px}
+.sec-check input{margin-top:4px;width:18px;height:18px;flex:none}
+.sec-check label{cursor:pointer}
+.sec-ready{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.sec-bar{flex:1;min-width:180px;height:10px;border-radius:99px;background:var(--s2);border:1px solid var(--b);overflow:hidden}
+.sec-bar i{display:block;height:100%;width:0;background:var(--a)}
+.sec-md{width:100%;min-height:180px;margin-top:10px;background:#050506;color:var(--t);border:1px solid var(--b2);border-radius:12px;padding:12px;font:13px/20px var(--mono);resize:vertical}
+.sec-ref{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.sec-ref .card{cursor:default}
+.sec-ref .card:hover{transform:none}
+.sec-page [hidden]{display:none!important}
+@media (max-width:960px){.sec-ref{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .sec-page .ph{font-size:30px;line-height:36px}
+  .sec-ready .btn{width:100%}
+  .sec-pills .st{white-space:normal}
+}
+</style>
+<div class="wrap sec-page" data-security-hub data-run-date="{{ security.date }}">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / Security</p>
+  <p class="eyebrow"><span class="live"></span> Nightly auth and install snapshot{% if security.date %} · last run {{ security.date }}{% endif %}</p>
+  <h1 class="ph">MCP Security &amp; Auth Readiness Hub</h1>
+  <p class="lead sec-lead">Review an MCP server or agent skill before it lands in a team config. Counts on this page come from last night's SkillMaxx sandbox installs across Claude Code, Cursor, Codex, Grok Build, and Pi. The checklist and Markdown sign-off run in your browser.</p>
+  <p class="localnote">Runs locally in your browser. Checklist answers are not sent to a server.</p>
+
+  <section aria-labelledby="snap-h">
+    <h2 id="snap-h" class="sh">Live catalog auth and reliability snapshot</h2>
+    <p>On {{ security.dateLabel }}, SkillMaxx tested {{ security.addonsTested }} add-ons across 5 agents. {{ security.zeroConfig }} passed zero-config with no credentials. {{ security.needsKeyAddons }} are classified as amber <span class="st needs_key">Requires API key / OAuth</span>. {{ security.failInstalls }} install tests currently fail for a reason other than missing credentials.</p>
+    <section class="stats sec-kpis" aria-label="Latest nightly auth and reliability snapshot">
+      <div><b>{{ security.addonsTested }}</b><span>add-ons tested nightly across 5 agents</span></div>
+      <div><b>{{ security.zeroConfig }}</b><span>pass zero-config without credentials</span></div>
+      <div><b>{{ security.needsKeyAddons }}</b><span>amber Requires API key / OAuth</span></div>
+      <div><b>{{ security.failInstalls }}</b><span>install tests currently fail</span></div>
+    </section>
+    <p class="muted sec-installs">Latest run{% if security.date %} {{ security.date }}{% endif %}: {{ security.installs }} installs, {{ security.passInstalls }} passed, {{ security.needsKeyInstalls }} stopped at authentication, {{ security.failInstalls }} failed. {{ security.failAddons }} add-ons have at least one failing agent result. Catalog size is {{ security.catalog }}.</p>
+    <div class="sec-note">
+      <p>SkillMaxx tests in a throwaway sandbox with no accounts and no API keys. When the log shows a missing key, HTTP 401, or an OAuth sign-in, the install stopped at authentication. That result is stored as <code>needs_key</code> and shown as amber <span class="st needs_key">Requires API key / OAuth</span>. It is not a red Failed result. Add the key or complete sign-in and the add-on should connect. Failed is reserved for installs that did not pass for another reason.</p>
+    </div>
+    {% if security.needsKeyItems.length %}
+    <div class="sec-authlist">
+      <h3 class="h3">Add-ons that required an API key or OAuth on the latest run ({{ security.needsKeyItems.length }})</h3>
+      <ul>
+        {% for s in security.needsKeyItems %}
+        <li><a href="{{ s.url }}">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h" class="sh">Interactive pre-install security and auth review checklist</h2>
+    <p class="lead">Pick a catalog add-on, or type a custom MCP server name, then work through 12 checks. The readiness score and Markdown sign-off update as you go.</p>
+    <div class="tool-grid">
+      <section class="card static tool-panel">
+        <h3 class="h3">Add-on selector</h3>
+        <p class="muted">Loads live nightly status from <a href="/api/skills.json"><code>/api/skills.json</code></a>. {{ security.addonsTested }} catalog add-ons are in the latest run.</p>
+        <div class="sec-quick" role="group" aria-label="Example listings">
+          <span class="pl">Try</span>
+          {% for slug in ["context7","playwright","github","postman-postman-mcp-server"] %}
+          {% set hit = skills | where("slug", slug) %}
+          {% if hit.length %}<button class="btn ghost sm" type="button" data-quick="{{ slug }}">{{ hit[0].name }}</button>{% endif %}
+          {% endfor %}
+        </div>
+        <div class="sec-combo">
+          <label class="tl" for="sec-q">Search the catalog or type a custom MCP server name</label>
+          <input id="sec-q" type="search" placeholder="Name or slug, e.g. context7" autocomplete="off" spellcheck="false">
+        </div>
+        <p class="muted" id="sec-n">Loading nightly catalog…</p>
+        <ul class="sec-list" id="sec-list" role="listbox" aria-label="Matching add-ons"></ul>
+        <p class="sec-custom" id="sec-custom-wrap"><button class="btn ghost sm sec-custom" type="button" id="sec-custom" hidden>Use typed name as a custom MCP server</button></p>
+        <div class="sec-status" id="sec-status" hidden></div>
+      </section>
+      <section class="card static tool-panel">
+        <h3 class="h3">Readiness score</h3>
+        <p class="compat-sum" id="sec-score">0 / {{ security.checkCount }} checks · 0% ready</p>
+        <div class="sec-ready">
+          <div class="sec-bar" id="sec-bar" role="progressbar" aria-label="Checklist readiness" aria-valuemin="0" aria-valuemax="{{ security.checkCount }}" aria-valuenow="0"><i id="sec-bar-fill"></i></div>
+          <button class="btn" type="button" id="sec-copy">Copy Markdown Sign-Off</button>
+        </div>
+        <label class="tl" for="sec-md">Markdown preview</label>
+        <textarea class="sec-md" id="sec-md" readonly rows="12"></textarea>
+      </section>
+    </div>
+
+    <div class="sec-groups">
+      {% for g in security.checks %}
+      <section class="sec-group" aria-labelledby="sec-{{ g.group }}">
+        <h3 id="sec-{{ g.group }}">{{ g.groupLabel }}</h3>
+        {% for item in g.items %}
+        <div class="sec-check">
+          <input type="checkbox" id="{{ item.id }}" data-group="{{ g.groupLabel }}" data-label="{{ item.label }}">
+          <label for="{{ item.id }}">{{ item.label }}</label>
+        </div>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+    <noscript>
+      <p class="muted">JavaScript is required for live add-on lookup, the readiness score, and Copy Markdown Sign-Off. The checklist text and nightly snapshot above stay readable without it.</p>
+    </noscript>
+  </section>
+
+  <section aria-labelledby="ref-h">
+    <h2 id="ref-h" class="sh">Practical technical reference</h2>
+    <p class="lead">These notes cover the decisions that change the risk of an MCP install. They are not a substitute for the vendor's security docs, and a SkillMaxx pass is not a security audit.</p>
+    <div class="sec-ref">
+      <article class="card static">
+        <h3 class="h3">stdio vs Streamable HTTP / SSE</h3>
+        <p>A local <code>stdio</code> server runs as a process on the same machine as the agent. The risk is local: files, env vars, and whatever the process can execute. A remote Streamable HTTP or SSE server sends prompts, tool arguments, and tool results to another host. Treat that as data leaving the machine, and confirm the URL, TLS, and who operates it.</p>
+      </article>
+      <article class="card static">
+        <h3 class="h3">Least-privilege API keys</h3>
+        <p>Issue the smallest key that works. Prefer read-only scopes for search and docs servers. Prefer OAuth when the vendor supports it, so a long-lived token is not copied into a file. Keep production admin tokens out of coding-agent configs. Details: <a href="/guides/mcp-auth-api-keys/">MCP API keys and OAuth</a>.</p>
+      </article>
+      <article class="card static">
+        <h3 class="h3">Keep secrets out of committed .mcp.json</h3>
+        <p><code>.mcp.json</code> and <code>.cursor/mcp.json</code> can name an env var. The secret value belongs in <code>.env</code>, the agent env block, or an OS secret store. Do not commit tokens, paste them into a README, or leave a production key in a sample config. Validate a file locally in the <a href="/tools/mcp-validator/">MCP Config Validator</a>.</p>
+      </article>
+      <article class="card static">
+        <h3 class="h3">Zero-config vs auth-gated installs</h3>
+        <p>Add-ons that pass with no credentials are listed on <a href="/guides/free-mcp-servers-no-api-key/">free MCP servers with no API key</a>. Auth-gated add-ons stay amber. Before a team install, run the <a href="/tools/mcp-audit/">pre-install audit</a> and read the <a href="/faq/">FAQ</a> on Passing vs Requires API key / OAuth vs Failed.</p>
+      </article>
+    </div>
+    <p>Maintainers can look up last night's result and grab a README badge on the <a href="/maintainers/">maintainers portal</a>. Labeled sponsor placements are on <a href="/advertise/">Advertise</a>. Paid placements never change a test result.</p>
+  </section>
+
+  <p class="related-links"><a href="/tools/mcp-audit/">Pre-install audit →</a><a href="/tools/mcp-validator/">MCP validator →</a><a href="/guides/mcp-auth-api-keys/">API keys and OAuth →</a><a href="/guides/free-mcp-servers-no-api-key/">Zero API key add-ons →</a><a href="/faq/">FAQ →</a><a href="/advertise/">Advertise →</a><a href="/maintainers/">Maintainers →</a></p>
+  <p class="muted">A pass means install and load in a clean sandbox with no credentials. Requires API key / OAuth is not Failed. See <a href="/how-we-test/">how we test</a>.</p>
+</div>
+<script type="application/json" id="sec-catalog">{{ security.catalogLite | json | safe }}</script>
+{% include "newsletter-cta.njk" %}
+<script src="/assets/security-hub.js" defer></script>

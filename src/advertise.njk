@@ -5,7 +5,24 @@ desc: "Sponsor the SkillMaxx newsletter or a featured directory slot for develop
 ---
 <div class="wrap"><h1 class="ph">Advertise</h1><p class="lead">Put your skill, plugin or MCP server in front of developers choosing what to install, across 5 agents. We're early, and we won't invent traffic numbers. Site analytics are live; ask us for current numbers.</p>
 <p class="muted" id="audience-stats" style="font-size:14px;max-width:52rem;margin:0 0 14px">Audience today (build-time, real numbers only): <b>{{ skills.length }}</b> add-ons in the directory · 5 agents · newsletter {% if sponsorLinks.subscribers %}<b>{{ sponsorLinks.subscribers }}</b> subscribers{% else %}just starting — we'll publish the Beehiiv subscriber count here once we have a verified number; until then it's shared privately with booked sponsors{% endif %}. <a href="/media-kit/">Full media kit →</a></p>
-<style>.mk{margin:10px 0;padding-left:18px;line-height:1.9}.mk b{color:var(--a)}.fbadge{display:inline-block;margin:4px 0 14px;padding:5px 11px;border-radius:999px;background:rgba(198,244,50,.12);border:1px solid rgba(198,244,50,.4);color:var(--a);font-size:13px;font-weight:600;max-width:100%}@media (min-width:961px){.tiers{grid-template-columns:repeat(4,1fr)}}.tier .book{align-self:flex-start;margin-top:auto}.tier{cursor:pointer}.price .was{color:var(--m);font-size:.6em;font-weight:500;margin-right:6px;text-decoration-thickness:2px}</style>
+<style>.mk{margin:10px 0;padding-left:18px;line-height:1.9}.mk b{color:var(--a)}.fbadge{display:inline-block;margin:4px 0 14px;padding:5px 11px;border-radius:999px;background:rgba(198,244,50,.12);border:1px solid rgba(198,244,50,.4);color:var(--a);font-size:13px;font-weight:600;max-width:100%}@media (min-width:961px){.tiers{grid-template-columns:repeat(4,1fr)}}.tier .book{align-self:flex-start;margin-top:auto}.tier{cursor:pointer}.price .was{color:var(--m);font-size:.6em;font-weight:500;margin-right:6px;text-decoration-thickness:2px}
+.spv{margin:20px 0 8px}.spv-modes,.spv-badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.spv-modes button,.spv-badges button{background:var(--s2);color:var(--t);border:1px solid var(--b2);border-radius:99px;padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer;min-height:40px}
+.spv-modes button[aria-pressed=true],.spv-badges button[aria-pressed=true]{border-color:var(--a);background:rgba(198,244,50,.1);color:var(--a)}
+.spv-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.spv-fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--m)}
+.spv-fields label[hidden]{display:none}
+.spv-fields .spv-pitch{grid-column:1/-1}
+.spv-fields input{width:100%;background:var(--s2);color:var(--t);border:1px solid var(--b2);border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;min-height:40px}
+.spv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.spv-kicker{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin:0 0 8px}
+.spv-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;position:relative;z-index:1}
+.spv-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.spv .nlsponsor{margin:0}
+.spv-issue{border:1px solid var(--b);border-radius:14px;padding:14px;background:var(--s2)}
+.spv-issue .nlsponsor{margin:12px 0 0}
+@media (max-width:860px){.spv-fields,.spv-grid{grid-template-columns:1fr}}
+</style>
 <p class="fbadge">Founding price, locked for 6 months · first 10 sponsors</p>
 {% set inv = sponsors.inventory %}
 {% set featOpen = inv.featured.capacity - inv.featured.booked %}
@@ -71,6 +88,59 @@ desc: "Sponsor the SkillMaxx newsletter or a featured directory slot for develop
     </div>
   </div>
   <script type="application/json" id="est-slots">{{ sponsorLinks.slots | json | safe }}</script>
+</section>
+{% set bundleSlot = sponsorLinks.slots[3] %}{% for t in sponsorLinks.slots %}{% if t.key == "bundle" %}{% set bundleSlot = t %}{% endif %}{% endfor %}
+<section class="card static spv" id="sponsor-preview" aria-labelledby="spv-h">
+  <h2 class="h3" id="spv-h">Preview Your Tool as a Sponsor</h2>
+  <p class="muted">Pick a listing from the {{ skills.length }}-item catalog, or type a custom tool name and one-line tagline. The preview updates in the browser and shows the Sponsor Spotlight card plus the SkillMaxx Weekly feature block. See the live Founding Sponsor path on <a href="/sponsors/browserless/">/sponsors/browserless/</a>.</p>
+  <div class="spv-modes" role="group" aria-label="Listing source">
+    <button type="button" data-spv-mode="catalog" aria-pressed="true">Pick from the catalog</button>
+    <button type="button" data-spv-mode="custom" aria-pressed="false">Type a custom tool</button>
+  </div>
+  <div class="spv-badges" role="group" aria-label="Sponsor badge">
+    <button type="button" data-spv-badge="Founding Sponsor" aria-pressed="true">Founding Sponsor</button>
+    <button type="button" data-spv-badge="Featured Sponsor" aria-pressed="false">Featured Sponsor</button>
+  </div>
+  <div class="spv-fields">
+    <label id="spv-catalog-wrap">Search the catalog
+      <input id="spv-search" type="search" list="spv-catalog" maxlength="80" placeholder="Name or slug, e.g. browserless" autocomplete="off">
+      <datalist id="spv-catalog">{% for s in skills %}<option value="{{ s.name }}" label="{{ s.slug }}"></option>{% endfor %}</datalist>
+    </label>
+    <label>Tool name <input id="spv-name" type="text" maxlength="40" value="Browserless" autocomplete="off"></label>
+    <label class="spv-pitch">One-line tagline <input id="spv-pitch" type="text" maxlength="90" value="Hosted browsers for agents, with stealth, CAPTCHA handling, and persistent profiles." autocomplete="off"></label>
+  </div>
+  <div class="spv-grid">
+    <div>
+      <p class="spv-kicker">Sponsor Spotlight card</p>
+      <aside class="nlsponsor nlsponsor-branded skillspot" aria-label="Sponsor Spotlight preview" id="spv-spot">
+        <div class="nlsponsor-top"><span class="nlsponsor-logo"><span class="mono" id="spv-spot-mono">BR</span></span><span class="nlsponsor-badges"><span class="nlsponsor-kicker">Sponsor Spotlight</span><span class="nlsponsor-badge" id="spv-spot-badge">Founding Sponsor</span></span></div>
+        <p class="nlsponsor-name" id="spv-spot-name">Browserless</p>
+        <p class="nlsponsor-copy" id="spv-spot-copy">Hosted browsers for agents, with stealth, CAPTCHA handling, and persistent profiles.</p>
+        <p class="spv-status"><span class="st needs_key" id="spv-status">Requires API key / OAuth</span><img id="spv-badge-img" src="/badges/browserless.svg" alt="SkillMaxx badge preview" width="178" height="20"></p>
+        <p class="skillspot-note">Sponsored placement. Paid placements never change test results.</p>
+        <div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="/advertise/#inquiry-form" id="spv-spot-cta">Lock in a Founding Sponsor slot <span aria-hidden="true">&#8594;</span></a></p></div>
+      </aside>
+    </div>
+    <div class="spv-issue">
+      <p class="spv-kicker">Newsletter feature · SkillMaxx Weekly</p>
+      <p class="muted" style="margin:0">Same labeled block used in <a href="/newsletter/issue-8/">Issue #8</a>.</p>
+      <aside class="nlsponsor nlsponsor-branded" aria-label="Newsletter sponsor preview">
+        <div class="nlsponsor-top"><span class="nlsponsor-logo"><span class="mono" id="spv-nl-mono">BR</span></span><span class="nlsponsor-badges"><span class="nlsponsor-kicker">Sponsor</span><span class="nlsponsor-badge" id="spv-nl-badge">Founding Sponsor</span></span></div>
+        <p class="nlsponsor-name" id="spv-nl-name">Browserless</p>
+        <p class="nlsponsor-copy" id="spv-nl-copy">Hosted browsers for agents, with stealth, CAPTCHA handling, and persistent profiles.</p>
+        <p class="nlsponsor-links"><span id="spv-nl-list">Browserless listing</span> · paid placements never change test results.</p>
+        <div class="nlsponsor-foot"><p class="nlsponsor-cta"><a href="/advertise/#inquiry-form" id="spv-nl-cta">Visit your tool <span aria-hidden="true">&#8594;</span></a></p><span class="nlsponsor-domain" id="spv-nl-domain">your-tool</span></div>
+      </aside>
+    </div>
+  </div>
+  <div class="spv-cta">
+    <a class="btn" id="spv-buy" href="{{ bundleSlot.url }}" rel="noopener">{{ bundleSlot.bookLabel }}</a>
+    <a class="btn ghost" href="#inquiry-form">Open the booking form</a>
+    <a class="btn ghost" href="/sponsors/browserless/">See the Browserless showcase</a>
+    <a class="btn ghost" href="/media-kit/">Media kit</a>
+  </div>
+  <p class="muted" style="margin-top:12px">Founding seats left: <b>{{ sponsors.founding.cap - sponsors.founding.booked }}</b> of {{ sponsors.founding.cap }}. Checkout uses the same Stripe links as the price cards.</p>
+  <script type="application/json" id="spv-catalog-data">[{% for s in skills %}{"slug":{{ s.slug | json | safe }},"name":{{ s.name | json | safe }},"pitch":{{ s.description | truncate(90, true, "") | json | safe }},"testedCount":{{ s.testedCount | json | safe }},"docCount":{{ s.docCount | json | safe }},"eff":{{ s.eff | json | safe }},"mono":{{ s.mono | json | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 </section>
 <div class="tiers">{% for t in sponsorLinks.slots %}<div class="card static tier{% if t.highlight %} hl2{% endif %}" id="slot-{{ t.key }}"><h2 class="h3">{{ t.name }}</h2><p class="price">${{ t.price }}<small> {{ t.priceSuffix }}</small></p>{% if t.key == "featured" %}<p class="muted" style="font-size:12px;margin:0 0 6px">Founding price · month-to-month (no long lock)</p>{% else %}<p class="muted" style="font-size:12px;margin:0 0 6px">Founding price, locked for 6 months</p>{% endif %}<p class="muted">{{ t.desc }}</p>{% if t.url %}<a class="btn book" href="{{ t.url }}" rel="noopener" data-slot="{{ t.key }}">{{ t.bookLabel }}</a>{% if t.subUrl %}<a class="btn book sub" href="{{ t.subUrl }}" rel="noopener" data-slot="{{ t.key }}-monthly" style="margin-top:8px">{{ t.subBookLabel }}</a>{% endif %}{% else %}<a class="btn book" href="#inquiry-form" data-slot="{{ t.key }}" aria-label="Book {{ t.name }}: open the inquiry form">Book now</a>{% endif %}</div>
 {% endfor %}</div>
@@ -238,6 +308,84 @@ desc: "Sponsor the SkillMaxx newsletter or a featured directory slot for develop
   document.querySelectorAll('.est-toggles button').forEach(function(b){b.addEventListener('click',function(){key=b.dataset.est;paint()})});
   nameEl.addEventListener('input',paint);pitchEl.addEventListener('input',paint);
   paint();
+})();
+(function(){
+  var catalog=[];
+  try{catalog=JSON.parse(document.getElementById('spv-catalog-data').textContent||'[]')}catch(e){catalog=[]}
+  var byName={},bySlug={};
+  function statusOf(x){
+    var eff=x.eff||{},vals=Object.keys(eff).map(function(k){return eff[k]});
+    if(x.testedCount)return 'tested';
+    if(vals.indexOf('needs_key')>=0)return 'needs_key';
+    if(vals.indexOf('failed')>=0)return 'failed';
+    if(x.docCount)return 'documented';
+    return 'unknown';
+  }
+  catalog.forEach(function(x){x.status=statusOf(x);byName[String(x.name||'').toLowerCase()]=x;bySlug[String(x.slug||'').toLowerCase()]=x});
+  var mode='catalog',badge='Founding Sponsor',picked=bySlug.browserless||catalog[0]||null;
+  var searchEl=document.getElementById('spv-search'),nameEl=document.getElementById('spv-name'),pitchEl=document.getElementById('spv-pitch');
+  var catalogWrap=document.getElementById('spv-catalog-wrap');
+  var slots=[];
+  try{slots=JSON.parse(document.getElementById('est-slots').textContent||'[]')}catch(e){slots=[]}
+  var slotBy={};slots.forEach(function(s){slotBy[s.key]=s});
+  var labels={tested:'Tested ✓',needs_key:'Requires API key / OAuth',failed:'✕ Failed',documented:'✓ Verified from docs',unknown:'Not yet tested',preview:'Preview listing'};
+  function cleanPitch(s){s=String(s||'').replace(/https?:\/\/\S+/g,' ').replace(/\bat\s+that\b/gi,'that').replace(/\s+/g,' ').trim();if(s.length>90)s=s.slice(0,90).replace(/\s+\S*$/,'').trim();return s}
+  function mono(n){var p=String(n||'YT').replace(/^@/,'').split(/[\s\-_/]+/).filter(Boolean);return ((p[0]||'Y')[0]+((p[1]||p[0]||'T')[1]||(p[0]||'T')[0]||'T')).toUpperCase()}
+  function findItem(q){
+    q=String(q||'').trim().toLowerCase();
+    if(!q)return null;
+    if(bySlug[q]||byName[q])return bySlug[q]||byName[q];
+    for(var i=0;i<catalog.length;i++){var x=catalog[i];if(String(x.name).toLowerCase().indexOf(q)>=0||String(x.slug).toLowerCase().indexOf(q)>=0)return x}
+    return null;
+  }
+  function paint(){
+    var name=(nameEl.value||'Your tool').trim()||'Your tool';
+    var pitch=(pitchEl.value||'A labeled sponsor preview for this listing.').trim()||'A labeled sponsor preview for this listing.';
+    var item=mode==='catalog'?picked:null;
+    var m=(item&&item.mono)||mono(name);
+    var st=item?item.status:'preview';
+    document.getElementById('spv-spot-name').textContent=name;
+    document.getElementById('spv-nl-name').textContent=name;
+    document.getElementById('spv-spot-copy').textContent=pitch;
+    document.getElementById('spv-nl-copy').textContent=pitch;
+    document.getElementById('spv-spot-mono').textContent=m;
+    document.getElementById('spv-nl-mono').textContent=m;
+    document.getElementById('spv-spot-badge').textContent=badge;
+    document.getElementById('spv-nl-badge').textContent=badge;
+    document.getElementById('spv-nl-list').textContent=name+' listing';
+    document.getElementById('spv-nl-domain').textContent=item?item.slug:'your-tool';
+    var pill=document.getElementById('spv-status');
+    pill.className='st '+(st==='preview'?'unknown':st);
+    pill.textContent=labels[st]||labels.unknown;
+    var img=document.getElementById('spv-badge-img');
+    if(item&&item.slug){img.hidden=false;img.src='/badges/'+item.slug+'.svg';img.alt='SkillMaxx badge for '+name}
+    else{img.hidden=true}
+    var buy=document.getElementById('spv-buy');
+    var slot=badge==='Founding Sponsor'?'bundle':'featured';
+    var pack=slotBy[slot]||{};
+    if(buy){buy.href=pack.url||'/advertise/#inquiry-form';buy.textContent=pack.bookLabel||'Book now'}
+    document.getElementById('spv-spot-cta').href='/advertise/?slot='+slot+'#inquiry-form';
+    document.getElementById('spv-spot-cta').innerHTML=(badge==='Founding Sponsor'?'Lock in a Founding Sponsor slot':'Lock in a Featured Sponsor slot')+' <span aria-hidden="true">&#8594;</span>';
+    document.getElementById('spv-nl-cta').href='/advertise/?slot='+slot+'#inquiry-form';
+    document.querySelectorAll('.spv-modes button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.spvMode===mode?'true':'false')});
+    document.querySelectorAll('.spv-badges button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.spvBadge===badge?'true':'false')});
+    if(catalogWrap)catalogWrap.hidden=mode!=='catalog';
+  }
+  function applyCatalog(item){
+    if(!item)return;
+    picked=item;
+    nameEl.value=item.name;
+    pitchEl.value=cleanPitch(item.pitch)||'';
+    if(searchEl)searchEl.value=item.name;
+    paint();
+  }
+  document.querySelectorAll('.spv-modes button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.spvMode;if(mode==='catalog'&&picked)applyCatalog(picked);else paint()})});
+  document.querySelectorAll('.spv-badges button').forEach(function(b){b.addEventListener('click',function(){badge=b.dataset.spvBadge;paint()})});
+  if(searchEl)searchEl.addEventListener('input',function(){var hit=findItem(searchEl.value);if(hit)applyCatalog(hit)});
+  if(searchEl)searchEl.addEventListener('change',function(){var hit=findItem(searchEl.value);if(hit)applyCatalog(hit)});
+  nameEl.addEventListener('input',function(){if(mode==='catalog'){var hit=findItem(nameEl.value);if(hit)picked=hit}paint()});
+  pitchEl.addEventListener('input',paint);
+  if(picked)applyCatalog(picked);else paint();
 })();
 </script>
 <script src="/assets/forms.js" type="module"></script>

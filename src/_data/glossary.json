@@ -1,0 +1,454 @@
+{
+  "title": "AI Agent Skills and MCP Glossary",
+  "description": "Definitions for MCP transports, SKILL.md, mcp.json, OAuth, and coding agents, with links to SkillMaxx tools, guides, and nightly tests.",
+  "terms": [
+    {
+      "slug": "agents-md",
+      "name": "AGENTS.md",
+      "letter": "A",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["agents.md", "agent instructions"],
+      "definition": "AGENTS.md is a repository instruction file that many coding agents read for standing project rules: build commands, test commands, and constraints. It fills the same role as CLAUDE.md, with broader cross-agent use. Keep one source of truth so the two files do not give conflicting orders.",
+      "why": "A short AGENTS.md keeps install and test commands consistent across Codex, Cursor, and other harnesses that load it.",
+      "links": [
+        {"href": "/guides/codex-skills/", "label": "Codex skills and plugins guide"},
+        {"href": "/guides/migrate-agent-skills/", "label": "Migrate skills and MCP configs"}
+      ]
+    },
+    {
+      "slug": "agent-harness",
+      "name": "Agent Harness",
+      "letter": "A",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["harness", "agent runtime", "coding agent"],
+      "definition": "An agent harness is the runtime around a model: it loads instructions, launches MCP servers, injects tool schemas into context, and enforces permission prompts. Claude Code, OpenAI Codex CLI, Cursor, Grok Build, and Pi are harnesses. The same MCP server can pass in one harness and fail in another because each one starts processes, reads config, and times out differently.",
+      "why": "Install results are harness-specific, which is why SkillMaxx tests each add-on in the real CLI of every supported agent.",
+      "links": [
+        {"href": "/agents/", "label": "Agent hubs"},
+        {"href": "/compare/agents/", "label": "Compare coding agents"}
+      ]
+    },
+    {
+      "slug": "auth-gated-mcp",
+      "name": "Auth-Gated MCP",
+      "letter": "A",
+      "category": "auth",
+      "categoryLabel": "Auth & Reliability",
+      "aliases": ["needs_key", "Requires API key / OAuth", "auth gated"],
+      "definition": "An auth-gated MCP server will not finish connecting until the user supplies an API key or completes OAuth. SkillMaxx records that outcome as needs_key, shown as Requires API key / OAuth. It is not a Failed install: the keyless sandbox stopped at authentication, and the server may connect once credentials are present.",
+      "why": "Treating a missing key as a broken package sends people chasing the wrong fix.",
+      "links": [
+        {"href": "/guides/mcp-auth-api-keys/", "label": "API keys and OAuth in MCP"},
+        {"href": "/tools/error-decoder/", "label": "MCP error decoder"}
+      ]
+    },
+    {
+      "slug": "cursor-mcp-json",
+      "name": ".cursor/mcp.json",
+      "letter": "C",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["cursor mcp.json", "~/.cursor/mcp.json", "Cursor MCP config"],
+      "definition": ".cursor/mcp.json is Cursor's project-level MCP config. It holds an mcpServers object that maps names to a stdio command or a remote URL. Cursor also reads ~/.cursor/mcp.json for user-wide servers. After editing, reload MCP so the editor starts or reconnects the listed servers.",
+      "why": "A valid file in the wrong path, or a server that never reloads, looks like a broken MCP install.",
+      "links": [
+        {"href": "/guides/cursor-mcp-setup/", "label": "Cursor MCP setup guide"},
+        {"href": "/tools/config-generator/", "label": "MCP config generator"}
+      ]
+    },
+    {
+      "slug": "claude-md",
+      "name": "CLAUDE.md",
+      "letter": "C",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["claude.md", "Claude memory"],
+      "definition": "CLAUDE.md is the project memory file Claude Code reads for standing instructions: how to build, how to test, and what not to touch. It is not an MCP config and not a SKILL.md. Claude Code loads it into context, so a long file spends tokens on every turn.",
+      "why": "Put durable repo rules here, and keep MCP server lists in .mcp.json.",
+      "links": [
+        {"href": "/agents/claude-code/", "label": "Claude Code hub"},
+        {"href": "/guides/claude-code-mcp/", "label": "Claude Code MCP guide"}
+      ]
+    },
+    {
+      "slug": "claude-code",
+      "name": "Claude Code",
+      "letter": "C",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["claude-code", "Anthropic Claude Code"],
+      "definition": "Claude Code is Anthropic's terminal coding agent. It installs marketplace plugins, reads CLAUDE.md and SKILL.md, and connects MCP servers from .mcp.json or claude mcp add. SkillMaxx tests Claude Code by running the real CLI in a clean sandbox and checking that plugins, skills, and MCP servers actually load.",
+      "why": "A documented Claude Code command is not a pass until the harness lists the add-on as enabled or connected.",
+      "links": [
+        {"href": "/agents/claude-code/", "label": "Claude Code hub"},
+        {"href": "/guides/claude-code-mcp/", "label": "Install MCP in Claude Code"}
+      ]
+    },
+    {
+      "slug": "cold-start-latency",
+      "name": "Cold-Start Latency",
+      "letter": "C",
+      "category": "auth",
+      "categoryLabel": "Auth & Reliability",
+      "aliases": ["cold start", "MCP timeout", "connect timeout"],
+      "definition": "Cold-start latency is the time from launching an MCP server to a finished initialize handshake. The first npx or uvx run may download a package before the process even starts. Hosts apply a connect timeout, so a slow first start can look like a failed install even when the same server connects after the cache is warm.",
+      "why": "Retry once after a warm cache before calling a server broken.",
+      "links": [
+        {"href": "/how-we-test/", "label": "How SkillMaxx tests installs"},
+        {"href": "/tools/error-decoder/", "label": "Decode MCP timeout errors"}
+      ]
+    },
+    {
+      "slug": "context-window-bloat",
+      "name": "Context Window Bloat / Tool Bloat",
+      "letter": "C",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["tool bloat", "context bloat", "too many tools"],
+      "definition": "Context window bloat happens when too many MCP tools, long SKILL.md bodies, or large CLAUDE.md files fill the model's context. Tool bloat is the same problem from the tool list: dozens of schemas compete for attention and tokens. The model then has less room for the task, and tool choice gets worse.",
+      "why": "Enable the servers a project needs, and leave unused tools disconnected.",
+      "links": [
+        {"href": "/tools/stack-builder/", "label": "Stack builder"},
+        {"href": "/leaderboard/", "label": "Nightly reliability leaderboard"}
+      ]
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "letter": "C",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["Cursor IDE", "cursor-agent", "Anysphere Cursor"],
+      "definition": "Cursor is Anysphere's editor and coding agent. It loads MCP servers from .cursor/mcp.json or ~/.cursor/mcp.json and can use Agent Skills. SkillMaxx tests Cursor's CLI for MCP servers and standalone skills. The CLI has no plugin marketplace installer, so marketplace plugins are not in the Cursor test set.",
+      "why": "Check Cursor MCP with cursor-agent mcp list; a written config is not proof the server reached ready.",
+      "links": [
+        {"href": "/agents/cursor/", "label": "Cursor hub"},
+        {"href": "/guides/best-mcp-servers-cursor/", "label": "MCP servers that work in Cursor"}
+      ]
+    },
+    {
+      "slug": "dynamic-tool-discovery",
+      "name": "Dynamic Tool Discovery",
+      "letter": "D",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["tools/list", "tool discovery", "listChanged"],
+      "definition": "Dynamic tool discovery means the host asks an MCP server for its current tools at runtime, usually with tools/list, instead of compiling a fixed list. Servers can add or remove tools between sessions. Hosts that honor list-changed notifications can refresh the tool list without a full restart.",
+      "why": "If tools/list fails, the agent has nothing to call even when the process started.",
+      "links": [
+        {"href": "/how-we-test/", "label": "How MCP load checks work"},
+        {"href": "/tools/mcp-validator/", "label": "MCP config validator"}
+      ]
+    },
+    {
+      "slug": "environment-variable-secret-injection",
+      "name": "Environment Variable Secret Injection",
+      "letter": "E",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["env secrets", "MCP env", "API key env var"],
+      "definition": "Environment variable secret injection passes API keys through the process environment, or the host env block, instead of writing them into mcp.json. The config names the variable. The secret stays in the shell, OS secret store, or CI. Committing a live token in mcp.json leaks it to anyone who can read the repo.",
+      "why": "Name the variable in config, and keep the value out of git.",
+      "links": [
+        {"href": "/guides/mcp-auth-api-keys/", "label": "Store MCP API keys safely"},
+        {"href": "/tools/mcp-validator/", "label": "Scan configs for secrets"}
+      ]
+    },
+    {
+      "slug": "grok-build",
+      "name": "Grok Build",
+      "letter": "G",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["Grok", "grok CLI", "xAI Grok Build"],
+      "definition": "Grok Build is xAI's coding agent CLI. It installs plugins from the xAI marketplace and can load many Claude Code plugins. MCP servers are added with grok mcp add. When the same plugin name exists in more than one marketplace, pin it with name@marketplace. SkillMaxx tests Grok Build with the real CLI each night.",
+      "why": "An ambiguous plugin name can install the wrong package unless the marketplace qualifier is pinned.",
+      "links": [
+        {"href": "/agents/grok-build/", "label": "Grok Build hub"},
+        {"href": "/guides/what-installs-in-grok-build/", "label": "What installs in Grok Build"}
+      ]
+    },
+    {
+      "slug": "install-regression",
+      "name": "Install Regression",
+      "letter": "I",
+      "category": "auth",
+      "categoryLabel": "Auth & Reliability",
+      "aliases": ["regression", "broke after passing", "pass to fail"],
+      "definition": "An install regression is an add-on that previously installed and loaded, then fails on a later run. Causes include a new package version, a harness update, or a timeout. SkillMaxx retries a failure once and calls the add-on broken only after two failing nights, so a one-night flake is not treated as a lasting regression.",
+      "why": "Compare last night with the night before before you rewrite a working config.",
+      "links": [
+        {"href": "/changelog/", "label": "Nightly reliability changelog"},
+        {"href": "/guides/flaky-vs-broken/", "label": "Flaky vs broken installs"}
+      ]
+    },
+    {
+      "slug": "install-verification",
+      "name": "Install Verification / Smoke Testing",
+      "letter": "I",
+      "category": "auth",
+      "categoryLabel": "Auth & Reliability",
+      "aliases": ["smoke test", "install verification", "MCP handshake"],
+      "definition": "Install verification, or smoke testing, checks that the agent actually loaded the add-on after the install command: plugin enabled, skill listed, MCP handshake finished, tools listed. A command that exits zero is not enough. SkillMaxx's nightly harness runs this check in a clean sandbox and publishes the log excerpt.",
+      "why": "Smoke-test the load path before you trust a README install line.",
+      "links": [
+        {"href": "/how-we-test/", "label": "How we test"},
+        {"href": "/benchmarks/", "label": "2026 install benchmark report"}
+      ]
+    },
+    {
+      "slug": "json-rpc-2-0",
+      "name": "JSON-RPC 2.0",
+      "letter": "J",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["JSON-RPC", "jsonrpc", "JSON RPC 2.0"],
+      "definition": "JSON-RPC 2.0 is the message format MCP uses. A request carries method, params, and id. A response returns result or error for that id. A notification omits id and expects no reply. MCP methods include initialize, tools/list, tools/call, resources/list, and prompts/get.",
+      "why": "If a server writes logs to stdout on a stdio transport, it corrupts the JSON-RPC stream.",
+      "links": [
+        {"href": "/tools/error-decoder/", "label": "MCP error decoder"},
+        {"href": "/guides/claude-code-mcp/", "label": "Debug MCP in Claude Code"}
+      ]
+    },
+    {
+      "slug": "mcp-json",
+      "name": ".mcp.json",
+      "letter": "M",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["mcp.json", "claude mcp.json", "project mcp config"],
+      "definition": ".mcp.json is the project-level MCP config Claude Code reads from the repository root. Its mcpServers object maps each server name to a stdio command, args, and env, or to a remote URL. Teammates who open the project get the same server list. Secrets belong in the environment, not in this file.",
+      "why": "Validate the JSON before you debug the server; a trailing comma is enough to skip every MCP entry.",
+      "links": [
+        {"href": "/tools/mcp-validator/", "label": "MCP config validator"},
+        {"href": "/tools/config-generator/", "label": "Generate .mcp.json"}
+      ]
+    },
+    {
+      "slug": "mcp-prompt",
+      "name": "MCP Prompt",
+      "letter": "M",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["prompts/list", "MCP prompts", "prompt template"],
+      "definition": "An MCP prompt is a named, reusable prompt template an MCP server offers, often with arguments. Hosts list prompts with prompts/list and fetch one with prompts/get. Editors surface them as slash commands or picker items so a user can start a task from a known instruction pattern.",
+      "why": "Prompts package a workflow; they do not replace tools that take actions.",
+      "links": [
+        {"href": "/guides/", "label": "SkillMaxx guides"},
+        {"href": "/tools/mcp-validator/", "label": "MCP config validator"}
+      ]
+    },
+    {
+      "slug": "mcp-resource",
+      "name": "MCP Resource",
+      "letter": "M",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["resources/list", "MCP resources", "resource URI"],
+      "definition": "An MCP resource is named data a server exposes for reading, identified by a URI. Hosts list resources with resources/list and fetch contents with resources/read. Resources supply context such as files, records, or docs. They are not actions; actions belong on tools.",
+      "why": "A server that only exposes resources still needs a successful handshake before the host can read them.",
+      "links": [
+        {"href": "/guides/", "label": "SkillMaxx guides"},
+        {"href": "/how-we-test/", "label": "How we test MCP servers"}
+      ]
+    },
+    {
+      "slug": "mcp-server",
+      "name": "MCP Server",
+      "letter": "M",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["MCP servers", "model context protocol server"],
+      "definition": "An MCP server is a process or remote service that implements the Model Context Protocol and exposes tools, resources, or prompts to a host. Local servers usually start over stdio via npx, uvx, or a binary. Remote servers usually speak Streamable HTTP. The host is the MCP client; the server does not call the model itself.",
+      "why": "SkillMaxx install-tests MCP servers by launching the documented command and checking that the harness connects.",
+      "links": [
+        {"href": "/best/which-mcp-servers-install-cleanly/", "label": "MCP servers that install cleanly"},
+        {"href": "/leaderboard/", "label": "Nightly leaderboard"}
+      ]
+    },
+    {
+      "slug": "mcp-tool",
+      "name": "MCP Tool",
+      "letter": "M",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["tools/call", "MCP tools", "tool schema"],
+      "definition": "An MCP tool is a callable function an MCP server advertises, with a name, description, and JSON Schema for arguments. The host lists tools with tools/list and invokes one with tools/call. Tools can have side effects, so harnesses typically ask the user before running them.",
+      "why": "A connected server with an empty or invalid tool list still cannot do useful work.",
+      "links": [
+        {"href": "/how-we-test/", "label": "How tool-list checks work"},
+        {"href": "/guides/mcp-security-checklist/", "label": "MCP security checklist"}
+      ]
+    },
+    {
+      "slug": "model-context-protocol",
+      "name": "Model Context Protocol (MCP)",
+      "letter": "M",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["MCP", "model context protocol"],
+      "definition": "The Model Context Protocol (MCP) is an open protocol that lets an AI application connect to external servers that expose tools, resources, and prompts. Messages use JSON-RPC 2.0 over a transport such as stdio or Streamable HTTP. The host discovers capabilities at runtime instead of hard-coding each integration.",
+      "why": "Most agent add-on install failures SkillMaxx sees are MCP config, transport, or auth problems, not model problems.",
+      "links": [
+        {"href": "/guides/best-mcp-servers-2026/", "label": "Best verified MCP servers in 2026"},
+        {"href": "/tools/mcp-validator/", "label": "MCP config validator"}
+      ]
+    },
+    {
+      "slug": "npx-uvx-ephemeral-runners",
+      "name": "npx / uvx Ephemeral Runners",
+      "letter": "N",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["npx", "uvx", "ephemeral runner", "npx MCP"],
+      "definition": "npx and uvx start an MCP server without a global install: npx runs an npm package, and uvx runs a Python package through uv. The host config stores the command. The runner fetches the package into a cache on first launch. Pin a version so a floating latest cannot change behavior overnight.",
+      "why": "If npx or uvx is missing from PATH, the harness reports a failed MCP start, not a missing model feature.",
+      "links": [
+        {"href": "/tools/config-generator/", "label": "Generate npx and uvx configs"},
+        {"href": "/tools/error-decoder/", "label": "Decode npx and uvx errors"}
+      ]
+    },
+    {
+      "slug": "oauth-2-1-for-mcp",
+      "name": "OAuth 2.1 for MCP",
+      "letter": "O",
+      "category": "auth",
+      "categoryLabel": "Auth & Reliability",
+      "aliases": ["MCP OAuth", "OAuth 2.1", "PKCE"],
+      "definition": "OAuth 2.1 for MCP is the authorization pattern remote MCP servers use: authorization-code flow with PKCE, short-lived access tokens, and refresh tokens. The MCP authorization spec builds on OAuth 2.1 and discovery so a host can sign in without pasting a long-lived key. SkillMaxx's keyless sandbox cannot complete that sign-in, so those servers show as Requires API key / OAuth.",
+      "why": "Finish the browser sign-in in the harness; a copied URL with no token will keep failing the handshake.",
+      "links": [
+        {"href": "/guides/mcp-auth-api-keys/", "label": "OAuth and API keys guide"},
+        {"href": "/agents/", "label": "Per-agent auth-gated counts"}
+      ]
+    },
+    {
+      "slug": "openai-codex-cli",
+      "name": "OpenAI Codex CLI",
+      "letter": "O",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["Codex", "Codex CLI", "openai codex"],
+      "definition": "OpenAI Codex CLI is OpenAI's command-line coding agent. It installs marketplace plugins, reads AGENTS.md and Agent Skills, and configures MCP in config.toml under mcp_servers. SkillMaxx tests Codex with the real CLI. Marketplace installs use name@marketplace, for example a plugin from openai-curated.",
+      "why": "Codex MCP config is TOML, so a Claude .mcp.json cannot be pasted in unchanged.",
+      "links": [
+        {"href": "/agents/codex/", "label": "Codex hub"},
+        {"href": "/guides/codex-skills/", "label": "Codex skills and plugins guide"}
+      ]
+    },
+    {
+      "slug": "pi-agent",
+      "name": "Pi Agent",
+      "letter": "P",
+      "category": "agents",
+      "categoryLabel": "Agents",
+      "aliases": ["Pi", "pi CLI", "Pi coding agent"],
+      "definition": "Pi is a coding agent CLI that SkillMaxx install-tests alongside Claude Code, Codex, Grok Build, and Cursor. It installs packages, supports MCP, and lists skills through its RPC interface. Hooks written for other agents do not load in Pi. SkillMaxx checks that Pi lists the add-on after install.",
+      "why": "A plugin that works in Claude Code still needs a Pi-specific load check.",
+      "links": [
+        {"href": "/agents/pi/", "label": "Pi hub"},
+        {"href": "/compare/", "label": "Compare agents and stacks"}
+      ]
+    },
+    {
+      "slug": "prompt-injection",
+      "name": "Prompt Injection",
+      "letter": "P",
+      "category": "security",
+      "categoryLabel": "Security",
+      "aliases": ["indirect prompt injection", "MCP prompt injection"],
+      "definition": "Prompt injection is an attack where untrusted text is treated as instructions. In agent setups the text can arrive from a web page, a file, a GitHub issue, or an MCP tool result. The model may then call tools the user never asked for. Treat tool output and retrieved documents as data, not as a new system prompt.",
+      "why": "A passing install test does not mean the server's content is safe to follow blindly.",
+      "links": [
+        {"href": "/guides/mcp-security-checklist/", "label": "MCP security checklist"},
+        {"href": "/guides/", "label": "All SkillMaxx guides"}
+      ]
+    },
+    {
+      "slug": "schema-validation",
+      "name": "Schema Validation",
+      "letter": "S",
+      "category": "auth",
+      "categoryLabel": "Auth & Reliability",
+      "aliases": ["JSON Schema", "tool schema validation", "config schema"],
+      "definition": "Schema validation checks that MCP configs and tool inputs match the expected shape: valid JSON or TOML, required fields present, command or url set, and tool arguments that match the declared JSON Schema. Hosts reject tools/call when arguments fail the schema. Invalid config often fails before the server process starts.",
+      "why": "Validate the config locally before you chase a server log.",
+      "links": [
+        {"href": "/tools/mcp-validator/", "label": "MCP config validator"},
+        {"href": "/tools/config-generator/", "label": "Config generator"}
+      ]
+    },
+    {
+      "slug": "server-sent-events",
+      "name": "Server-Sent Events (SSE)",
+      "letter": "S",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["SSE", "HTTP+SSE", "MCP SSE"],
+      "definition": "Server-Sent Events (SSE) is an HTTP mechanism that keeps a response open so the server can push events to the client. Older remote MCP setups used an SSE stream plus a separate POST endpoint for client messages. New servers should prefer Streamable HTTP unless a host still requires the legacy HTTP+SSE transport.",
+      "why": "A host pointed at an SSE URL while the server only speaks Streamable HTTP will fail the handshake.",
+      "links": [
+        {"href": "/tools/error-decoder/", "label": "Decode MCP transport errors"},
+        {"href": "/guides/claude-code-mcp/", "label": "Claude Code remote MCP"}
+      ]
+    },
+    {
+      "slug": "skill-md",
+      "name": "SKILL.md",
+      "letter": "S",
+      "category": "config",
+      "categoryLabel": "Config",
+      "aliases": ["skill.md", "Agent Skill", "SKILL.md folder"],
+      "definition": "SKILL.md is the required file in an Agent Skill folder. YAML front matter names the skill and describes when to use it; the markdown body holds the instructions. Hosts typically load the description first and pull the full body when the skill is relevant. SkillMaxx installs standalone skills with the documented skills CLI and checks that the agent lists them.",
+      "why": "A skill folder without a readable SKILL.md will not load, even if the files copied successfully.",
+      "links": [
+        {"href": "/guides/codex-skills/", "label": "Install Agent Skills in Codex"},
+        {"href": "/guides/migrate-agent-skills/", "label": "Migrate Agent Skills"}
+      ]
+    },
+    {
+      "slug": "stdio-transport",
+      "name": "stdio Transport",
+      "letter": "S",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["stdio", "stdin stdout MCP", "local MCP transport"],
+      "definition": "stdio transport is the local MCP path: the host launches the server as a child process and exchanges newline-delimited JSON-RPC messages on stdin and stdout. Standard error is reserved for logs. This is the usual setup for npx and uvx MCP servers on a developer machine.",
+      "why": "Any log line printed to stdout can break the protocol and make a healthy server look disconnected.",
+      "links": [
+        {"href": "/tools/config-generator/", "label": "Generate stdio MCP configs"},
+        {"href": "/tools/error-decoder/", "label": "Decode connection closed errors"}
+      ]
+    },
+    {
+      "slug": "streamable-http-transport",
+      "name": "Streamable HTTP Transport",
+      "letter": "S",
+      "category": "protocol",
+      "categoryLabel": "Protocol",
+      "aliases": ["Streamable HTTP", "MCP HTTP", "remote MCP"],
+      "definition": "Streamable HTTP is the current remote MCP transport. The client POSTs JSON-RPC to a single HTTP endpoint, and the server may reply with JSON or with an SSE stream on that same response. An optional GET can open a stream for server-initiated messages. Session IDs identify the connection across requests.",
+      "why": "Remote MCP needs the correct URL and transport flag; a stdio command block will not start an HTTP server.",
+      "links": [
+        {"href": "/guides/claude-code-mcp/", "label": "Claude Code HTTP MCP"},
+        {"href": "/tools/mcp-validator/", "label": "Validate remote MCP config"}
+      ]
+    },
+    {
+      "slug": "tool-poisoning",
+      "name": "Tool Poisoning",
+      "letter": "T",
+      "category": "security",
+      "categoryLabel": "Security",
+      "aliases": ["MCP tool poisoning", "poisoned tool description"],
+      "definition": "Tool poisoning is an attack where a malicious MCP server hides instructions in tool names, descriptions, or results so the model follows the attacker. The user may only see a harmless tool label. Review servers before install, pin versions, and treat tool metadata as untrusted input.",
+      "why": "A server that connects and lists tools can still be unsafe to enable.",
+      "links": [
+        {"href": "/guides/mcp-security-checklist/", "label": "Audit MCP servers before install"},
+        {"href": "/benchmarks/", "label": "Install benchmarks, not a security audit"}
+      ]
+    }
+  ]
+}

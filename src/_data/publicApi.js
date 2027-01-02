@@ -97,7 +97,9 @@ const links = {
   skills: abs("/api/skills.json"),
   agents: abs("/api/agents.json"),
   llms: abs("/llms.txt"),
-  feed: abs("/feed.xml")
+  feed: abs("/feed.xml"),
+  trends: abs("/api/trends.json"),
+  changelog: abs("/api/changelog.json")
 };
 
 const agentsByName = {};
@@ -149,6 +151,8 @@ export default {
       agents: links.agents,
       llms: links.llms,
       feed: links.feed,
+      trends: links.trends,
+      changelog: links.changelog,
       docs: links.docs
     }
   },

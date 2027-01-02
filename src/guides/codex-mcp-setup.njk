@@ -1,0 +1,67 @@
+---
+layout: base.njk
+title: "OpenAI Codex CLI MCP setup guide"
+permalink: /guides/codex-mcp-setup/
+ogType: article
+lastmodRun: true
+desc: "OpenAI Codex CLI MCP setup with ~/.codex/config.toml, live SkillMaxx pass counts, and a config generator for verified add-ons."
+---
+{% set g = guides.codexMcp %}
+{% set crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SkillMaxx","item":site.url+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":site.url+"/guides/"},{"@type":"ListItem","position":3,"name":"Codex MCP setup","item":site.url+"/guides/codex-mcp-setup/"}]} %}
+{% set howto = {"@context":"https://schema.org","@type":"HowTo","name":"OpenAI Codex CLI MCP setup","description":"Add a Codex MCP server with ~/.codex/config.toml or codex mcp add, then confirm Codex lists the server as enabled.","step":[{"@type":"HowToStep","position":1,"name":"Write the TOML table","text":"Add a [mcp_servers.name] table in ~/.codex/config.toml with command and args, or a url for a remote server. Codex MCP config is TOML, not JSON."},{"@type":"HowToStep","position":2,"name":"Or use the Codex CLI","text":"Run codex mcp add with the server name and launch command, or codex mcp add NAME --url for a remote HTTP server."},{"@type":"HowToStep","position":3,"name":"Confirm the server is enabled","text":"Run codex mcp list and confirm the server is enabled. If the log asks for a key or OAuth, that is Requires API key / OAuth, not Failed."}]} %}
+<div class="wrap prose"><p class="muted"><a href="/">SkillMaxx</a> › <a href="/guides/">Guides</a> › Codex MCP setup</p>
+<h1 class="ph">OpenAI Codex CLI MCP setup guide</h1>
+<p class="ltb"><a href="/how-we-test/" class="tag tok">Last tested {{ guides.date }}</a></p>
+<p class="lead">Codex stores MCP servers in <code>~/.codex/config.toml</code> as <code>[mcp_servers.name]</code> tables, or you can run <code>codex mcp add</code>. On {{ guides.dateLabel }} we tested {{ g.tested }} MCP servers in Codex: <b>{{ g.pass }} passed</b> ({{ g.rate }}%), {{ g.needsKey }} required an API key or OAuth, and {{ g.broken }} failed two nights running.</p>
+<h2>How do I set up an MCP server in OpenAI Codex?</h2>
+<p class="answer">Add a <code>[mcp_servers.name]</code> table to <code>~/.codex/config.toml</code> with a command and args, or a url for a remote server. You can also run <code>codex mcp add</code>. Then <code>codex mcp list</code> has to show the server enabled. Codex MCP config is TOML, not a JSON <code>mcpServers</code> object.</p>
+<h2>What does ~/.codex/config.toml look like for MCP?</h2>
+<p>TOML form of the Git reference server SkillMaxx install-tests:</p>
+<div class="code"><code>[mcp_servers.git]
+command = "uvx"
+args = ["mcp-server-git"]</code><button class="copy" type="button">Copy</button></div>
+<p>Same server from the CLI, which is the command on the SkillMaxx listing:</p>
+<p><code>codex mcp add git -- uvx mcp-server-git</code></p>
+<p>Remote HTTP example. Browserless needs a Browserless account, so our keyless sandbox labels it <span class="st needs_key">Requires API key / OAuth</span>:</p>
+<p><code>codex mcp add browserless --url https://mcp.browserless.io/mcp</code></p>
+<p>Env vars belong in the TOML table, with values kept in the environment Codex inherits:</p>
+<div class="code"><code>[mcp_servers.example]
+command = "npx"
+args = ["-y", "example-mcp"]
+env = { EXAMPLE_API_KEY = "${EXAMPLE_API_KEY}" }</code><button class="copy" type="button">Copy</button></div>
+<p>Generate Codex <code>config.toml</code> from last night's catalog with the <a href="/tools/config-generator/">config generator</a>, then paste it into the <a href="/tools/mcp-validator/">MCP Config Validator</a>. Official docs: <a href="https://developers.openai.com/codex/mcp" rel="noopener">Codex MCP</a>.</p>
+<h2>How do I verify an MCP server in Codex?</h2>
+<p class="answer">Codex must list the server as enabled. Our harness then does the MCP handshake, because the CLI has no MCP health check without signing in. If the log mentions a key, token, 401 or OAuth, that result is Requires API key / OAuth, not Failed.</p>
+<ol>
+<li>Check the Codex CLI version: <code>codex --version</code>.</li>
+<li>Confirm <code>~/.codex/config.toml</code> uses <code>[mcp_servers.name]</code> tables, not JSON.</li>
+<li>List servers: <code>codex mcp list</code>.</li>
+<li>If the command uses <code>npx</code> or <code>uvx</code>, run that command once in a terminal so a missing runtime is obvious.</li>
+<li>Open the server's SkillMaxx page for the dated log excerpt from our run.</li>
+</ol>
+<h2>How many MCP servers work in Codex?</h2>
+<p class="answer">In SkillMaxx's nightly install test on {{ guides.dateLabel }}, {{ g.pass }} of {{ g.tested }} MCP servers we tested in Codex installed and connected in a clean sandbox with no credentials. {{ g.needsKey }} stopped at authentication. {{ g.broken }} failed two nights running.{% if g.pending %} {{ g.pending }} are pending or flaky and get re-checked.{% endif %} Plugins and standalone skills are a separate path: see the <a href="/guides/codex-skills/">Codex skills guide</a>.</p>
+{% if g.top.length %}<h2>Top nightly-verified Codex MCP servers ({{ g.top.length }})</h2>
+<p>These connected in Codex on {{ guides.dateLabel }}. Rank is agents passed across Claude Code, Codex, Grok Build, Cursor and Pi, then name.</p>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in g.top %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% if g.keyItems.length %}<h2>Which Codex MCP servers need an API key? ({{ g.keyItems.length }})</h2>
+<p>These stopped at authentication in our keyless sandbox on {{ guides.dateLabel }}.</p>
+<ul>{% for s in g.keyItems %}<li><a href="/skills/{{ s.slug }}/">{{ s.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></li>{% endfor %}</ul>{% endif %}
+{% if g.passItems.length %}<h2>Connected in Codex ✓ ({{ g.pass }})</h2>
+<div class="tw"><table class="matrix"><thead><tr><th>Server</th><th>Type</th></tr></thead><tbody>
+{% for s in g.passItems %}<tr><th scope="row"><a href="/skills/{{ s.slug }}/">{{ s.name }}</a></th><td>{{ s.typeLabel }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% set faqs = [
+ {q:"How do I set up an MCP server in OpenAI Codex?", a:"Add a [mcp_servers.name] table to ~/.codex/config.toml with a command and args, or a url for a remote server. You can also run codex mcp add. Then codex mcp list has to show the server enabled."},
+ {q:"Is Codex MCP config JSON or TOML?", a:"Codex MCP config is TOML in ~/.codex/config.toml. Use [mcp_servers.name] tables with command, args, url and env. Do not paste a JSON mcpServers object into that file."},
+ {q:"How many MCP servers work in Codex?", a:"In SkillMaxx's nightly install test on " + guides.dateLabel + ", " + g.pass + " of " + g.tested + " MCP servers we tested in Codex installed and connected in a clean sandbox with no credentials. " + g.needsKey + " required an API key or OAuth, and " + g.broken + " failed two nights running."},
+ {q:"How can I generate a Codex config.toml file?", a:"Use the SkillMaxx config generator at /tools/config-generator/ to emit Codex ~/.codex/config.toml from catalog add-ons, then paste the file into the MCP Config Validator at /tools/mcp-validator/."}
+] %}{% set art = {headline:"OpenAI Codex CLI MCP setup guide", description:desc} %}
+<p class="related-links"><a href="/guides/">All guides →</a><a href="/tools/config-generator/">Config generator →</a><a href="/guides/codex-skills/">Codex skills guide →</a><a href="/guides/claude-code-mcp-setup/">Claude Code MCP setup →</a><a href="/guides/cursor-mcp-setup/">Cursor MCP setup →</a><a href="/guides/migrate-agent-skills/">Migrate skills and MCP configs →</a></p>
+<div class="card static" style="margin:20px 0"><h2 class="h3">Is this guide useful?</h2><p>We're a small, new project and we'd rather fix things than guess. If a result here looks wrong, a tool is missing, or this page didn't answer your question, <a href="mailto:skillmaxx@gilventures.ai?subject=Guide%20feedback">tell us</a> or <a href="/submit/">submit the tool</a>. We'll rerun it.</p></div>
+{% include "faq.njk" %}
+<p class="muted">"Connected" means install and load only. We don't run your prompts. See <a href="/how-we-test/">how we test</a>.</p></div>
+<script type="application/ld+json">{{ crumbs | json | safe }}</script>
+<script type="application/ld+json">{{ howto | json | safe }}</script>

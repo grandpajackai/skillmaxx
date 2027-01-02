@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /stacks/zero-api-key-free/
+ogType: article
+lastmodRun: true
+eleventyComputed:
+  title: "{{ stacks.bySlug['zero-api-key-free'].title | safe }}"
+  desc: "{{ stacks.bySlug['zero-api-key-free'].desc | safe }}"
+---
+{% set stack = stacks.bySlug['zero-api-key-free'] %}
+{% include "stack-detail.njk" %}

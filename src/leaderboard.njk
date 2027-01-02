@@ -1,0 +1,195 @@
+---
+layout: base.njk
+permalink: /leaderboard/
+lastmodRun: true
+ogType: article
+eleventyComputed:
+  title: "{{ benchmarkData.leaderboardTitle }}"
+  desc: "{{ benchmarkData.leaderboardDesc }}"
+---
+<script type="application/ld+json">{{ benchmarkData.leadDatasetLd | json | safe }}</script>
+<script type="application/ld+json">{{ benchmarkData.crumbLead | json | safe }}</script>
+<style>
+.lb .ph{margin-top:16px}
+.lb-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--b);border-radius:14px;background:var(--s);margin:24px 0}
+.lb-kpis div{padding:18px 20px;border-left:1px solid var(--b)}
+.lb-kpis div:first-child{border:0}
+.lb-kpis b{display:block;font:600 26px var(--mono);font-variant-numeric:tabular-nums}
+.lb-kpis span{color:var(--m);font-size:13px}
+.lb-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 16px}
+.lb-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.lb-search{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--m);font-size:13px}
+.lb-search input{background:var(--s);border:1px solid var(--b2);border-radius:9px;color:var(--t);padding:8px 12px;min-height:40px;min-width:220px;font:inherit}
+.lb-panel[hidden]{display:none}
+.lb-table{overflow:auto;border:1px solid var(--b);border-radius:14px;-webkit-overflow-scrolling:touch}
+.lb-table table{min-width:760px}
+.lb-name{font-weight:600;text-decoration:none}
+.lb-pills{display:flex;flex-wrap:wrap;gap:4px}
+.lb-copy{white-space:nowrap;background:var(--s2);color:var(--t);border:1px solid var(--b2);border-radius:6px;padding:4px 10px;font:500 12px Inter,sans-serif;cursor:pointer;min-height:32px}
+.lb-copy:hover{border-color:var(--a);color:var(--a)}
+.lb-empty{padding:18px;color:var(--m)}
+.lb-note{margin:10px 0 18px}
+@media(max-width:640px){
+  .lb-kpis{grid-template-columns:1fr 1fr}
+  .lb-kpis div:nth-child(3){border-left:0}
+  .lb-kpis div:nth-child(n+3){border-top:1px solid var(--b)}
+  .lb-search{margin-left:0;width:100%}
+  .lb-search input{flex:1;min-width:0}
+  .lb .ph{font-size:30px;line-height:36px}
+}
+</style>
+<div class="wrap lb">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / Leaderboard</p>
+  <p class="eyebrow"><span class="live"></span> Live nightly install results</p>
+  <h1 class="ph">Nightly reliability leaderboard</h1>
+  <p class="lead">Every row is a real SkillMaxx nightly install result. Gold Standard add-ons passed on every agent we actually tested. Auth-gated tools stopped at an API key or OAuth in the keyless sandbox and are listed on their own amber tier, never as failures.</p>
+  <p class="muted">Latest verified run {{ benchmarkData.runDate }} · {{ benchmarkData.kpis.addons }} add-ons · {{ benchmarkData.kpis.installs }} install checks · 7-day comparison vs {{ benchmarkData.weekDate }} · also see <a href="/benchmarks/">the 2026 benchmark report</a> and <a href="/trends/">reliability trends</a>.</p>
+
+  <section class="lb-kpis" aria-label="Leaderboard summary">
+    <div><b>{{ benchmarkData.kpis.gold }}</b><span>Gold Standard · 100% of tested agents passing</span></div>
+    <div><b>{{ benchmarkData.kpis.champions }}</b><span>Cross-agent champions · passing in 4–5 agents</span></div>
+    <div><b>{{ benchmarkData.kpis.auth_addons }}</b><span>Auth-gated add-ons · Requires API key / OAuth</span></div>
+    <div><b>{{ benchmarkData.kpis.risers }}</b><span>7-day risers · gained passing agents since {{ benchmarkData.weekDate }}</span></div>
+  </section>
+
+  <div class="lb-toolbar">
+    <div class="lb-tabs" role="tablist" aria-label="Leaderboard tiers">
+      <button type="button" class="trend-tog" role="tab" id="tab-gold" data-lb-tab="gold" aria-selected="true" aria-controls="panel-gold">Gold Standard (100% Passing)</button>
+      <button type="button" class="trend-tog" role="tab" id="tab-champions" data-lb-tab="champions" aria-selected="false" aria-controls="panel-champions">Cross-Agent Champions (4–5 Agents)</button>
+      <button type="button" class="trend-tog" role="tab" id="tab-auth" data-lb-tab="auth" aria-selected="false" aria-controls="panel-auth">Auth-Gated Tools (Requires API key / OAuth)</button>
+      <button type="button" class="trend-tog" role="tab" id="tab-risers" data-lb-tab="risers" aria-selected="false" aria-controls="panel-risers">7-Day Risers &amp; Recoveries</button>
+    </div>
+    <label class="lb-search">Search <input id="lb-q" type="search" placeholder="Filter by add-on name" autocomplete="off"></label>
+  </div>
+
+  <section class="lb-panel" id="panel-gold" data-lb-panel="gold" role="tabpanel" aria-labelledby="tab-gold">
+    <h2 class="sh">Gold Standard (100% Passing)</h2>
+    <p class="muted lb-note">Add-ons that passed on every applicable agent in last night's run, sorted by tested-agent count, then name. A plugin tested only in Claude Code and Grok Build can still be Gold Standard if both of those installs passed.</p>
+    <div class="lb-table"><table class="rank">
+      <thead><tr><th>#</th><th>Add-on</th><th>Passing</th><th>Tested</th><th>Agents</th><th>Badge</th></tr></thead>
+      <tbody>
+      {% for r in benchmarkData.gold %}
+        <tr data-lb-row data-q="{{ r.search }}">
+          <td>{{ r.rank }}</td>
+          <th scope="row"><a class="lb-name" href="{{ r.url }}">{{ r.name }}</a></th>
+          <td class="tok">{{ r.pass_count }}/{{ r.tested }}</td>
+          <td>{{ r.tested }}</td>
+          <td><div class="lb-pills">{% for p in r.pills %}<span class="st {% if p.st == 'pass' %}tested{% elif p.st == 'needs_key' %}needs_key{% else %}failed{% endif %}">{{ p.name }}</span>{% endfor %}</div></td>
+          <td>{% if r.pass_count %}<button type="button" class="lb-copy" data-copy="{{ r.badge_md }}">Copy SVG badge</button>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="lb-empty" data-lb-empty hidden>No Gold Standard add-ons match that search.</p>
+  </section>
+
+  <section class="lb-panel" id="panel-champions" data-lb-panel="champions" role="tabpanel" aria-labelledby="tab-champions" hidden>
+    <h2 class="sh">Cross-Agent Champions (4–5 Agents)</h2>
+    <p class="muted lb-note">Most broadly compatible add-ons: passing in 4 or 5 of Claude Code, Codex, Grok Build, Cursor, and Pi on the latest nightly run.</p>
+    <div class="lb-table"><table class="rank">
+      <thead><tr><th>#</th><th>Add-on</th><th>Passing</th><th>Tested</th><th>Agents</th><th>Badge</th></tr></thead>
+      <tbody>
+      {% for r in benchmarkData.champions %}
+        <tr data-lb-row data-q="{{ r.search }}">
+          <td>{{ r.rank }}</td>
+          <th scope="row"><a class="lb-name" href="{{ r.url }}">{{ r.name }}</a></th>
+          <td class="tok">{{ r.pass_count }}/{{ r.tested }}</td>
+          <td>{{ r.tested }}</td>
+          <td><div class="lb-pills">{% for p in r.pills %}<span class="st {% if p.st == 'pass' %}tested{% elif p.st == 'needs_key' %}needs_key{% else %}failed{% endif %}">{{ p.name }}</span>{% endfor %}</div></td>
+          <td>{% if r.pass_count %}<button type="button" class="lb-copy" data-copy="{{ r.badge_md }}">Copy SVG badge</button>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="lb-empty" data-lb-empty hidden>No cross-agent champions match that search.</p>
+  </section>
+
+  <section class="lb-panel" id="panel-auth" data-lb-panel="auth" role="tabpanel" aria-labelledby="tab-auth" hidden>
+    <h2 class="sh">Auth-Gated Tools <span class="st needs_key">Requires API key / OAuth</span></h2>
+    <p class="muted lb-note">Commercial and API-key add-ons whose keyless sandbox run stopped at authentication. This amber tier is separate from Failed. Add your key or complete OAuth and the same install path can connect.</p>
+    <div class="lb-table"><table class="rank">
+      <thead><tr><th>#</th><th>Add-on</th><th>Auth-gated agents</th><th>Passing</th><th>Agents</th><th>Badge</th></tr></thead>
+      <tbody>
+      {% for r in benchmarkData.authGated %}
+        <tr data-lb-row data-q="{{ r.search }}">
+          <td>{{ r.rank }}</td>
+          <th scope="row"><a class="lb-name" href="{{ r.url }}">{{ r.name }}</a> <span class="st needs_key">Requires API key / OAuth</span></th>
+          <td>{{ r.needs_key_count }} · {{ r.key_agents | join(", ") }}</td>
+          <td>{{ r.pass_count }}/{{ r.tested }}</td>
+          <td><div class="lb-pills">{% for p in r.pills %}<span class="st {% if p.st == 'pass' %}tested{% elif p.st == 'needs_key' %}needs_key{% else %}failed{% endif %}">{{ p.name }}</span>{% endfor %}</div></td>
+          <td>{% if r.pass_count %}<button type="button" class="lb-copy" data-copy="{{ r.badge_md }}">Copy SVG badge</button>{% else %}<span class="muted">Auth-gated</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="lb-empty" data-lb-empty hidden>No auth-gated tools match that search.</p>
+  </section>
+
+  <section class="lb-panel" id="panel-risers" data-lb-panel="risers" role="tabpanel" aria-labelledby="tab-risers" hidden>
+    <h2 class="sh">7-Day Risers &amp; Recoveries</h2>
+    <p class="muted lb-note">Add-ons that gained passing agents between the {{ benchmarkData.weekDate }} snapshot and the {{ benchmarkData.runDate }} nightly run. Counts come from the real history files under <code>testing/results/</code>.</p>
+    {% if benchmarkData.risers.length %}
+    <div class="lb-table"><table class="rank">
+      <thead><tr><th>#</th><th>Add-on</th><th>Gained</th><th>Then → now</th><th>Agents</th><th>Badge</th></tr></thead>
+      <tbody>
+      {% for r in benchmarkData.risers %}
+        <tr data-lb-row data-q="{{ r.search }}">
+          <td>{{ r.rank }}</td>
+          <th scope="row"><a class="lb-name" href="{{ r.url }}">{{ r.name }}</a></th>
+          <td class="tok">+{{ r.gained }}</td>
+          <td>{{ r.prev_pass_count }} → {{ r.pass_count }} passing</td>
+          <td><div class="lb-pills">{% for p in r.pills %}<span class="st {% if p.st == 'pass' %}tested{% elif p.st == 'needs_key' %}needs_key{% else %}failed{% endif %}">{{ p.name }}</span>{% endfor %}</div></td>
+          <td>{% if r.pass_count %}<button type="button" class="lb-copy" data-copy="{{ r.badge_md }}">Copy SVG badge</button>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}
+    <p class="muted">No add-on gained passing agents over the last 7 nightly days.</p>
+    {% endif %}
+    <p class="lb-empty" data-lb-empty hidden>No 7-day risers match that search.</p>
+  </section>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll("[data-lb-tab]"));
+  var panels=[].slice.call(document.querySelectorAll("[data-lb-panel]"));
+  var q=document.getElementById("lb-q");
+  function active(){return document.querySelector("[data-lb-panel]:not([hidden])")}
+  function filter(){
+    var panel=active(); if(!panel) return;
+    var t=(q.value||"").toLowerCase().trim();
+    var rows=[].slice.call(panel.querySelectorAll("[data-lb-row]"));
+    var n=0;
+    rows.forEach(function(r){
+      var ok=!t || (r.getAttribute("data-q")||"").indexOf(t)!==-1;
+      r.hidden=!ok; if(ok) n++;
+    });
+    var empty=panel.querySelector("[data-lb-empty]");
+    if(empty) empty.hidden=n>0 || rows.length===0;
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected", t===tab ? "true" : "false"); t.setAttribute("aria-pressed", t===tab ? "true" : "false"); });
+      panels.forEach(function(p){ p.hidden = p.getAttribute("data-lb-panel") !== tab.getAttribute("data-lb-tab"); });
+      filter();
+    });
+    tab.setAttribute("aria-pressed", tab.getAttribute("aria-selected")==="true" ? "true" : "false");
+  });
+  if(q) q.addEventListener("input", filter);
+  document.addEventListener("click", function(e){
+    var b=e.target.closest("[data-copy]");
+    if(!b) return;
+    var text=b.getAttribute("data-copy")||"";
+    var done=function(){
+      var prev=b.dataset.label||b.textContent;
+      b.dataset.label=prev; b.textContent="Copied ✓";
+      var toast=document.querySelector(".toast");
+      if(toast){ toast.hidden=false; clearTimeout(done.t); done.t=setTimeout(function(){ toast.hidden=true; b.textContent=prev; },1400); }
+      else setTimeout(function(){ b.textContent=prev; },1400);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+    else done();
+  });
+})();
+</script>

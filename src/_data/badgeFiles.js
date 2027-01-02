@@ -20,20 +20,21 @@ function badgeOf(s) {
   const pass = A.filter((a) => s.eff[a] === "tested").length;
   const key = A.filter((a) => s.eff[a] === "needs_key").length;
   const fail = A.filter((a) => s.eff[a] === "failed").length;
+  // Denominator is agents we actually tested for this skill, not a hardcoded 5.
+  // Agents that do not apply (no install path / no nightly row) stay out of the count.
   const ran = A.filter((a) => s.test[a]).length;
   let message, color, tone;
   if (pass > 0) {
-    message = `${pass}/5 passing`;
+    message = `${pass}/${ran} passing`;
     color = "#3FB950";
     tone = "pass";
-  } else if (key > 0 && (fail === 0 || key >= fail)) {
-    // Amber when nothing passed and every failing agent is auth-gated,
-    // or auth-gated is the primary (most common) tested outcome.
+  } else if (key > 0) {
+    // Auth-gated results stay amber. needs_key is never labeled Failed.
     message = "Requires API key";
     color = "#D29922";
     tone = "key";
   } else {
-    message = "0/5 passing";
+    message = ran ? `0/${ran} passing` : "not tested";
     color = ran ? "#DA3633" : "#6E7681";
     tone = ran ? "fail" : "muted";
   }
@@ -49,6 +50,7 @@ function badgeOf(s) {
     pass,
     key,
     fail,
+    ran,
     left,
     lw,
     rw,

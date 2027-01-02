@@ -1,0 +1,142 @@
+---
+layout: base.njk
+title: "README status table, embed card and GitHub Action generator"
+permalink: /tools/embed/
+lastmodRun: true
+desc: "Pick 1-12 add-ons or paste mcp.json, then copy a README status table, HTML badge strip, or GitHub Action from SkillMaxx nightly data."
+---
+{% set crumbLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site.url + "/"},{"@type":"ListItem","position":2,"name":"Tools","item":site.url + "/tools/"},{"@type":"ListItem","position":3,"name":"README Status Table and Embed Generator","item":site.url + "/tools/embed/"}]} %}
+{% set faqs = [
+ {q:"Does this embed generator send my selection or mcp.json to a server?", a:"No. Search, paste matching, Markdown, HTML and YAML generation all run in your browser. SkillMaxx only serves the static nightly JSON and SVG badges."},
+ {q:"What does the README table include?", a:"Each selected add-on gets its live SkillMaxx SVG badge and a link to the listing page. A short footer credits nightly install data by SkillMaxx."},
+ {q:"Does the GitHub Action treat Requires API key / OAuth as a failure?", a:"No. needs_key is reported as a warning: Requires API key / OAuth. The job fails only when a checked add-on failed last night's install test for the chosen agent."},
+ {q:"Do I need an API key or extra packages for the GitHub Action?", a:"No. The workflow uses curl or Node on the GitHub-hosted runner to fetch the public /api/skills.json file. There is no SkillMaxx API key and no npm install step."},
+ {q:"How many add-ons can I embed at once?", a:"Select 1 to 12 catalog add-ons. Paste an mcp.json file to auto-select matching listings, up to that same limit."}
+] %}
+{% set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a} }), qa) %}{% endfor %}
+{% set faqLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa} %}
+<script type="application/ld+json">{{ crumbLd | json | safe }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkillMaxx README Status Table, Embed Card and GitHub Action Generator","description":{{ desc | json | safe }},"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"{{ site.url }}/tools/embed/","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"SkillMaxx","url":"{{ site.url }}/"}}</script>
+<script type="application/ld+json">{{ faqLd | json | safe }}</script>
+<style>
+.embed-page{min-width:0}
+.embed-page .tool-grid{align-items:start}
+.embed-sel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.embed-sel li{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b2);border-radius:99px;padding:4px 8px 4px 12px;font-size:13px}
+.embed-sel button{background:none;border:0;color:var(--m);cursor:pointer;font:inherit;padding:2px 6px;min-height:28px}
+.embed-sel button:hover{color:var(--a)}
+.embed-tabs{margin-top:8px}
+.embed-tab{display:flex;align-items:center;gap:7px;background:none;border:0;border-bottom:2px solid transparent;color:var(--m);padding:10px 12px;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;min-height:44px}
+.embed-tab[aria-selected=true]{color:var(--t);border-bottom-color:var(--a)}
+.embed-panel[hidden]{display:none}
+.embed-preview{margin:12px 0;padding:16px;background:#050506;border:1px solid var(--b);border-radius:10px;overflow:auto}
+.embed-preview table{width:100%;border-collapse:collapse;font-size:14px}
+.embed-preview th,.embed-preview td{border-bottom:1px solid var(--b);padding:8px 10px;text-align:left;vertical-align:middle}
+.embed-preview img{height:20px;width:auto;display:block}
+.embed-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.embed-strip a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--b);border-radius:10px;padding:8px 10px;background:var(--s)}
+.embed-card{border:1px solid var(--b);border-radius:12px;padding:14px;background:var(--s)}
+.embed-card h3{font-size:15px;margin:0 0 10px}
+.embed-foot{margin:10px 0 0;color:var(--m);font-size:12px}
+.embed-page textarea.mv-input,.embed-page textarea{width:100%;min-height:120px;background:#050506;color:var(--t);border:1px solid var(--b2);border-radius:10px;padding:12px;font:13px var(--mono);resize:vertical}
+.embed-page .code{margin-top:8px}
+.embed-page .code code{white-space:pre;display:block;max-width:100%;overflow:auto}
+.embed-note{margin:8px 0 0}
+@media (max-width:960px){.embed-page .tool-grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap embed-page" data-tool="embed">
+  <p class="crumbs"><a href="/">SkillMaxx</a> / <a href="/tools/">Tools</a> / Embed generator</p>
+  <h1 class="ph">README status table, embed card &amp; GitHub Action generator</h1>
+  <p class="lead">Pick 1–12 add-ons from the SkillMaxx catalog, or paste an existing <code>mcp.json</code>. Copy a README Markdown table, a zero-dependency GitHub Action, or a static HTML badge strip that uses last night's install results.</p>
+  <p class="localnote" id="em-local">Runs locally in your browser from SkillMaxx nightly JSON. Nothing you paste is sent to a server.</p>
+  <p class="ltb"><a href="/how-we-test/" class="tag tok">{{ skills.length }} catalog add-ons</a> · badges refresh with each nightly run</p>
+
+  <div class="tool-grid">
+    <section class="card static tool-panel" aria-labelledby="em-pick-h">
+      <h2 class="h3" id="em-pick-h">1. Pick add-ons</h2>
+      <p class="muted">Search all {{ skills.length }} cataloged add-ons. Select 1–12. Quick picks fill a starter stack.</p>
+      <div class="preset-row" role="group" aria-label="Quick-pick presets">
+        <button class="btn ghost sm" type="button" id="em-preset-browser" data-preset="browser">Popular Browser &amp; Docs Stack</button>
+        <button class="btn ghost sm" type="button" id="em-preset-mcp" data-preset="mcp">Top Passing MCPs</button>
+      </div>
+      <label class="tl" for="em-q">Search the catalog</label>
+      <input id="em-q" type="search" placeholder="Name, slug or category, e.g. playwright" autocomplete="off">
+      <p class="muted" id="em-n">Loading catalog…</p>
+      <ul class="picklist" id="em-list" role="listbox" aria-label="Matching add-ons"></ul>
+    </section>
+    <section class="card static tool-panel" aria-labelledby="em-sel-h">
+      <h2 class="h3" id="em-sel-h">Selected add-ons</h2>
+      <p class="compat-sum" id="em-sum">Nothing selected yet. Pick 1–12 add-ons to generate embeds.</p>
+      <ul class="embed-sel" id="em-selected"></ul>
+      <div class="stack-actions">
+        <button class="btn ghost sm" type="button" id="em-clear">Clear selection</button>
+      </div>
+      <h3 class="h3" style="margin-top:18px">Paste mcp.json</h3>
+      <p class="muted">Claude Code, Claude Desktop or Cursor <code>mcp.json</code>. Matching catalog add-ons are selected automatically.</p>
+      <label class="tl" for="em-mcp">mcp.json</label>
+      <textarea id="em-mcp" class="mv-input" spellcheck="false" rows="8" placeholder='{"mcpServers":{"browserless":{"url":"https://mcp.browserless.io/mcp"}}}'></textarea>
+      <div class="stack-actions">
+        <button class="btn sm" type="button" id="em-match">Match catalog add-ons</button>
+        <button class="btn ghost sm" type="button" id="em-sample">Load sample mcp.json</button>
+      </div>
+      <p class="muted embed-note" id="em-match-note"></p>
+      <h3 class="h3" style="margin-top:18px">Target agent for the GitHub Action</h3>
+      <fieldset class="agentpick" id="em-agents">
+        <legend class="sr">Target agent</legend>
+        {% for a in site.agents %}
+        <label class="ag"><input type="radio" name="em-agent" value="{{ a }}" {% if loop.first %}checked{% endif %}><i class="ad" style="--c:{{ site.agentColor[a] }}"></i>{{ a|agentName }}</label>
+        {% endfor %}
+      </fieldset>
+      <label class="tl" for="em-failmode">When a checked add-on failed last night</label>
+      <select id="em-failmode">
+        <option value="fail" selected>Fail the workflow</option>
+        <option value="warn">Warn only</option>
+      </select>
+    </section>
+  </div>
+
+  <div class="tabs embed-tabs" role="tablist" aria-label="Embed formats">
+    <button class="embed-tab" type="button" role="tab" id="em-tab-md" aria-controls="em-panel-md" aria-selected="true">GitHub README Markdown table</button>
+    <button class="embed-tab" type="button" role="tab" id="em-tab-yml" aria-controls="em-panel-yml" aria-selected="false">GitHub Action YAML</button>
+    <button class="embed-tab" type="button" role="tab" id="em-tab-html" aria-controls="em-panel-html" aria-selected="false">HTML status snippet</button>
+  </div>
+
+  <section class="card static tool-panel embed-panel" id="em-panel-md" role="tabpanel" aria-labelledby="em-tab-md">
+    <h2 class="h3">GitHub README Markdown table</h2>
+    <p class="muted">Each row uses the live SVG at <code>/badges/&lt;slug&gt;.svg</code> and links to the SkillMaxx listing. The footer is a plain credit line.</p>
+    <div class="embed-preview" id="em-md-preview"><p class="muted">Select at least one add-on to preview the table.</p></div>
+    <div class="code codeblock"><code id="em-md">Select 1–12 add-ons to generate Markdown.</code><button class="copy" type="button" id="em-copy-md">Copy</button></div>
+  </section>
+
+  <section class="card static tool-panel embed-panel" id="em-panel-yml" role="tabpanel" aria-labelledby="em-tab-yml" hidden>
+    <h2 class="h3">Zero-dependency GitHub Action</h2>
+    <p class="muted">Paste this as <code>.github/workflows/skillmaxx-check.yml</code>. It runs weekly and on pull requests that touch <code>mcp.json</code>, fetches <code>/api/skills.json</code> with curl, and checks the selected slugs. <code>needs_key</code> is a warning, never a broken failure.</p>
+    <div class="code codeblock"><code id="em-yml">Select 1–12 add-ons to generate YAML.</code><button class="copy" type="button" id="em-copy-yml">Copy YAML</button></div>
+    <div class="stack-actions">
+      <button class="btn sm" type="button" id="em-download-yml">Download .yml</button>
+    </div>
+  </section>
+
+  <section class="card static tool-panel embed-panel" id="em-panel-html" role="tabpanel" aria-labelledby="em-tab-html" hidden>
+    <h2 class="h3">HTML status snippet</h2>
+    <p class="muted">A self-contained badge strip for docs sites and blogs. It uses static SVG images and links only. No external JavaScript.</p>
+    <div class="embed-preview" id="em-html-preview"><p class="muted">Select at least one add-on to preview the card.</p></div>
+    <div class="code codeblock"><code id="em-html">Select 1–12 add-ons to generate HTML.</code><button class="copy" type="button" id="em-copy-html">Copy</button></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqh">
+    <h2 id="faqh">FAQ</h2>
+    {% for f in faqs %}
+    <details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </section>
+  <p class="related-links">
+    <a href="/tools/badge-generator/">README badge generator →</a>
+    <a href="/api/">Public API →</a>
+    <a href="/advertise/">Advertise →</a>
+    <a href="/how-we-test/">How we test →</a>
+  </p>
+  <p class="muted">Pass means install and load in a clean sandbox. Requires API key / OAuth is amber, not Failed. Found a wrong result? Tell us and we will rerun it.</p>
+</div>
+{% include "newsletter-cta.njk" %}
+<script src="/tools/embed/embed.js" defer></script>

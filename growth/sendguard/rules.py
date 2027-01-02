@@ -61,7 +61,15 @@ BAD_NAME_WORDS = {
 }
 PRODUCT_CODE_RE = re.compile(r"\b[A-Z]{1,5}[-_]?\d{3,}[A-Z0-9-]*\b|\b\d{5,}\b|\bSKU\b|\|\s*\w|\$\s*\d|\b(\w+) \1\b",
                              re.I)
-QUOTE_RE = re.compile(r"\bwrote:\s*$|^\s*>|-----\s*original message|^from: .+\n(?:sent|date): ", re.I | re.M)
+# Keep every existing quote marker. SkillMaxx local patch 2026-12-31: Zoho threaded
+# replies append a separator like
+#   ---- On Tue, 08 Dec 2026 02:02:58 -0500 Alex <a@example.com> wrote ----
+# which the older "wrote:" / ">" / "original message" / "From:/Sent:" patterns miss
+# when the inner "wrote:" line is absent or reformatted. Do not loosen any pattern.
+QUOTE_RE = re.compile(
+    r"\bwrote:\s*$|^\s*>|-----\s*original message|^from: .+\n(?:sent|date): |"
+    r"-{2,}\s*On\b.+\bwrote\b\s*-{2,}",
+    re.I | re.M)
 FAMILY_RE = re.compile(
     r"\b(?:my|our) (?:daughter|son|wife|husband|kids|children|family|little one|baby|newborn)\b|"
     r"\bas a (?:parent|dad|father|mom|mother)\b", re.I)

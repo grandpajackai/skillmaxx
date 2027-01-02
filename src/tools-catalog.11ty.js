@@ -25,6 +25,7 @@ export function render({ skills, site, latestRows, badgeFiles }) {
         e: s.eff,
         i: Object.fromEntries(Object.entries(s.install || {}).filter(([, v]) => v)),
         p: s.testedCount,
+        r: site.agents.filter((a) => s.test[a]).length,
         k: site.agents.filter((a) => s.eff[a] === "needs_key").length,
         b: b.message || "",
         tone: b.tone || "",
